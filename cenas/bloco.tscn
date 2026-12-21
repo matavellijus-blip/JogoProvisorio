@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bloco.gd" id="1"]
+
+[node name="Bloco" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1")

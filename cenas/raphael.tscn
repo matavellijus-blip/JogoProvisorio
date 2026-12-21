@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/raphael.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="forma"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="azul"]
+albedo_color = Color(0.3, 0.5, 0.85, 1)
+
+
+[sub_resource type="StandardMaterial3D" id="pele"]
+albedo_color = Color(0.9, 0.75, 0.6, 1)
+
+
+[sub_resource type="StandardMaterial3D" id="aco"]
+albedo_color = Color(0.9, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.5, 0.55, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="rastro"]
+albedo_color = Color(1, 0.9, 0.55, 0.35)
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="CapsuleMesh" id="corpo"]
+radius = 0.35
+height = 1.7
+material = SubResource("azul")
+
+[sub_resource type="BoxMesh" id="rosto"]
+size = Vector3(0.25, 0.2, 0.4)
+material = SubResource("pele")
+
+[sub_resource type="BoxMesh" id="lamina"]
+size = Vector3(1.3, 0.12, 0.06)
+material = SubResource("aco")
+
+[sub_resource type="BoxMesh" id="area"]
+size = Vector3(1.7, 1.5, 0.1)
+material = SubResource("rastro")
+
+[node name="Raphael" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+axis_lock_linear_z = true
+script = ExtResource("1")
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("forma")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Corpo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("corpo")
+
+[node name="Rosto" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 1.4, 0)
+mesh = SubResource("rosto")
+
+[node name="Espada" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.9, 0.4)
+
+[node name="Lamina" type="MeshInstance3D" parent="Visual/Espada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+mesh = SubResource("lamina")
+
+[node name="Rastro" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.9, 0.4)
+mesh = SubResource("area")

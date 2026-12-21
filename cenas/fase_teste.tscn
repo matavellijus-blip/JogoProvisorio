@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fase_teste.gd" id="fase"]
+[ext_resource type="Script" path="res://scripts/camera_lateral.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://cenas/bloco.tscn" id="bloco"]
+[ext_resource type="PackedScene" path="res://cenas/raphael.tscn" id="raphael"]
+[ext_resource type="PackedScene" path="res://cenas/inimigo.tscn" id="inimigo"]
+[ext_resource type="PackedScene" path="res://cenas/ponto_de_luz.tscn" id="luz"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.1, 0.1, 0.15, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.65, 0.85, 1)
+ambient_light_energy = 0.6
+
+[node name="FaseTeste" type="Node3D"]
+script = ExtResource("fase")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.321, 0.383, 0, 0.766, 0.643, -0.5, -0.557, 0.663, 0, 20, 10)
+shadow_enabled = true
+
+[node name="Cenario" type="Node3D" parent="."]
+
+[node name="Fundo" type="Node3D" parent="."]
+
+[node name="Avisos" type="Node3D" parent="."]
+
+[node name="Inimigos" type="Node3D" parent="."]
+
+[node name="PontosDeLuz" type="Node3D" parent="."]
+
+[node name="ChaoInicio" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, 0)
+tamanho = Vector3(28, 14, 5)
+
+[node name="Degrau1" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 1.5, 0)
+tamanho = Vector3(3.0, 1.5, 5)
+cor = Color(0.55, 0.56, 0.6, 1)
+
+[node name="Degrau2" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 3, 0)
+tamanho = Vector3(3, 3, 5)
+cor = Color(0.55, 0.56, 0.6, 1)
+
+[node name="ChaoSoldado" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.25, 0, 0)
+tamanho = Vector3(19.5, 14, 5)
+
+[node name="ChaoSubida" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.75, 0, 0)
+tamanho = Vector3(8.5, 14, 5)
+
+[node name="Subida1" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5, 2.5, 0)
+tamanho = Vector3(5, 16.5, 5)
+cor = Color(0.55, 0.56, 0.6, 1)
+
+[node name="Subida2" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.5, 5, 0)
+tamanho = Vector3(5, 19, 5)
+cor = Color(0.55, 0.56, 0.6, 1)
+
+[node name="Arena" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.0, 7, 0)
+tamanho = Vector3(30, 21, 5)
+
+[node name="ParedeEsquerda" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 14, 0)
+tamanho = Vector3(2, 28, 5)
+
+[node name="ParedeDireita" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.0, 21, 0)
+tamanho = Vector3(2, 35, 5)
+
+[node name="Coluna1" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 20, -9)
+tamanho = Vector3(1.6, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna2" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 20, -9)
+tamanho = Vector3(1.5999999999999996, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna3" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 20, -9)
+tamanho = Vector3(1.5999999999999996, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna4" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 20, -9)
+tamanho = Vector3(1.6000000000000014, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna5" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 20, -9)
+tamanho = Vector3(1.6000000000000014, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna6" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.8, 20, -9)
+tamanho = Vector3(1.6000000000000014, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna7" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.8, 20, -9)
+tamanho = Vector3(1.6000000000000014, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna8" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.8, 20, -9)
+tamanho = Vector3(1.6000000000000014, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna9" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.8, 20, -9)
+tamanho = Vector3(1.5999999999999943, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna10" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.8, 20, -9)
+tamanho = Vector3(1.5999999999999943, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna11" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8, 20, -9)
+tamanho = Vector3(1.5999999999999943, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna12" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.8, 20, -9)
+tamanho = Vector3(1.5999999999999943, 34, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="AvisoAndar" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -2.6)
+pixel_size = 0.012
+text = "A / D  ou  setas: andar\nEspaço: pular (segure para pular mais alto)"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoAtaque" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 4.2, -2.6)
+pixel_size = 0.012
+text = "J  ou  clique: atacar (até 3 golpes seguidos)\nQuando o soldado ficar amarelo, ele vai golpear"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoEsquiva" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 2.6, -2.6)
+pixel_size = 0.012
+text = "K  ou  Shift: esquivar\nPule e esquive no ar para atravessar"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoArena" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 11, -2.6)
+pixel_size = 0.012
+text = "Três soldados. Use a esquiva para passar por eles."
+font_size = 48
+outline_size = 12
+
+[node name="Soldado1" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 0)
+
+[node name="Soldado2" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 7, 0)
+
+[node name="Soldado3" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 7, 0)
+
+[node name="Soldado4" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 7, 0)
+
+[node name="Retorno1" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 0)
+
+[node name="Retorno2" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.5, 0, 0)
+
+[node name="Retorno3" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.5, 7, 0)
+
+[node name="Fim" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.5, 7, 0)
+fim_da_fase = true
+
+[node name="Raphael" parent="." instance=ExtResource("raphael")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.6, 17)
+fov = 38.0
+current = true
+script = ExtResource("camera")
+alvo = NodePath("../Raphael")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+
+[node name="Vida" type="Label" parent="Tela"]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 600.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 30
+
+[node name="Tempo" type="Label" parent="Tela"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+
+[node name="Fim" type="Label" parent="Tela"]
+anchor_right = 1.0
+offset_top = 170.0
+offset_bottom = 340.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
