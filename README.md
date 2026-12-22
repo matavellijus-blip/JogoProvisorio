@@ -7,6 +7,8 @@ Projeto de jogo para PC, feito na engine Godot 4.8, com destino à Steam.
 - `scripts/`: código do jogo (GDScript)
 - `estilos/`: como cada santo e cada tipo de inimigo luta (abra o arquivo no Godot e mude os números no Inspetor)
 - `arte/`: imagens e animações
+- `arte/CREDITOS.md`: de onde veio cada textura e cada móvel, e a licença
+- `ferramentas/`: programas que criam arte (o Godot ignora esta pasta)
 - `audio/`: músicas e efeitos sonoros (`provisorio/` tem sons gerados por código, só para teste)
 - `testes/`: robô que confere as regras de movimento e combate e joga a fase de teste inteira sozinho
 
@@ -38,9 +40,10 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_treino.tscn` confere as regras de vencer sem matar e joga a aula inteira, errando uma vez de propósito em cada lição.
 
 ## Cinemáticas
-- `cenas/casa.tscn`: cenas 1 e 2 do roteiro em blocos cinzas, da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
+- `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
 - `cenas/viagem.tscn`: cena 3 do roteiro, a viagem de ônibus e a chegada à catedral, até Raphael descer por último. Também pode ser aberta sozinha com F6.
 - `cenas/padre.tscn`: cenas 4 a 10 do roteiro, do jardim à acolhida no altar. O jogador anda no jardim e na nave, e no fim explora a catedral livremente. Começa no último quadro da viagem. Aqui, segurar Enter pula só para a parte seguinte (nave, bênção, exploração).
+- A casa é montada com peças separadas dentro do nó `Casa`: dá para mover, trocar ou apagar cada móvel no editor. Paredes, armários, porta, louça e quintal vêm de `ferramentas/construir_casa.py`. Ao mudar paredes ou janela, rode com `--luz` para refazer a luz da cozinha.
 - Teclas: T (legenda em português ou inglês), segurar Enter (pular), R (recomeçar). No controle: Y, Start (segurar) e o botão de recomeçar.
 - Os enquadramentos são as câmeras dentro do nó `Tomadas`, e o texto fica em `scripts/falas_casa.gd` e `scripts/falas_padre.gd`.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_casa.tscn` confere as falas, o corte único e se Raphael e os pais nunca dividem o quadro.
