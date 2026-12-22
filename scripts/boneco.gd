@@ -9,8 +9,11 @@ signal pisou
 const PELE := Color(0.72, 0.62, 0.55)
 const ESCURO := Color(0.12, 0.11, 0.11)
 const ALTURA_DO_ASSENTO := 0.5
+## O que define a aparência, para fazer a cópia que aparece na foto da faixa de diálogo.
+const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina"]
 
 @export var altura := 1.75
+@export var cor_pele := PELE
 @export var cor_roupa := Color(0.5, 0.5, 0.55)
 @export var cor_cabelo := Color(0.2, 0.17, 0.15)
 @export var cabelo_longo := false
@@ -144,6 +147,18 @@ func olhar(alvo: Variant) -> void:
 	_alvo_olhar = alvo
 
 
+## Outro boneco com a mesma cara e a mesma roupa.
+func copiar() -> Boneco:
+	var copia: Boneco = (get_script() as GDScript).new()
+	for propriedade in aparencia():
+		copia.set(propriedade, get(propriedade))
+	return copia
+
+
+func aparencia() -> Array[String]:
+	return APARENCIA
+
+
 func posicao_do_rosto() -> Vector3:
 	return _cabeca.global_position + Vector3(0, 0.07 * altura, 0)
 
@@ -209,23 +224,23 @@ func _posar(delta: float) -> void:
 	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, 0.75, _colo)
 	_quadril.rotation.z = -0.24 * _encostar
 	if _alcance > 0.0:
-		_posar_alcance()
+		_levar_mao(1, _quadril.global_transform.affine_inverse() * (_ponto_da_mao.call() as Vector3), _alcance)
 
 	_posar_cabeca(delta)
 
 
-## Dobra o cotovelo na medida da distância e gira o ombro até a mão cair no ponto.
-func _posar_alcance() -> void:
-	var braco := _bracos[1]
-	var alvo: Vector3 = _quadril.global_transform.affine_inverse() * (_ponto_da_mao.call() as Vector3) - braco.position
+## Dobra o cotovelo na medida da distância e gira o ombro até a mão cair no ponto (no espaço do quadril).
+func _levar_mao(lado: int, ponto: Vector3, peso: float) -> void:
+	var braco := _bracos[lado]
+	var alvo := ponto - braco.position
 	var cima := 0.16 * altura
 	var baixo := 0.17 * altura
 	var distancia := clampf(alvo.length(), 0.1 * altura, cima + baixo - 0.005)
 	var dobra := acos((distancia * distancia - cima * cima - baixo * baixo) / (2.0 * cima * baixo))
 	var mao := Vector3(0, -cima - baixo * cos(dobra), -baixo * sin(dobra))
 	var giro := Quaternion(mao.normalized(), alvo.normalized())
-	braco.quaternion = braco.quaternion.slerp(giro, _alcance)
-	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, dobra, _alcance)
+	braco.quaternion = braco.quaternion.slerp(giro, peso)
+	_cotovelos[lado].rotation.x = lerpf(_cotovelos[lado].rotation.x, dobra, peso)
 
 
 func _posar_cabeca(delta: float) -> void:
@@ -268,12 +283,12 @@ func _montar() -> void:
 	_cabeca = _pivo(_quadril, Vector3(0, 0.36 * a, 0))
 	# Assim ela tomba para o ombro mesmo quando está virada para o lado.
 	_cabeca.rotation_order = EULER_ORDER_ZYX
-	_caixa(_cabeca, Vector3(0.05, 0.05, 0.05) * a, Vector3(0, -0.01 * a, 0), PELE)
-	_caixa(_cabeca, Vector3(0.1, 0.135, 0.11) * a, Vector3(0, 0.075 * a, 0), PELE)
+	_caixa(_cabeca, Vector3(0.05, 0.05, 0.05) * a, Vector3(0, -0.01 * a, 0), cor_pele)
+	_caixa(_cabeca, Vector3(0.1, 0.135, 0.11) * a, Vector3(0, 0.075 * a, 0), cor_pele)
 	_caixa(_cabeca, Vector3(0.11, 0.045, 0.12) * a, Vector3(0, 0.14 * a, 0.006 * a), cor_cabelo)
 	var comprimento := 0.2 if cabelo_longo else 0.08
 	_caixa(_cabeca, Vector3(0.11, comprimento, 0.035) * a, Vector3(0, (0.16 - comprimento / 2.0) * a, 0.052 * a), cor_cabelo)
-	_caixa(_cabeca, Vector3(0.014, 0.025, 0.018) * a, Vector3(0, 0.07 * a, -0.06 * a), PELE)
+	_caixa(_cabeca, Vector3(0.014, 0.025, 0.018) * a, Vector3(0, 0.07 * a, -0.06 * a), cor_pele)
 	_boca = _pivo(_cabeca, Vector3(0, 0.037 * a, -0.0555 * a))
 	_caixa(_boca, Vector3(0.036, 0.004, 0.002) * a, Vector3.ZERO, Color(0.35, 0.18, 0.16))
 	for lado in 2:
@@ -285,8 +300,8 @@ func _montar() -> void:
 		var braco := _pivo(_quadril, Vector3(x * 0.13, 0.32 * a, 0))
 		_caixa(braco, Vector3(0.055, 0.17, 0.06) * a, Vector3(0, -0.08 * a, 0), cor_roupa)
 		var cotovelo := _pivo(braco, Vector3(0, -0.16 * a, 0))
-		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), PELE if manga_curta else cor_roupa.darkened(0.1))
-		_caixa(cotovelo, Vector3(0.04, 0.05, 0.05) * a, Vector3(0, -0.165 * a, 0), PELE)
+		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), cor_pele if manga_curta else cor_roupa.darkened(0.1))
+		_caixa(cotovelo, Vector3(0.04, 0.05, 0.05) * a, Vector3(0, -0.165 * a, 0), cor_pele)
 		_bracos.append(braco)
 		_cotovelos.append(cotovelo)
 		var coxa := _pivo(_quadril, Vector3(x * 0.055, 0, 0))
@@ -306,7 +321,7 @@ func _criar_pelos() -> void:
 		var pelo := _pivo(_cotovelos[1], raiz)
 		pelo.rotation = Vector3(sorteio.randf_range(-0.25, 0.25), 0, -0.12)
 		pelo.scale = Vector3.ONE * 0.01
-		_caixa(pelo, Vector3(0.0003, 0.008, 0.0003) * altura, Vector3(0, 0.004 * altura, 0), cor_cabelo.lerp(PELE, 0.35))
+		_caixa(pelo, Vector3(0.0003, 0.008, 0.0003) * altura, Vector3(0, 0.004 * altura, 0), cor_cabelo.lerp(cor_pele, 0.35))
 		_pelos.append(pelo)
 
 

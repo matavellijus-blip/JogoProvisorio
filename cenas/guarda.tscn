@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/inimigo.tscn" id="inimigo"]
+[ext_resource type="PackedScene" path="res://cenas/combatente.tscn" id="combatente"]
+[ext_resource type="Resource" path="res://estilos/inimigos/recruta.tres" id="estilo"]
+[ext_resource type="Script" path="res://scripts/medidor_tontura.gd" id="medidor"]
+
+[node name="Guarda" instance=ExtResource("inimigo")]
+estilo = ExtResource("estilo")
+
+[node name="Corpo" parent="Visual" index="0"]
+visible = false
+
+[node name="Escudo" parent="Visual" index="1"]
+layers = 0
+
+[node name="Lanca" parent="Visual" index="2"]
+visible = false
+
+[node name="Boneco" parent="Visual" index="3" instance=ExtResource("combatente")]
+rotation_degrees = Vector3(0, -90, 0)
+cor_roupa = Color(0.84, 0.81, 0.74, 1)
+arma = 1
+escudo = true
+
+[node name="Medidor" type="Node3D" parent="." index="2"]
+position = Vector3(0, 2.15, 0)
+script = ExtResource("medidor")

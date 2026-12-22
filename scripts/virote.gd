@@ -2,11 +2,17 @@ class_name Virote
 extends Node3D
 ## Virote de besta. Voa reto e respeita bloqueio, parry e esquiva como qualquer golpe.
 
+## Passou pelo santo, com o que aconteceu.
+signal chegou_ao_santo(resultado: Santo.Resultado)
+
 const VELOCIDADE := 17.0
 const MASCARA_CENARIO := 1
 
 var direcao := 1.0
 var dano := 45
+var velocidade := VELOCIDADE
+## Flecha de treino, com uma bola de pano na ponta.
+var ponta_de_pano := false
 var _tempo := 0.0
 var _ja_passou := false
 
@@ -21,12 +27,19 @@ func _ready() -> void:
 	caixa.material = material
 	malha.mesh = caixa
 	add_child(malha)
+	if ponta_de_pano:
+		var pano := MeshInstance3D.new()
+		var bola := BoxMesh.new()
+		bola.size = Vector3.ONE * 0.17
+		pano.mesh = bola
+		pano.position.x = direcao * 0.38
+		add_child(pano)
 
 
 func _physics_process(delta: float) -> void:
 	_tempo += delta
 	var antes := global_position
-	global_position.x += direcao * VELOCIDADE * delta
+	global_position.x += direcao * velocidade * delta
 	var consulta := PhysicsRayQueryParameters3D.create(antes, global_position, MASCARA_CENARIO)
 	if _tempo > 2.0 or not get_world_3d().direct_space_state.intersect_ray(consulta).is_empty():
 		queue_free()
@@ -39,5 +52,6 @@ func _physics_process(delta: float) -> void:
 		return
 	_ja_passou = true
 	var resultado := alvo.receber_golpe(dano, global_position.x - direcao, false)
+	chegou_ao_santo.emit(resultado)
 	if resultado not in [Santo.Resultado.IGNORADO, Santo.Resultado.ESQUIVADO]:
 		queue_free()

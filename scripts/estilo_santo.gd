@@ -33,3 +33,18 @@ extends Resource
 @export var firme_ao_atacar := false
 ## Vence sem matar: o inimigo larga a arma e se rende.
 @export var poupa_inimigos := false
+## Arma de madeira: som de treino e nenhum sangue.
+@export var arma_de_treino := false
+
+@export_group("Vencer sem matar")
+## Golpe que derruba o inimigo tonto. Quem tem este golpe nunca executa ninguém.
+@export var golpe_escudo: GolpeSanto
+## Com esta parte da vida, o inimigo já fica tonto só pelo dano.
+@export var vida_para_tontear := 0.35
+## Com esta parte da vida, ele larga a arma e se rende.
+@export var vida_para_render := 0.1
+## Quanto cada bloqueio e cada parry enchem a tontura, que vai de 0 a 100.
+@export var tontura_bloqueio := 14.0
+@export var tontura_parry := 42.0
+## Segundos que o inimigo passa tonto, à espera do golpe de escudo.
+@export var tempo_tonto := 2.4

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+aviso = 1.0
+duracao = 0.2
+alcance = 2.3
+avanco = 5.0
+dano = 9
+descanso = 1.1
+
+[resource]
+script = ExtResource("1")
+nome = "Recruta"
+cor = Color(0.8, 0.76, 0.68, 1)
+vida = 100
+velocidade_patrulha = 0.0
+velocidade_perseguicao = 2.4
+distancia_visao = 7.0
+distancia_ataque = 2.1
+distancia_minima = 1.4
+espera_minima = 0.5
+espera_maxima = 1.0
+tempo_virar = 0.6
+chance_bloqueio = 0.0
+chance_emendar = 0.0
+golpes = Array[ExtResource("2")]([SubResource("golpe1")])
