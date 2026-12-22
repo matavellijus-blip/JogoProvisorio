@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/santo.tscn" id="santo"]
+[ext_resource type="PackedScene" path="res://cenas/combatente.tscn" id="combatente"]
+[ext_resource type="Resource" path="res://estilos/santos/sebastiao.tres" id="estilo"]
+
+[node name="Sebastiao" instance=ExtResource("santo")]
+estilo = ExtResource("estilo")
+
+[node name="Corpo" parent="Visual" index="0"]
+layers = 0
+
+[node name="Rosto" parent="Visual" index="1"]
+visible = false
+
+[node name="Espada" parent="Visual" index="2"]
+visible = false
+
+[node name="Rastro" parent="Visual" index="3"]
+layers = 0
+
+[node name="Boneco" parent="Visual" index="4" instance=ExtResource("combatente")]
+rotation_degrees = Vector3(0, -90, 0)
+altura = 1.76
+cor_pele = Color(0.68, 0.53, 0.43, 1)
+cor_roupa = Color(0.86, 0.84, 0.78, 1)
+cor_cabelo = Color(0.47, 0.46, 0.45, 1)
+barba = true
+cor_manto = Color(0.38, 0.46, 0.54, 1)
+arma = 1
+escudo = true
+cor_escudo = Color(0.34, 0.42, 0.5, 1)

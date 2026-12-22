@@ -20,6 +20,8 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 | Golpear | J ou clique esquerdo | X ou RB |
 | Defender e parry | L ou clique direito | LB |
 | Esquivar | K ou Shift | B |
+| Golpe de escudo, agarrar por trás (São Sebastião) | I ou F | RT |
+| Andar sem barulho (São Sebastião) | segurar S ou seta para baixo | analógico para baixo |
 | Trocar de santo (na arena) | Tab | Y |
 | Recomeçar | R | Back |
 
@@ -27,6 +29,13 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 `godot --headless --fixed-fps 120 res://testes/robo.tscn`
 
 `godot --headless --fixed-fps 120 res://testes/robo_estilos.tscn` põe cada santo contra cada tipo de inimigo, bem e mal jogado, para conferir o equilíbrio.
+
+## São Sebastião
+- `cenas/treino.tscn`: cena S1, "O treino", em blocos cinzas. Abra a cena no Godot e aperte F6. Segurar Enter pula para a lição seguinte, T troca o idioma e R recomeça.
+- Ele nunca mata. O dano, o bloqueio e o parry enchem a tontura do inimigo (barra amarela). Cheia, ela pisca em branco: é a hora do golpe de escudo. Quem perde a hora pode continuar, e com 10% da vida o inimigo se rende. Os números ficam em `estilos/santos/sebastiao.tres`, no grupo "Vencer sem matar".
+- O texto fica em `scripts/falas_treino.gd`; o quartel, em `scripts/quartel.gd`; os trinta recrutas, em `scripts/turma_recrutas.gd` (cada número tem sempre o mesmo rosto).
+- Peças para as próximas cenas: `cenas/combatente.tscn` (boneco com espada, escudo, manto ou arco), `cenas/sebastiao.tscn`, `cenas/guarda.tscn` e `cenas/painel_de_botao.tscn` (o botão da lição na tela).
+- Teste: `godot --headless --fixed-fps 60 res://testes/robo_treino.tscn` confere as regras de vencer sem matar e joga a aula inteira, errando uma vez de propósito em cada lição.
 
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro em blocos cinzas, da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.

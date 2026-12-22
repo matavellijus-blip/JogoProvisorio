@@ -67,9 +67,7 @@ func _escrever() -> void:
 
 ## Uma cópia da pessoa, com a cabeça sempre na mesma altura do quadro.
 func _fotografar(quem: Boneco) -> Boneco:
-	var copia: Boneco = (load("res://cenas/boneco.tscn") as PackedScene).instantiate()
-	for propriedade: String in ["altura", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina"]:
-		copia.set(propriedade, quem.get(propriedade))
+	var copia := quem.copiar()
 	copia.position.y = -0.92 * quem.altura
 	copia.rotation_degrees.y = 180.0 - 18.0
 	_estudio.add_child(copia)

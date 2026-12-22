@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cena_treino.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/quartel.gd" id="quartel"]
+[ext_resource type="Script" path="res://scripts/turma_recrutas.gd" id="turma"]
+[ext_resource type="Script" path="res://scripts/alvo_de_treino.gd" id="alvo"]
+[ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/camera_lateral.gd" id="lateral"]
+[ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
+[ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
+[ext_resource type="PackedScene" path="res://cenas/sebastiao.tscn" id="sebastiao"]
+[ext_resource type="PackedScene" path="res://cenas/guarda.tscn" id="guarda"]
+[ext_resource type="PackedScene" path="res://cenas/combatente.tscn" id="combatente"]
+[ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
+[ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
+
+[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
+sky_top_color = Color(0.36, 0.5, 0.7, 1)
+sky_horizon_color = Color(0.95, 0.76, 0.56, 1)
+ground_bottom_color = Color(0.45, 0.38, 0.3, 1)
+ground_horizon_color = Color(0.8, 0.66, 0.5, 1)
+
+[sub_resource type="Sky" id="abobada"]
+sky_material = SubResource("material_do_ceu")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("abobada")
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.76, 0.86, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 1
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.85, 0.72, 0.58, 1)
+fog_density = 0.006
+
+[sub_resource type="StandardMaterial3D" id="brasa"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="chama"]
+material = SubResource("brasa")
+top_radius = 0.0
+bottom_radius = 0.13
+height = 0.34
+radial_segments = 7
+rings = 1
+
+[node name="Treino" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("cena")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-32, 38, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 45.0
+
+[node name="Quartel" type="Node3D" parent="."]
+script = ExtResource("quartel")
+
+[node name="Fogo" type="OmniLight3D" parent="."]
+position = Vector3(45, 1.5, -7.6)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 1.2
+omni_range = 5.0
+
+[node name="Chama" type="MeshInstance3D" parent="Fogo"]
+position = Vector3(0, -0.28, 0)
+cast_shadow = 0
+mesh = SubResource("chama")
+
+[node name="Turma" type="Node3D" parent="."]
+position = Vector3(12.6, 0, -4.1)
+script = ExtResource("turma")
+
+[node name="Poste" type="StaticBody3D" parent="."]
+position = Vector3(15, 0, 0)
+script = ExtResource("alvo")
+tamanho = Vector3(0.4, 1.95, 1)
+
+[node name="Sebastiao" parent="." instance=ExtResource("sebastiao")]
+position = Vector3(1, 0.02, 0)
+
+[node name="Manto" type="Camera3D" parent="Sebastiao"]
+position = Vector3(0.35, 1.0, 2.3)
+rotation_degrees = Vector3(-1.23, 7.43, 0)
+fov = 38
+
+[node name="Valente" parent="." instance=ExtResource("combatente")]
+position = Vector3(13, 0, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+altura = 1.8
+cor_pele = Color(0.66, 0.5, 0.39, 1)
+cor_roupa = Color(0.84, 0.8, 0.72, 1)
+cor_cabelo = Color(0.2, 0.14, 0.1, 1)
+barba = true
+cor_manto = Color(0.52, 0.4, 0.2, 1)
+manto = true
+arma = 1
+cor_escudo = Color(0.56, 0.2, 0.16, 1)
+escudo = true
+
+[node name="Alvo" type="StaticBody3D" parent="Valente"]
+script = ExtResource("alvo")
+
+[node name="Recruta" parent="." instance=ExtResource("guarda")]
+position = Vector3(21.8, 0.02, -2)
+collision_mask = 9
+axis_lock_linear_z = false
+
+[node name="Sentinela" parent="." instance=ExtResource("guarda")]
+position = Vector3(46, 0.02, 0)
+sentinela = true
+olha_para_direita = true
+
+[node name="Arqueiro" parent="." instance=ExtResource("combatente")]
+position = Vector3(33.8, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+arco = true
+
+[node name="Tomadas" type="Node3D" parent="."]
+
+[node name="Fivela" type="Camera3D" parent="Tomadas"]
+position = Vector3(1.13, 0.94, 0.85)
+rotation_degrees = Vector3(-2.66, 8.70, 0)
+fov = 27
+
+[node name="Rosto" type="Camera3D" parent="Tomadas"]
+position = Vector3(1.28, 1.6, 1.4)
+rotation_degrees = Vector3(-0.80, 11.31, 0)
+fov = 30
+
+[node name="Roda" type="Camera3D" parent="Tomadas"]
+position = Vector3(23.6, 1.95, 5.4)
+rotation_degrees = Vector3(-8.04, -11.14, 0)
+fov = 44
+
+[node name="Fila" type="Camera3D" parent="Tomadas"]
+position = Vector3(41.6, 2.1, -1.6)
+rotation_degrees = Vector3(-8.04, -41.88, 0)
+fov = 46
+
+[node name="Conversa" type="Camera3D" parent="Tomadas"]
+position = Vector3(44.7, 1.6, 3.5)
+rotation_degrees = Vector3(-4.21, -3.01, 0)
+fov = 42
+
+[node name="Lado" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+rotation_degrees = Vector3(-2.4, 0, 0)
+fov = 38.0
+far = 200.0
+script = ExtResource("lateral")
+alvo = NodePath("../Sebastiao")
+deslocamento = Vector3(0, 1.85, 8.8)
+fov_perto = 27.0
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+near = 0.08
+far = 200.0
+script = ExtResource("camera")
+
+[node name="Controles" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("controles")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Cortina" type="ColorRect" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Barras" type="Control" parent="Tela"]
+mouse_filter = 2
+
+[node name="Vida" type="ColorRect" parent="Tela/Barras"]
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 412.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Barras/Vida"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.65, 0.08, 0.08, 1)
+
+[node name="Folego" type="ColorRect" parent="Tela/Barras"]
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 332.0
+offset_bottom = 62.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Barras/Folego"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.35, 0.7, 0.4, 1)
+
+[node name="Aviso" type="Label" parent="Tela"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1100.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "T: legenda em português     Segure Enter: pular esta parte     R: recomeçar"
+horizontal_alignment = 2
+
+[node name="Epoca" type="Label" parent="Tela"]
+anchor_right = 1.0
+offset_top = 640.0
+offset_bottom = 720.0
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 12
+horizontal_alignment = 1
+
+[node name="Fim" type="Label" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 34
+text = "Fim da cena S1: O treino
+Aperte R para rever"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Painel" parent="." instance=ExtResource("painel")]
+
+[node name="Legenda" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 4
+script = ExtResource("legenda")
+
+[node name="Texto" type="RichTextLabel" parent="Legenda"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -215.0
+offset_right = -120.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FaixaDialogo" parent="." instance=ExtResource("faixa")]

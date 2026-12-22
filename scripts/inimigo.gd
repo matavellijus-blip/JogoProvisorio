@@ -3,18 +3,29 @@ extends CharacterBody3D
 ## Corpo comum a todos os inimigos. O jeito de lutar de cada tipo vem do EstiloInimigo.
 ## Amarelo = dá para bloquear. Vermelho vivo = golpe pesado (só parry ou esquiva).
 ## Branco azulado = guarda aberta: o próximo golpe é uma execução.
+## Contra um santo que tem golpe de escudo ninguém morre: o inimigo fica tonto e é derrubado, ou se rende.
 
-enum Estado { PATRULHA, PERSEGUIR, RONDAR, RECUO, AVISO, GOLPE, DESCANSO, BLOQUEIO, ATORDOADO, ABERTO, MORTO }
-enum Resultado { NADA, ACERTO, PONTO_FRACO, ARMADURA, BLOQUEADO, EXECUCAO }
+## Um guarda distraído notou o santo.
+signal percebeu
+## Saiu da luta: derrubado, rendido, desmaiado ou morto.
+signal caiu
+
+enum Estado { PATRULHA, PERSEGUIR, RONDAR, RECUO, AVISO, GOLPE, DESCANSO, BLOQUEIO, ATORDOADO, ABERTO, AGARRADO, MORTO }
+enum Resultado { NADA, ACERTO, PONTO_FRACO, ARMADURA, BLOQUEADO, EXECUCAO, DERRUBADO, RENDIDO, EMPURRADO }
 
 const COR_ABERTO := Color(0.7, 0.85, 1.0)
 const COR_BLOQUEIO := Color(0.45, 0.45, 0.5)
 const MASCARA_CHAO := 9
 const RAIO := 0.42
 const ALTURA := 1.9
+## Depois de o jogador perder o momento do golpe de escudo, a tontura volta para este valor.
+const TONTURA_DEPOIS := 45.0
 
 @export var estilo: EstiloInimigo = preload("res://estilos/inimigos/soldado.tres")
 @export var raio_patrulha := 2.5
+## Guarda parado no posto: só vê o que está na frente dele, mas ouve passos atrás.
+@export var sentinela := false
+@export var olha_para_direita := false
 
 var estado := Estado.PATRULHA
 var vida := 100
@@ -22,6 +33,8 @@ var direcao := -1.0
 var ataque: GolpeInimigo
 ## Vencido por um santo que poupa: ajoelhado, vivo e fora da luta.
 var rendido := false
+## Vencido pelo golpe de escudo ou agarrado por trás: no chão, respirando.
+var derrubado := false
 
 var _tempo_estado := 0.0
 var _duracao_aviso := 0.5
@@ -37,11 +50,22 @@ var _bote := 1.0
 var _emendar := false
 var _impacto := 0.0
 var _brilho_dano := 0.0
+## Tontura que não vem do dano: bloqueios e parries somam, perder a hora desconta.
+var _tontura_extra := 0.0
+var _tempo_aberto := 0.0
+var _tonto := false
 var _origem := Vector3.ZERO
 var _material := StandardMaterial3D.new()
 
 @onready var _visual: Node3D = $Visual
 @onready var _lanca: Node3D = $Visual/Lanca
+## Corpo articulado, nas cenas que já têm um. Copia a pose do inimigo de blocos.
+@onready var boneco: Combatente = get_node_or_null("Visual/Boneco")
+
+
+func _enter_tree() -> void:
+	if has_node("Visual/Boneco"):
+		($Visual/Boneco as Boneco).quem_anda = self
 
 
 func _ready() -> void:
@@ -62,9 +86,16 @@ func _ready() -> void:
 func reviver() -> void:
 	global_position = _origem
 	velocity = Vector3.ZERO
+	if sentinela:
+		direcao = 1.0 if olha_para_direita else -1.0
 	vida = estilo.vida
 	rendido = false
+	derrubado = false
 	_impacto = 0.0
+	_tontura_extra = 0.0
+	_tonto = false
+	if boneco != null:
+		boneco.pegar_arma()
 	_visual.rotation.z = 0.0
 	_visual.scale = Vector3.ONE * estilo.escala
 	_mudar_estado(Estado.PATRULHA)
@@ -80,7 +111,71 @@ func vivo() -> bool:
 
 
 func em_combate() -> bool:
-	return vivo() and estado != Estado.PATRULHA
+	return vivo() and estado not in [Estado.PATRULHA, Estado.AGARRADO]
+
+
+## Recupera o fôlego sem sair do lugar, entre uma lição e outra.
+func descansar() -> void:
+	vida = estilo.vida
+	_tontura_extra = 0.0
+	_tonto = false
+	_mudar_estado(Estado.PATRULHA)
+
+
+## De 0 a 100. O dano sozinho enche tudo quando a vida chega a vida_para_tontear.
+func tontura(santo: EstiloSanto) -> float:
+	var perdida := (1.0 - float(vida) / estilo.vida) / (1.0 - santo.vida_para_tontear) * 100.0
+	return clampf(perdida + _tontura_extra, 0.0, 100.0)
+
+
+func tonto() -> bool:
+	return _tonto and estado == Estado.ABERTO
+
+
+## Sem perceber o santo, e de costas para ele.
+func distraido(x_do_santo: float) -> bool:
+	return estado == Estado.PATRULHA and signf(x_do_santo - global_position.x) == -direcao
+
+
+func ser_agarrado() -> void:
+	velocity = Vector3.ZERO
+	_mudar_estado(Estado.AGARRADO)
+
+
+func desmaiar() -> void:
+	_sair_da_luta(false)
+
+
+## Cansaço que não vem de corte. No limite, ele larga a arma e se rende.
+func cansar(valor: float, santo: EstiloSanto) -> void:
+	if vivo():
+		_perder_vida(valor, 0.0, santo)
+
+
+## O resultado do bloqueio ou do parry do santo pesa na cabeça de quem atacou.
+func tontear(valor: float, santo: EstiloSanto) -> void:
+	_tontura_extra += valor
+	_conferir_tontura(santo)
+
+
+func _conferir_tontura(santo: EstiloSanto) -> void:
+	if not vivo() or tonto() or tontura(santo) < 100.0:
+		return
+	_tonto = true
+	_tempo_aberto = santo.tempo_tonto
+	# Se ele se recuperar, será preciso cansá-lo de novo.
+	_tontura_extra -= 100.0 - TONTURA_DEPOIS
+	_mudar_estado(Estado.ABERTO)
+
+
+func _sair_da_luta(rendeu: bool) -> void:
+	rendido = rendeu
+	derrubado = not rendeu
+	_mudar_estado(Estado.MORTO)
+	Impacto.som("queda", -4.0)
+	if boneco != null:
+		boneco.largar_arma()
+	caiu.emit()
 
 
 ## Fração da postura que resta (só faz sentido em quem tem postura).
@@ -96,7 +191,9 @@ func tempo_ate_golpe() -> float:
 func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Resultado:
 	if not vivo():
 		return Resultado.NADA
-	if estado == Estado.ABERTO:
+	if golpe.escudo:
+		return _sofrer_golpe_de_escudo(lado, santo)
+	if estado == Estado.ABERTO and santo.golpe_escudo == null:
 		return _sofrer_execucao(lado, santo)
 	var de_frente := lado != direcao
 	var fraco := not de_frente or estado == Estado.DESCANSO
@@ -116,6 +213,8 @@ func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Result
 		dano *= 1.0 - estilo.armadura
 	_perder_vida(dano, lado, santo)
 	_reagir(golpe, lado)
+	if rendido and santo.golpe_escudo != null:
+		return Resultado.RENDIDO
 	if fraco and santo.dano_ponto_fraco > 1.5:
 		return Resultado.PONTO_FRACO
 	return Resultado.ARMADURA if not fraco and estilo.armadura > 0.0 and not golpe.quebra_guarda else Resultado.ACERTO
@@ -134,7 +233,24 @@ func _sofrer_execucao(lado: float, santo: EstiloSanto) -> Resultado:
 	return Resultado.EXECUCAO
 
 
+func _sofrer_golpe_de_escudo(lado: float, santo: EstiloSanto) -> Resultado:
+	_brilho_dano = 0.12
+	if tonto():
+		velocity = Vector3(lado * 4.5, 1.2, 0)
+		_sair_da_luta(false)
+		return Resultado.DERRUBADO
+	# Fora de hora, o escudo só empurra; quem já estava atacando nem para.
+	velocity.x = lado * 4.0
+	if estado not in [Estado.AVISO, Estado.GOLPE]:
+		_mudar_estado(Estado.ATORDOADO)
+	tontear(6.0, santo)
+	return Resultado.EMPURRADO
+
+
 func _perder_vida(dano: float, lado: float, santo: EstiloSanto) -> void:
+	if santo.golpe_escudo != null:
+		_perder_vida_sem_morrer(dano, lado, santo)
+		return
 	vida = maxi(vida - roundi(dano), 0)
 	_brilho_dano = 0.12
 	if vida == 0:
@@ -143,8 +259,19 @@ func _perder_vida(dano: float, lado: float, santo: EstiloSanto) -> void:
 		_mudar_estado(Estado.MORTO)
 
 
+func _perder_vida_sem_morrer(dano: float, lado: float, santo: EstiloSanto) -> void:
+	var limite := ceili(estilo.vida * santo.vida_para_render)
+	vida = maxi(vida - roundi(dano), limite)
+	_brilho_dano = 0.12 if lado != 0.0 else 0.0
+	if vida == limite:
+		velocity.x = lado
+		_sair_da_luta(true)
+	else:
+		_conferir_tontura(santo)
+
+
 func _reagir(golpe: GolpeSanto, lado: float) -> void:
-	if not vivo():
+	if not vivo() or tonto():
 		return
 	if estilo.postura > 0.0:
 		_somar_impacto(float(golpe.dano))
@@ -168,6 +295,8 @@ func _physics_process(delta: float) -> void:
 	_tempo_estado += delta
 	_brilho_dano -= delta
 	_impacto = maxf(_impacto - 8.0 * delta, 0.0)
+	if _tontura_extra > 0.0:
+		_tontura_extra = maxf(_tontura_extra - 2.0 * delta, 0.0)
 	velocity.y = maxf(velocity.y - 28.0 * delta, -22.0)
 	var alvo := get_tree().get_first_node_in_group("jogador") as Santo
 	match estado:
@@ -177,6 +306,7 @@ func _physics_process(delta: float) -> void:
 				# Ao notar o santo, já se vira para ele.
 				direcao = signf(alvo.global_position.x - global_position.x + 0.001)
 				_mudar_estado(Estado.PERSEGUIR)
+				percebeu.emit()
 		Estado.PERSEGUIR:
 			_perseguir(alvo, delta)
 		Estado.RONDAR:
@@ -207,7 +337,10 @@ func _physics_process(delta: float) -> void:
 		Estado.ATORDOADO:
 			_esperar(0.5, delta)
 		Estado.ABERTO:
-			_esperar(estilo.tempo_aberto, delta)
+			_esperar(_tempo_aberto if _tonto else estilo.tempo_aberto, delta)
+			_tonto = _tonto and estado == Estado.ABERTO
+		Estado.AGARRADO:
+			_frear(30.0, delta)
 		Estado.MORTO:
 			_frear(9.0, delta)
 	# Não deixa o inimigo vivo cair da plataforma.
@@ -238,10 +371,17 @@ func _ve(alvo: Santo) -> bool:
 	if alvo == null or alvo.estado == Santo.Estado.MORTO:
 		return false
 	var distancia := alvo.global_position - global_position
-	return absf(distancia.x) < estilo.distancia_visao and absf(distancia.y) < 2.0
+	if absf(distancia.y) > 2.0:
+		return false
+	if sentinela and estado == Estado.PATRULHA and signf(distancia.x) != direcao:
+		return absf(distancia.x) < alvo.barulho()
+	return absf(distancia.x) < estilo.distancia_visao
 
 
 func _patrulhar() -> void:
+	if sentinela:
+		velocity.x = 0.0
+		return
 	var desvio := global_position.x - _origem.x
 	if absf(desvio) > raio_patrulha:
 		direcao = -signf(desvio)
@@ -400,6 +540,9 @@ func _golpear(alvo: Santo) -> void:
 	if resultado == Santo.Resultado.IGNORADO:
 		return
 	_ja_acertou = true
+	if alvo.estilo.golpe_escudo != null and resultado in [Santo.Resultado.APARADO, Santo.Resultado.BLOQUEADO]:
+		_ser_defendido(resultado == Santo.Resultado.APARADO, alvo.estilo)
+		return
 	match resultado:
 		Santo.Resultado.ACERTO:
 			_feriu = true
@@ -417,6 +560,19 @@ func _golpear(alvo: Santo) -> void:
 					_mudar_estado(Estado.DESCANSO)
 			else:
 				_mudar_estado(Estado.ABERTO)
+
+
+## Contra quem vence sem matar, bloqueio e parry não abrem a guarda na hora: enchem a tontura.
+func _ser_defendido(aparado: bool, santo: EstiloSanto) -> void:
+	# O próprio cansaço já pode ter encerrado a luta.
+	if not vivo():
+		return
+	if aparado:
+		_repeticoes = 0
+		_emendar = false
+		velocity.x = -direcao * 3.0
+		_mudar_estado(Estado.ATORDOADO)
+	tontear(santo.tontura_parry if aparado else santo.tontura_bloqueio, santo)
 
 
 func _terminar_golpe(alvo: Santo) -> void:
@@ -474,3 +630,45 @@ func _animar(delta: float) -> void:
 	_lanca.position.x = lerpf(_lanca.position.x, lanca_x, minf(22.0 * delta, 1.0))
 	_lanca.rotation_degrees.z = lerpf(_lanca.rotation_degrees.z, lanca_angulo, minf(14.0 * delta, 1.0))
 	_material.albedo_color = Color.WHITE if _brilho_dano > 0.0 else cor
+	if boneco != null:
+		_animar_boneco(cor, delta)
+
+
+## Os blocos simples ficam invisíveis e o boneco repete a luta deles.
+func _animar_boneco(cor: Color, delta: float) -> void:
+	_visual.rotation.z = 0.0
+	_visual.scale = Vector3.ONE * estilo.escala
+	var angulo := -20.0
+	var guarda := 0.0
+	var inclinado := 0.0
+	boneco.aviso = Color.TRANSPARENT
+	match estado:
+		Estado.PERSEGUIR, Estado.RONDAR, Estado.RECUO:
+			angulo = 40.0
+			guarda = 0.8
+		Estado.AVISO:
+			angulo = 125.0
+			inclinado = 8.0
+			boneco.aviso = cor
+		Estado.GOLPE:
+			angulo = -40.0
+			inclinado = -14.0
+			boneco.aviso = cor
+		Estado.BLOQUEIO:
+			angulo = 80.0
+			guarda = 1.0
+		Estado.DESCANSO, Estado.ATORDOADO:
+			inclinado = -8.0 if estado == Estado.DESCANSO else 14.0
+		Estado.ABERTO:
+			# Tonto: a cabeça balança e os braços caem.
+			angulo = -75.0
+			inclinado = sin(_tempo_estado * 5.0) * 11.0
+		Estado.AGARRADO:
+			angulo = -80.0
+			inclinado = 12.0
+	var em_pe := vivo()
+	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_pe else 0.0, 6.0 * delta)
+	boneco.angulo_arma = lerpf(boneco.angulo_arma, angulo, minf((30.0 if estado == Estado.GOLPE else 12.0) * delta, 1.0))
+	boneco.guarda = lerpf(boneco.guarda, guarda, minf(12.0 * delta, 1.0))
+	boneco.inclinacao = lerpf(boneco.inclinacao, inclinado if em_pe else 0.0, minf(12.0 * delta, 1.0))
+	boneco.deitado = move_toward(boneco.deitado, 0.0 if em_pe else 1.0, 2.6 * delta)
