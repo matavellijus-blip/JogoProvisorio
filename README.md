@@ -14,3 +14,9 @@ Abra o projeto no Godot e aperte F5. Controles: A/D ou setas (andar), Espaço (p
 
 ## Rodar o teste
 `godot --headless --fixed-fps 120 res://testes/robo.tscn`
+
+## Cinemáticas
+- `cenas/casa.tscn`: cenas 1 e 2 do roteiro em blocos cinzas, da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6.
+- Teclas: T (legenda em português ou inglês), segurar Enter (pular), R (recomeçar). No controle: Y, Start (segurar) e o botão de recomeçar.
+- Os enquadramentos são as câmeras dentro do nó `Tomadas`, e o texto fica em `scripts/falas_casa.gd`.
+- Teste: `godot --headless --fixed-fps 60 res://testes/robo_casa.tscn` confere as falas, o corte único e se Raphael e os pais nunca dividem o quadro.
