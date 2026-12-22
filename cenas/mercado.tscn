@@ -41,6 +41,7 @@ fog_density = 0.004
 [node name="Mercado" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
+proxima_cena = "res://cenas/sob_o_manto.tscn"
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")

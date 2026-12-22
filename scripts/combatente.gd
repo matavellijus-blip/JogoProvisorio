@@ -36,6 +36,10 @@ var guarda := 0.0
 var inclinacao := 0.0
 ## 0 = de pé, 1 = caído sentado no chão.
 var no_chao := 0.0
+## Com no_chao: 1 = jogado para trás, com as mãos no chão; 0 = sentado reto, com as mãos livres.
+var recostado := 1.0
+## 0 = de pé, 1 = de joelhos.
+var ajoelhado := 0.0
 ## 0 = de pé, 1 = deitado de costas.
 var deitado := 0.0
 var agachado := 0.0
@@ -52,6 +56,8 @@ var agarrando := 0.0
 var segurando := 0.0
 ## Carregando um peso no ombro direito. O objeto vai em no_ombro().
 var carregando := 0.0
+## Quanto do sinal na testa já foi traçado com o polegar. A mão sobe com levar_a_testa().
+var sinal := 0.0
 ## Cor que avisa o golpe. Transparente: a arma fica com a cor dela.
 var aviso := Color.TRANSPARENT
 
@@ -134,6 +140,29 @@ func pegar_arma() -> void:
 	_espada.visible = arma != Arma.NENHUMA
 
 
+## Leva a mão direita à testa. O traço, para baixo e depois para o lado, segue "sinal"; soltar() desce a mão.
+func levar_a_testa(duracao := 0.6) -> void:
+	sinal = 0.0
+	await tocar(_ponto_do_sinal, duracao)
+
+
+func fazer_sinal(duracao := 1.1) -> void:
+	await levar_a_testa()
+	var tracar := create_tween()
+	tracar.tween_property(self, "sinal", 1.0, duracao)
+	await tracar.finished
+	await soltar(0.6)
+
+
+func _ponto_do_sinal() -> Vector3:
+	var baixo := clampf(sinal / 0.4, 0.0, 1.0)
+	var volta := clampf((sinal - 0.4) / 0.2, 0.0, 1.0)
+	var lado := clampf((sinal - 0.6) / 0.4, 0.0, 1.0)
+	var y := lerpf(lerpf(0.135, 0.085, baixo), 0.112, volta)
+	var x := lerpf(lerpf(0.0, 0.03, volta), -0.03, lado)
+	return _cabeca.global_transform * (Vector3(x, y, -0.085) * altura)
+
+
 func posicao_do_peito() -> Vector3:
 	return _quadril.global_transform * Vector3(0, 0.24 * altura, -0.07 * altura)
 
@@ -182,15 +211,20 @@ func _posar_tronco() -> void:
 		for lado in 2:
 			_coxas[lado].rotation.x += 0.95 * agachado
 			_joelhos[lado].rotation.x -= 1.25 * agachado
+	if ajoelhado > 0.0:
+		_quadril.position.y = lerpf(_quadril.position.y, 0.275 * a, ajoelhado)
+		for lado in 2:
+			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, 0.0, ajoelhado)
+			_joelhos[lado].rotation.x = lerpf(_joelhos[lado].rotation.x, -PI / 2.0, ajoelhado)
 	if no_chao > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, 0.05 * a, no_chao)
-		_quadril.rotation.x = lerpf(_quadril.rotation.x, 0.42, no_chao)
+		_quadril.rotation.x = lerpf(_quadril.rotation.x, 0.42 * recostado, no_chao)
 		for lado in 2:
 			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, 1.5 if lado == 0 else 1.25, no_chao)
 			_joelhos[lado].rotation.x = lerpf(_joelhos[lado].rotation.x, -0.5 if lado == 0 else -0.05, no_chao)
 			# As mãos apoiam atrás do corpo.
-			_bracos[lado].rotation.x = lerpf(_bracos[lado].rotation.x, -0.85, no_chao)
-			_cotovelos[lado].rotation.x = lerpf(_cotovelos[lado].rotation.x, 0.1, no_chao)
+			_bracos[lado].rotation.x = lerpf(_bracos[lado].rotation.x, -0.85, no_chao * recostado)
+			_cotovelos[lado].rotation.x = lerpf(_cotovelos[lado].rotation.x, 0.1, no_chao * recostado)
 	if deitado > 0.0:
 		var respirar := sin(_tempo * 4.5) * 0.004 * a
 		_quadril.position.y = lerpf(_quadril.position.y, 0.075 * a + respirar, deitado)

@@ -3,11 +3,12 @@ class_name Cidadao
 extends Combatente
 ## Gente comum da Roma antiga: túnica curta ou comprida, véu, avental, barba.
 ## Sem o cinto de fivela, que nesta época era a marca do soldado.
+## Com "soldado", veste a túnica militar com o cinto; com "crianca", a cabeça é maior para o corpo.
 ## Anda por um caminho com ir(), que pode ser trocado no meio sem confusão.
 
 signal chegou
 
-const APARENCIA_DE_RUA: Array[String] = ["comprida", "veu", "cor_veu", "avental", "cego", "listras"]
+const APARENCIA_DE_RUA: Array[String] = ["comprida", "veu", "cor_veu", "avental", "cego", "listras", "soldado", "crianca"]
 const PANOS: Array[Color] = [
 	Color(0.78, 0.71, 0.58), Color(0.66, 0.54, 0.4), Color(0.55, 0.42, 0.3), Color(0.72, 0.6, 0.36),
 	Color(0.56, 0.32, 0.25), Color(0.42, 0.47, 0.4), Color(0.44, 0.48, 0.56), Color(0.82, 0.78, 0.7)]
@@ -21,6 +22,9 @@ const PANOS: Array[Color] = [
 @export var cego := false
 ## As duas faixas verticais das túnicas romanas.
 @export var listras := false
+## Guarda de serviço: túnica de manga comprida, cinto, manto, gorro e espada na bainha.
+@export var soldado := false
+@export var crianca := false
 
 ## Multiplica o passo: 0 espera parado, 2 anda depressa.
 var pressa := 1.0
@@ -104,7 +108,14 @@ func _virar_aos_poucos(rumo: Vector3, delta: float) -> void:
 
 
 func _montar() -> void:
+	if soldado:
+		tunica = true
+		pernas_nuas = false
 	super()
+	if crianca:
+		_cabeca.scale = Vector3.ONE * 1.3
+	if soldado:
+		return
 	var a := altura
 	if comprida:
 		_caixa(_quadril, Vector3(0.228, 0.43, 0.172) * a, Vector3(0, -0.185 * a, 0), cor_roupa)
