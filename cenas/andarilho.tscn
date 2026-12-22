@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/andarilho.gd" id="1"]
+[ext_resource type="PackedScene" path="res://cenas/boneco.tscn" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="forma"]
+radius = 0.28
+height = 1.62
+
+[sub_resource type="SphereShape3D" id="ponta"]
+radius = 0.18
+
+[node name="Raphael" type="CharacterBody3D"]
+collision_layer = 2
+floor_max_angle = 0.87
+floor_snap_length = 0.45
+script = ExtResource("1")
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.81, 0)
+shape = SubResource("forma")
+
+[node name="Corpo" parent="." instance=ExtResource("2")]
+altura = 1.62
+cor_roupa = Color(0.36, 0.46, 0.6, 1)
+cor_cabelo = Color(0.24, 0.16, 0.1, 1)
+mochila = true
+
+[node name="Pivo" type="Node3D" parent="."]
+position = Vector3(0, 1.5, 0)
+
+[node name="Braco" type="SpringArm3D" parent="Pivo"]
+position = Vector3(0.6, 0.08, 0)
+shape = SubResource("ponta")
+spring_length = 2.3
+margin = 0.05
+
+[node name="Camera" type="Camera3D" parent="Pivo/Braco"]
+fov = 68.0
+near = 0.08
+far = 600.0
+cull_mask = 3
+current = true
