@@ -1,5 +1,5 @@
 class_name CenaMercado
-extends CenaDeFase
+extends CenaDeExploracao
 ## Cena S1B da fase de São Sebastião: "Um grão de incenso". Ele precisa de pão para dois presos, mas
 ## ninguém compra sem queimar incenso. O jogador anda livre e acha um dos três caminhos: a fonte, o
 ## depósito da padaria ou o velho soldado. Pode fazer mais de um. Aqui ninguém perde.
@@ -32,13 +32,8 @@ var tem_pao := false
 var caminhos: Array[String] = []
 ## Conversas opcionais que o jogador já ouviu.
 var ouvidas: Array[String] = []
-## Com o que o jogador pode mexer, pelo nome.
-var pontos: Dictionary[String, Interacao] = {}
 var sacos_no_deposito := 0
 
-var _ocupado := false
-var _objetivo := ""
-var _sem_novidade := 0.0
 var _jarro: Node3D
 var _saco: Node3D
 var _sacos: Array[Node3D] = []
@@ -56,7 +51,6 @@ var _estilo: EstiloSanto
 @onready var vigia: Cidadao = $Vigia
 @onready var fila: FilaDaFonte = $Fila
 @onready var povo: Povo = $Povo
-@onready var _interacoes: Interacoes = $Interacoes
 
 
 # Preparação
@@ -95,12 +89,6 @@ func _preparar() -> void:
 	_lado.call("centralizar")
 	_camera.enquadrar($Tomadas/Alto if parte == Parte.ABERTURA else _lado)
 	_camera.make_current()
-
-
-## Golpes não têm lugar nesta cena. "Cima" também fica travado com as mãos ocupadas.
-func _travar(outras: Array[String]) -> void:
-	santo.travadas = ["atacar", "defender", "esquivar", "pular", "golpe_escudo"]
-	santo.travadas.append_array(outras)
 
 
 func _por_os_sacos() -> void:
@@ -167,26 +155,12 @@ func _criar_pontos() -> void:
 	_ponto("padeira", padeira, "aceitar", _aceitar_o_pao, false)
 
 
-func _ponto(nome: String, onde: Node3D, dica: String, ao_usar: Callable, ativa := true) -> Interacao:
-	var ponto := Interacao.new()
-	ponto.dica = FalasMercado.DICAS[dica]
-	ponto.ativa = ativa
-	onde.add_child(ponto)
-	if ao_usar.is_valid():
-		ponto.usada.connect(ao_usar)
-	pontos[nome] = ponto
-	return ponto
-
-
-func _marca(x: float) -> Node3D:
-	var marca := Node3D.new()
-	marca.position = Vector3(x, 0, -0.6)
-	add_child(marca)
-	return marca
-
-
 func _texto_da_fala(id: String) -> Dictionary:
 	return FalasMercado.FALAS[id] if FalasMercado.FALAS.has(id) else FalasMercado.RUA[id]
+
+
+func _dica(id: String) -> Dictionary:
+	return FalasMercado.DICAS[id]
 
 
 func _process(delta: float) -> void:
@@ -196,7 +170,7 @@ func _process(delta: float) -> void:
 	if parte != Parte.RUA or not santo.no_controle or _ocupado:
 		return
 	if not tem_pao and x > X_DO_FIM_DA_RUA - 0.6 and not painel.aberto():
-		_mostrar_objetivo("falta_o_pao")
+		_mostrar_objetivo("falta_o_pao", "", 4.0, false)
 	_sem_novidade += delta
 	if _sem_novidade > TEMPO_DA_DICA:
 		_mostrar_objetivo(_objetivo)
@@ -260,47 +234,18 @@ func _de_maos_livres() -> bool:
 	return not _ocupado and _jarro == null and _saco == null
 
 
-## Mostra o objetivo por alguns segundos. O último volta a aparecer se o jogador ficar perdido.
-func _mostrar_objetivo(dica: String, acao := "") -> void:
-	if dica != "falta_o_pao":
-		_objetivo = dica
-	_sem_novidade = 0.0
-	painel.mostrar("objetivo", acao, FalasMercado.DICAS[dica])
-	var este := FalasMercado.DICAS[dica]
-	await _esperar(4.0 if dica == "falta_o_pao" else 7.0)
-	if painel.mostra(este):
-		painel.esconder()
-
-
-## Tira o controle para uma conversa que importa.
 func _parar_o_jogo() -> void:
-	_ocupado = true
-	_interacoes.pausado = true
-	santo.tirar_controle()
-	painel.esconder()
-	_sem_novidade = 0.0
+	super()
 	povo.abrir_espaco(santo.global_position.x - 2.6, santo.global_position.x + 3.3)
 
 
 func _voltar_ao_jogo() -> void:
-	santo.boneco.olhar(null)
-	_virar_o_corpo(0.0, 0.4)
-	_camera.mover(_lado, 1.3)
-	await _esperar(0.5)
+	await super()
 	povo.voltar_ao_normal()
-	_ocupado = false
-	_interacoes.pausado = false
-	if parte == Parte.RUA:
-		santo.dar_controle()
 
 
-## Vira o corpo (e não só a cabeça) para quem está atrás da linha dele. 1 = de costas para a câmera.
-func _virar_o_corpo(quanto: float, duracao := 0.5, passo := 0.0) -> void:
-	santo.direcao = 1.0 if quanto > 0.0 else santo.direcao
-	var virar := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	virar.tween_property(santo.boneco, "rotation:y", lerpf(-PI / 2, 0.0, quanto), duracao)
-	virar.tween_property(santo.boneco, "position:z", -passo, duracao)
-	await virar.finished
+func _pode_jogar() -> bool:
+	return parte == Parte.RUA
 
 
 ## Conversa curta e opcional: a pessoa fala, e o jogador pode ir embora no meio.
@@ -318,15 +263,6 @@ func _conversar(quem: Cidadao, id: String) -> void:
 	marcou.emit("ouviu_" + id)
 	_interacoes.pausado = false
 	_ocupado = false
-
-
-## Passa um objeto de um lugar para outro, em arco curto.
-func _passar(objeto: Node3D, destino: Node3D, duracao := 0.5, onde := Vector3.ZERO) -> void:
-	objeto.reparent(destino)
-	var andar := objeto.create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	andar.tween_property(objeto, "position", onde, duracao)
-	andar.tween_property(objeto, "rotation", Vector3.ZERO, duracao)
-	await andar.finished
 
 
 func _regra_da_padeira() -> void:

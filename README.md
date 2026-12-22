@@ -40,9 +40,13 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_treino.tscn` confere as regras de vencer sem matar e joga a aula inteira, errando uma vez de propósito em cada lição.
 - `cenas/mercado.tscn`: cena S1B, "Um grão de incenso", em blocos cinzas. Vem logo depois do treino e também abre sozinha com F6. O jogador anda livre pela rua e consegue o pão por um de três caminhos: a fonte, o depósito da padaria ou o velho soldado.
 - Controles da cena do mercado: `E` (ou `X` no controle) fala, pega e entrega; `W` sobe a escada. O ponto dourado mostra, de longe, com o que dá para mexer.
-- As sete falas aprovadas estão em `FALAS`, em `scripts/falas_mercado.gd`. As seis conversas opcionais da rua, em `RUA`, são propostas à espera de aprovação.
+- As sete falas aprovadas estão em `FALAS`, em `scripts/falas_mercado.gd`. As seis conversas opcionais da rua estão em `RUA`.
 - A rua fica em `scripts/mercado.gd`, quem passa em `scripts/povo.gd` e a fila da água em `scripts/fila_da_fonte.gd`. `scripts/interacao.gd` serve para qualquer cena de exploração, e `scripts/cena_de_fase.gd` guarda o que as cenas de uma fase têm em comum.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_mercado.tscn` joga cada caminho sozinho, depois os três juntos com todas as conversas, e confere que ninguém sai sem o pão.
+- `cenas/sob_o_manto.tscn`: cena S2, "Sob o manto", em blocos cinzas. Vem logo depois do mercado e também abre sozinha com F6. Sebastião leva o pão aos gêmeos presos na casa de Nicóstrato, a família tenta fazê-los ceder, e o jogador escolhe entre a porta aberta e a luz. Não há luta nem derrota.
+- Controles da cena: `D` e `A` andam em passo de oficial, `Shift` (ou `B` no controle) apressa e `E` (ou `X`) fala, parte o pão e faz o sinal na testa. No fim, o sinal pede para segurar o botão; quem solta deixa a mão parada no ar.
+- Os guardas ficam em `scripts/vigilancia.gd`: quem corre ou fica parado perto deles vê crescer um "?" e é barrado, mas a cena continua. A casa está em `scripts/casa_de_nicostrato.gd`, as falas em `scripts/falas_sob_o_manto.gd`, e `scripts/porta.gd` e `scripts/corrente.gd` servem para outras cenas. `scripts/cena_de_exploracao.gd` é a base das cenas em que se anda e se conversa, como esta e a do mercado.
+- Teste: `godot --headless --fixed-fps 60 res://testes/robo_sob_o_manto.tscn` joga a cena em passo de oficial, depois correndo e parando, e depois a partir de cada parte.
 
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.

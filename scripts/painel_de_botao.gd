@@ -20,6 +20,10 @@ const MOUSE := {
 	"esquivar": {"en": "or Shift", "pt": "ou Shift"},
 	"golpe_escudo": {"en": "or F", "pt": "ou F"},
 }
+## Tamanho da caixa e lugar do texto, em pontos da tela de 1920.
+const LARGURA := 780.0
+const X_DO_TEXTO := 150.0
+const X_SEM_TECLA := 34.0
 const COR_OBSERVE := Color(0.72, 0.76, 0.84)
 const COR_SUA_VEZ := Color(1.0, 0.84, 0.42)
 
@@ -97,7 +101,13 @@ func atualizar() -> void:
 	_tecla.text = tecla(_acao)
 	_ou.text = "" if no_controle or not MOUSE.has(_acao) else MOUSE[_acao][idioma]
 	_texto.text = _dica[idioma]
+	_texto.position.x = X_DO_TEXTO if _tecla.visible else X_SEM_TECLA
+	_texto_fase.position.x = _texto.position.x
 	_conta.text = _contagem
+	# A caixa cresce com a frase, para o texto não sair dela.
+	var largura := maxf(LARGURA, _texto.position.x + _texto.get_theme_font("font").get_string_size(_texto.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _texto.get_theme_font_size("font_size")).x + 30.0)
+	_caixa.offset_left = -largura / 2.0
+	_caixa.offset_right = largura / 2.0
 
 
 static func tecla(acao: String) -> String:

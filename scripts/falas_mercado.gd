@@ -12,8 +12,7 @@ const FALAS: Dictionary[String, Dictionary] = {
 	"sono": {"quem": "Sebastian", "quem_pt": "Sebastião", "en": "Half asleep, then.", "pt": "Sono, então."},
 }
 
-## O que a cidade pensa. O roteiro pede estas conversas, mas não traz o texto: estas são propostas,
-## à espera da aprovação do Rafael.
+## O que a cidade pensa: conversas opcionais, com quem o jogador quiser parar para ouvir.
 const RUA: Dictionary[String, Dictionary] = {
 	"verdureiro": {"quem": "Greengrocer", "quem_pt": "Verdureiro", "en": "The Tiber rose again and took half my garden. They say it’s the Christians.", "pt": "O Tibre subiu de novo e levou metade da minha horta. Dizem que é culpa dos cristãos."},
 	"velha": {"quem": "Old woman", "quem_pt": "Velha", "en": "A grain for the god, a grain for the emperor. If everyone does it, the rain comes.", "pt": "Um grão pro deus, um grão pro imperador. Se todo mundo fizer, chove."},
