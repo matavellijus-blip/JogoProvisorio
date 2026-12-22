@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EstiloSanto" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_santo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_santo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+preparo = 0.36
+ativo = 0.12
+fim = 0.42
+dano = 62
+avanco = 4.5
+angulo_inicial = 150.0
+angulo_final = -60.0
+forte = true
+quebra_guarda = true
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+preparo = 0.42
+ativo = 0.13
+fim = 0.62
+dano = 95
+avanco = 6.0
+angulo_inicial = -80.0
+angulo_final = 140.0
+forte = true
+quebra_guarda = true
+
+[resource]
+script = ExtResource("1")
+nome = "São Jorge"
+cor = Color(0.65, 0.2, 0.16, 1)
+vida = 140
+alcance = Vector3(2.5, 1.9, 2)
+tamanho_arma = 1.45
+velocidade = 4.3
+velocidade_recuando = 2.2
+duracao_esquiva = 0.36
+distancia_esquiva = 1.5
+folego = 110.0
+recuperacao_folego = 36.0
+custo_golpe = 38.0
+custo_esquiva = 30.0
+custo_bloqueio = 22.0
+janela_parry = 0.17
+dano_ponto_fraco = 1.25
+firme_ao_atacar = true
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2")])

@@ -1,27 +1,23 @@
-class_name Raphael
+class_name Santo
 extends CharacterBody3D
-## Personagem do jogador. O jogo é 3D, mas ele só anda no plano X/Y (visão de lado).
+## O santo que o jogador controla na fase. O jogo é 3D, mas ele só anda no plano X/Y (visão de lado).
+## O que muda de um santo para outro fica no EstiloSanto; aqui fica o que todos têm em comum.
 ## Movimento realista e combate pesado: todo golpe é um compromisso e gasta fôlego.
-## Os números de sensação ficam no Inspetor do Godot, separados por grupo.
 
 signal morreu
 
 enum Estado { NORMAL, ATAQUE, ESQUIVA, DEFESA, FERIDO, GUARDA_QUEBRADA, REBATIDO, BEIRADA, SUBINDO, ESCADA, MORTO }
-enum Resultado { IGNORADO, ACERTO, BLOQUEADO, APARADO }
+enum Resultado { IGNORADO, ACERTO, BLOQUEADO, APARADO, ESQUIVADO }
 
 const CAMADA_CENARIO := 1
 const CAMADA_INIMIGOS := 4
-## Golpes: preparo, ativo e recuperação (segundos), dano, avanço e giro da espada (graus).
-const GOLPES: Array[Dictionary] = [
-	{"preparo": 0.2, "ativo": 0.09, "fim": 0.34, "dano": 40, "avanco": 3.5, "de": 125.0, "ate": -55.0},
-	{"preparo": 0.24, "ativo": 0.1, "fim": 0.48, "dano": 60, "avanco": 5.0, "de": -70.0, "ate": 120.0},
-]
 const ANGULO_DESCANSO := -35.0
 const ANGULO_DEFESA := 78.0
 
+## Estilo de luta do santo. Trocar o estilo durante a fase usa trocar_estilo().
+@export var estilo: EstiloSanto = preload("res://estilos/santos/padrao.tres")
+
 @export_group("Movimento")
-@export var velocidade := 5.2
-@export var velocidade_recuando := 2.8
 @export var velocidade_defendendo := 1.6
 @export var aceleracao := 42.0
 @export var freio := 55.0
@@ -39,21 +35,9 @@ const ANGULO_DEFESA := 78.0
 @export var queda_segura := 4.6
 @export var dano_por_metro := 25.0
 
-@export_group("Folego")
-@export var folego_maximo := 100.0
-@export var recuperacao_folego := 38.0
-@export var espera_folego := 0.55
-@export var custo_golpe := 20.0
-@export var custo_esquiva := 24.0
-@export var custo_pulo := 10.0
-@export var custo_bloqueio := 34.0
-
 @export_group("Combate")
-@export var vida_maxima := 100
-@export var alcance_golpe := Vector3(1.9, 1.6, 2.0)
-@export var janela_parry := 0.17
-@export var duracao_esquiva := 0.32
-@export var distancia_esquiva := 2.1
+@export var espera_folego := 0.55
+@export var custo_pulo := 10.0
 ## A partir desta distância ele passa a encarar o inimigo e a recuar sem virar as costas.
 @export var distancia_duelo := 3.6
 
@@ -95,8 +79,7 @@ var _tempo_descendo := 0.0
 
 func _ready() -> void:
 	add_to_group("jogador")
-	vida = vida_maxima
-	folego = folego_maximo
+	trocar_estilo(estilo)
 	_rastro.visible = false
 	_pico_da_queda = global_position.y
 	_espada.rotation_degrees.z = ANGULO_DESCANSO
@@ -157,18 +140,23 @@ func _physics_process(delta: float) -> void:
 
 ## Chamado pelo inimigo no momento do golpe. Diz ao inimigo o que aconteceu.
 func receber_golpe(dano: int, origem_x: float, pesado: bool) -> Resultado:
+	if estado == Estado.ESQUIVA and _invencivel > 0.0 and estilo.esquiva_abre_guarda:
+		Impacto.som("golpe", -2.0)
+		Impacto.camera_lenta(0.35, 0.18)
+		folego = minf(folego + 20.0, estilo.folego)
+		return Resultado.ESQUIVADO
 	if estado == Estado.MORTO or _invencivel > 0.0:
 		return Resultado.IGNORADO
 	var lado := signf(origem_x - global_position.x)
 	var de_frente := lado == direcao or lado == 0.0
 	if estado == Estado.DEFESA and de_frente:
 		var ponto := global_position + Vector3(direcao * 0.6, 1.1, 0.4)
-		if _desde_defesa <= janela_parry:
+		if _desde_defesa <= estilo.janela_parry:
 			Impacto.som("parry")
 			Impacto.espirrar(ponto, Impacto.FAISCA, 26, direcao)
 			Impacto.congelar(0.14)
 			Impacto.tremer(0.2)
-			folego = minf(folego + 25.0, folego_maximo)
+			folego = minf(folego + 25.0, estilo.folego)
 			return Resultado.APARADO
 		if not pesado:
 			Impacto.som("bloqueio")
@@ -176,23 +164,57 @@ func receber_golpe(dano: int, origem_x: float, pesado: bool) -> Resultado:
 			Impacto.congelar(0.06)
 			Impacto.tremer(0.18)
 			velocity.x = -direcao * 4.5
-			_gastar(custo_bloqueio)
+			_gastar(estilo.custo_bloqueio)
 			if folego <= 0.0:
 				_mudar_estado(Estado.GUARDA_QUEBRADA)
 			return Resultado.BLOQUEADO
-	_ferir(dano, -lado if lado != 0.0 else -direcao)
+	# A firmeza dura até o golpe sair; errar e ser atingido na volta interrompe.
+	var firme := estilo.firme_ao_atacar and golpe_perigoso() and not pesado
+	# Firme, mas de peito aberto: aguentar o golpe custa mais vida.
+	_ferir(roundi(dano * 1.15) if firme else dano, -lado if lado != 0.0 else -direcao, firme)
 	return Resultado.ACERTO
 
 
+## Um golpe com preparo longo pode ser lido (e evitado) pelos inimigos.
+func preparando_golpe_lento() -> bool:
+	if estado != Estado.ATAQUE:
+		return false
+	var preparo := estilo.golpes[_golpe].preparo
+	return preparo > 0.3 and _tempo_estado < preparo
+
+
+## Verdadeiro enquanto a arma ainda vai atingir alguém. Depois disso, ele está exposto.
+func golpe_perigoso() -> bool:
+	if estado != Estado.ATAQUE:
+		return false
+	return _tempo_estado < estilo.golpes[_golpe].preparo + estilo.golpes[_golpe].ativo
+
+
+func trocar_estilo(novo: EstiloSanto) -> void:
+	estilo = novo
+	vida = estilo.vida
+	folego = estilo.folego
+	exausto = false
+	var material := StandardMaterial3D.new()
+	material.albedo_color = estilo.cor
+	_corpo.material_override = material
+	_espada.scale = Vector3.ONE * estilo.tamanho_arma
+	var area := estilo.alcance.x / 1.9
+	_rastro.scale = Vector3(area, area, 1.0)
+	_rastro.position.x = 1.15 * area
+	if estado != Estado.MORTO:
+		_mudar_estado(Estado.NORMAL)
+
+
 func curar_tudo() -> void:
-	vida = vida_maxima
+	vida = estilo.vida
 
 
 func reaparecer(ponto: Vector3) -> void:
 	global_position = ponto
 	velocity = Vector3.ZERO
-	vida = vida_maxima
-	folego = folego_maximo
+	vida = estilo.vida
+	folego = estilo.folego
 	exausto = false
 	_invencivel = 0.5
 	_memoria_pulo = 0.0
@@ -203,10 +225,11 @@ func reaparecer(ponto: Vector3) -> void:
 	reset_physics_interpolation()
 
 
-func _ferir(dano: int, lado: float) -> void:
+func _ferir(dano: int, lado: float, firme := false) -> void:
 	vida = maxi(vida - dano, 0)
 	_invencivel = 0.55
-	velocity = Vector3(lado * 4.5, 1.5, 0)
+	if not firme or vida == 0:
+		velocity = Vector3(lado * 4.5, 1.5, 0)
 	Impacto.som("acerto")
 	Impacto.espirrar(global_position + Vector3(0, 1.1, 0.4), Impacto.SANGUE, 30, lado)
 	Impacto.tremer(0.4)
@@ -217,7 +240,8 @@ func _ferir(dano: int, lado: float) -> void:
 		morreu.emit()
 	else:
 		Impacto.congelar(0.12)
-		_mudar_estado(Estado.FERIDO)
+		if not firme:
+			_mudar_estado(Estado.FERIDO)
 
 
 func _contar_tempos(delta: float) -> void:
@@ -232,8 +256,8 @@ func _contar_tempos(delta: float) -> void:
 	_espera_beirada -= delta
 	_espera_folego -= delta
 	if _espera_folego <= 0.0 and estado != Estado.MORTO:
-		var taxa := recuperacao_folego * (0.4 if estado == Estado.DEFESA else 1.0)
-		folego = minf(folego + taxa * delta, folego_maximo)
+		var taxa := estilo.recuperacao_folego * (0.4 if estado == Estado.DEFESA else 1.0)
+		folego = minf(folego + taxa * delta, estilo.folego)
 		if folego >= 30.0:
 			exausto = false
 
@@ -262,11 +286,11 @@ func _eixo() -> float:
 func _mover(delta: float) -> void:
 	var eixo := _eixo()
 	var alvo := _inimigo_em_duelo(eixo)
-	var maxima := velocidade
+	var maxima := estilo.velocidade
 	if is_on_floor() and alvo != null:
 		direcao = signf(alvo.global_position.x - global_position.x)
 		if eixo != 0.0 and signf(eixo) != direcao:
-			maxima = velocidade_recuando
+			maxima = estilo.velocidade_recuando
 	elif eixo != 0.0 and is_on_floor():
 		direcao = signf(eixo)
 	_andar(eixo, maxima, delta)
@@ -279,7 +303,7 @@ func _andar(eixo: float, maxima: float, delta: float) -> void:
 	velocity.x = move_toward(velocity.x, eixo * maxima, taxa * delta)
 
 
-## Inimigo que o Raphael encara. Com um de cada lado, vale o lado para onde o jogador aponta.
+## Inimigo que o santo encara. Com um de cada lado, vale o lado para onde o jogador aponta.
 func _inimigo_em_duelo(eixo: float) -> Inimigo:
 	var escolhido: Inimigo = null
 	var menor := distancia_duelo
@@ -304,7 +328,7 @@ func _nao_atravessar_inimigos() -> void:
 		return
 	for inimigo: Inimigo in get_tree().get_nodes_in_group("inimigos"):
 		var distancia := inimigo.global_position - global_position
-		if inimigo.estado == Inimigo.Estado.MORTO or absf(distancia.y) > 1.5 or absf(distancia.x) > 0.85:
+		if not inimigo.vivo() or absf(distancia.y) > 1.5 or absf(distancia.x) > 0.43 + inimigo.raio():
 			continue
 		if distancia.x * velocity.x > 0.0:
 			velocity.x = 0.0
@@ -504,7 +528,7 @@ func _processar_defesa(delta: float) -> void:
 	if _tentar_esquiva():
 		return
 	# Um toque rápido ainda mantém a guarda durante toda a janela do parry.
-	var segurando := Input.is_action_pressed("defender") or _tempo_estado < janela_parry
+	var segurando := Input.is_action_pressed("defender") or _tempo_estado < estilo.janela_parry
 	if not segurando or not is_on_floor():
 		_mudar_estado(Estado.NORMAL)
 	elif _memoria_ataque > 0.0 and not exausto:
@@ -515,7 +539,7 @@ func _tentar_esquiva() -> bool:
 	if _memoria_esquiva <= 0.0 or exausto or not is_on_floor():
 		return false
 	_memoria_esquiva = 0.0
-	_gastar(custo_esquiva)
+	_gastar(estilo.custo_esquiva)
 	# Sem direção, é um passo para trás.
 	var eixo := _eixo()
 	_lado_esquiva = signf(eixo) if eixo != 0.0 else -direcao
@@ -526,9 +550,9 @@ func _tentar_esquiva() -> bool:
 
 func _processar_esquiva(delta: float) -> void:
 	_aplicar_gravidade(delta)
-	var avanco := _tempo_estado / duracao_esquiva
+	var avanco := _tempo_estado / estilo.duracao_esquiva
 	# Rápida no começo e pesada no fim; só o começo protege.
-	velocity.x = _lado_esquiva * (distancia_esquiva / duracao_esquiva) * lerpf(1.7, 0.3, avanco)
+	velocity.x = _lado_esquiva * (estilo.distancia_esquiva / estilo.duracao_esquiva) * lerpf(1.7, 0.3, avanco)
 	if avanco < 0.65:
 		_invencivel = maxf(_invencivel, delta * 1.5)
 	if avanco >= 1.0:
@@ -540,21 +564,21 @@ func _iniciar_golpe(indice: int) -> void:
 	_memoria_ataque = 0.0
 	_som_do_golpe = false
 	_atingidos.clear()
-	_gastar(custo_golpe)
+	_gastar(estilo.custo_golpe)
 	_mudar_estado(Estado.ATAQUE)
 
 
 func _processar_ataque(delta: float) -> void:
-	var golpe := GOLPES[_golpe]
-	var inicio: float = golpe["preparo"]
-	var fim_ativo: float = inicio + float(golpe["ativo"])
-	var fim: float = fim_ativo + float(golpe["fim"])
+	var golpe := estilo.golpes[_golpe]
+	var inicio := golpe.preparo
+	var fim_ativo := inicio + golpe.ativo
+	var fim := fim_ativo + golpe.fim
 	_aplicar_gravidade(delta)
 	velocity.x = move_toward(velocity.x, 0.0, 26.0 * delta)
 	if _tempo_estado >= inicio and not _som_do_golpe:
 		_som_do_golpe = true
 		Impacto.som("golpe", -4.0)
-		velocity.x = direcao * float(golpe["avanco"])
+		velocity.x = direcao * golpe.avanco
 	var ativo := _tempo_estado >= inicio and _tempo_estado < fim_ativo
 	_rastro.visible = ativo
 	if ativo:
@@ -562,19 +586,19 @@ func _processar_ataque(delta: float) -> void:
 	if estado != Estado.ATAQUE:
 		return
 	# Sem cancelamento: depois de começar, o golpe vai até o fim.
-	if _tempo_estado >= fim_ativo + 0.1 and _memoria_ataque > 0.0 and not exausto and _golpe + 1 < GOLPES.size():
+	if _tempo_estado >= fim_ativo + minf(0.1, golpe.fim * 0.5) and _memoria_ataque > 0.0 and not exausto and _golpe + 1 < estilo.golpes.size():
 		_iniciar_golpe(_golpe + 1)
 	elif _tempo_estado >= fim:
 		_mudar_estado(Estado.NORMAL)
 
 
-func _acertar_inimigos(golpe: Dictionary) -> void:
+func _acertar_inimigos(golpe: GolpeSanto) -> void:
 	var forma := BoxShape3D.new()
-	forma.size = alcance_golpe
+	forma.size = estilo.alcance
 	var consulta := PhysicsShapeQueryParameters3D.new()
 	consulta.shape = forma
 	consulta.collision_mask = CAMADA_INIMIGOS
-	consulta.transform.origin = global_position + Vector3(direcao * alcance_golpe.x * 0.5, 0.95, 0)
+	consulta.transform.origin = global_position + Vector3(direcao * estilo.alcance.x * 0.5, 0.95, 0)
 	for resultado in get_world_3d().direct_space_state.intersect_shape(consulta):
 		var alvo := resultado["collider"] as Inimigo
 		if alvo == null or alvo in _atingidos:
@@ -583,29 +607,49 @@ func _acertar_inimigos(golpe: Dictionary) -> void:
 		_resolver_golpe(alvo, golpe)
 
 
-func _resolver_golpe(alvo: Inimigo, golpe: Dictionary) -> void:
+func _resolver_golpe(alvo: Inimigo, golpe: GolpeSanto) -> void:
 	var ponto := alvo.global_position + Vector3(-direcao * 0.3, 1.2, 0.4)
-	match alvo.receber_golpe(int(golpe["dano"]), direcao, _golpe > 0):
+	match alvo.receber_golpe(golpe, direcao, estilo):
 		Inimigo.Resultado.EXECUCAO:
 			_invencivel = 0.9
 			Impacto.som("execucao")
-			Impacto.espirrar(ponto, Impacto.SANGUE, 90, direcao)
+			_marcar_golpe(ponto, 90)
 			Impacto.camera_lenta(0.2, 0.55)
 			Impacto.aproximar_camera(0.8)
 			Impacto.tremer(0.5)
+		Inimigo.Resultado.PONTO_FRACO:
+			Impacto.som("acerto", 2.0)
+			_marcar_golpe(ponto, 46)
+			Impacto.congelar(0.12)
+			Impacto.tremer(0.3)
 		Inimigo.Resultado.ACERTO:
-			Impacto.som("acerto")
-			Impacto.espirrar(ponto, Impacto.SANGUE, 28 + 14 * _golpe, direcao)
-			Impacto.congelar(0.09 + 0.05 * _golpe)
-			Impacto.tremer(0.2 + 0.12 * _golpe)
+			# O peso sentido acompanha o dano do golpe.
+			var peso := clampf(golpe.dano / 60.0, 0.25, 2.0)
+			Impacto.som("acerto", linear_to_db(clampf(peso, 0.5, 1.3)))
+			_marcar_golpe(ponto, int(30 * peso))
+			Impacto.congelar(0.05 + 0.07 * peso)
+			Impacto.tremer(0.1 + 0.2 * peso)
+		Inimigo.Resultado.ARMADURA:
+			Impacto.som("bloqueio", -5.0)
+			Impacto.espirrar(ponto, Impacto.FAISCA, 6, -direcao)
+			Impacto.congelar(0.03)
 		Inimigo.Resultado.BLOQUEADO:
 			Impacto.som("bloqueio")
 			Impacto.espirrar(ponto, Impacto.FAISCA, 10, -direcao)
 			Impacto.congelar(0.05)
 			velocity.x = -direcao * 3.0
 			_gastar(8.0)
-			# Golpe na guarda do inimigo rebate a espada e deixa o Raphael exposto.
+			# Golpe na guarda do inimigo rebate a arma e deixa o santo exposto.
 			_mudar_estado(Estado.REBATIDO)
+
+
+## Quem poupa os inimigos quase não derrama sangue.
+func _marcar_golpe(ponto: Vector3, quantidade: int) -> void:
+	if estilo.poupa_inimigos:
+		Impacto.espirrar(ponto, Impacto.FAISCA, quantidade / 3 + 4, direcao)
+		Impacto.espirrar(ponto, Impacto.SANGUE, quantidade / 6 + 2, direcao)
+	else:
+		Impacto.espirrar(ponto, Impacto.SANGUE, quantidade, direcao)
 
 
 func _animar(delta: float) -> void:
@@ -636,11 +680,11 @@ func _animar(delta: float) -> void:
 
 
 func _animar_golpe(delta: float) -> void:
-	var golpe := GOLPES[_golpe]
-	var preparo: float = golpe["preparo"]
+	var golpe := estilo.golpes[_golpe]
+	var preparo := golpe.preparo
 	if _tempo_estado < preparo:
 		# Ergue a espada: é o peso antes do golpe.
-		_espada.rotation_degrees.z = lerpf(_espada.rotation_degrees.z, golpe["de"], minf(16.0 * delta, 1.0))
+		_espada.rotation_degrees.z = lerpf(_espada.rotation_degrees.z, golpe.angulo_inicial, minf(16.0 * delta, 1.0))
 	else:
-		var avanco := clampf((_tempo_estado - preparo) / float(golpe["ativo"]), 0.0, 1.0)
-		_espada.rotation_degrees.z = lerpf(golpe["de"], golpe["ate"], avanco)
+		var avanco := clampf((_tempo_estado - preparo) / golpe.ativo, 0.0, 1.0)
+		_espada.rotation_degrees.z = lerpf(golpe.angulo_inicial, golpe.angulo_final, avanco)

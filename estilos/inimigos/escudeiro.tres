@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+aviso = 0.6
+alcance = 2.3
+avanco = 5.0
+dano = 35
+descanso = 1.1
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+aviso = 0.75
+alcance = 2.0
+avanco = 9.0
+dano = 30
+pesado = true
+descanso = 1.0
+frequencia = 0.5
+angulo_arma = 80.0
+
+[resource]
+script = ExtResource("1")
+nome = "Escudeiro"
+cor = Color(0.3, 0.34, 0.42, 1)
+tem_escudo = true
+vida = 120
+velocidade_perseguicao = 2.3
+distancia_ataque = 2.2
+distancia_minima = 1.3
+espera_minima = 0.6
+espera_maxima = 1.3
+tempo_virar = 0.75
+chance_bloqueio = 1.0
+chance_emendar = 0.0
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2")])

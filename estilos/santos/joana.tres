@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EstiloSanto" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_santo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_santo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+preparo = 0.1
+ativo = 0.07
+fim = 0.17
+dano = 16
+avanco = 3.2
+angulo_inicial = 40.0
+angulo_final = -20.0
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+preparo = 0.1
+ativo = 0.07
+fim = 0.18
+dano = 16
+avanco = 3.2
+angulo_inicial = -30.0
+angulo_final = 30.0
+
+[sub_resource type="Resource" id="golpe3"]
+script = ExtResource("2")
+preparo = 0.15
+ativo = 0.08
+fim = 0.3
+dano = 26
+avanco = 5.0
+angulo_inicial = 10.0
+angulo_final = -4.0
+forte = true
+
+[resource]
+script = ExtResource("1")
+nome = "Joana d'Arc"
+cor = Color(0.25, 0.42, 0.8, 1)
+vida = 80
+alcance = Vector3(1.8, 1.6, 2)
+tamanho_arma = 0.85
+velocidade = 6.0
+velocidade_recuando = 3.8
+duracao_esquiva = 0.3
+distancia_esquiva = 2.7
+folego = 110.0
+recuperacao_folego = 50.0
+custo_golpe = 12.0
+custo_esquiva = 17.0
+custo_bloqueio = 52.0
+janela_parry = 0.13
+dano_ponto_fraco = 3.0
+esquiva_abre_guarda = true
+poupa_inimigos = true
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2"), SubResource("golpe3")])

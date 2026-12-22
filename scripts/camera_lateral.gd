@@ -1,7 +1,7 @@
 extends Camera3D
-## Câmera que segue o Raphael de lado, olhando um pouco à frente dele.
+## Câmera que segue o santo de lado, olhando um pouco à frente dele.
 
-@export var alvo: Raphael
+@export var alvo: Santo
 @export var deslocamento := Vector3(0, 2.2, 14)
 @export var olhar_a_frente := 2.2
 ## Campo de visão nos momentos dramáticos (execução e morte).

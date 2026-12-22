@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+aviso = 0.9
+alcance = 14.0
+avanco = 0.0
+dano = 38
+descanso = 1.6
+dispara_virote = true
+
+[resource]
+script = ExtResource("1")
+nome = "Besteiro"
+cor = Color(0.22, 0.4, 0.26, 1)
+vida = 55
+chance_recuar = 0.5
+velocidade_perseguicao = 2.8
+distancia_visao = 13.0
+distancia_ataque = 11.0
+distancia_minima = 5.0
+espera_minima = 0.3
+espera_maxima = 0.9
+tempo_virar = 0.3
+chance_bloqueio = 0.0
+chance_emendar = 0.0
+golpes = Array[ExtResource("2")]([SubResource("golpe1")])
