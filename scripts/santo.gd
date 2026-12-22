@@ -63,6 +63,8 @@ var no_controle := true
 var travadas: Array[String] = []
 ## Menor que 1, os golpes saem em câmera lenta (para demonstrar).
 var ritmo := 1.0
+## Encolhido atrás de um pedestal: o que é atirado de longe não o acerta. Quem decide é a cena.
+var abrigado := false
 
 var _destino := INF
 var _passo_do_roteiro := 0.0
@@ -918,7 +920,7 @@ func _animar_boneco(delta: float) -> void:
 	boneco.guarda = lerpf(boneco.guarda, guarda_do_escudo(), minf((26.0 if estado == Estado.ATAQUE else 14.0) * delta, 1.0))
 	var furtivo := estado == Estado.NORMAL and is_on_floor() and _segurando("baixo")
 	boneco.agarrando = move_toward(boneco.agarrando, 1.0 if estado == Estado.AGARRANDO else 0.0, 5.0 * delta)
-	boneco.agachado = move_toward(boneco.agachado, 1.0 if furtivo else 0.0, 6.0 * delta)
+	boneco.agachado = move_toward(boneco.agachado, 1.0 if furtivo or abrigado else 0.0, 6.0 * delta)
 
 
 func _animar_golpe(delta: float) -> void:

@@ -10,6 +10,15 @@ signal marcou(momento: String)
 ## Camada das paredes invisíveis: só o santo bate nelas.
 const CAMADA_DAS_CERCAS := 16
 
+## Falas do anjo na derrota, iguais em toda a fase.
+const DO_ANJO: Array[Dictionary] = [
+	{"quem": "Angel", "quem_pt": "Anjo", "en": "Focus. You’re only here to learn the story.", "pt": "Concentre-se. Você está aqui só para aprender a história."},
+	{"quem": "Angel", "quem_pt": "Anjo", "en": "That’s not how it happened. Look again.", "pt": "Não foi assim que aconteceu. Olhe de novo."},
+	{"quem": "Angel", "quem_pt": "Anjo", "en": "Easy. He needed time too.", "pt": "Calma. Ele também precisou de tempo."},
+]
+
+static var _ultima_do_anjo := -1
+
 var quem_fala: Boneco
 
 var _cercas: Array[StaticBody3D] = []
@@ -82,6 +91,26 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 	dono.add_child(balao)
 	await _esperar(duracao)
 	balao.queue_free()
+
+
+## Derrota: a imagem congela, o som some, e o anjo fala, sem repetir a última frase.
+## Quem chama põe o santo de volta no ponto anterior.
+func _ouvir_o_anjo() -> void:
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	Impacto.tempo_normal()
+	AudioServer.set_bus_mute(0, true)
+	get_tree().paused = true
+	var sorteio := randi() % DO_ANJO.size()
+	if sorteio == _ultima_do_anjo:
+		sorteio = (sorteio + 1) % DO_ANJO.size()
+	_ultima_do_anjo = sorteio
+	var fala := DO_ANJO[sorteio]
+	faixa.esconder()
+	legenda.mostrar(fala)
+	await get_tree().create_timer(legenda.duracao(fala), true).timeout
+	legenda.esconder()
+	get_tree().paused = false
+	AudioServer.set_bus_mute(0, false)
 
 
 ## Paredes invisíveis à esquerda e à direita, até a cena liberar a passagem.

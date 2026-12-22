@@ -4,7 +4,7 @@ extends Boneco
 ## Boneco que luta: túnica, manto, barba, espada, escudo ou arco, e as poses de combate.
 ## Quem manda na pose é outro nó (Santo, Inimigo ou a Turma), que muda angulo_arma, guarda e companhia.
 
-enum Arma { NENHUMA, MADEIRA, ACO }
+enum Arma { NENHUMA, MADEIRA, ACO, LANCA }
 
 const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha"]
 const MADEIRA := Color(0.55, 0.4, 0.24)
@@ -58,6 +58,8 @@ var segurando := 0.0
 var carregando := 0.0
 ## Quanto do sinal na testa já foi traçado com o polegar. A mão sobe com levar_a_testa().
 var sinal := 0.0
+## As duas mãos cobrindo o rosto, no choro.
+var maos_no_rosto := 0.0
 ## Cor que avisa o golpe. Transparente: a arma fica com a cor dela.
 var aviso := Color.TRANSPARENT
 
@@ -71,6 +73,7 @@ var _caida: Node3D
 var _cantos: Array[Node3D] = []
 var _nas_maos: Node3D
 var _no_ombro: Node3D
+var _pano_do_rosto: Node3D
 
 
 func aparencia() -> Array[String]:
@@ -79,6 +82,11 @@ func aparencia() -> Array[String]:
 
 func vestir_manto(sim: bool) -> void:
 	_manto.visible = sim
+
+
+## Puxa o manto sobre a cabeça e cobre o rosto até os olhos.
+func cobrir_rosto(sim: bool) -> void:
+	_pano_do_rosto.visible = sim
 
 
 func manto_no() -> Node3D:
@@ -95,6 +103,10 @@ func mostrar_escudo(sim: bool) -> void:
 
 func tem_arma_na_mao() -> bool:
 	return _espada.visible
+
+
+func tem_escudo_na_mao() -> bool:
+	return escudo and _escudo.visible
 
 
 ## Uma espada igual à dele, para jogar ou segurar com a outra mão.
@@ -195,7 +207,7 @@ func _posar(delta: float) -> void:
 	_posar_maos()
 	for lado in 2:
 		_cantos[lado].rotation.z = (-0.75 if lado == 0 else 0.75) * sorriso
-	_material_arma.albedo_color = aviso if aviso.a > 0.0 else (ACO if arma == Arma.ACO else MADEIRA)
+	_material_arma.albedo_color = aviso if aviso.a > 0.0 else (MADEIRA if arma == Arma.MADEIRA else ACO)
 	_material_arma.emission_enabled = aviso.a > 0.0
 	_material_arma.emission = aviso
 
@@ -258,6 +270,12 @@ func _posar_maos() -> void:
 	if segurando > 0.0:
 		_levar_mao(0, Vector3(-0.075, 0.12, -0.17) * a, segurando)
 		_levar_mao(1, Vector3(0.075, 0.12, -0.17) * a, segurando)
+	if maos_no_rosto > 0.0:
+		var rosto := _quadril.global_transform.affine_inverse() * posicao_do_rosto()
+		for lado in 2:
+			_levar_mao(lado, rosto + Vector3(-0.026 if lado == 0 else 0.026, 0.0, -0.085) * a, maos_no_rosto)
+		_quadril.rotation.x -= 0.4 * maos_no_rosto
+		_cabeca.rotation.x = lerpf(_cabeca.rotation.x, -0.5, maos_no_rosto)
 	if carregando > 0.0:
 		_levar_mao(1, Vector3(0.16, 0.4, -0.13) * a, carregando)
 		_quadril.rotation.x -= 0.16 * carregando
@@ -312,6 +330,13 @@ func _montar() -> void:
 	_caixa(_manto, Vector3(0.29, 0.05, 0.2) * a, Vector3(0, -0.005 * a, -0.065 * a), cor_manto)
 	_caixa(_manto, Vector3(0.29, 0.62, 0.035) * a, Vector3(0, -0.3 * a, 0.03 * a), cor_manto)
 	_manto.visible = manto
+	_pano_do_rosto = _pivo(_cabeca, Vector3.ZERO)
+	_caixa(_pano_do_rosto, Vector3(0.13, 0.03, 0.135) * a, Vector3(0, 0.172 * a, 0.01 * a), cor_manto)
+	_caixa(_pano_do_rosto, Vector3(0.13, 0.2, 0.03) * a, Vector3(0, 0.08 * a, 0.072 * a), cor_manto)
+	for lado: float in [-1.0, 1.0]:
+		_caixa(_pano_do_rosto, Vector3(0.016, 0.19, 0.11) * a, Vector3(0.062 * lado * a, 0.085 * a, 0.022 * a), cor_manto)
+	_caixa(_pano_do_rosto, Vector3(0.126, 0.075, 0.05) * a, Vector3(0, 0.03 * a, -0.046 * a), cor_manto.darkened(0.12))
+	_pano_do_rosto.visible = false
 	_espada = _pivo(_cotovelos[1], Vector3(0, -0.17 * a, 0))
 	_criar_espada(_espada)
 	_espada.visible = arma != Arma.NENHUMA
@@ -332,6 +357,11 @@ func _montar() -> void:
 
 
 func _criar_espada(pai: Node3D) -> void:
+	if arma == Arma.LANCA:
+		# Lança leve, de arremesso. A mão segura no meio.
+		_caixa(pai, Vector3(0.028, 0.028, 1.5), Vector3(0, 0, -0.05), MADEIRA)
+		_caixa_com(pai, Vector3(0.05, 0.02, 0.2), Vector3(0, 0, -0.88), _material_arma)
+		return
 	var tamanho := 0.78
 	_caixa_com(pai, Vector3(0.045, 0.05, tamanho), Vector3(0, 0, -tamanho / 2.0 - 0.08), _material_arma)
 	_caixa(pai, Vector3(0.13, 0.06, 0.05), Vector3(0, 0, -0.07), COURO)

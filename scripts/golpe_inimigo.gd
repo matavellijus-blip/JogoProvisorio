@@ -16,6 +16,11 @@ extends Resource
 @export var intervalo := 0.22
 @export var angulo_arma := 0.0
 @export var dispara_virote := false
+## O que ele atira é a própria lança.
+@export var lanca := false
+## Distâncias do santo em que este golpe pode ser escolhido.
+@export var de := 0.0
+@export var ate := 99.0
 
 
 func cor() -> Color:

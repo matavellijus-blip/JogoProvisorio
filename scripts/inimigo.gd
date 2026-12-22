@@ -435,7 +435,7 @@ func _rondar(alvo: Santo, delta: float) -> void:
 	var alcanca := distancia <= estilo.distancia_ataque and is_on_floor()
 	if _tempo_estado >= _espera_ronda and virado and alcanca and _tem_vez():
 		_emendar = randf() < estilo.chance_emendar
-		_avisar(_sortear_golpe(), 1.0)
+		_avisar(_sortear_golpe(distancia), 1.0)
 
 
 ## Golpe lento dá para ler: quem sabe lutar salta para trás e revida no vazio.
@@ -470,12 +470,13 @@ func _esperar_brecha(alvo: Santo, delta: float) -> void:
 	_bote = 1.6
 
 
-func _sortear_golpe() -> GolpeInimigo:
+func _sortear_golpe(distancia: float) -> GolpeInimigo:
+	var possiveis := estilo.golpes.filter(func(golpe: GolpeInimigo) -> bool: return distancia >= golpe.de and distancia <= golpe.ate)
 	var total := 0.0
-	for golpe in estilo.golpes:
+	for golpe: GolpeInimigo in possiveis:
 		total += golpe.frequencia
 	var sorteio := randf() * total
-	for golpe in estilo.golpes:
+	for golpe: GolpeInimigo in possiveis:
 		sorteio -= golpe.frequencia
 		if sorteio <= 0.0:
 			return golpe
@@ -525,6 +526,7 @@ func _soltar_golpe(alvo: Santo) -> void:
 		var virote := Virote.new()
 		virote.direcao = direcao
 		virote.dano = ataque.dano
+		virote.lanca = ataque.lanca
 		get_parent().add_child(virote)
 		virote.global_position = global_position + Vector3(direcao * 0.9, 1.1, 0)
 
@@ -650,6 +652,8 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 			angulo = 125.0
 			inclinado = 8.0
 			boneco.aviso = cor
+			if ataque.lanca:
+				angulo = 100.0
 		Estado.GOLPE:
 			angulo = -40.0
 			inclinado = -14.0
@@ -667,6 +671,9 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 			angulo = -80.0
 			inclinado = 12.0
 	var em_pe := vivo()
+	if em_pe and boneco.arma == Combatente.Arma.LANCA:
+		# Depois de atirar, a mão fica vazia até ele pegar outra.
+		boneco.mostrar_arma(not (ataque.lanca and estado in [Estado.GOLPE, Estado.DESCANSO]))
 	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_pe else 0.0, 6.0 * delta)
 	boneco.angulo_arma = lerpf(boneco.angulo_arma, angulo, minf((30.0 if estado == Estado.GOLPE else 12.0) * delta, 1.0))
 	boneco.guarda = lerpf(boneco.guarda, guarda, minf(12.0 * delta, 1.0))

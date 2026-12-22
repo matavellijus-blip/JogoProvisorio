@@ -1,6 +1,6 @@
 class_name Virote
 extends Node3D
-## Virote de besta. Voa reto e respeita bloqueio, parry e esquiva como qualquer golpe.
+## Virote de besta, flecha ou lança. Voa reto e respeita bloqueio, parry e esquiva como qualquer golpe.
 
 ## Passou pelo santo, com o que aconteceu.
 signal chegou_ao_santo(resultado: Santo.Resultado)
@@ -13,6 +13,8 @@ var dano := 45
 var velocidade := VELOCIDADE
 ## Flecha de treino, com uma bola de pano na ponta.
 var ponta_de_pano := false
+## Lança de arremesso: maior e com a cor da madeira. Quem está abrigado não é atingido.
+var lanca := false
 var _tempo := 0.0
 var _ja_passou := false
 
@@ -24,6 +26,9 @@ func _ready() -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(1.0, 0.8, 0.15)
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if lanca:
+		caixa.size = Vector3(1.6, 0.04, 0.04)
+		material.albedo_color = Color(0.86, 0.66, 0.36)
 	caixa.material = material
 	malha.mesh = caixa
 	add_child(malha)
@@ -51,6 +56,9 @@ func _physics_process(delta: float) -> void:
 	if absf(distancia.x) > 0.45 or absf(distancia.y) > 0.95:
 		return
 	_ja_passou = true
+	if alvo.abrigado:
+		chegou_ao_santo.emit(Santo.Resultado.IGNORADO)
+		return
 	var resultado := alvo.receber_golpe(dano, global_position.x - direcao, false)
 	chegou_ao_santo.emit(resultado)
 	if resultado not in [Santo.Resultado.IGNORADO, Santo.Resultado.ESQUIVADO]:
