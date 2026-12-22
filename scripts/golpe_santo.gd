@@ -13,3 +13,5 @@ extends Resource
 @export var forte := false
 ## Atravessa bloqueio, escudo e armadura.
 @export var quebra_guarda := false
+## Golpe com o meio do escudo: derruba quem está tonto e só empurra quem não está.
+@export var escudo := false
