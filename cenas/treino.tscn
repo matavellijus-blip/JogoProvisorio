@@ -50,6 +50,7 @@ rings = 1
 [node name="Treino" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
+proxima_cena = "res://cenas/mercado.tscn"
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")
