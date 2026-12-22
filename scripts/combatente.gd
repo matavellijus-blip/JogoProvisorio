@@ -140,7 +140,8 @@ func pegar_arma() -> void:
 	_espada.visible = arma != Arma.NENHUMA
 
 
-## Leva a mão direita à testa. O traço, para baixo e depois para o lado, segue "sinal"; soltar() desce a mão.
+## Leva a mão direita à testa. O traço segue "sinal": de cima para baixo e depois da esquerda para a direita
+## de quem faz o sinal, como no costume latino de hoje. soltar() desce a mão.
 func levar_a_testa(duracao := 0.6) -> void:
 	sinal = 0.0
 	await tocar(_ponto_do_sinal, duracao)
@@ -159,7 +160,8 @@ func _ponto_do_sinal() -> Vector3:
 	var volta := clampf((sinal - 0.4) / 0.2, 0.0, 1.0)
 	var lado := clampf((sinal - 0.6) / 0.4, 0.0, 1.0)
 	var y := lerpf(lerpf(0.135, 0.085, baixo), 0.112, volta)
-	var x := lerpf(lerpf(0.0, 0.03, volta), -0.03, lado)
+	# O boneco olha para -Z, então a esquerda dele é o lado negativo de X.
+	var x := lerpf(lerpf(0.0, -0.03, volta), 0.03, lado)
 	return _cabeca.global_transform * (Vector3(x, y, -0.085) * altura)
 
 
