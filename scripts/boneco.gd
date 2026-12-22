@@ -35,8 +35,11 @@ var _alvo_olhar: Variant = null
 var _fase_passo := 0.0
 var _intensidade_passo := 0.0
 var _posicao_anterior := Vector3.ZERO
+var _pai_anterior: Node
 var _tempo := 0.0
 var _estender := 0.0
+var _colo := 0.0
+var _encostar := 0.0
 
 
 func _ready() -> void:
@@ -95,7 +98,18 @@ func estender_braco(valor: float, duracao := 0.4) -> void:
 	await _mudar("_estender", valor, duracao)
 
 
-## Aceita um Vector3 (ponto fixo), um Boneco (olha para o rosto) ou null (olha para a frente).
+## Leva a mão direita ao colo (1), quando está sentado, ou de volta para a perna (0).
+func mao_no_colo(valor: float, duracao := 0.5) -> void:
+	await _mudar("_colo", valor, duracao)
+
+
+## Tomba o corpo e a cabeça para a direita, até a testa encostar no vidro (1).
+func encostar(valor: float, duracao := 0.8) -> void:
+	await _mudar("_encostar", valor, duracao)
+
+
+## Aceita um Vector3 (ponto fixo), um Boneco (olha para o rosto), qualquer outro nó
+## (acompanha, mesmo em movimento) ou null (olha para a frente).
 func olhar(alvo: Variant) -> void:
 	_alvo_olhar = alvo
 
@@ -119,6 +133,10 @@ func _girar(animacao: Tween, angulo: float, duracao: float) -> void:
 
 
 func _posar(delta: float) -> void:
+	# Ao entrar ou sair do ônibus a posição muda de referência, e isso não é um passo.
+	if get_parent() != _pai_anterior:
+		_pai_anterior = get_parent()
+		_posicao_anterior = position
 	var andado := Vector2(position.x - _posicao_anterior.x, position.z - _posicao_anterior.z).length()
 	_posicao_anterior = position
 	var andando := delta > 0.0 and andado / delta > 0.15
@@ -142,6 +160,10 @@ func _posar(delta: float) -> void:
 		_cotovelos[lado].rotation.x = lerpf(0.2 + 0.3 * _intensidade_passo, 1.0, sentado)
 	_bracos[1].rotation.x = lerpf(_bracos[1].rotation.x, 0.9, _estender)
 	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, 0.35, _estender)
+	_bracos[1].rotation.x = lerpf(_bracos[1].rotation.x, 0.28, _colo)
+	_bracos[1].rotation.z = -0.4 * _colo
+	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, 0.75, _colo)
+	_quadril.rotation.z = -0.24 * _encostar
 
 	_posar_cabeca(delta)
 
@@ -150,7 +172,7 @@ func _posar_cabeca(delta: float) -> void:
 	var giro := 0.0
 	var inclinacao := 0.0
 	if _alvo_olhar != null:
-		var ponto: Vector3 = (_alvo_olhar as Boneco).posicao_do_rosto() if _alvo_olhar is Boneco else _alvo_olhar
+		var ponto := _ponto_do_olhar()
 		var local := global_transform.affine_inverse() * ponto - global_transform.affine_inverse() * posicao_do_rosto()
 		giro = clampf(atan2(-local.x, -local.z), -1.3, 1.3)
 		inclinacao = clampf(atan2(local.y, Vector2(local.x, local.z).length()), -0.6, 0.5)
@@ -160,9 +182,18 @@ func _posar_cabeca(delta: float) -> void:
 	var suavidade := minf(6.0 * delta, 1.0)
 	_cabeca.rotation.y = lerpf(_cabeca.rotation.y, giro, suavidade)
 	_cabeca.rotation.x = lerpf(_cabeca.rotation.x, inclinacao, suavidade)
+	_cabeca.rotation.z = -0.5 * _encostar
 	_boca.scale.y = 1.0 + (absf(sin(_tempo * 11.0)) * 3.0 if falando else 0.0)
 	for lado in 2:
 		_sobrancelhas[lado].rotation.z = (1.0 if lado == 0 else -1.0) * 0.4 * humor
+
+
+func _ponto_do_olhar() -> Vector3:
+	if _alvo_olhar is Boneco:
+		return (_alvo_olhar as Boneco).posicao_do_rosto()
+	if _alvo_olhar is Node3D:
+		return (_alvo_olhar as Node3D).global_position
+	return _alvo_olhar
 
 
 func _montar() -> void:
@@ -172,6 +203,8 @@ func _montar() -> void:
 	if mochila:
 		_caixa(_quadril, Vector3(0.18, 0.25, 0.1) * a, Vector3(0, 0.19 * a, 0.115 * a), Color(0.25, 0.3, 0.4))
 	_cabeca = _pivo(_quadril, Vector3(0, 0.36 * a, 0))
+	# Assim ela tomba para o ombro mesmo quando está virada para o lado.
+	_cabeca.rotation_order = EULER_ORDER_ZYX
 	_caixa(_cabeca, Vector3(0.05, 0.05, 0.05) * a, Vector3(0, -0.01 * a, 0), PELE)
 	_caixa(_cabeca, Vector3(0.1, 0.135, 0.11) * a, Vector3(0, 0.075 * a, 0), PELE)
 	_caixa(_cabeca, Vector3(0.11, 0.045, 0.12) * a, Vector3(0, 0.14 * a, 0.006 * a), cor_cabelo)

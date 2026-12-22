@@ -91,7 +91,7 @@ func _concluir() -> void:
 	_conferir("um único corte seco, depois do te amo", _cortes.size() == 1 and _ditas.back() == "te_amo" and _cortes[0].ends_with("te_amo"), str(_cortes))
 	_conferir("quem fala aparece", _fora_do_quadro.is_empty(), str(_fora_do_quadro))
 	var lugar := _cena.raphael.position
-	_conferir("Raphael no último banco", lugar.distance_to(CenaCasa.VIDRO_DO_FUNDO) < 0.05 and _cena.raphael.sentado > 0.99, str(lugar))
+	_conferir("Raphael no último banco", lugar.distance_to(Onibus.BANCO_DO_FUNDO) < 0.05 and _cena.raphael.sentado > 0.99, str(lugar))
 	print("RESULTADO: ", "OK" if _falhas == 0 else "%d falha(s)" % _falhas)
 	get_tree().quit(_falhas)
 
