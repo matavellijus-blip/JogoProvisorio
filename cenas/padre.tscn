@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/cena_padre.gd" id="cena"]
 [ext_resource type="Script" path="res://scripts/catedral.gd" id="catedral"]
-[ext_resource type="Script" path="res://scripts/cidade.gd" id="cidade"]
+[ext_resource type="PackedScene" path="res://cenas/cidade.tscn" id="cidade"]
 [ext_resource type="Script" path="res://scripts/ceu_do_jardim.gd" id="ceu"]
 [ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
 [ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
@@ -28,6 +28,7 @@ ambient_light_color = Color(0.8, 0.84, 0.9, 1)
 ambient_light_energy = 0.4
 reflected_light_source = 1
 tonemap_mode = 2
+ssao_enabled = true
 ssao_radius = 1.6
 fog_light_color = Color(0.33, 0.35, 0.39, 1)
 
@@ -67,8 +68,7 @@ script = ExtResource("cena")
 script = ExtResource("catedral")
 referencias = false
 
-[node name="Cidade" type="Node3D" parent="."]
-script = ExtResource("cidade")
+[node name="Cidade" parent="." instance=ExtResource("cidade")]
 
 [node name="Ceu" type="Node3D" parent="."]
 script = ExtResource("ceu")
@@ -216,9 +216,6 @@ sky_mode = 1
 [node name="Onibus" parent="." instance=ExtResource("onibus")]
 position = Vector3(-74.1, -0.87, 5)
 rotation_degrees = Vector3(0, 180, 0)
-
-[node name="Porta" parent="Onibus"]
-position = Vector3(0, 0, -0.9)
 
 [node name="Passeio" type="StaticBody3D" parent="."]
 position = Vector3(-35.3, -0.96, 0)

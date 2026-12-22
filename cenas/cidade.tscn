@@ -1,0 +1,4841 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cidade.gd" id="cidade"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/arbusto.gltf" id="arbusto"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/arvore_1.gltf" id="arvore_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/arvore_2.gltf" id="arvore_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/arvore_3.gltf" id="arvore_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/barracao.gltf" id="barracao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/carro_azul.gltf" id="carro_azul"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/carro_branco.gltf" id="carro_branco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/carro_prata.gltf" id="carro_prata"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/carro_vinho.gltf" id="carro_vinho"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_colonial_1.gltf" id="casa_colonial_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_colonial_2.gltf" id="casa_colonial_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_empena_1.gltf" id="casa_empena_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_empena_2.gltf" id="casa_empena_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_empena_3.gltf" id="casa_empena_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_quadrada_1.gltf" id="casa_quadrada_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_quadrada_2.gltf" id="casa_quadrada_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_terrea_1.gltf" id="casa_terrea_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/casa_terrea_2.gltf" id="casa_terrea_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/chao.gltf" id="chao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/poste.gltf" id="poste"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/predio_1.gltf" id="predio_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/predio_2.gltf" id="predio_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/predio_3.gltf" id="predio_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/cidade/predio_4.gltf" id="predio_4"]
+
+[node name="Cidade" type="Node3D"]
+script = ExtResource("cidade")
+
+[node name="Chao" parent="." instance=ExtResource("chao")]
+
+[node name="Reflexos" type="ReflectionProbe" parent="."]
+position = Vector3(-185, 12, 145)
+size = Vector3(234, 40, 440)
+origin_offset = Vector3(111, 0, -140)
+blend_distance = 0.5
+ambient_mode = 0
+cull_mask = 0
+
+[node name="Casas" type="Node3D" parent="."]
+
+[node name="Predios" type="Node3D" parent="."]
+
+[node name="Plantas" type="Node3D" parent="."]
+
+[node name="Carros" type="Node3D" parent="."]
+
+[node name="Postes" type="Node3D" parent="."]
+
+[node name="CasaTerrea1_1" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-136.4, -0.75, -63.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_1" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-143.8, -0.738, -59.45)
+rotation_degrees = Vector3(0, -91.17, 0)
+
+[node name="Arbusto_1" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-139.8, -0.75, -69.4)
+rotation_degrees = Vector3(0, -109.4, 0)
+scale = Vector3(0.947, 0.947, 0.947)
+
+[node name="Arbusto_2" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-139.8, -0.75, -67)
+rotation_degrees = Vector3(0, -104.9, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="CasaEmpena3_1" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-137, -0.75, -49.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_3" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.4, -0.75, -52)
+rotation_degrees = Vector3(0, -84.84, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="CasaColonial2_1" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-137.2, -0.75, -34.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_1" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-142.3, -0.738, -27.5)
+rotation_degrees = Vector3(0, -89.04, 0)
+
+[node name="Arbusto_4" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.6, -0.75, -39.4)
+rotation_degrees = Vector3(0, -93.17, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arbusto_5" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.6, -0.75, -37)
+rotation_degrees = Vector3(0, -89.2, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="CasaQuadrada2_1" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-136.6, -0.75, -19.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_1" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-142.4, -0.738, -12.5)
+rotation_degrees = Vector3(0, -91.72, 0)
+
+[node name="Arbusto_6" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143, -0.75, -24.4)
+rotation_degrees = Vector3(0, -100, 0)
+scale = Vector3(0.819, 0.819, 0.819)
+
+[node name="Arbusto_7" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143, -0.75, -22)
+rotation_degrees = Vector3(0, -88.76, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arvore1_1" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, -23.8)
+rotation_degrees = Vector3(0, 320.7, 0)
+scale = Vector3(0.995, 0.995, 0.995)
+
+[node name="CasaEmpena3_2" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-136.7, -0.75, -4.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_2" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-138, -0.738, 2.5)
+rotation_degrees = Vector3(0, 91.85, 0)
+
+[node name="Arbusto_8" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.1, -0.75, -9.4)
+rotation_degrees = Vector3(0, -84.55, 0)
+scale = Vector3(0.993, 0.993, 0.993)
+
+[node name="Arvore1_2" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, -8.8)
+rotation_degrees = Vector3(0, 27.09, 0)
+scale = Vector3(0.887, 0.887, 0.887)
+
+[node name="CasaColonial1_1" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-136.4, -0.75, 10.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_1" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-137.9, -0.738, 17.5)
+rotation_degrees = Vector3(0, -88.52, 0)
+
+[node name="Arbusto_9" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.8, -0.75, 5.6)
+rotation_degrees = Vector3(0, -78.38, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arbusto_10" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.8, -0.75, 8)
+rotation_degrees = Vector3(0, -85, 0)
+scale = Vector3(0.953, 0.953, 0.953)
+
+[node name="Arvore1_3" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, 6.2)
+rotation_degrees = Vector3(0, 28.87, 0)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="CasaQuadrada1_1" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-136.3, -0.75, 25.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_2" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-139, -0.738, 32.5)
+rotation_degrees = Vector3(0, -89.93, 0)
+
+[node name="Arbusto_11" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.7, -0.75, 20.6)
+rotation_degrees = Vector3(0, -97.59, 0)
+scale = Vector3(0.835, 0.835, 0.835)
+
+[node name="Arbusto_12" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.7, -0.75, 23)
+rotation_degrees = Vector3(0, -71.7, 0)
+scale = Vector3(0.845, 0.845, 0.845)
+
+[node name="CasaEmpena1_1" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-136.9, -0.75, 40.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_13" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.3, -0.75, 35.6)
+rotation_degrees = Vector3(0, -79.85, 0)
+scale = Vector3(0.937, 0.937, 0.937)
+
+[node name="Arvore1_4" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, 36.2)
+rotation_degrees = Vector3(0, 117.7, 0)
+scale = Vector3(0.916, 0.916, 0.916)
+
+[node name="CasaColonial2_2" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-136.3, -0.75, 55.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_14" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.7, -0.75, 50.6)
+rotation_degrees = Vector3(0, -104.6, 0)
+scale = Vector3(0.999, 0.999, 0.999)
+
+[node name="CasaEmpena3_3" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-137.2, -0.75, 70.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_15" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.6, -0.75, 68)
+rotation_degrees = Vector3(0, -89.2, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Predio4_1" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(-86, -0.75, -61)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_2" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-99.6, -0.75, -62.33)
+rotation_degrees = Vector3(0, 90.65, 0)
+
+[node name="Predio3_1" parent="Predios" instance=ExtResource("predio_3")]
+position = Vector3(-86, -0.75, -48)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Predio2_1" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-86, -0.75, -35)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_3" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-99.6, -0.75, -34.15)
+rotation_degrees = Vector3(0, 89.43, 0)
+
+[node name="Predio1_1" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(-86, -0.75, -22)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_3" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-99.6, -0.75, -23.58)
+rotation_degrees = Vector3(0, 87.85, 0)
+
+[node name="Predio3_2" parent="Predios" instance=ExtResource("predio_3")]
+position = Vector3(-86, -0.75, -9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Predio2_2" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-86, -0.75, 4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_4" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-99.6, -0.75, 6.751)
+rotation_degrees = Vector3(0, 91.11, 0)
+
+[node name="Predio1_2" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(-86, -0.75, 17)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Predio4_2" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(-86, -0.75, 30)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_4" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-99.6, -0.75, 31.53)
+rotation_degrees = Vector3(0, 90.21, 0)
+
+[node name="Predio2_3" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-86, -0.75, 43)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_5" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-99.6, -0.75, 44.67)
+rotation_degrees = Vector3(0, 90.24, 0)
+
+[node name="Predio1_3" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(-86, -0.75, 56)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_2" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-99.6, -0.75, 53.52)
+rotation_degrees = Vector3(0, 92.6, 0)
+
+[node name="Predio4_3" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(-86, -0.75, 69)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_3" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-99.6, -0.75, 67.18)
+rotation_degrees = Vector3(0, 92.32, 0)
+
+[node name="CasaQuadrada2_2" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-121.8, -0.75, -61.42)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_3" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-127.5, -0.738, -62.72)
+rotation_degrees = Vector3(0, 180.9, 0)
+
+[node name="Arbusto_16" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-120, -0.75, -67.82)
+rotation_degrees = Vector3(0, 188.7, 0)
+scale = Vector3(0.885, 0.885, 0.885)
+
+[node name="Arvore2_1" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-126.8, -0.75, -51.16)
+rotation_degrees = Vector3(0, 94.28, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Barracao_1" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-118, -0.75, -48.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaColonial2_3" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-123.2, -0.75, 69.76)
+
+[node name="Arbusto_17" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-127.4, -0.75, 76.16)
+rotation_degrees = Vector3(0, 11.99, 0)
+scale = Vector3(0.869, 0.869, 0.869)
+
+[node name="Arbusto_18" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-125, -0.75, 76.16)
+rotation_degrees = Vector3(0, 11.52, 0)
+scale = Vector3(0.856, 0.856, 0.856)
+
+[node name="Arvore2_2" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-126.8, -0.75, 76.1)
+rotation_degrees = Vector3(0, 340.5, 0)
+scale = Vector3(0.873, 0.873, 0.873)
+
+[node name="Arvore3_1" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-120.2, -0.75, 60.02)
+rotation_degrees = Vector3(0, 299.2, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Barracao_2" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-127, -0.75, 56.9)
+
+[node name="CasaColonial1_2" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-108.8, -0.75, -61.97)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_6" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-114.5, -0.738, -67.12)
+rotation_degrees = Vector3(0, 358.8, 0)
+
+[node name="Arbusto_19" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-104.6, -0.75, -68.37)
+rotation_degrees = Vector3(0, 180.1, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arbusto_20" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-107, -0.75, -68.37)
+rotation_degrees = Vector3(0, 198.8, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore1_5" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-105.2, -0.75, -68.1)
+rotation_degrees = Vector3(0, 176.8, 0)
+scale = Vector3(0.923, 0.923, 0.923)
+
+[node name="Arvore3_2" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-113.4, -0.75, -51.98)
+rotation_degrees = Vector3(0, 96.92, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Barracao_3" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-105, -0.75, -48.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaTerrea2_1" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-109.5, -0.75, 69.62)
+
+[node name="Arbusto_21" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-114.4, -0.75, 73.02)
+rotation_degrees = Vector3(0, 11.17, 0)
+scale = Vector3(0.809, 0.809, 0.809)
+
+[node name="Arbusto_22" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-112, -0.75, 73.02)
+rotation_degrees = Vector3(0, -10.91, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore2_3" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-113.8, -0.75, 76.1)
+rotation_degrees = Vector3(0, 88.01, 0)
+scale = Vector3(0.875, 0.875, 0.875)
+
+[node name="Arvore3_3" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-107.4, -0.75, 62.16)
+rotation_degrees = Vector3(0, 258.4, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore1_6" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-106.1, -0.75, 62.86)
+rotation_degrees = Vector3(0, 297.1, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore2_4" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-115.5, -0.75, -41)
+rotation_degrees = Vector3(0, 306.5, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="Arvore3_4" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-120.3, -0.75, -32)
+rotation_degrees = Vector3(0, 266.7, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore1_7" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-118.9, -0.75, -23)
+rotation_degrees = Vector3(0, 113.4, 0)
+scale = Vector3(1.22, 1.22, 1.22)
+
+[node name="Arvore2_5" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-111.5, -0.75, -14)
+rotation_degrees = Vector3(0, 70.04, 0)
+scale = Vector3(0.934, 0.934, 0.934)
+
+[node name="Arvore3_5" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-121.9, -0.75, -5)
+rotation_degrees = Vector3(0, 31.73, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore1_8" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-110.7, -0.75, 4)
+rotation_degrees = Vector3(0, 151.8, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore2_6" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-120.8, -0.75, 13)
+rotation_degrees = Vector3(0, 226.1, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore3_6" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-120.8, -0.75, 22)
+rotation_degrees = Vector3(0, 245.7, 0)
+scale = Vector3(1.22, 1.22, 1.22)
+
+[node name="Arvore1_9" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-122.2, -0.75, 31)
+rotation_degrees = Vector3(0, 182, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arvore2_7" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-111.2, -0.75, 40)
+rotation_degrees = Vector3(0, 173.5, 0)
+scale = Vector3(0.909, 0.909, 0.909)
+
+[node name="Arvore1_10" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, -64.5)
+rotation_degrees = Vector3(0, 52.76, 0)
+scale = Vector3(0.644, 0.644, 0.644)
+
+[node name="Arvore2_8" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, -51.5)
+rotation_degrees = Vector3(0, 62.1, 0)
+scale = Vector3(0.641, 0.641, 0.641)
+
+[node name="Arvore1_11" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, -38.5)
+rotation_degrees = Vector3(0, 333.7, 0)
+scale = Vector3(0.632, 0.632, 0.632)
+
+[node name="Arvore2_9" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, -25.5)
+rotation_degrees = Vector3(0, 48.4, 0)
+scale = Vector3(0.709, 0.709, 0.709)
+
+[node name="Arvore1_12" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, -12.5)
+rotation_degrees = Vector3(0, 275.3, 0)
+scale = Vector3(0.662, 0.662, 0.662)
+
+[node name="Arvore2_10" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 0.5)
+rotation_degrees = Vector3(0, 153.5, 0)
+scale = Vector3(0.666, 0.666, 0.666)
+
+[node name="Arvore1_13" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 13.5)
+rotation_degrees = Vector3(0, 216.3, 0)
+scale = Vector3(0.622, 0.622, 0.622)
+
+[node name="Arvore2_11" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 26.5)
+rotation_degrees = Vector3(0, 303.9, 0)
+scale = Vector3(0.644, 0.644, 0.644)
+
+[node name="Arvore1_14" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 39.5)
+rotation_degrees = Vector3(0, 129.4, 0)
+scale = Vector3(0.668, 0.668, 0.668)
+
+[node name="Arvore2_12" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 52.5)
+rotation_degrees = Vector3(0, 217.8, 0)
+scale = Vector3(0.632, 0.632, 0.632)
+
+[node name="Arvore1_15" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 65.5)
+rotation_degrees = Vector3(0, 116.5, 0)
+scale = Vector3(0.631, 0.631, 0.631)
+
+[node name="CasaColonial1_3" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-136.7, -0.75, 101.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_23" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.1, -0.75, 96.6)
+rotation_degrees = Vector3(0, -73.55, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaTerrea2_2" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-136.5, -0.75, 117.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_24" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-139.9, -0.75, 111.3)
+rotation_degrees = Vector3(0, -81.09, 0)
+scale = Vector3(0.828, 0.828, 0.828)
+
+[node name="Arbusto_25" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-139.9, -0.75, 113.8)
+rotation_degrees = Vector3(0, -91.25, 0)
+scale = Vector3(0.804, 0.804, 0.804)
+
+[node name="Arvore1_16" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, 112)
+rotation_degrees = Vector3(0, 83.56, 0)
+scale = Vector3(0.986, 0.986, 0.986)
+
+[node name="CasaQuadrada1_2" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-136.7, -0.75, 131.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_4" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-140.1, -0.738, 137.8)
+rotation_degrees = Vector3(0, -89.19, 0)
+
+[node name="Arvore1_17" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, 126.7)
+rotation_degrees = Vector3(0, 266, 0)
+scale = Vector3(0.814, 0.814, 0.814)
+
+[node name="CasaTerrea2_3" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-137.3, -0.75, 146.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_7" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-144.7, -0.738, 150.7)
+rotation_degrees = Vector3(0, 90.2, 0)
+
+[node name="Arbusto_26" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-140.7, -0.75, 140.8)
+rotation_degrees = Vector3(0, -71.31, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="Predio1_4" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(-86, -0.75, 105)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_5" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-99.6, -0.75, 104.3)
+rotation_degrees = Vector3(0, 92.63, 0)
+
+[node name="Predio3_3" parent="Predios" instance=ExtResource("predio_3")]
+position = Vector3(-86, -0.75, 118)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_4" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-99.6, -0.75, 120.1)
+rotation_degrees = Vector3(0, 90.25, 0)
+
+[node name="Predio2_4" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-86, -0.75, 131)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_5" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-99.6, -0.75, 130.5)
+rotation_degrees = Vector3(0, 90.16, 0)
+
+[node name="Predio4_4" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(-86, -0.75, 144)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_8" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-99.6, -0.75, 143.9)
+rotation_degrees = Vector3(0, 88.62, 0)
+
+[node name="CasaEmpena1_2" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-121.8, -0.75, 103.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_5" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-127.5, -0.738, 99.31)
+rotation_degrees = Vector3(0, 361, 0)
+
+[node name="Arbusto_27" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-117.6, -0.75, 97.32)
+rotation_degrees = Vector3(0, 195.9, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arbusto_28" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-120, -0.75, 97.32)
+rotation_degrees = Vector3(0, 199.6, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore1_18" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-118.2, -0.75, 97.9)
+rotation_degrees = Vector3(0, 154.6, 0)
+scale = Vector3(0.869, 0.869, 0.869)
+
+[node name="Arvore3_7" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-118.4, -0.75, 111.1)
+rotation_degrees = Vector3(0, 51.97, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Barracao_4" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-118, -0.75, 117.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaColonial1_4" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-123.2, -0.75, 144.4)
+
+[node name="CarroVinho_9" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-117.5, -0.738, 148.9)
+rotation_degrees = Vector3(0, 178.6, 0)
+
+[node name="Arbusto_29" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-127.4, -0.75, 150.8)
+rotation_degrees = Vector3(0, 4.042, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore1_19" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-126.8, -0.75, 151.1)
+rotation_degrees = Vector3(0, 342.9, 0)
+scale = Vector3(0.934, 0.934, 0.934)
+
+[node name="Arvore3_8" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-122.7, -0.75, 134.4)
+rotation_degrees = Vector3(0, 282.4, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Barracao_5" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-127, -0.75, 131.9)
+
+[node name="CasaColonial1_5" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-108.8, -0.75, 104.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_6" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-114.5, -0.738, 102.1)
+rotation_degrees = Vector3(0, 181.5, 0)
+
+[node name="Arbusto_30" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-104.6, -0.75, 98)
+rotation_degrees = Vector3(0, 162.4, 0)
+scale = Vector3(0.908, 0.908, 0.908)
+
+[node name="Arbusto_31" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-107, -0.75, 98)
+rotation_degrees = Vector3(0, 184.9, 0)
+scale = Vector3(0.841, 0.841, 0.841)
+
+[node name="Arvore1_20" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-105.2, -0.75, 97.9)
+rotation_degrees = Vector3(0, 272.1, 0)
+scale = Vector3(0.978, 0.978, 0.978)
+
+[node name="Arvore3_9" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-110, -0.75, 115.4)
+rotation_degrees = Vector3(0, 174.2, 0)
+scale = Vector3(0.974, 0.974, 0.974)
+
+[node name="Barracao_6" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-105, -0.75, 117.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaEmpena2_1" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-110.2, -0.75, 144.8)
+
+[node name="Arbusto_32" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-112, -0.75, 151.2)
+rotation_degrees = Vector3(0, 9.893, 0)
+scale = Vector3(0.956, 0.956, 0.956)
+
+[node name="Arvore1_21" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-113.8, -0.75, 151.1)
+rotation_degrees = Vector3(0, 235.3, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="Arvore2_13" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-111.4, -0.75, 132.7)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(0.979, 0.979, 0.979)
+
+[node name="Arvore3_10" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-113.1, -0.75, 131.9)
+rotation_degrees = Vector3(0, 195.7, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arvore2_14" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 101.5)
+rotation_degrees = Vector3(0, 107.6, 0)
+scale = Vector3(0.721, 0.721, 0.721)
+
+[node name="Arvore1_22" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 114.5)
+rotation_degrees = Vector3(0, 111.7, 0)
+scale = Vector3(0.738, 0.738, 0.738)
+
+[node name="Arvore2_15" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 127.5)
+rotation_degrees = Vector3(0, 250.2, 0)
+scale = Vector3(0.684, 0.684, 0.684)
+
+[node name="Arvore1_23" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 140.5)
+rotation_degrees = Vector3(0, 101.8, 0)
+scale = Vector3(0.639, 0.639, 0.639)
+
+[node name="CasaTerrea1_2" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-136.5, -0.75, 179)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CasaQuadrada2_3" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-137, -0.75, 196.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_33" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.4, -0.75, 192)
+rotation_degrees = Vector3(0, -95.53, 0)
+scale = Vector3(0.946, 0.946, 0.946)
+
+[node name="Arvore2_16" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-143.1, -0.75, 190.2)
+rotation_degrees = Vector3(0, 210.5, 0)
+scale = Vector3(0.949, 0.949, 0.949)
+
+[node name="CasaEmpena3_4" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-136.4, -0.75, 214.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_6" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-139.7, -0.738, 222.5)
+rotation_degrees = Vector3(0, 91.25, 0)
+
+[node name="Arbusto_34" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.8, -0.75, 207.6)
+rotation_degrees = Vector3(0, -107.7, 0)
+scale = Vector3(0.863, 0.863, 0.863)
+
+[node name="Arbusto_35" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.8, -0.75, 210)
+rotation_degrees = Vector3(0, -109.1, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore2_17" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-143.1, -0.75, 208.2)
+rotation_degrees = Vector3(0, 283.7, 0)
+scale = Vector3(0.771, 0.771, 0.771)
+
+[node name="Predio1_5" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(-86, -0.75, 177.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_6" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-99.6, -0.75, 179.9)
+rotation_degrees = Vector3(0, 87.51, 0)
+
+[node name="Predio4_5" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(-86, -0.75, 190.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Predio2_5" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-86, -0.75, 203.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Predio3_4" parent="Predios" instance=ExtResource("predio_3")]
+position = Vector3(-86, -0.75, 216.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_7" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-99.6, -0.75, 216.4)
+rotation_degrees = Vector3(0, 92.45, 0)
+
+[node name="CasaTerrea1_3" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-122.5, -0.75, 179.6)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_8" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-126.5, -0.738, 172.2)
+rotation_degrees = Vector3(0, 360, 0)
+
+[node name="Arbusto_36" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-120, -0.75, 176.2)
+rotation_degrees = Vector3(0, 184.7, 0)
+scale = Vector3(0.818, 0.818, 0.818)
+
+[node name="Arvore1_24" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-125.7, -0.75, 191.7)
+rotation_degrees = Vector3(0, 319.9, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arvore2_18" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-123.8, -0.75, 189.8)
+rotation_degrees = Vector3(0, 288.8, 0)
+scale = Vector3(0.998, 0.998, 0.998)
+
+[node name="CasaEmpena3_5" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-123.2, -0.75, 214.9)
+
+[node name="CarroVinho_10" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-117.5, -0.738, 218.9)
+rotation_degrees = Vector3(0, -0.1142, 0)
+
+[node name="Arbusto_37" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-125, -0.75, 221.3)
+rotation_degrees = Vector3(0, -13.78, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arvore1_25" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-126.8, -0.75, 204.8)
+rotation_degrees = Vector3(0, 112.5, 0)
+scale = Vector3(0.919, 0.919, 0.919)
+
+[node name="Arvore3_11" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-123.8, -0.75, 204)
+rotation_degrees = Vector3(0, 214.1, 0)
+scale = Vector3(0.928, 0.928, 0.928)
+
+[node name="Barracao_7" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-127, -0.75, 201.9)
+
+[node name="CasaQuadrada2_4" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-108.8, -0.75, 179.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_38" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-104.6, -0.75, 173.3)
+rotation_degrees = Vector3(0, 176.1, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore1_26" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-109.3, -0.75, 187.8)
+rotation_degrees = Vector3(0, 78.27, 0)
+scale = Vector3(0.897, 0.897, 0.897)
+
+[node name="CasaEmpena1_3" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-110.2, -0.75, 214.6)
+
+[node name="CarroBranco_7" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-104.5, -0.738, 219.6)
+rotation_degrees = Vector3(0, 179.8, 0)
+
+[node name="Arbusto_39" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-114.4, -0.75, 221)
+rotation_degrees = Vector3(0, -3.142, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arbusto_40" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-112, -0.75, 221)
+rotation_degrees = Vector3(0, 10.88, 0)
+scale = Vector3(0.858, 0.858, 0.858)
+
+[node name="Arvore3_12" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-108.3, -0.75, 201)
+rotation_degrees = Vector3(0, 185.7, 0)
+scale = Vector3(0.869, 0.869, 0.869)
+
+[node name="Arvore1_27" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 176.5)
+rotation_degrees = Vector3(0, 295.7, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="Arvore2_19" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 189.5)
+rotation_degrees = Vector3(0, 29.67, 0)
+scale = Vector3(0.655, 0.655, 0.655)
+
+[node name="Arvore1_28" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 202.5)
+rotation_degrees = Vector3(0, 320.3, 0)
+scale = Vector3(0.71, 0.71, 0.71)
+
+[node name="Arvore2_20" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 215.5)
+rotation_degrees = Vector3(0, 344, 0)
+scale = Vector3(0.696, 0.696, 0.696)
+
+[node name="CasaColonial1_6" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-136.3, -0.75, 247.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_41" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.7, -0.75, 241.6)
+rotation_degrees = Vector3(0, -88.27, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arbusto_42" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-142.7, -0.75, 244)
+rotation_degrees = Vector3(0, -76.72, 0)
+scale = Vector3(0.925, 0.925, 0.925)
+
+[node name="Arvore1_29" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-143.1, -0.75, 242.2)
+rotation_degrees = Vector3(0, 200.3, 0)
+scale = Vector3(0.999, 0.999, 0.999)
+
+[node name="CasaEmpena3_6" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-94.82, -0.75, 249.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_7" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-91.02, -0.738, 241.5)
+rotation_degrees = Vector3(0, 268, 0)
+
+[node name="Arbusto_43" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.42, -0.75, 255.4)
+rotation_degrees = Vector3(0, 98.4, 0)
+scale = Vector3(0.895, 0.895, 0.895)
+
+[node name="Arbusto_44" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.42, -0.75, 253)
+rotation_degrees = Vector3(0, 88.32, 0)
+scale = Vector3(0.804, 0.804, 0.804)
+
+[node name="CasaTerrea1_4" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-136.6, -0.75, 265.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CasaEmpena2_2" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-95.11, -0.75, 266.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_11" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-89.74, -0.738, 258.5)
+rotation_degrees = Vector3(0, 270.9, 0)
+
+[node name="Arbusto_45" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.71, -0.75, 272.4)
+rotation_degrees = Vector3(0, 103.1, 0)
+scale = Vector3(0.837, 0.837, 0.837)
+
+[node name="Arbusto_46" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.71, -0.75, 270)
+rotation_degrees = Vector3(0, 73.78, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore1_30" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-135, -0.75, 282.1)
+rotation_degrees = Vector3(0, 81.57, 0)
+scale = Vector3(0.897, 0.897, 0.897)
+
+[node name="Arvore2_21" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-137.9, -0.75, 278)
+rotation_degrees = Vector3(0, 123, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore3_13" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-140.6, -0.75, 287.6)
+rotation_degrees = Vector3(0, 276.1, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaEmpena1_4" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-95.5, -0.75, 283.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_9" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-92.45, -0.738, 275.5)
+rotation_degrees = Vector3(0, 89.04, 0)
+
+[node name="Arbusto_47" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-89.1, -0.75, 289.4)
+rotation_degrees = Vector3(0, 82.27, 0)
+scale = Vector3(0.976, 0.976, 0.976)
+
+[node name="Arbusto_48" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-89.1, -0.75, 287)
+rotation_degrees = Vector3(0, 78.2, 0)
+scale = Vector3(0.933, 0.933, 0.933)
+
+[node name="Arvore1_31" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-88.9, -0.75, 288.8)
+rotation_degrees = Vector3(0, 220.1, 0)
+scale = Vector3(0.79, 0.79, 0.79)
+
+[node name="CasaTerrea2_4" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-122.5, -0.75, 249.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_10" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-126.5, -0.738, 242)
+rotation_degrees = Vector3(0, 180.3, 0)
+
+[node name="Arbusto_49" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-117.6, -0.75, 246)
+rotation_degrees = Vector3(0, 186.4, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="Arbusto_50" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-120, -0.75, 246)
+rotation_degrees = Vector3(0, 179.1, 0)
+scale = Vector3(0.967, 0.967, 0.967)
+
+[node name="Arvore1_32" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-118.2, -0.75, 242.9)
+rotation_degrees = Vector3(0, 334.5, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="Arvore2_22" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-125.9, -0.75, 259.2)
+rotation_degrees = Vector3(0, 85.91, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore3_14" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-122.9, -0.75, 256.4)
+rotation_degrees = Vector3(0, 60.67, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="CasaColonial2_4" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-123.2, -0.75, 281.5)
+
+[node name="Arbusto_51" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-127.4, -0.75, 287.9)
+rotation_degrees = Vector3(0, -13.36, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore2_23" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-126.8, -0.75, 288.1)
+rotation_degrees = Vector3(0, 64.82, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="Arvore3_15" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-124.2, -0.75, 270.3)
+rotation_degrees = Vector3(0, 221.5, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="CasaTerrea2_5" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-109.5, -0.75, 248.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_12" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-113.5, -0.738, 241.4)
+rotation_degrees = Vector3(0, 179.1, 0)
+
+[node name="Arbusto_52" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-104.6, -0.75, 245.4)
+rotation_degrees = Vector3(0, 173.3, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arbusto_53" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-107, -0.75, 245.4)
+rotation_degrees = Vector3(0, 186.8, 0)
+scale = Vector3(0.858, 0.858, 0.858)
+
+[node name="Arvore2_24" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-109.2, -0.75, 258.5)
+rotation_degrees = Vector3(0, 270.6, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="CasaEmpena2_3" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-110.2, -0.75, 281.3)
+
+[node name="CarroBranco_8" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-104.5, -0.738, 284.9)
+rotation_degrees = Vector3(0, 181.6, 0)
+
+[node name="Arbusto_54" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-114.4, -0.75, 287.7)
+rotation_degrees = Vector3(0, -17.81, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="Arvore1_33" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-107.2, -0.75, 272.7)
+rotation_degrees = Vector3(0, 87.96, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore2_25" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-111.8, -0.75, 268.9)
+rotation_degrees = Vector3(0, 171.3, 0)
+scale = Vector3(0.887, 0.887, 0.887)
+
+[node name="Arvore1_34" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 246.5)
+rotation_degrees = Vector3(0, 338.5, 0)
+scale = Vector3(0.734, 0.734, 0.734)
+
+[node name="Arvore2_26" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 259.5)
+rotation_degrees = Vector3(0, 311.9, 0)
+scale = Vector3(0.675, 0.675, 0.675)
+
+[node name="Arvore1_35" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 272.5)
+rotation_degrees = Vector3(0, 79.84, 0)
+scale = Vector3(0.717, 0.717, 0.717)
+
+[node name="Arvore2_27" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 285.5)
+rotation_degrees = Vector3(0, 325.2, 0)
+scale = Vector3(0.633, 0.633, 0.633)
+
+[node name="CasaQuadrada1_3" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-137.3, -0.75, 317)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_13" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-141.7, -0.738, 324.8)
+rotation_degrees = Vector3(0, -91.75, 0)
+
+[node name="Arvore2_28" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-143.1, -0.75, 311.2)
+rotation_degrees = Vector3(0, 249.2, 0)
+scale = Vector3(0.808, 0.808, 0.808)
+
+[node name="CasaColonial2_5" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-95.06, -0.75, 318.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arvore1_36" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-88.9, -0.75, 324.1)
+rotation_degrees = Vector3(0, 70.38, 0)
+scale = Vector3(0.959, 0.959, 0.959)
+
+[node name="Arvore2_29" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-135, -0.75, 336.7)
+rotation_degrees = Vector3(0, 191.9, 0)
+scale = Vector3(0.921, 0.921, 0.921)
+
+[node name="Arvore3_16" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-132.2, -0.75, 340.5)
+rotation_degrees = Vector3(0, 110.2, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore1_37" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-139.3, -0.75, 340.7)
+rotation_degrees = Vector3(0, 256.7, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="CasaTerrea2_6" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-94.79, -0.75, 335)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_14" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-87.39, -0.738, 330.9)
+rotation_degrees = Vector3(0, 90.84, 0)
+
+[node name="Arbusto_55" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.39, -0.75, 342.1)
+rotation_degrees = Vector3(0, 77.24, 0)
+scale = Vector3(0.894, 0.894, 0.894)
+
+[node name="CasaEmpena2_4" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-136.7, -0.75, 351.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_11" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-141.6, -0.738, 359.5)
+rotation_degrees = Vector3(0, -90.89, 0)
+
+[node name="Arbusto_56" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.1, -0.75, 345.3)
+rotation_degrees = Vector3(0, -106.4, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arbusto_57" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-143.1, -0.75, 347.7)
+rotation_degrees = Vector3(0, -88.87, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore2_30" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-143.1, -0.75, 345.9)
+rotation_degrees = Vector3(0, 193.4, 0)
+scale = Vector3(0.856, 0.856, 0.856)
+
+[node name="CasaColonial2_6" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-94.97, -0.75, 353)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_12" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-90.53, -0.738, 345.2)
+rotation_degrees = Vector3(0, 91.95, 0)
+
+[node name="Arbusto_58" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.57, -0.75, 359.4)
+rotation_degrees = Vector3(0, 88.47, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arbusto_59" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-88.57, -0.75, 357)
+rotation_degrees = Vector3(0, 107.2, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arvore2_31" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-88.9, -0.75, 358.8)
+rotation_degrees = Vector3(0, 115.5, 0)
+scale = Vector3(0.871, 0.871, 0.871)
+
+[node name="CasaEmpena3_7" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-121.8, -0.75, 318.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroBranco_9" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-127.5, -0.738, 316.2)
+rotation_degrees = Vector3(0, 180.7, 0)
+
+[node name="Arbusto_60" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-117.6, -0.75, 312)
+rotation_degrees = Vector3(0, 170.2, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="Arvore1_38" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-118.2, -0.75, 311.9)
+rotation_degrees = Vector3(0, 306.9, 0)
+scale = Vector3(0.901, 0.901, 0.901)
+
+[node name="Arvore2_32" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-118.3, -0.75, 329.2)
+rotation_degrees = Vector3(0, 206.2, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arvore3_17" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-119.6, -0.75, 326)
+rotation_degrees = Vector3(0, 219.1, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="CasaQuadrada2_5" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-123.2, -0.75, 351.7)
+
+[node name="Arbusto_61" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-127.4, -0.75, 358.1)
+rotation_degrees = Vector3(0, -2.986, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Arvore1_39" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-120.1, -0.75, 341.5)
+rotation_degrees = Vector3(0, 136.4, 0)
+scale = Vector3(0.937, 0.937, 0.937)
+
+[node name="Arvore3_18" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-122.5, -0.75, 340.4)
+rotation_degrees = Vector3(0, 22.01, 0)
+scale = Vector3(0.994, 0.994, 0.994)
+
+[node name="Barracao_8" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-127, -0.75, 338.9)
+
+[node name="CasaEmpena3_8" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-108.8, -0.75, 317.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_62" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-104.6, -0.75, 311.5)
+rotation_degrees = Vector3(0, 169.6, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arbusto_63" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-107, -0.75, 311.5)
+rotation_degrees = Vector3(0, 175.7, 0)
+scale = Vector3(0.919, 0.919, 0.919)
+
+[node name="Arvore1_40" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-105.2, -0.75, 311.9)
+rotation_degrees = Vector3(0, 349.8, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Arvore2_33" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-107.7, -0.75, 325.4)
+rotation_degrees = Vector3(0, 150.6, 0)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="Barracao_9" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-105, -0.75, 331.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaEmpena1_5" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-110.2, -0.75, 351.5)
+
+[node name="Arvore2_34" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-113.8, -0.75, 358.1)
+rotation_degrees = Vector3(0, 336.8, 0)
+scale = Vector3(0.803, 0.803, 0.803)
+
+[node name="Arvore3_19" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-107, -0.75, 343.4)
+rotation_degrees = Vector3(0, 88.74, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore1_41" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-106.8, -0.75, 341.6)
+rotation_degrees = Vector3(0, 77.2, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Barracao_10" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-114, -0.75, 338.9)
+
+[node name="Arvore2_35" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 315.5)
+rotation_degrees = Vector3(0, 310.6, 0)
+scale = Vector3(0.647, 0.647, 0.647)
+
+[node name="Arvore1_42" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 328.5)
+rotation_degrees = Vector3(0, 150.9, 0)
+scale = Vector3(0.626, 0.626, 0.626)
+
+[node name="Arvore2_36" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-83.3, -0.75, 341.5)
+rotation_degrees = Vector3(0, 130.6, 0)
+scale = Vector3(0.656, 0.656, 0.656)
+
+[node name="Arvore1_43" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-83.3, -0.75, 354.5)
+rotation_degrees = Vector3(0, 186.8, 0)
+scale = Vector3(0.716, 0.716, 0.716)
+
+[node name="CasaColonial2_7" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-59.19, -0.75, 101.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_64" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.59, -0.75, 99)
+rotation_degrees = Vector3(0, -100.4, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore2_37" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-65.1, -0.75, 97.2)
+rotation_degrees = Vector3(0, 302, 0)
+scale = Vector3(0.862, 0.862, 0.862)
+
+[node name="CasaEmpena1_6" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-23.03, -0.75, 103.1)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_13" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-20.14, -0.738, 96.5)
+rotation_degrees = Vector3(0, 90.06, 0)
+
+[node name="Arbusto_65" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.63, -0.75, 108.2)
+rotation_degrees = Vector3(0, 78.34, 0)
+scale = Vector3(0.964, 0.964, 0.964)
+
+[node name="Arbusto_66" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.63, -0.75, 105.8)
+rotation_degrees = Vector3(0, 97.76, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore2_38" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 107.5)
+rotation_degrees = Vector3(0, 261.2, 0)
+scale = Vector3(0.917, 0.917, 0.917)
+
+[node name="CasaQuadrada2_6" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-58.85, -0.75, 116.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_67" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.25, -0.75, 111.3)
+rotation_degrees = Vector3(0, -98.32, 0)
+scale = Vector3(0.938, 0.938, 0.938)
+
+[node name="Arbusto_68" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.25, -0.75, 113.8)
+rotation_degrees = Vector3(0, -108.4, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="CasaColonial2_8" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-23.43, -0.75, 117.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_69" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.03, -0.75, 122.9)
+rotation_degrees = Vector3(0, 84.13, 0)
+scale = Vector3(0.849, 0.849, 0.849)
+
+[node name="Arvore2_39" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 122.3)
+rotation_degrees = Vector3(0, 32.36, 0)
+scale = Vector3(0.857, 0.857, 0.857)
+
+[node name="CasaTerrea2_7" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-58.99, -0.75, 131.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_70" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-62.39, -0.75, 126.1)
+rotation_degrees = Vector3(0, -72.98, 0)
+scale = Vector3(0.881, 0.881, 0.881)
+
+[node name="Arvore1_44" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-65.1, -0.75, 126.7)
+rotation_degrees = Vector3(0, 187.4, 0)
+scale = Vector3(0.936, 0.936, 0.936)
+
+[node name="CasaColonial2_9" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-23.47, -0.75, 132.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_71" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.07, -0.75, 137.7)
+rotation_degrees = Vector3(0, 85.65, 0)
+scale = Vector3(0.946, 0.946, 0.946)
+
+[node name="Arbusto_72" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.07, -0.75, 135.2)
+rotation_degrees = Vector3(0, 86.17, 0)
+scale = Vector3(0.822, 0.822, 0.822)
+
+[node name="Arvore2_40" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 137.1)
+rotation_degrees = Vector3(0, 168.8, 0)
+scale = Vector3(0.831, 0.831, 0.831)
+
+[node name="Arvore3_20" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-60.27, -0.75, 144.9)
+rotation_degrees = Vector3(0, 94.28, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore1_45" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-59.31, -0.75, 143.6)
+rotation_degrees = Vector3(0, 343.7, 0)
+scale = Vector3(0.959, 0.959, 0.959)
+
+[node name="Arvore2_41" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-54.58, -0.75, 147.4)
+rotation_degrees = Vector3(0, 225.8, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore3_21" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-22.64, -0.75, 150.8)
+rotation_degrees = Vector3(0, 137.5, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arvore1_46" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-19.36, -0.75, 151.1)
+rotation_degrees = Vector3(0, 111.1, 0)
+scale = Vector3(0.958, 0.958, 0.958)
+
+[node name="Arvore2_42" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-19.5, -0.75, 142)
+rotation_degrees = Vector3(0, 97.12, 0)
+scale = Vector3(0.927, 0.927, 0.927)
+
+[node name="Arvore3_22" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-41.66, -0.75, 105.7)
+rotation_degrees = Vector3(0, 196.9, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore1_47" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-44.98, -0.75, 100.3)
+rotation_degrees = Vector3(0, 95.06, 0)
+scale = Vector3(0.881, 0.881, 0.881)
+
+[node name="Arvore2_43" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-33.79, -0.75, 112.7)
+rotation_degrees = Vector3(0, 250.3, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="CasaQuadrada1_4" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-41.7, -0.75, 144.4)
+
+[node name="CarroVinho_15" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-32.5, -0.738, 149.2)
+rotation_degrees = Vector3(0, 178.9, 0)
+
+[node name="Arbusto_73" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-49.4, -0.75, 150.8)
+rotation_degrees = Vector3(0, -7.001, 0)
+scale = Vector3(0.871, 0.871, 0.871)
+
+[node name="Arbusto_74" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-47, -0.75, 150.8)
+rotation_degrees = Vector3(0, -14.96, 0)
+scale = Vector3(0.825, 0.825, 0.825)
+
+[node name="Arvore1_48" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-48.8, -0.75, 151.1)
+rotation_degrees = Vector3(0, 318.8, 0)
+scale = Vector3(0.828, 0.828, 0.828)
+
+[node name="Arvore2_44" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-40.8, -0.75, 133.2)
+rotation_degrees = Vector3(0, 58.53, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore3_23" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-35.08, -0.75, 137.5)
+rotation_degrees = Vector3(0, 143.1, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="CasaTerrea1_5" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-58.36, -0.75, 179)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_14" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-65.76, -0.738, 183.1)
+rotation_degrees = Vector3(0, 90.56, 0)
+
+[node name="Arbusto_75" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-64.76, -0.75, 171.6)
+rotation_degrees = Vector3(0, -80.39, 0)
+scale = Vector3(0.908, 0.908, 0.908)
+
+[node name="Arbusto_76" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-61.76, -0.75, 174)
+rotation_degrees = Vector3(0, -102, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore1_49" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-65.1, -0.75, 172.2)
+rotation_degrees = Vector3(0, 350.6, 0)
+scale = Vector3(0.868, 0.868, 0.868)
+
+[node name="CasaEmpena3_9" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-22.99, -0.75, 179.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_10" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-18.5, -0.738, 171.5)
+rotation_degrees = Vector3(0, 271.7, 0)
+
+[node name="Arbusto_77" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.59, -0.75, 184)
+rotation_degrees = Vector3(0, 98.53, 0)
+scale = Vector3(0.847, 0.847, 0.847)
+
+[node name="Arvore2_45" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 185.8)
+rotation_degrees = Vector3(0, 128.3, 0)
+scale = Vector3(0.885, 0.885, 0.885)
+
+[node name="CasaQuadrada2_7" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-59.11, -0.75, 196.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_16" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-64.48, -0.738, 204.5)
+rotation_degrees = Vector3(0, -90.43, 0)
+
+[node name="Arbusto_78" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.51, -0.75, 189.6)
+rotation_degrees = Vector3(0, -79.39, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arbusto_79" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.51, -0.75, 192)
+rotation_degrees = Vector3(0, -82.24, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="CasaColonial2_10" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-23.67, -0.75, 197.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_8" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-19.57, -0.738, 189.5)
+rotation_degrees = Vector3(0, 270.3, 0)
+
+[node name="Arbusto_80" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.27, -0.75, 204.4)
+rotation_degrees = Vector3(0, 95.01, 0)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="Arbusto_81" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.27, -0.75, 202)
+rotation_degrees = Vector3(0, 89.29, 0)
+scale = Vector3(0.946, 0.946, 0.946)
+
+[node name="Arvore1_50" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-16.9, -0.75, 203.8)
+rotation_degrees = Vector3(0, 54.58, 0)
+scale = Vector3(0.752, 0.752, 0.752)
+
+[node name="Arvore2_46" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-62.6, -0.75, 212.9)
+rotation_degrees = Vector3(0, 357, 0)
+scale = Vector3(0.973, 0.973, 0.973)
+
+[node name="Arvore3_24" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-60.49, -0.75, 208.9)
+rotation_degrees = Vector3(0, 200.7, 0)
+scale = Vector3(0.914, 0.914, 0.914)
+
+[node name="Arvore1_51" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-55.73, -0.75, 216.5)
+rotation_degrees = Vector3(0, 99.76, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="CasaEmpena1_7" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-22.89, -0.75, 215.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_9" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-17.33, -0.738, 207.5)
+rotation_degrees = Vector3(0, 89.08, 0)
+
+[node name="Arbusto_82" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.49, -0.75, 222.4)
+rotation_degrees = Vector3(0, 92.23, 0)
+scale = Vector3(0.825, 0.825, 0.825)
+
+[node name="Arbusto_83" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.49, -0.75, 220)
+rotation_degrees = Vector3(0, 105.5, 0)
+scale = Vector3(0.825, 0.825, 0.825)
+
+[node name="Arvore2_47" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 221.8)
+rotation_degrees = Vector3(0, 291.6, 0)
+scale = Vector3(0.948, 0.948, 0.948)
+
+[node name="CasaEmpena3_10" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-40.3, -0.75, 179.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_84" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-32.6, -0.75, 173.3)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arbusto_85" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-35, -0.75, 173.3)
+rotation_degrees = Vector3(0, 165.6, 0)
+scale = Vector3(0.929, 0.929, 0.929)
+
+[node name="Arvore3_25" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-45.97, -0.75, 188.8)
+rotation_degrees = Vector3(0, 127.5, 0)
+scale = Vector3(0.948, 0.948, 0.948)
+
+[node name="Arvore1_52" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-47.48, -0.75, 188.5)
+rotation_degrees = Vector3(0, 95.27, 0)
+scale = Vector3(0.925, 0.925, 0.925)
+
+[node name="Barracao_11" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-33, -0.75, 192.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaEmpena3_11" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-41.7, -0.75, 214.9)
+
+[node name="CarroPrata_15" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-32.5, -0.738, 220)
+rotation_degrees = Vector3(0, 178.1, 0)
+
+[node name="Arbusto_86" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-49.4, -0.75, 221.3)
+rotation_degrees = Vector3(0, -17.91, 0)
+scale = Vector3(0.838, 0.838, 0.838)
+
+[node name="Arvore2_48" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-48.67, -0.75, 207)
+rotation_degrees = Vector3(0, 271.5, 0)
+scale = Vector3(0.888, 0.888, 0.888)
+
+[node name="CasaColonial1_7" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-58.41, -0.75, 247.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_17" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-64.42, -0.738, 255.5)
+rotation_degrees = Vector3(0, -88.89, 0)
+
+[node name="Arbusto_87" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-64.81, -0.75, 241.6)
+rotation_degrees = Vector3(0, -109.6, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="CasaQuadrada2_8" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-23.64, -0.75, 249.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_10" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-20.62, -0.738, 241.5)
+rotation_degrees = Vector3(0, 91.35, 0)
+
+[node name="Arbusto_88" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.24, -0.75, 253)
+rotation_degrees = Vector3(0, 96.62, 0)
+scale = Vector3(0.968, 0.968, 0.968)
+
+[node name="Arvore1_53" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-16.9, -0.75, 254.8)
+rotation_degrees = Vector3(0, 135.2, 0)
+scale = Vector3(0.885, 0.885, 0.885)
+
+[node name="Arvore2_49" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-59.53, -0.75, 267)
+rotation_degrees = Vector3(0, 214, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore3_26" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-59.31, -0.75, 261.3)
+rotation_degrees = Vector3(0, 265.7, 0)
+scale = Vector3(0.944, 0.944, 0.944)
+
+[node name="Arvore1_54" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-54.11, -0.75, 268.3)
+rotation_degrees = Vector3(0, 18.89, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="CasaEmpena3_12" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-23.61, -0.75, 266.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_18" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-21.52, -0.738, 258.5)
+rotation_degrees = Vector3(0, 88.74, 0)
+
+[node name="Arbusto_89" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.21, -0.75, 272.4)
+rotation_degrees = Vector3(0, 83.7, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arbusto_90" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.21, -0.75, 270)
+rotation_degrees = Vector3(0, 78.3, 0)
+scale = Vector3(0.806, 0.806, 0.806)
+
+[node name="Arvore2_50" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 271.8)
+rotation_degrees = Vector3(0, 100.7, 0)
+scale = Vector3(0.911, 0.911, 0.911)
+
+[node name="CasaQuadrada2_9" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-58.34, -0.75, 281.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_11" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-64.41, -0.738, 289.5)
+rotation_degrees = Vector3(0, -88.81, 0)
+
+[node name="Arbusto_91" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-64.74, -0.75, 275.6)
+rotation_degrees = Vector3(0, -95.37, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="Arbusto_92" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-64.74, -0.75, 278)
+rotation_degrees = Vector3(0, -96.17, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="CasaEmpena1_8" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-23.63, -0.75, 283.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_93" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.23, -0.75, 289.4)
+rotation_degrees = Vector3(0, 109.5, 0)
+scale = Vector3(0.883, 0.883, 0.883)
+
+[node name="Arbusto_94" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.23, -0.75, 287)
+rotation_degrees = Vector3(0, 105.1, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="Arvore2_51" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 288.8)
+rotation_degrees = Vector3(0, 136.2, 0)
+scale = Vector3(0.954, 0.954, 0.954)
+
+[node name="CasaTerrea1_6" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-41, -0.75, 249.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_16" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-45.05, -0.738, 242)
+rotation_degrees = Vector3(0, 181.1, 0)
+
+[node name="Arbusto_95" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-32.6, -0.75, 243)
+rotation_degrees = Vector3(0, 183.2, 0)
+scale = Vector3(0.817, 0.817, 0.817)
+
+[node name="Arbusto_96" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-35, -0.75, 243)
+rotation_degrees = Vector3(0, 170.3, 0)
+scale = Vector3(0.938, 0.938, 0.938)
+
+[node name="Arvore1_55" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-36.14, -0.75, 263)
+rotation_degrees = Vector3(0, 265.1, 0)
+scale = Vector3(0.976, 0.976, 0.976)
+
+[node name="Arvore2_52" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-37.96, -0.75, 258.9)
+rotation_degrees = Vector3(0, 25.72, 0)
+scale = Vector3(0.943, 0.943, 0.943)
+
+[node name="Barracao_12" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-33, -0.75, 262.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaEmpena2_5" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-41.7, -0.75, 281.9)
+
+[node name="CarroAzul_12" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-32.5, -0.738, 284.4)
+rotation_degrees = Vector3(0, 178.5, 0)
+
+[node name="Arvore2_53" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-48.8, -0.75, 288.1)
+rotation_degrees = Vector3(0, 81.23, 0)
+scale = Vector3(0.869, 0.869, 0.869)
+
+[node name="Arvore3_27" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-37.11, -0.75, 270.9)
+rotation_degrees = Vector3(0, 230.3, 0)
+scale = Vector3(0.978, 0.978, 0.978)
+
+[node name="Barracao_13" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-49, -0.75, 268.9)
+
+[node name="CasaColonial1_8" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-59.28, -0.75, 317)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_97" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-65.68, -0.75, 313)
+rotation_degrees = Vector3(0, -98.87, 0)
+scale = Vector3(0.841, 0.841, 0.841)
+
+[node name="CasaQuadrada2_10" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-23.69, -0.75, 318.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_19" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-17.68, -0.738, 310.5)
+rotation_degrees = Vector3(0, 90.89, 0)
+
+[node name="Arbusto_98" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-17.29, -0.75, 322.3)
+rotation_degrees = Vector3(0, 105.9, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore1_56" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-16.9, -0.75, 324.1)
+rotation_degrees = Vector3(0, 168.9, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="CasaEmpena1_9" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-58.23, -0.75, 334.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_99" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-64.63, -0.75, 327.9)
+rotation_degrees = Vector3(0, -76.85, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="CasaColonial2_11" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-23.27, -0.75, 335.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_17" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-20.16, -0.738, 327.8)
+rotation_degrees = Vector3(0, 268.4, 0)
+
+[node name="Arbusto_100" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.87, -0.75, 339.7)
+rotation_degrees = Vector3(0, 108.3, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="CasaTerrea1_7" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-58.45, -0.75, 352.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_11" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-65.85, -0.738, 356.4)
+rotation_degrees = Vector3(0, -91.94, 0)
+
+[node name="CasaTerrea2_8" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-23.29, -0.75, 352.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_13" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-15.89, -0.738, 348.3)
+rotation_degrees = Vector3(0, 272, 0)
+
+[node name="Arbusto_101" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-16.89, -0.75, 359.4)
+rotation_degrees = Vector3(0, 72.71, 0)
+scale = Vector3(0.895, 0.895, 0.895)
+
+[node name="Arvore2_54" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-16.9, -0.75, 358.8)
+rotation_degrees = Vector3(0, 105.8, 0)
+scale = Vector3(0.944, 0.944, 0.944)
+
+[node name="CasaColonial1_9" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-40.3, -0.75, 318.3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_18" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-49.5, -0.738, 313.1)
+rotation_degrees = Vector3(0, 181.2, 0)
+
+[node name="Arbusto_102" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-32.6, -0.75, 311.9)
+rotation_degrees = Vector3(0, 165.8, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="Arbusto_103" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-35, -0.75, 311.9)
+rotation_degrees = Vector3(0, 184.7, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arvore1_57" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-39.61, -0.75, 325)
+rotation_degrees = Vector3(0, 287, 0)
+scale = Vector3(0.888, 0.888, 0.888)
+
+[node name="Arvore2_55" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-46.85, -0.75, 351.9)
+rotation_degrees = Vector3(0, 140.3, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="Arvore3_28" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-45.28, -0.75, 347.9)
+rotation_degrees = Vector3(0, 118.4, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="Arvore1_58" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-38.69, -0.75, 341.9)
+rotation_degrees = Vector3(0, 204.4, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="CasaColonial2_12" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(10.94, -0.75, 101.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_104" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.542, -0.75, 96.6)
+rotation_degrees = Vector3(0, -84.05, 0)
+scale = Vector3(0.934, 0.934, 0.934)
+
+[node name="Arbusto_105" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.542, -0.75, 99)
+rotation_degrees = Vector3(0, -97.55, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore2_56" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(4.9, -0.75, 97.2)
+rotation_degrees = Vector3(0, 197.1, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="CasaEmpena1_10" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(46.95, -0.75, 103.1)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_12" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(50.45, -0.738, 96.5)
+rotation_degrees = Vector3(0, 89.49, 0)
+
+[node name="Arbusto_106" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.35, -0.75, 108.2)
+rotation_degrees = Vector3(0, 74.2, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Arbusto_107" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.35, -0.75, 105.8)
+rotation_degrees = Vector3(0, 79.85, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="CasaEmpena2_6" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(11.05, -0.75, 116.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_20" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(7.612, -0.738, 123)
+rotation_degrees = Vector3(0, -88.58, 0)
+
+[node name="Arbusto_108" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.647, -0.75, 111.3)
+rotation_degrees = Vector3(0, -86.42, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="CasaQuadrada1_5" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(47.19, -0.75, 117.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_21" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(50.97, -0.738, 111.2)
+rotation_degrees = Vector3(0, 268.1, 0)
+
+[node name="Arbusto_109" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.59, -0.75, 122.9)
+rotation_degrees = Vector3(0, 76.24, 0)
+scale = Vector3(0.914, 0.914, 0.914)
+
+[node name="Arbusto_110" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.59, -0.75, 120.5)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.996, 0.996, 0.996)
+
+[node name="Arvore1_59" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 122.3)
+rotation_degrees = Vector3(0, 198.8, 0)
+scale = Vector3(0.982, 0.982, 0.982)
+
+[node name="CasaColonial1_10" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(11.34, -0.75, 131.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_111" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.938, -0.75, 126.1)
+rotation_degrees = Vector3(0, -82.81, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arvore1_60" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(4.9, -0.75, 126.7)
+rotation_degrees = Vector3(0, 158.6, 0)
+scale = Vector3(0.938, 0.938, 0.938)
+
+[node name="CasaEmpena2_7" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(46.81, -0.75, 132.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arvore1_61" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 137.1)
+rotation_degrees = Vector3(0, 253.1, 0)
+scale = Vector3(0.849, 0.849, 0.849)
+
+[node name="CasaColonial2_13" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(10.81, -0.75, 145.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_14" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(6.693, -0.738, 152.5)
+rotation_degrees = Vector3(0, -88.51, 0)
+
+[node name="Arbusto_112" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.407, -0.75, 140.8)
+rotation_degrees = Vector3(0, -108.7, 0)
+scale = Vector3(0.973, 0.973, 0.973)
+
+[node name="Arbusto_113" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.407, -0.75, 143.2)
+rotation_degrees = Vector3(0, -83.03, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arvore2_57" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(4.9, -0.75, 141.4)
+rotation_degrees = Vector3(0, 184.1, 0)
+scale = Vector3(0.87, 0.87, 0.87)
+
+[node name="CasaTerrea2_9" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(47.08, -0.75, 146.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_19" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(54.48, -0.738, 142.6)
+rotation_degrees = Vector3(0, 269.5, 0)
+
+[node name="Arvore2_58" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(53.1, -0.75, 151.8)
+rotation_degrees = Vector3(0, 129, 0)
+scale = Vector3(0.896, 0.896, 0.896)
+
+[node name="CasaEmpena2_8" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(29.7, -0.75, 104.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroBranco_13" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(20.5, -0.738, 99.43)
+rotation_degrees = Vector3(0, 179, 0)
+
+[node name="Arbusto_114" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(37.4, -0.75, 98.07)
+rotation_degrees = Vector3(0, 193, 0)
+scale = Vector3(0.951, 0.951, 0.951)
+
+[node name="Arvore1_62" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(36.8, -0.75, 97.9)
+rotation_degrees = Vector3(0, 201.4, 0)
+scale = Vector3(0.994, 0.994, 0.994)
+
+[node name="Arvore2_59" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(30.81, -0.75, 111.9)
+rotation_degrees = Vector3(0, 271.1, 0)
+scale = Vector3(0.886, 0.886, 0.886)
+
+[node name="Arvore3_29" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(32.1, -0.75, 116.9)
+rotation_degrees = Vector3(0, 357.6, 0)
+scale = Vector3(0.973, 0.973, 0.973)
+
+[node name="Barracao_14" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(37, -0.75, 117.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaTerrea1_8" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(29, -0.75, 144.4)
+
+[node name="CarroPrata_20" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(33.05, -0.738, 151.8)
+rotation_degrees = Vector3(0, 1.944, 0)
+
+[node name="Arvore1_63" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(21.2, -0.75, 151.1)
+rotation_degrees = Vector3(0, 275.4, 0)
+scale = Vector3(0.896, 0.896, 0.896)
+
+[node name="Arvore3_30" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(32.03, -0.75, 135.3)
+rotation_degrees = Vector3(0, 219, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore2_60" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(36.71, -0.75, 137.1)
+rotation_degrees = Vector3(0, 7.319, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Barracao_15" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(21, -0.75, 131.9)
+
+[node name="Arvore1_64" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 101.5)
+rotation_degrees = Vector3(0, 201.9, 0)
+scale = Vector3(0.654, 0.654, 0.654)
+
+[node name="Arvore2_61" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 114.5)
+rotation_degrees = Vector3(0, 98.14, 0)
+scale = Vector3(0.657, 0.657, 0.657)
+
+[node name="Arvore1_65" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 127.5)
+rotation_degrees = Vector3(0, 339.6, 0)
+scale = Vector3(0.64, 0.64, 0.64)
+
+[node name="Arvore2_62" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 140.5)
+rotation_degrees = Vector3(0, 57.64, 0)
+scale = Vector3(0.732, 0.732, 0.732)
+
+[node name="CasaEmpena3_13" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(11.29, -0.75, 178.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_115" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.888, -0.75, 174)
+rotation_degrees = Vector3(0, -107.8, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arvore1_66" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(4.9, -0.75, 172.2)
+rotation_degrees = Vector3(0, 173.2, 0)
+scale = Vector3(0.922, 0.922, 0.922)
+
+[node name="CasaTerrea1_9" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(46.68, -0.75, 179)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_21" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(54.08, -0.738, 174.9)
+rotation_degrees = Vector3(0, 91.8, 0)
+
+[node name="Arbusto_116" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.08, -0.75, 186.4)
+rotation_degrees = Vector3(0, 107.6, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arbusto_117" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(50.08, -0.75, 184)
+rotation_degrees = Vector3(0, 106.1, 0)
+scale = Vector3(0.841, 0.841, 0.841)
+
+[node name="Arvore1_67" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 185.8)
+rotation_degrees = Vector3(0, 70.31, 0)
+scale = Vector3(0.842, 0.842, 0.842)
+
+[node name="Arvore2_63" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(6.679, -0.75, 199.2)
+rotation_degrees = Vector3(0, 148.8, 0)
+scale = Vector3(0.893, 0.893, 0.893)
+
+[node name="Arvore3_31" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(15.74, -0.75, 202.2)
+rotation_degrees = Vector3(0, 157.2, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore1_68" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(12.95, -0.75, 191.6)
+rotation_degrees = Vector3(0, 333.1, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="CasaEmpena2_9" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(46.54, -0.75, 197.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_118" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(52.94, -0.75, 202)
+rotation_degrees = Vector3(0, 106, 0)
+scale = Vector3(0.902, 0.902, 0.902)
+
+[node name="Arvore2_64" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(53.1, -0.75, 203.8)
+rotation_degrees = Vector3(0, 338, 0)
+scale = Vector3(0.994, 0.994, 0.994)
+
+[node name="CasaEmpena1_11" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(11.37, -0.75, 214.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_119" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.97, -0.75, 207.6)
+rotation_degrees = Vector3(0, -74.07, 0)
+scale = Vector3(0.926, 0.926, 0.926)
+
+[node name="Arbusto_120" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.97, -0.75, 210)
+rotation_degrees = Vector3(0, -79.23, 0)
+scale = Vector3(0.863, 0.863, 0.863)
+
+[node name="CasaEmpena2_10" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(46.84, -0.75, 215.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_15" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(52.06, -0.738, 207.5)
+rotation_degrees = Vector3(0, 89.48, 0)
+
+[node name="Arbusto_121" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.24, -0.75, 220)
+rotation_degrees = Vector3(0, 85.82, 0)
+scale = Vector3(0.893, 0.893, 0.893)
+
+[node name="Arvore1_69" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 221.8)
+rotation_degrees = Vector3(0, 124.8, 0)
+scale = Vector3(0.754, 0.754, 0.754)
+
+[node name="CasaTerrea2_10" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(29, -0.75, 179.3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_22" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(24.95, -0.738, 171.9)
+rotation_degrees = Vector3(0, 358.7, 0)
+
+[node name="Arbusto_122" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(37.4, -0.75, 172.9)
+rotation_degrees = Vector3(0, 170.1, 0)
+scale = Vector3(0.992, 0.992, 0.992)
+
+[node name="Arvore1_70" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(36.8, -0.75, 172.9)
+rotation_degrees = Vector3(0, 244.1, 0)
+scale = Vector3(0.903, 0.903, 0.903)
+
+[node name="Arvore3_32" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(27.83, -0.75, 186)
+rotation_degrees = Vector3(0, 83.6, 0)
+scale = Vector3(0.956, 0.956, 0.956)
+
+[node name="Arvore2_65" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(31.73, -0.75, 191.1)
+rotation_degrees = Vector3(0, 284.5, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Barracao_16" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(37, -0.75, 192.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arvore1_71" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(29.86, -0.75, 217.7)
+rotation_degrees = Vector3(0, 25.16, 0)
+scale = Vector3(0.872, 0.872, 0.872)
+
+[node name="Arvore3_33" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(34.03, -0.75, 203)
+rotation_degrees = Vector3(0, 284.3, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Arvore2_66" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(26.57, -0.75, 206.6)
+rotation_degrees = Vector3(0, 326.4, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Arvore1_72" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 176.5)
+rotation_degrees = Vector3(0, 171.3, 0)
+scale = Vector3(0.726, 0.726, 0.726)
+
+[node name="Arvore2_67" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 189.5)
+rotation_degrees = Vector3(0, 18.73, 0)
+scale = Vector3(0.624, 0.624, 0.624)
+
+[node name="Arvore1_73" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 202.5)
+rotation_degrees = Vector3(0, 152.9, 0)
+scale = Vector3(0.641, 0.641, 0.641)
+
+[node name="Arvore2_68" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 215.5)
+rotation_degrees = Vector3(0, 74.01, 0)
+scale = Vector3(0.734, 0.734, 0.734)
+
+[node name="CasaEmpena3_14" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(11.58, -0.75, 247.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_23" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(6.92, -0.738, 255.5)
+rotation_degrees = Vector3(0, -89.19, 0)
+
+[node name="Arbusto_123" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(5.184, -0.75, 241.6)
+rotation_degrees = Vector3(0, -76.04, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore1_74" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(4.9, -0.75, 242.2)
+rotation_degrees = Vector3(0, 332.6, 0)
+scale = Vector3(0.787, 0.787, 0.787)
+
+[node name="CasaEmpena1_12" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(47.16, -0.75, 249.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_124" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.56, -0.75, 255.4)
+rotation_degrees = Vector3(0, 90.88, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arbusto_125" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.56, -0.75, 253)
+rotation_degrees = Vector3(0, 102.1, 0)
+scale = Vector3(0.905, 0.905, 0.905)
+
+[node name="Arvore1_75" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 254.8)
+rotation_degrees = Vector3(0, 5.945, 0)
+scale = Vector3(0.98, 0.98, 0.98)
+
+[node name="CasaTerrea2_11" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(11.4, -0.75, 265.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_14" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(4.002, -0.738, 269.6)
+rotation_degrees = Vector3(0, 89.4, 0)
+
+[node name="Arbusto_126" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(8.002, -0.75, 261)
+rotation_degrees = Vector3(0, -108.4, 0)
+scale = Vector3(0.859, 0.859, 0.859)
+
+[node name="Arvore1_76" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(4.9, -0.75, 259.2)
+rotation_degrees = Vector3(0, 158, 0)
+scale = Vector3(0.896, 0.896, 0.896)
+
+[node name="CasaEmpena3_15" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(46.86, -0.75, 266.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_127" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.26, -0.75, 272.4)
+rotation_degrees = Vector3(0, 86.96, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arbusto_128" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.26, -0.75, 270)
+rotation_degrees = Vector3(0, 72.53, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="Arvore1_77" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(53.1, -0.75, 271.8)
+rotation_degrees = Vector3(0, 109.6, 0)
+scale = Vector3(0.76, 0.76, 0.76)
+
+[node name="CasaQuadrada2_11" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(10.98, -0.75, 281.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_24" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(8.748, -0.738, 289.5)
+rotation_degrees = Vector3(0, 89.72, 0)
+
+[node name="Arbusto_129" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.576, -0.75, 275.6)
+rotation_degrees = Vector3(0, -99.74, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arbusto_130" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.576, -0.75, 278)
+rotation_degrees = Vector3(0, -82.89, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="CasaColonial2_14" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(46.46, -0.75, 283.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_15" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(47.81, -0.738, 275.5)
+rotation_degrees = Vector3(0, 90.81, 0)
+
+[node name="Arbusto_131" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(52.86, -0.75, 289.4)
+rotation_degrees = Vector3(0, 95.56, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arbusto_132" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(52.86, -0.75, 287)
+rotation_degrees = Vector3(0, 89.18, 0)
+scale = Vector3(0.845, 0.845, 0.845)
+
+[node name="CasaTerrea2_12" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(29, -0.75, 249.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroBranco_16" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(24.95, -0.738, 241.8)
+rotation_degrees = Vector3(0, 178.4, 0)
+
+[node name="Arbusto_133" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(37.4, -0.75, 242.8)
+rotation_degrees = Vector3(0, 179.3, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore2_69" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(36.8, -0.75, 242.9)
+rotation_degrees = Vector3(0, 18.1, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Arvore1_78" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(33.25, -0.75, 261.8)
+rotation_degrees = Vector3(0, 91.67, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="CasaQuadrada1_6" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(28.3, -0.75, 282.1)
+
+[node name="Arbusto_134" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(20.6, -0.75, 288.5)
+rotation_degrees = Vector3(0, 17.05, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore2_70" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(21.2, -0.75, 288.1)
+rotation_degrees = Vector3(0, 352.3, 0)
+scale = Vector3(0.979, 0.979, 0.979)
+
+[node name="Arvore3_34" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(33.76, -0.75, 270.2)
+rotation_degrees = Vector3(0, 288.5, 0)
+scale = Vector3(0.912, 0.912, 0.912)
+
+[node name="Arvore1_79" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 246.5)
+rotation_degrees = Vector3(0, 15.91, 0)
+scale = Vector3(0.725, 0.725, 0.725)
+
+[node name="Arvore2_71" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 259.5)
+rotation_degrees = Vector3(0, 169.5, 0)
+scale = Vector3(0.704, 0.704, 0.704)
+
+[node name="Arvore1_80" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 272.5)
+rotation_degrees = Vector3(0, 335.7, 0)
+scale = Vector3(0.704, 0.704, 0.704)
+
+[node name="Arvore2_72" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 285.5)
+rotation_degrees = Vector3(0, 351.5, 0)
+scale = Vector3(0.641, 0.641, 0.641)
+
+[node name="CasaEmpena3_16" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(11.37, -0.75, 317)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_25" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(9.207, -0.738, 324.8)
+rotation_degrees = Vector3(0, -90.26, 0)
+
+[node name="Arbusto_135" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.971, -0.75, 310.6)
+rotation_degrees = Vector3(0, -94.22, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arbusto_136" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.971, -0.75, 313)
+rotation_degrees = Vector3(0, -99.42, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="CasaEmpena1_13" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(46.33, -0.75, 318.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_137" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(52.73, -0.75, 324.7)
+rotation_degrees = Vector3(0, 94.73, 0)
+scale = Vector3(0.847, 0.847, 0.847)
+
+[node name="Arbusto_138" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(52.73, -0.75, 322.3)
+rotation_degrees = Vector3(0, 87.25, 0)
+scale = Vector3(0.987, 0.987, 0.987)
+
+[node name="CasaEmpena2_11" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(11.06, -0.75, 334.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_139" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(4.664, -0.75, 327.9)
+rotation_degrees = Vector3(0, -71.92, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="CasaTerrea1_10" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(47.23, -0.75, 335)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_16" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(54.63, -0.738, 330.9)
+rotation_degrees = Vector3(0, 271, 0)
+
+[node name="Arbusto_140" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.63, -0.75, 342.1)
+rotation_degrees = Vector3(0, 81.53, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arbusto_141" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(50.63, -0.75, 339.7)
+rotation_degrees = Vector3(0, 87.36, 0)
+scale = Vector3(0.959, 0.959, 0.959)
+
+[node name="Arvore2_73" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(53.1, -0.75, 341.5)
+rotation_degrees = Vector3(0, 106.4, 0)
+scale = Vector3(0.965, 0.965, 0.965)
+
+[node name="CasaColonial1_11" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(11.57, -0.75, 351.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_17" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(10.12, -0.738, 359.5)
+rotation_degrees = Vector3(0, 89.9, 0)
+
+[node name="Arbusto_142" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(5.169, -0.75, 345.3)
+rotation_degrees = Vector3(0, -84.83, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arvore2_74" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(4.9, -0.75, 345.9)
+rotation_degrees = Vector3(0, 211.1, 0)
+scale = Vector3(0.855, 0.855, 0.855)
+
+[node name="CasaEmpena1_14" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(46.62, -0.75, 353)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_143" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(53.02, -0.75, 357)
+rotation_degrees = Vector3(0, 107.4, 0)
+scale = Vector3(0.907, 0.907, 0.907)
+
+[node name="CasaQuadrada1_7" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(29.7, -0.75, 318.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_22" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(20.5, -0.738, 317.5)
+rotation_degrees = Vector3(0, 180.2, 0)
+
+[node name="Arbusto_144" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(37.4, -0.75, 312.4)
+rotation_degrees = Vector3(0, 178.6, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore2_75" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(27.83, -0.75, 330.3)
+rotation_degrees = Vector3(0, 293.4, 0)
+scale = Vector3(0.934, 0.934, 0.934)
+
+[node name="Arvore1_81" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(23.19, -0.75, 328.1)
+rotation_degrees = Vector3(0, 255.8, 0)
+scale = Vector3(0.895, 0.895, 0.895)
+
+[node name="Barracao_17" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(37, -0.75, 331.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaQuadrada1_8" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(28.3, -0.75, 351.6)
+
+[node name="CarroBranco_18" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(37.5, -0.738, 356.7)
+rotation_degrees = Vector3(0, 181.7, 0)
+
+[node name="Arbusto_145" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(20.6, -0.75, 358)
+rotation_degrees = Vector3(0, -6.573, 0)
+scale = Vector3(0.809, 0.809, 0.809)
+
+[node name="Arvore2_76" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(32.83, -0.75, 338.9)
+rotation_degrees = Vector3(0, 92.67, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore3_35" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(32.33, -0.75, 341.9)
+rotation_degrees = Vector3(0, 238.6, 0)
+scale = Vector3(0.922, 0.922, 0.922)
+
+[node name="Arvore1_82" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 315.5)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(0.659, 0.659, 0.659)
+
+[node name="Arvore2_77" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 328.5)
+rotation_degrees = Vector3(0, 163.8, 0)
+scale = Vector3(0.682, 0.682, 0.682)
+
+[node name="Arvore1_83" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(58.7, -0.75, 341.5)
+rotation_degrees = Vector3(0, 237.3, 0)
+scale = Vector3(0.708, 0.708, 0.708)
+
+[node name="Arvore2_78" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(58.7, -0.75, 354.5)
+rotation_degrees = Vector3(0, 319, 0)
+scale = Vector3(0.63, 0.63, 0.63)
+
+[node name="CasaQuadrada1_9" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-212.8, -0.75, 178.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_17" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-215.5, -0.738, 186.5)
+rotation_degrees = Vector3(0, 90.25, 0)
+
+[node name="Arbusto_146" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 171.6)
+rotation_degrees = Vector3(0, -76.4, 0)
+scale = Vector3(0.938, 0.938, 0.938)
+
+[node name="Arbusto_147" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 174)
+rotation_degrees = Vector3(0, -106.4, 0)
+scale = Vector3(0.952, 0.952, 0.952)
+
+[node name="CasaTerrea2_13" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-170.8, -0.75, 179)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arvore2_79" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 185.8)
+rotation_degrees = Vector3(0, 268.8, 0)
+scale = Vector3(0.895, 0.895, 0.895)
+
+[node name="CasaQuadrada1_10" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-212.7, -0.75, 196.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_23" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-213.8, -0.738, 204.5)
+rotation_degrees = Vector3(0, -90.9, 0)
+
+[node name="Arbusto_148" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 189.6)
+rotation_degrees = Vector3(0, -88.87, 0)
+scale = Vector3(0.998, 0.998, 0.998)
+
+[node name="Arbusto_149" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 192)
+rotation_degrees = Vector3(0, -84.98, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="CasaEmpena3_17" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-170.8, -0.75, 197.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_19" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-165.4, -0.738, 189.5)
+rotation_degrees = Vector3(0, 91.81, 0)
+
+[node name="Arbusto_150" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.4, -0.75, 204.4)
+rotation_degrees = Vector3(0, 100.4, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="Arbusto_151" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.4, -0.75, 202)
+rotation_degrees = Vector3(0, 97.68, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="CasaTerrea1_11" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.7, -0.75, 215)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_24" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-220.1, -0.738, 219.1)
+rotation_degrees = Vector3(0, 90.63, 0)
+
+[node name="Arbusto_152" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 207.6)
+rotation_degrees = Vector3(0, -97.56, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore1_84" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, 208.2)
+rotation_degrees = Vector3(0, 9.155, 0)
+scale = Vector3(0.978, 0.978, 0.978)
+
+[node name="CasaColonial2_15" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-170.7, -0.75, 215.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_153" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.3, -0.75, 220)
+rotation_degrees = Vector3(0, 83.23, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore2_80" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 221.8)
+rotation_degrees = Vector3(0, 121.3, 0)
+scale = Vector3(0.97, 0.97, 0.97)
+
+[node name="CasaEmpena1_15" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-197.8, -0.75, 179.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_154" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-193.6, -0.75, 172.8)
+rotation_degrees = Vector3(0, 199.5, 0)
+scale = Vector3(0.889, 0.889, 0.889)
+
+[node name="Arbusto_155" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-196, -0.75, 172.8)
+rotation_degrees = Vector3(0, 184.8, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="Arvore1_85" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-201.1, -0.75, 192.2)
+rotation_degrees = Vector3(0, 298, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="Arvore3_36" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-200.1, -0.75, 187)
+rotation_degrees = Vector3(0, 217.7, 0)
+scale = Vector3(0.972, 0.972, 0.972)
+
+[node name="Arvore2_81" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-198.6, -0.75, 208.6)
+rotation_degrees = Vector3(0, 276, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore1_86" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-195, -0.75, 219.6)
+rotation_degrees = Vector3(0, 15.93, 0)
+scale = Vector3(0.956, 0.956, 0.956)
+
+[node name="Arvore3_37" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-194.6, -0.75, 209.8)
+rotation_degrees = Vector3(0, 22.55, 0)
+scale = Vector3(0.881, 0.881, 0.881)
+
+[node name="CasaQuadrada2_12" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-184.8, -0.75, 179)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_156" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-180.6, -0.75, 172.6)
+rotation_degrees = Vector3(0, 178.7, 0)
+scale = Vector3(0.916, 0.916, 0.916)
+
+[node name="Arbusto_157" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-183, -0.75, 172.6)
+rotation_degrees = Vector3(0, 174.2, 0)
+scale = Vector3(0.944, 0.944, 0.944)
+
+[node name="Arvore2_82" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-181.2, -0.75, 172.9)
+rotation_degrees = Vector3(0, 107.9, 0)
+scale = Vector3(0.754, 0.754, 0.754)
+
+[node name="Arvore3_38" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-183.8, -0.75, 190)
+rotation_degrees = Vector3(0, 62.3, 0)
+scale = Vector3(0.907, 0.907, 0.907)
+
+[node name="Arvore1_87" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-181.9, -0.75, 190.6)
+rotation_degrees = Vector3(0, 112.3, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="CasaColonial1_12" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-186.2, -0.75, 214.8)
+
+[node name="CarroBranco_20" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-180.5, -0.738, 218.9)
+rotation_degrees = Vector3(0, 180.1, 0)
+
+[node name="Arbusto_158" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-190.4, -0.75, 221.2)
+rotation_degrees = Vector3(0, 11.54, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arbusto_159" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-188, -0.75, 221.2)
+rotation_degrees = Vector3(0, -19.11, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Arvore1_88" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-189.8, -0.75, 221.1)
+rotation_degrees = Vector3(0, 223.3, 0)
+scale = Vector3(0.821, 0.821, 0.821)
+
+[node name="Arvore3_39" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-186.7, -0.75, 201.6)
+rotation_degrees = Vector3(0, 249, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="Arvore1_89" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 176.5)
+rotation_degrees = Vector3(0, 317, 0)
+scale = Vector3(0.749, 0.749, 0.749)
+
+[node name="Arvore2_83" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 189.5)
+rotation_degrees = Vector3(0, 26.78, 0)
+scale = Vector3(0.652, 0.652, 0.652)
+
+[node name="Arvore1_90" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 202.5)
+rotation_degrees = Vector3(0, 195.7, 0)
+scale = Vector3(0.687, 0.687, 0.687)
+
+[node name="Arvore2_84" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 215.5)
+rotation_degrees = Vector3(0, 14.01, 0)
+scale = Vector3(0.658, 0.658, 0.658)
+
+[node name="CasaEmpena3_18" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-212.4, -0.75, 247.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_160" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-218.8, -0.75, 241.6)
+rotation_degrees = Vector3(0, -70.41, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arbusto_161" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-218.8, -0.75, 244)
+rotation_degrees = Vector3(0, -88.13, 0)
+scale = Vector3(0.822, 0.822, 0.822)
+
+[node name="CasaQuadrada2_13" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-170.9, -0.75, 249.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_25" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-167.3, -0.738, 241.5)
+rotation_degrees = Vector3(0, 88.05, 0)
+
+[node name="CasaTerrea1_12" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.7, -0.75, 265.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_162" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 258.6)
+rotation_degrees = Vector3(0, -102.5, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arbusto_163" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-216.1, -0.75, 261)
+rotation_degrees = Vector3(0, -103.4, 0)
+scale = Vector3(0.938, 0.938, 0.938)
+
+[node name="CasaEmpena1_16" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-171.5, -0.75, 266.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CasaTerrea2_14" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-213.3, -0.75, 282.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_164" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-216.7, -0.75, 278)
+rotation_degrees = Vector3(0, -74.84, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore1_91" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, 276.2)
+rotation_degrees = Vector3(0, 149.5, 0)
+scale = Vector3(0.914, 0.914, 0.914)
+
+[node name="CasaColonial1_13" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-171.4, -0.75, 283.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_26" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-165.5, -0.738, 275.5)
+rotation_degrees = Vector3(0, 269.2, 0)
+
+[node name="CasaTerrea2_15" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-198.5, -0.75, 249.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroBranco_21" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-202.6, -0.738, 241.8)
+rotation_degrees = Vector3(0, 358.5, 0)
+
+[node name="Arbusto_165" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-193.6, -0.75, 245.8)
+rotation_degrees = Vector3(0, 164.7, 0)
+scale = Vector3(0.944, 0.944, 0.944)
+
+[node name="Arbusto_166" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-196, -0.75, 245.8)
+rotation_degrees = Vector3(0, 182.3, 0)
+scale = Vector3(0.956, 0.956, 0.956)
+
+[node name="Arvore3_40" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-195.8, -0.75, 255.9)
+rotation_degrees = Vector3(0, 275.7, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Barracao_18" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-194, -0.75, 262.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaEmpena1_17" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-199.2, -0.75, 282.2)
+
+[node name="CarroBranco_22" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-193.5, -0.738, 286)
+rotation_degrees = Vector3(0, 181, 0)
+
+[node name="Arvore1_92" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-202.8, -0.75, 288.1)
+rotation_degrees = Vector3(0, 53.18, 0)
+scale = Vector3(0.791, 0.791, 0.791)
+
+[node name="Arvore3_41" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-194.9, -0.75, 273.7)
+rotation_degrees = Vector3(0, 52.2, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Barracao_19" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-203, -0.75, 268.9)
+
+[node name="CasaEmpena3_19" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-184.8, -0.75, 248.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_27" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-190.5, -0.738, 243.7)
+rotation_degrees = Vector3(0, 178.7, 0)
+
+[node name="Arbusto_167" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-180.6, -0.75, 242.5)
+rotation_degrees = Vector3(0, 175, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="Arbusto_168" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-183, -0.75, 242.5)
+rotation_degrees = Vector3(0, 180.3, 0)
+scale = Vector3(0.955, 0.955, 0.955)
+
+[node name="Arvore1_93" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-181.2, -0.75, 242.9)
+rotation_degrees = Vector3(0, 355.6, 0)
+scale = Vector3(0.757, 0.757, 0.757)
+
+[node name="Arvore3_42" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-189.4, -0.75, 258.7)
+rotation_degrees = Vector3(0, 104.3, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Arvore2_85" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-187, -0.75, 256.7)
+rotation_degrees = Vector3(0, 332.8, 0)
+scale = Vector3(0.888, 0.888, 0.888)
+
+[node name="CasaEmpena2_12" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-186.2, -0.75, 281.5)
+
+[node name="CarroBranco_23" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-180.5, -0.738, 282.9)
+rotation_degrees = Vector3(0, 181.1, 0)
+
+[node name="Arbusto_169" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-190.4, -0.75, 287.9)
+rotation_degrees = Vector3(0, 19.19, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore2_86" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-189.8, -0.75, 288.1)
+rotation_degrees = Vector3(0, 359.6, 0)
+scale = Vector3(0.96, 0.96, 0.96)
+
+[node name="Arvore3_43" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-181.4, -0.75, 273.9)
+rotation_degrees = Vector3(0, 178.8, 0)
+scale = Vector3(0.881, 0.881, 0.881)
+
+[node name="Arvore1_94" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-183, -0.75, 270.4)
+rotation_degrees = Vector3(0, 226.4, 0)
+scale = Vector3(0.948, 0.948, 0.948)
+
+[node name="Barracao_20" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-190, -0.75, 268.9)
+
+[node name="Arvore2_87" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 246.5)
+rotation_degrees = Vector3(0, 96.46, 0)
+scale = Vector3(0.707, 0.707, 0.707)
+
+[node name="Arvore1_95" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 259.5)
+rotation_degrees = Vector3(0, 94.52, 0)
+scale = Vector3(0.668, 0.668, 0.668)
+
+[node name="Arvore2_88" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 272.5)
+rotation_degrees = Vector3(0, 195.2, 0)
+scale = Vector3(0.654, 0.654, 0.654)
+
+[node name="Arvore1_96" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 285.5)
+rotation_degrees = Vector3(0, 200.4, 0)
+scale = Vector3(0.664, 0.664, 0.664)
+
+[node name="CasaColonial2_16" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-212.8, -0.75, 317)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_24" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-216.3, -0.738, 324.8)
+rotation_degrees = Vector3(0, -88.79, 0)
+
+[node name="Arbusto_170" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 310.6)
+rotation_degrees = Vector3(0, -91.48, 0)
+scale = Vector3(0.99, 0.99, 0.99)
+
+[node name="Arvore2_89" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 311.2)
+rotation_degrees = Vector3(0, 86.91, 0)
+scale = Vector3(0.931, 0.931, 0.931)
+
+[node name="CasaColonial1_14" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-170.8, -0.75, 318.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_171" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.4, -0.75, 324.7)
+rotation_degrees = Vector3(0, 103.8, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Arbusto_172" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.4, -0.75, 322.3)
+rotation_degrees = Vector3(0, 96.93, 0)
+scale = Vector3(0.943, 0.943, 0.943)
+
+[node name="Arvore3_44" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-209.8, -0.75, 334.5)
+rotation_degrees = Vector3(0, 197.2, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="Arvore1_97" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-216.9, -0.75, 333.4)
+rotation_degrees = Vector3(0, 171.4, 0)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="Arvore2_90" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-209.5, -0.75, 336.1)
+rotation_degrees = Vector3(0, 191.4, 0)
+scale = Vector3(0.888, 0.888, 0.888)
+
+[node name="CasaEmpena2_13" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-171.1, -0.75, 335.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_25" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-168.4, -0.738, 327.8)
+rotation_degrees = Vector3(0, 91.45, 0)
+
+[node name="Arvore2_91" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 341.5)
+rotation_degrees = Vector3(0, 227.8, 0)
+scale = Vector3(0.867, 0.867, 0.867)
+
+[node name="CasaQuadrada2_14" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-212.6, -0.75, 351.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_18" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-216.2, -0.738, 359.5)
+rotation_degrees = Vector3(0, -90.56, 0)
+
+[node name="Arbusto_173" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219, -0.75, 345.3)
+rotation_degrees = Vector3(0, -106.1, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore2_92" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 345.9)
+rotation_degrees = Vector3(0, 289.4, 0)
+scale = Vector3(0.849, 0.849, 0.849)
+
+[node name="CasaQuadrada1_11" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-171.6, -0.75, 353)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroBranco_26" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-165.6, -0.738, 345.2)
+rotation_degrees = Vector3(0, 91.85, 0)
+
+[node name="Arbusto_174" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.2, -0.75, 357)
+rotation_degrees = Vector3(0, 92.75, 0)
+scale = Vector3(0.839, 0.839, 0.839)
+
+[node name="Arvore1_98" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-164.9, -0.75, 358.8)
+rotation_degrees = Vector3(0, 160, 0)
+scale = Vector3(0.824, 0.824, 0.824)
+
+[node name="CasaEmpena1_18" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-197.8, -0.75, 317.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_28" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-203.5, -0.738, 313)
+rotation_degrees = Vector3(0, 178.5, 0)
+
+[node name="Arvore1_99" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-194.2, -0.75, 311.9)
+rotation_degrees = Vector3(0, 76.98, 0)
+scale = Vector3(0.861, 0.861, 0.861)
+
+[node name="Arvore2_93" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-196.5, -0.75, 324.7)
+rotation_degrees = Vector3(0, 152.9, 0)
+scale = Vector3(0.876, 0.876, 0.876)
+
+[node name="CasaColonial1_15" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-199.2, -0.75, 351.4)
+
+[node name="CarroBranco_27" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-193.5, -0.738, 352.9)
+rotation_degrees = Vector3(0, 179.2, 0)
+
+[node name="Arbusto_175" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-203.4, -0.75, 357.8)
+rotation_degrees = Vector3(0, 10.98, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arbusto_176" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-201, -0.75, 357.8)
+rotation_degrees = Vector3(0, -13.71, 0)
+scale = Vector3(0.983, 0.983, 0.983)
+
+[node name="Arvore1_100" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-202.8, -0.75, 358.1)
+rotation_degrees = Vector3(0, 260.6, 0)
+scale = Vector3(0.976, 0.976, 0.976)
+
+[node name="Arvore3_45" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-195.7, -0.75, 343.2)
+rotation_degrees = Vector3(0, 89.57, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Barracao_21" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-203, -0.75, 338.9)
+
+[node name="CasaTerrea2_16" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-185.5, -0.75, 318.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_177" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-180.6, -0.75, 315.3)
+rotation_degrees = Vector3(0, 162.5, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arbusto_178" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-183, -0.75, 315.3)
+rotation_degrees = Vector3(0, 169.7, 0)
+scale = Vector3(0.968, 0.968, 0.968)
+
+[node name="Arvore1_101" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-184.3, -0.75, 327.7)
+rotation_degrees = Vector3(0, 81.11, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore3_46" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-183.2, -0.75, 325.9)
+rotation_degrees = Vector3(0, 146.4, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Barracao_22" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-181, -0.75, 331.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaQuadrada1_12" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-186.2, -0.75, 351.9)
+
+[node name="Arvore1_102" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-189.8, -0.75, 358.1)
+rotation_degrees = Vector3(0, 90.45, 0)
+scale = Vector3(0.829, 0.829, 0.829)
+
+[node name="Arvore3_47" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-181.3, -0.75, 344)
+rotation_degrees = Vector3(0, 213, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore1_103" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 315.5)
+rotation_degrees = Vector3(0, 192.3, 0)
+scale = Vector3(0.721, 0.721, 0.721)
+
+[node name="Arvore2_94" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 328.5)
+rotation_degrees = Vector3(0, 81.32, 0)
+scale = Vector3(0.734, 0.734, 0.734)
+
+[node name="Arvore1_104" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 341.5)
+rotation_degrees = Vector3(0, 251.8, 0)
+scale = Vector3(0.743, 0.743, 0.743)
+
+[node name="Arvore2_95" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 354.5)
+rotation_degrees = Vector3(0, 335.7, 0)
+scale = Vector3(0.725, 0.725, 0.725)
+
+[node name="CasaTerrea1_13" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-288.8, -0.75, 179)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_28" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-296.2, -0.738, 183.1)
+rotation_degrees = Vector3(0, -91.67, 0)
+
+[node name="Arbusto_179" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-292.2, -0.75, 174)
+rotation_degrees = Vector3(0, -100.3, 0)
+scale = Vector3(0.987, 0.987, 0.987)
+
+[node name="Arvore2_96" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-295.1, -0.75, 172.2)
+rotation_degrees = Vector3(0, 12.54, 0)
+scale = Vector3(0.855, 0.855, 0.855)
+
+[node name="CasaEmpena2_14" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-246.8, -0.75, 179.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_19" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-244.9, -0.738, 171.5)
+rotation_degrees = Vector3(0, 88.71, 0)
+
+[node name="Arbusto_180" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.4, -0.75, 186.4)
+rotation_degrees = Vector3(0, 81.97, 0)
+scale = Vector3(0.927, 0.927, 0.927)
+
+[node name="Arbusto_181" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.4, -0.75, 184)
+rotation_degrees = Vector3(0, 81.79, 0)
+scale = Vector3(0.831, 0.831, 0.831)
+
+[node name="Arvore1_105" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-240.9, -0.75, 185.8)
+rotation_degrees = Vector3(0, 170.3, 0)
+scale = Vector3(0.944, 0.944, 0.944)
+
+[node name="CasaQuadrada1_13" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-288.4, -0.75, 196.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_182" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.8, -0.75, 189.6)
+rotation_degrees = Vector3(0, -77.14, 0)
+scale = Vector3(1.11, 1.11, 1.11)
+
+[node name="Arbusto_183" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.8, -0.75, 192)
+rotation_degrees = Vector3(0, -77.28, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaEmpena3_20" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-247.3, -0.75, 197.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_184" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.9, -0.75, 204.4)
+rotation_degrees = Vector3(0, 103.8, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arbusto_185" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.9, -0.75, 202)
+rotation_degrees = Vector3(0, 91.91, 0)
+scale = Vector3(0.837, 0.837, 0.837)
+
+[node name="CasaTerrea2_17" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-288.7, -0.75, 215)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_186" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-295.1, -0.75, 207.6)
+rotation_degrees = Vector3(0, -89.18, 0)
+scale = Vector3(0.881, 0.881, 0.881)
+
+[node name="Arbusto_187" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-292.1, -0.75, 210)
+rotation_degrees = Vector3(0, -99.71, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore1_106" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-295.1, -0.75, 208.2)
+rotation_degrees = Vector3(0, 214.7, 0)
+scale = Vector3(0.892, 0.892, 0.892)
+
+[node name="Arvore3_48" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-250.4, -0.75, 208.7)
+rotation_degrees = Vector3(0, 225.6, 0)
+scale = Vector3(0.993, 0.993, 0.993)
+
+[node name="Arvore2_97" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-246.4, -0.75, 212.9)
+rotation_degrees = Vector3(0, 337.4, 0)
+scale = Vector3(0.913, 0.913, 0.913)
+
+[node name="Arvore1_107" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-243.6, -0.75, 219.9)
+rotation_degrees = Vector3(0, 328, 0)
+scale = Vector3(0.877, 0.877, 0.877)
+
+[node name="CasaTerrea1_14" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-274.5, -0.75, 178.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_26" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-278.6, -0.738, 171.4)
+rotation_degrees = Vector3(0, 361.8, 0)
+
+[node name="Arbusto_188" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-269.6, -0.75, 175.4)
+rotation_degrees = Vector3(0, 191.1, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arbusto_189" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-272, -0.75, 175.4)
+rotation_degrees = Vector3(0, 198.1, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore3_49" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-271.4, -0.75, 189.4)
+rotation_degrees = Vector3(0, 334.3, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore2_98" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-276, -0.75, 213.7)
+rotation_degrees = Vector3(0, 282.7, 0)
+scale = Vector3(0.868, 0.868, 0.868)
+
+[node name="Arvore1_108" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-273, -0.75, 209.5)
+rotation_degrees = Vector3(0, 63.49, 0)
+scale = Vector3(0.882, 0.882, 0.882)
+
+[node name="Arvore3_50" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-278.4, -0.75, 207)
+rotation_degrees = Vector3(0, 67.08, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaQuadrada1_14" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-260.8, -0.75, 179.5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroBranco_29" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-266.5, -0.738, 177.1)
+rotation_degrees = Vector3(0, 359.4, 0)
+
+[node name="Arbusto_190" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-256.6, -0.75, 173.1)
+rotation_degrees = Vector3(0, 191.7, 0)
+scale = Vector3(0.905, 0.905, 0.905)
+
+[node name="Arvore1_109" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-265.6, -0.75, 192.6)
+rotation_degrees = Vector3(0, 306.8, 0)
+scale = Vector3(0.965, 0.965, 0.965)
+
+[node name="Arvore3_51" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-265.4, -0.75, 187.7)
+rotation_degrees = Vector3(0, 109, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="CasaQuadrada2_15" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-262.2, -0.75, 215.3)
+
+[node name="Arbusto_191" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-264, -0.75, 221.7)
+rotation_degrees = Vector3(0, -16.92, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore2_99" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-265.8, -0.75, 221.1)
+rotation_degrees = Vector3(0, 88.38, 0)
+scale = Vector3(0.933, 0.933, 0.933)
+
+[node name="Arvore1_110" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-262.1, -0.75, 204.8)
+rotation_degrees = Vector3(0, 110.6, 0)
+scale = Vector3(0.945, 0.945, 0.945)
+
+[node name="Arvore3_52" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-263.4, -0.75, 201.6)
+rotation_degrees = Vector3(0, 132.9, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Barracao_23" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-266, -0.75, 201.9)
+
+[node name="Arvore2_100" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 176.5)
+rotation_degrees = Vector3(0, 33.39, 0)
+scale = Vector3(0.701, 0.701, 0.701)
+
+[node name="Arvore1_111" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 189.5)
+rotation_degrees = Vector3(0, 106.8, 0)
+scale = Vector3(0.659, 0.659, 0.659)
+
+[node name="Arvore2_101" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 202.5)
+rotation_degrees = Vector3(0, 85.55, 0)
+scale = Vector3(0.725, 0.725, 0.725)
+
+[node name="Arvore1_112" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 215.5)
+rotation_degrees = Vector3(0, 264.2, 0)
+scale = Vector3(0.624, 0.624, 0.624)
+
+[node name="Arvore3_53" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-286.1, -0.75, 243.7)
+rotation_degrees = Vector3(0, 34.95, 0)
+scale = Vector3(0.966, 0.966, 0.966)
+
+[node name="Arvore2_102" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-290.1, -0.75, 245.7)
+rotation_degrees = Vector3(0, 242.6, 0)
+scale = Vector3(0.988, 0.988, 0.988)
+
+[node name="Arvore1_113" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-288.2, -0.75, 248.9)
+rotation_degrees = Vector3(0, 299.9, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaEmpena1_19" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-247.4, -0.75, 249.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_29" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-241.9, -0.738, 241.5)
+rotation_degrees = Vector3(0, 268.6, 0)
+
+[node name="Arbusto_192" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241, -0.75, 253)
+rotation_degrees = Vector3(0, 99.42, 0)
+scale = Vector3(0.923, 0.923, 0.923)
+
+[node name="CasaQuadrada1_15" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-288.3, -0.75, 264.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_20" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-290.6, -0.738, 272.5)
+rotation_degrees = Vector3(0, 90.84, 0)
+
+[node name="Arbusto_193" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.7, -0.75, 261)
+rotation_degrees = Vector3(0, -72.61, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore2_103" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-295.1, -0.75, 259.2)
+rotation_degrees = Vector3(0, 89.53, 0)
+scale = Vector3(0.793, 0.793, 0.793)
+
+[node name="CasaEmpena2_15" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-247.6, -0.75, 266.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_194" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241.2, -0.75, 272.4)
+rotation_degrees = Vector3(0, 77.28, 0)
+scale = Vector3(0.954, 0.954, 0.954)
+
+[node name="Arbusto_195" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241.2, -0.75, 270)
+rotation_degrees = Vector3(0, 90.99, 0)
+scale = Vector3(0.853, 0.853, 0.853)
+
+[node name="Arvore1_114" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-240.9, -0.75, 271.8)
+rotation_degrees = Vector3(0, 335.3, 0)
+scale = Vector3(0.977, 0.977, 0.977)
+
+[node name="CasaQuadrada2_16" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-288.3, -0.75, 281.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_196" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.7, -0.75, 278)
+rotation_degrees = Vector3(0, -83.88, 0)
+scale = Vector3(0.852, 0.852, 0.852)
+
+[node name="CasaColonial1_16" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-246.8, -0.75, 283.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_27" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-241.7, -0.738, 275.5)
+rotation_degrees = Vector3(0, 89.78, 0)
+
+[node name="Arbusto_197" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.4, -0.75, 289.4)
+rotation_degrees = Vector3(0, 106.3, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="Arbusto_198" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.4, -0.75, 287)
+rotation_degrees = Vector3(0, 84.05, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="CasaTerrea2_18" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-274.5, -0.75, 249.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroPrata_30" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-278.6, -0.738, 242)
+rotation_degrees = Vector3(0, 178.9, 0)
+
+[node name="Arvore3_54" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-277.6, -0.75, 261.7)
+rotation_degrees = Vector3(0, 245, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arvore1_115" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-278.4, -0.75, 261.2)
+rotation_degrees = Vector3(0, 15.66, 0)
+scale = Vector3(0.871, 0.871, 0.871)
+
+[node name="CasaColonial1_17" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-275.2, -0.75, 281.6)
+
+[node name="CarroAzul_21" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-269.5, -0.738, 284.2)
+rotation_degrees = Vector3(0, 180.9, 0)
+
+[node name="Arbusto_199" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-277, -0.75, 288)
+rotation_degrees = Vector3(0, -11.8, 0)
+scale = Vector3(0.98, 0.98, 0.98)
+
+[node name="Arvore2_104" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-277.6, -0.75, 268.1)
+rotation_degrees = Vector3(0, 300.7, 0)
+scale = Vector3(0.898, 0.898, 0.898)
+
+[node name="CasaEmpena1_20" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-260.8, -0.75, 249.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_28" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-266.5, -0.738, 246.9)
+rotation_degrees = Vector3(0, 179.4, 0)
+
+[node name="Arbusto_200" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-256.6, -0.75, 243)
+rotation_degrees = Vector3(0, 162.9, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arbusto_201" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-259, -0.75, 243)
+rotation_degrees = Vector3(0, 187.2, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arvore3_55" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-264.3, -0.75, 262.7)
+rotation_degrees = Vector3(0, 165.5, 0)
+scale = Vector3(0.855, 0.855, 0.855)
+
+[node name="Arvore2_105" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-262.5, -0.75, 260.5)
+rotation_degrees = Vector3(0, 130.8, 0)
+scale = Vector3(0.852, 0.852, 0.852)
+
+[node name="CasaColonial1_18" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-262.2, -0.75, 281.8)
+
+[node name="CarroAzul_22" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-256.5, -0.738, 283.3)
+rotation_degrees = Vector3(0, 181.7, 0)
+
+[node name="Arbusto_202" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-266.4, -0.75, 288.2)
+rotation_degrees = Vector3(0, 2.795, 0)
+scale = Vector3(0.927, 0.927, 0.927)
+
+[node name="Arbusto_203" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-264, -0.75, 288.2)
+rotation_degrees = Vector3(0, 15.02, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="Arvore3_56" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-265.2, -0.75, 271.5)
+rotation_degrees = Vector3(0, 288.7, 0)
+scale = Vector3(0.969, 0.969, 0.969)
+
+[node name="Arvore2_106" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 246.5)
+rotation_degrees = Vector3(0, 81.45, 0)
+scale = Vector3(0.622, 0.622, 0.622)
+
+[node name="Arvore1_116" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 259.5)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(0.709, 0.709, 0.709)
+
+[node name="Arvore2_107" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 272.5)
+rotation_degrees = Vector3(0, 175.8, 0)
+scale = Vector3(0.688, 0.688, 0.688)
+
+[node name="Arvore1_117" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 285.5)
+rotation_degrees = Vector3(0, 251.2, 0)
+scale = Vector3(0.667, 0.667, 0.667)
+
+[node name="CasaEmpena3_21" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-288.3, -0.75, 317)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroPrata_31" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-290.8, -0.738, 324.8)
+rotation_degrees = Vector3(0, -89.01, 0)
+
+[node name="CasaQuadrada2_17" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-247.4, -0.75, 318.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_204" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241, -0.75, 324.7)
+rotation_degrees = Vector3(0, 80.75, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="Arbusto_205" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241, -0.75, 322.3)
+rotation_degrees = Vector3(0, 72.8, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore1_118" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-240.9, -0.75, 324.1)
+rotation_degrees = Vector3(0, 61.39, 0)
+scale = Vector3(0.863, 0.863, 0.863)
+
+[node name="CasaColonial1_19" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-288.3, -0.75, 334.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroVinho_29" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-289.8, -0.738, 342.2)
+rotation_degrees = Vector3(0, -89.6, 0)
+
+[node name="Arbusto_206" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.7, -0.75, 330.3)
+rotation_degrees = Vector3(0, -89.5, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Arvore1_119" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-295.1, -0.75, 328.5)
+rotation_degrees = Vector3(0, 297.1, 0)
+scale = Vector3(0.783, 0.783, 0.783)
+
+[node name="CasaEmpena1_21" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-247.2, -0.75, 335.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_207" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.8, -0.75, 342.1)
+rotation_degrees = Vector3(0, 88.7, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Arbusto_208" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-240.8, -0.75, 339.7)
+rotation_degrees = Vector3(0, 77.05, 0)
+scale = Vector3(0.966, 0.966, 0.966)
+
+[node name="CasaTerrea1_15" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-288.4, -0.75, 352.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_209" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-294.8, -0.75, 345.3)
+rotation_degrees = Vector3(0, -106.6, 0)
+scale = Vector3(0.958, 0.958, 0.958)
+
+[node name="Arbusto_210" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-291.8, -0.75, 347.7)
+rotation_degrees = Vector3(0, -73.24, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="Arvore2_108" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-295.1, -0.75, 345.9)
+rotation_degrees = Vector3(0, 22.46, 0)
+scale = Vector3(0.791, 0.791, 0.791)
+
+[node name="CasaQuadrada1_16" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-247.8, -0.75, 353)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_32" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-242.8, -0.738, 345.2)
+rotation_degrees = Vector3(0, 88.59, 0)
+
+[node name="Arbusto_211" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241.4, -0.75, 359.4)
+rotation_degrees = Vector3(0, 89.75, 0)
+scale = Vector3(0.968, 0.968, 0.968)
+
+[node name="Arbusto_212" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-241.4, -0.75, 357)
+rotation_degrees = Vector3(0, 108, 0)
+scale = Vector3(0.925, 0.925, 0.925)
+
+[node name="CasaTerrea1_16" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-274.5, -0.75, 318.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_213" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-269.6, -0.75, 315)
+rotation_degrees = Vector3(0, 188.1, 0)
+scale = Vector3(0.893, 0.893, 0.893)
+
+[node name="Arvore2_109" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-272.2, -0.75, 326.1)
+rotation_degrees = Vector3(0, 329.6, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="CasaEmpena3_22" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-275.2, -0.75, 352)
+
+[node name="Arbusto_214" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-279.4, -0.75, 358.4)
+rotation_degrees = Vector3(0, -16.71, 0)
+scale = Vector3(0.942, 0.942, 0.942)
+
+[node name="Arbusto_215" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-277, -0.75, 358.4)
+rotation_degrees = Vector3(0, -2.666, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore1_120" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-275.8, -0.75, 343.2)
+rotation_degrees = Vector3(0, 159, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Barracao_24" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-279, -0.75, 338.9)
+
+[node name="CasaTerrea1_17" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-261.5, -0.75, 317.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_216" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-256.6, -0.75, 314.3)
+rotation_degrees = Vector3(0, 188.6, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Arvore1_121" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-257.2, -0.75, 311.9)
+rotation_degrees = Vector3(0, 44.96, 0)
+scale = Vector3(0.963, 0.963, 0.963)
+
+[node name="Arvore3_57" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-262, -0.75, 325)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(0.867, 0.867, 0.867)
+
+[node name="Barracao_25" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-257, -0.75, 331.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CasaColonial1_20" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-262.2, -0.75, 352.1)
+
+[node name="Arbusto_217" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-266.4, -0.75, 358.5)
+rotation_degrees = Vector3(0, -19.83, 0)
+scale = Vector3(0.851, 0.851, 0.851)
+
+[node name="Arbusto_218" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-264, -0.75, 358.5)
+rotation_degrees = Vector3(0, 12.14, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore1_122" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-265.8, -0.75, 358.1)
+rotation_degrees = Vector3(0, 344.5, 0)
+scale = Vector3(0.754, 0.754, 0.754)
+
+[node name="Arvore2_110" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-264.8, -0.75, 341.1)
+rotation_degrees = Vector3(0, 210.7, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore3_58" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-262.4, -0.75, 341.6)
+rotation_degrees = Vector3(0, 245.4, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore2_111" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 315.5)
+rotation_degrees = Vector3(0, 298.5, 0)
+scale = Vector3(0.725, 0.725, 0.725)
+
+[node name="Arvore1_123" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 328.5)
+rotation_degrees = Vector3(0, 114.1, 0)
+scale = Vector3(0.646, 0.646, 0.646)
+
+[node name="Arvore2_112" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-235.3, -0.75, 341.5)
+rotation_degrees = Vector3(0, 275.2, 0)
+scale = Vector3(0.682, 0.682, 0.682)
+
+[node name="Arvore1_124" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-235.3, -0.75, 354.5)
+rotation_degrees = Vector3(0, 104.2, 0)
+scale = Vector3(0.676, 0.676, 0.676)
+
+[node name="CasaColonial2_17" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-213, -0.75, -64.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_219" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.4, -0.75, -67)
+rotation_degrees = Vector3(0, -85.21, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Arvore2_113" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, -68.8)
+rotation_degrees = Vector3(0, 166.2, 0)
+scale = Vector3(0.77, 0.77, 0.77)
+
+[node name="CasaEmpena2_16" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-171.6, -0.75, -62.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_23" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-167.7, -0.738, -69.5)
+rotation_degrees = Vector3(0, 90.28, 0)
+
+[node name="Arbusto_220" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.2, -0.75, -57.6)
+rotation_degrees = Vector3(0, 75.81, 0)
+scale = Vector3(0.983, 0.983, 0.983)
+
+[node name="Arbusto_221" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.2, -0.75, -60)
+rotation_degrees = Vector3(0, 74.8, 0)
+scale = Vector3(0.832, 0.832, 0.832)
+
+[node name="Arvore1_125" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-164.9, -0.75, -58.2)
+rotation_degrees = Vector3(0, 38, 0)
+scale = Vector3(0.769, 0.769, 0.769)
+
+[node name="CasaColonial1_21" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-212.4, -0.75, -49.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_222" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-218.8, -0.75, -52)
+rotation_degrees = Vector3(0, -88.2, 0)
+scale = Vector3(0.809, 0.809, 0.809)
+
+[node name="Arvore1_126" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, -53.8)
+rotation_degrees = Vector3(0, 303.9, 0)
+scale = Vector3(0.986, 0.986, 0.986)
+
+[node name="CasaColonial2_18" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-171.3, -0.75, -47.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_223" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.9, -0.75, -42.6)
+rotation_degrees = Vector3(0, 78.19, 0)
+scale = Vector3(0.806, 0.806, 0.806)
+
+[node name="Arbusto_224" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.9, -0.75, -45)
+rotation_degrees = Vector3(0, 102.3, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore1_127" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-164.9, -0.75, -43.2)
+rotation_degrees = Vector3(0, 126.3, 0)
+scale = Vector3(0.836, 0.836, 0.836)
+
+[node name="CasaTerrea1_18" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.5, -0.75, -33.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_225" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-215.9, -0.75, -39.4)
+rotation_degrees = Vector3(0, -102.1, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore2_114" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, -38.8)
+rotation_degrees = Vector3(0, 60.73, 0)
+scale = Vector3(0.889, 0.889, 0.889)
+
+[node name="CasaColonial2_19" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-171.5, -0.75, -32.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_226" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.1, -0.75, -27.6)
+rotation_degrees = Vector3(0, 72.67, 0)
+scale = Vector3(0.876, 0.876, 0.876)
+
+[node name="CasaEmpena1_22" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-212.4, -0.75, -19.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_227" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-218.8, -0.75, -24.4)
+rotation_degrees = Vector3(0, -72.59, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arbusto_228" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-218.8, -0.75, -22)
+rotation_degrees = Vector3(0, -97.05, 0)
+scale = Vector3(0.952, 0.952, 0.952)
+
+[node name="Arvore1_128" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, -23.8)
+rotation_degrees = Vector3(0, 356.3, 0)
+scale = Vector3(0.848, 0.848, 0.848)
+
+[node name="CasaEmpena2_17" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-171, -0.75, -17.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_30" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-165.8, -0.738, -24.5)
+rotation_degrees = Vector3(0, 90.71, 0)
+
+[node name="Arbusto_229" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.6, -0.75, -12.6)
+rotation_degrees = Vector3(0, 92.11, 0)
+scale = Vector3(0.894, 0.894, 0.894)
+
+[node name="Arbusto_230" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.6, -0.75, -15)
+rotation_degrees = Vector3(0, 87.59, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="CasaQuadrada2_18" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-212.8, -0.75, -4.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CasaTerrea1_19" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-171.5, -0.75, -3.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CasaColonial1_22" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-212.7, -0.75, 10.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroAzul_24" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-216.1, -0.738, 17.5)
+rotation_degrees = Vector3(0, 90.47, 0)
+
+[node name="Arbusto_231" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 5.6)
+rotation_degrees = Vector3(0, -79.27, 0)
+scale = Vector3(0.915, 0.915, 0.915)
+
+[node name="Arbusto_232" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 8)
+rotation_degrees = Vector3(0, -92.7, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="CasaTerrea2_19" parent="Casas" instance=ExtResource("casa_terrea_2")]
+position = Vector3(-171.2, -0.75, 11.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_233" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-167.8, -0.75, 17.4)
+rotation_degrees = Vector3(0, 85.38, 0)
+scale = Vector3(0.835, 0.835, 0.835)
+
+[node name="Arbusto_234" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-167.8, -0.75, 15)
+rotation_degrees = Vector3(0, 93.65, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="CasaQuadrada2_19" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-212.6, -0.75, 25.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_235" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219, -0.75, 20.6)
+rotation_degrees = Vector3(0, -106.4, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore2_115" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 21.2)
+rotation_degrees = Vector3(0, 267.9, 0)
+scale = Vector3(0.848, 0.848, 0.848)
+
+[node name="CasaEmpena3_23" parent="Casas" instance=ExtResource("casa_empena_3")]
+position = Vector3(-170.9, -0.75, 27.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_33" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-168.5, -0.738, 20.5)
+rotation_degrees = Vector3(0, 268.4, 0)
+
+[node name="Arbusto_236" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.5, -0.75, 30)
+rotation_degrees = Vector3(0, 109.1, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arvore2_116" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 31.8)
+rotation_degrees = Vector3(0, 349.9, 0)
+scale = Vector3(0.964, 0.964, 0.964)
+
+[node name="CasaEmpena2_18" parent="Casas" instance=ExtResource("casa_empena_2")]
+position = Vector3(-212.6, -0.75, 40.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_237" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219, -0.75, 35.6)
+rotation_degrees = Vector3(0, -87.42, 0)
+scale = Vector3(0.97, 0.97, 0.97)
+
+[node name="Arbusto_238" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219, -0.75, 38)
+rotation_degrees = Vector3(0, -70.49, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore1_129" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, 36.2)
+rotation_degrees = Vector3(0, 331, 0)
+scale = Vector3(0.809, 0.809, 0.809)
+
+[node name="CasaColonial2_20" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-170.9, -0.75, 42.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroVinho_31" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-166.3, -0.738, 35.5)
+rotation_degrees = Vector3(0, 270.5, 0)
+
+[node name="Arbusto_239" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.5, -0.75, 47.4)
+rotation_degrees = Vector3(0, 101.8, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arbusto_240" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.5, -0.75, 45)
+rotation_degrees = Vector3(0, 109.1, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Arvore2_117" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 46.8)
+rotation_degrees = Vector3(0, 156.4, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="CasaTerrea1_20" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.9, -0.75, 56.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_241" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-216.3, -0.75, 50.6)
+rotation_degrees = Vector3(0, -93.09, 0)
+scale = Vector3(0.858, 0.858, 0.858)
+
+[node name="Arvore1_130" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-219.1, -0.75, 51.2)
+rotation_degrees = Vector3(0, 342, 0)
+scale = Vector3(0.936, 0.936, 0.936)
+
+[node name="CasaEmpena1_23" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-171.7, -0.75, 57.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arvore2_118" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 61.8)
+rotation_degrees = Vector3(0, 7.135, 0)
+scale = Vector3(0.791, 0.791, 0.791)
+
+[node name="CasaQuadrada2_20" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-212.8, -0.75, 70.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_242" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 68)
+rotation_degrees = Vector3(0, -73.59, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="Arvore2_119" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 66.2)
+rotation_degrees = Vector3(0, 130.1, 0)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="CasaColonial1_23" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-170.9, -0.75, 72.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroPrata_34" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-168.7, -0.738, 65.5)
+rotation_degrees = Vector3(0, 88.37, 0)
+
+[node name="Arbusto_243" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.5, -0.75, 77.4)
+rotation_degrees = Vector3(0, 77.5, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arvore2_120" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 76.8)
+rotation_degrees = Vector3(0, 270.3, 0)
+scale = Vector3(0.999, 0.999, 0.999)
+
+[node name="CasaColonial2_21" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-197.8, -0.75, -61.74)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroAzul_25" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-203.5, -0.738, -66.9)
+rotation_degrees = Vector3(0, 178.4, 0)
+
+[node name="Arbusto_244" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-193.6, -0.75, -68.14)
+rotation_degrees = Vector3(0, 161.2, 0)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="Arvore2_121" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-194.2, -0.75, -68.1)
+rotation_degrees = Vector3(0, 53.01, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Arvore3_59" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-198, -0.75, -51.3)
+rotation_degrees = Vector3(0, 282.8, 0)
+scale = Vector3(0.937, 0.937, 0.937)
+
+[node name="CasaQuadrada2_21" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-199.2, -0.75, 70.02)
+
+[node name="CarroBranco_30" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-193.5, -0.738, 75.76)
+rotation_degrees = Vector3(0, 181.1, 0)
+
+[node name="Arbusto_245" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-203.4, -0.75, 76.42)
+rotation_degrees = Vector3(0, -4.025, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Arvore2_122" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-200.1, -0.75, 59.52)
+rotation_degrees = Vector3(0, 304.3, 0)
+scale = Vector3(0.927, 0.927, 0.927)
+
+[node name="Arvore3_60" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-199.8, -0.75, 57.55)
+rotation_degrees = Vector3(0, 184.3, 0)
+scale = Vector3(0.901, 0.901, 0.901)
+
+[node name="CasaQuadrada2_22" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-184.8, -0.75, -61.83)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CarroVinho_32" parent="Carros" instance=ExtResource("carro_vinho")]
+position = Vector3(-190.5, -0.738, -64.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_246" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-180.6, -0.75, -68.23)
+rotation_degrees = Vector3(0, 190.2, 0)
+scale = Vector3(0.972, 0.972, 0.972)
+
+[node name="Arbusto_247" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-183, -0.75, -68.23)
+rotation_degrees = Vector3(0, 163.1, 0)
+scale = Vector3(0.942, 0.942, 0.942)
+
+[node name="Arvore1_131" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-181.2, -0.75, -68.1)
+rotation_degrees = Vector3(0, 142.3, 0)
+scale = Vector3(0.961, 0.961, 0.961)
+
+[node name="Arvore3_61" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-182.2, -0.75, -51.2)
+rotation_degrees = Vector3(0, 132.4, 0)
+scale = Vector3(0.854, 0.854, 0.854)
+
+[node name="CasaQuadrada1_17" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-186.2, -0.75, 70.04)
+
+[node name="Arbusto_248" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-190.4, -0.75, 76.44)
+rotation_degrees = Vector3(0, 0.3305, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arbusto_249" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-188, -0.75, 76.44)
+rotation_degrees = Vector3(0, 1.008, 0)
+scale = Vector3(0.874, 0.874, 0.874)
+
+[node name="Arvore1_132" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-189.8, -0.75, 76.1)
+rotation_degrees = Vector3(0, 103.5, 0)
+scale = Vector3(0.947, 0.947, 0.947)
+
+[node name="Arvore3_62" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-185.9, -0.75, 58.71)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore2_123" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-185.2, -0.75, 56.89)
+rotation_degrees = Vector3(0, 298, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Arvore1_133" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-190.6, -0.75, -41)
+rotation_degrees = Vector3(0, 24.96, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arvore3_63" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-191.2, -0.75, -32)
+rotation_degrees = Vector3(0, 218.6, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore2_124" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-197.2, -0.75, -23)
+rotation_degrees = Vector3(0, 324.8, 0)
+scale = Vector3(0.902, 0.902, 0.902)
+
+[node name="Arvore1_134" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-194.9, -0.75, -14)
+rotation_degrees = Vector3(0, 112.9, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore3_64" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-190.8, -0.75, -5)
+rotation_degrees = Vector3(0, 323.8, 0)
+scale = Vector3(0.907, 0.907, 0.907)
+
+[node name="Arvore2_125" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-192.8, -0.75, 4)
+rotation_degrees = Vector3(0, 160.8, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore1_135" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-196.7, -0.75, 13)
+rotation_degrees = Vector3(0, 96.59, 0)
+scale = Vector3(0.981, 0.981, 0.981)
+
+[node name="Arvore3_65" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-194.2, -0.75, 22)
+rotation_degrees = Vector3(0, 3.797, 0)
+scale = Vector3(0.997, 0.997, 0.997)
+
+[node name="Arvore2_126" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-191.4, -0.75, 31)
+rotation_degrees = Vector3(0, 282.9, 0)
+scale = Vector3(0.926, 0.926, 0.926)
+
+[node name="Arvore1_136" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-187.3, -0.75, 40)
+rotation_degrees = Vector3(0, 100.6, 0)
+scale = Vector3(0.907, 0.907, 0.907)
+
+[node name="Arvore2_127" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, -64.5)
+rotation_degrees = Vector3(0, 24.63, 0)
+scale = Vector3(0.659, 0.659, 0.659)
+
+[node name="Arvore1_137" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, -51.5)
+rotation_degrees = Vector3(0, 324.5, 0)
+scale = Vector3(0.737, 0.737, 0.737)
+
+[node name="Arvore2_128" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, -38.5)
+rotation_degrees = Vector3(0, 81.06, 0)
+scale = Vector3(0.663, 0.663, 0.663)
+
+[node name="Arvore1_138" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, -25.5)
+rotation_degrees = Vector3(0, 238.9, 0)
+scale = Vector3(0.741, 0.741, 0.741)
+
+[node name="Arvore2_129" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, -12.5)
+rotation_degrees = Vector3(0, 92.36, 0)
+scale = Vector3(0.628, 0.628, 0.628)
+
+[node name="Arvore1_139" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 0.5)
+rotation_degrees = Vector3(0, 172.6, 0)
+scale = Vector3(0.669, 0.669, 0.669)
+
+[node name="Arvore2_130" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 13.5)
+rotation_degrees = Vector3(0, 204.6, 0)
+scale = Vector3(0.734, 0.734, 0.734)
+
+[node name="Arvore1_140" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 26.5)
+rotation_degrees = Vector3(0, 187.8, 0)
+scale = Vector3(0.717, 0.717, 0.717)
+
+[node name="Arvore2_131" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 39.5)
+rotation_degrees = Vector3(0, 215.8, 0)
+scale = Vector3(0.744, 0.744, 0.744)
+
+[node name="Arvore1_141" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 52.5)
+rotation_degrees = Vector3(0, 16.76, 0)
+scale = Vector3(0.743, 0.743, 0.743)
+
+[node name="Arvore2_132" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 65.5)
+rotation_degrees = Vector3(0, 82.59, 0)
+scale = Vector3(0.733, 0.733, 0.733)
+
+[node name="CasaColonial2_22" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-212.7, -0.75, 101.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CarroBranco_31" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-217.6, -0.738, 108.2)
+rotation_degrees = Vector3(0, -89.01, 0)
+
+[node name="Arbusto_250" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 96.6)
+rotation_degrees = Vector3(0, -94.44, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arbusto_251" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.1, -0.75, 99)
+rotation_degrees = Vector3(0, -81.89, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore2_133" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 97.2)
+rotation_degrees = Vector3(0, 237, 0)
+scale = Vector3(0.822, 0.822, 0.822)
+
+[node name="CasaColonial1_24" parent="Casas" instance=ExtResource("casa_colonial_1")]
+position = Vector3(-171.7, -0.75, 103.1)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CarroAzul_26" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-169, -0.738, 96.5)
+rotation_degrees = Vector3(0, 89.21, 0)
+
+[node name="Arbusto_252" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.3, -0.75, 108.2)
+rotation_degrees = Vector3(0, 79.84, 0)
+scale = Vector3(0.921, 0.921, 0.921)
+
+[node name="Arbusto_253" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-165.3, -0.75, 105.8)
+rotation_degrees = Vector3(0, 76.31, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore2_134" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 107.5)
+rotation_degrees = Vector3(0, 94.95, 0)
+scale = Vector3(0.794, 0.794, 0.794)
+
+[node name="CasaTerrea1_21" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.3, -0.75, 117.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_254" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-215.7, -0.75, 111.3)
+rotation_degrees = Vector3(0, -86.28, 0)
+scale = Vector3(0.828, 0.828, 0.828)
+
+[node name="Arbusto_255" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-215.7, -0.75, 113.8)
+rotation_degrees = Vector3(0, -96.88, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Arvore2_135" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-219.1, -0.75, 112)
+rotation_degrees = Vector3(0, 26.79, 0)
+scale = Vector3(0.856, 0.856, 0.856)
+
+[node name="Arvore3_66" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-175.3, -0.75, 121.2)
+rotation_degrees = Vector3(0, 84.64, 0)
+scale = Vector3(1.04, 1.04, 1.04)
+
+[node name="Arvore1_142" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-175.6, -0.75, 118)
+rotation_degrees = Vector3(0, 87.38, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="Arvore2_136" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-169.3, -0.75, 113.7)
+rotation_degrees = Vector3(0, 87.41, 0)
+scale = Vector3(1.01, 1.01, 1.01)
+
+[node name="CasaTerrea1_22" parent="Casas" instance=ExtResource("casa_terrea_1")]
+position = Vector3(-212.6, -0.75, 131.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CasaColonial2_23" parent="Casas" instance=ExtResource("casa_colonial_2")]
+position = Vector3(-171, -0.75, 132.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arbusto_256" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-164.6, -0.75, 137.7)
+rotation_degrees = Vector3(0, 97.13, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="CasaQuadrada1_18" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-212.8, -0.75, 145.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Arbusto_257" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 140.8)
+rotation_degrees = Vector3(0, -89.07, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Arbusto_258" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-219.2, -0.75, 143.2)
+rotation_degrees = Vector3(0, -77.17, 0)
+scale = Vector3(0.956, 0.956, 0.956)
+
+[node name="CasaQuadrada2_23" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-170.9, -0.75, 147.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Arvore2_137" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-164.9, -0.75, 151.8)
+rotation_degrees = Vector3(0, 216.5, 0)
+scale = Vector3(0.869, 0.869, 0.869)
+
+[node name="CasaEmpena1_24" parent="Casas" instance=ExtResource("casa_empena_1")]
+position = Vector3(-197.8, -0.75, 103.7)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_259" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-193.6, -0.75, 97.31)
+rotation_degrees = Vector3(0, 172.9, 0)
+scale = Vector3(0.896, 0.896, 0.896)
+
+[node name="Arbusto_260" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-196, -0.75, 97.31)
+rotation_degrees = Vector3(0, 190.1, 0)
+scale = Vector3(0.935, 0.935, 0.935)
+
+[node name="Arvore2_138" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-194.2, -0.75, 97.9)
+rotation_degrees = Vector3(0, 21.76, 0)
+scale = Vector3(0.759, 0.759, 0.759)
+
+[node name="Arvore1_143" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-198.9, -0.75, 117.5)
+rotation_degrees = Vector3(0, 208.1, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Arvore3_67" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-199.6, -0.75, 111.1)
+rotation_degrees = Vector3(0, 161.8, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+
+[node name="Arvore2_139" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-200.6, -0.75, 137.8)
+rotation_degrees = Vector3(0, 351.1, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="Arvore1_144" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-196.3, -0.75, 144.4)
+rotation_degrees = Vector3(0, 137, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Arvore3_68" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-198.9, -0.75, 138.3)
+rotation_degrees = Vector3(0, 97.73, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="CasaQuadrada1_19" parent="Casas" instance=ExtResource("casa_quadrada_1")]
+position = Vector3(-184.8, -0.75, 103.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Arbusto_261" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-180.6, -0.75, 97.39)
+rotation_degrees = Vector3(0, 179.6, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Arbusto_262" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-183, -0.75, 97.39)
+rotation_degrees = Vector3(0, 167.2, 0)
+scale = Vector3(0.879, 0.879, 0.879)
+
+[node name="Arvore2_140" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-188.6, -0.75, 115.8)
+rotation_degrees = Vector3(0, 234.4, 0)
+scale = Vector3(0.913, 0.913, 0.913)
+
+[node name="CasaQuadrada2_24" parent="Casas" instance=ExtResource("casa_quadrada_2")]
+position = Vector3(-186.2, -0.75, 145)
+
+[node name="CarroAzul_27" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-180.5, -0.738, 149.9)
+rotation_degrees = Vector3(0, 0.6655, 0)
+
+[node name="Arbusto_263" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-190.4, -0.75, 151.4)
+rotation_degrees = Vector3(0, 18.07, 0)
+scale = Vector3(0.969, 0.969, 0.969)
+
+[node name="Arbusto_264" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-188, -0.75, 151.4)
+rotation_degrees = Vector3(0, 17.09, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="Arvore2_141" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-189.8, -0.75, 151.1)
+rotation_degrees = Vector3(0, 344.6, 0)
+scale = Vector3(0.821, 0.821, 0.821)
+
+[node name="Arvore1_145" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-183.3, -0.75, 134)
+rotation_degrees = Vector3(0, 66.07, 0)
+scale = Vector3(0.954, 0.954, 0.954)
+
+[node name="Barracao_26" parent="Casas" instance=ExtResource("barracao")]
+position = Vector3(-190, -0.75, 131.9)
+
+[node name="Arvore2_142" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 101.5)
+rotation_degrees = Vector3(0, 229.2, 0)
+scale = Vector3(0.63, 0.63, 0.63)
+
+[node name="Arvore1_146" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 114.5)
+rotation_degrees = Vector3(0, 262.4, 0)
+scale = Vector3(0.693, 0.693, 0.693)
+
+[node name="Arvore2_143" parent="Plantas" instance=ExtResource("arvore_2")]
+position = Vector3(-159.3, -0.75, 127.5)
+rotation_degrees = Vector3(0, 137.4, 0)
+scale = Vector3(0.636, 0.636, 0.636)
+
+[node name="Arvore1_147" parent="Plantas" instance=ExtResource("arvore_1")]
+position = Vector3(-159.3, -0.75, 140.5)
+rotation_degrees = Vector3(0, 92.85, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="CarroBranco_32" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-81, -0.866, 272)
+rotation_degrees = Vector3(0, 180.6, 0)
+
+[node name="CarroPrata_35" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-81, -0.866, 214)
+rotation_degrees = Vector3(0, 179.7, 0)
+
+[node name="CarroBranco_33" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-81, -0.866, 205)
+rotation_degrees = Vector3(0, 178.5, 0)
+
+[node name="CarroPrata_36" parent="Carros" instance=ExtResource("carro_prata")]
+position = Vector3(-81, -0.866, 128)
+rotation_degrees = Vector3(0, 181.3, 0)
+
+[node name="CarroAzul_28" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-81, -0.866, 40)
+rotation_degrees = Vector3(0, 180.7, 0)
+
+[node name="CarroBranco_34" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-81, -0.866, -14)
+rotation_degrees = Vector3(0, 180.7, 0)
+
+[node name="CarroBranco_35" parent="Carros" instance=ExtResource("carro_branco")]
+position = Vector3(-176, -0.866, 296)
+rotation_degrees = Vector3(0, -90.7, 0)
+
+[node name="CarroAzul_29" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-122, -0.866, 296)
+rotation_degrees = Vector3(0, -90.13, 0)
+
+[node name="CarroAzul_30" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-30, -0.866, 304)
+rotation_degrees = Vector3(0, 91.41, 0)
+
+[node name="CarroAzul_31" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-40, -0.866, 296)
+rotation_degrees = Vector3(0, -89.8, 0)
+
+[node name="CarroAzul_32" parent="Carros" instance=ExtResource("carro_azul")]
+position = Vector3(-6, -0.866, 262)
+rotation_degrees = Vector3(0, 0.2252, 0)
+
+[node name="Arvore3_69" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-231, -0.87, 81)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_265" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-229, -0.87, 81)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_70" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-233.5, -0.87, 85)
+rotation_degrees = Vector3(0, 77, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Arbusto_266" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-229, -0.87, 85)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_71" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-231, -0.87, 89)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(1.55, 1.55, 1.55)
+
+[node name="Arbusto_267" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-229, -0.87, 89)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_72" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-233.5, -0.87, 93)
+rotation_degrees = Vector3(0, 231, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_268" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-229, -0.87, 93)
+rotation_degrees = Vector3(0, 165, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_73" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 156)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_269" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 156)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_74" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 160)
+rotation_degrees = Vector3(0, 77, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Arbusto_270" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 160)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_75" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 164)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(1.55, 1.55, 1.55)
+
+[node name="Arbusto_271" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 164)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_76" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 168)
+rotation_degrees = Vector3(0, 231, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_272" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 168)
+rotation_degrees = Vector3(0, 165, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_77" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 226)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_273" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 226)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_78" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 230)
+rotation_degrees = Vector3(0, 77, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Arbusto_274" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 230)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_79" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 234)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(1.55, 1.55, 1.55)
+
+[node name="Arbusto_275" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 234)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_80" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 238)
+rotation_degrees = Vector3(0, 231, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_276" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 238)
+rotation_degrees = Vector3(0, 165, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_81" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 294)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_277" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 294)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_82" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 298)
+rotation_degrees = Vector3(0, 77, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Arbusto_278" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 298)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_83" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-307, -0.87, 302)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(1.55, 1.55, 1.55)
+
+[node name="Arbusto_279" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 302)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Arvore3_84" parent="Plantas" instance=ExtResource("arvore_3")]
+position = Vector3(-309.5, -0.87, 306)
+rotation_degrees = Vector3(0, 231, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Arbusto_280" parent="Plantas" instance=ExtResource("arbusto")]
+position = Vector3(-305, -0.87, 306)
+rotation_degrees = Vector3(0, 165, 0)
+scale = Vector3(2.8, 2.8, 2.8)
+
+[node name="Poste_1" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, -68)
+
+[node name="Poste_2" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, -44)
+
+[node name="Poste_3" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, -20)
+
+[node name="Poste_4" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 4)
+
+[node name="Poste_5" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 28)
+
+[node name="Poste_6" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 52)
+
+[node name="Poste_7" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 76)
+
+[node name="Poste_8" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 93)
+
+[node name="Poste_9" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 117)
+
+[node name="Poste_10" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 168)
+
+[node name="Poste_11" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 192)
+
+[node name="Poste_12" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 238)
+
+[node name="Poste_13" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-82.7, -0.75, 262)
+
+[node name="Poste_14" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-300, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Poste_15" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-276, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Poste_16" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-224, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Poste_17" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-200, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Poste_18" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-148, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Poste_19" parent="Postes" instance=ExtResource("poste")]
+position = Vector3(-124, -0.75, 294.3)
+rotation_degrees = Vector3(0, 90, 0)

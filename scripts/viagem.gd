@@ -311,8 +311,8 @@ func _pintar_ceu(aberto: float) -> void:
 	var ceu := _ambiente_do_mundo.sky.sky_material as ProceduralSkyMaterial
 	ceu.sky_top_color = CEU_FECHADO[0].lerp(CEU_ABERTO[0], aberto)
 	ceu.sky_horizon_color = CEU_FECHADO[1].lerp(CEU_ABERTO[1], aberto)
-	_ambiente_do_mundo.ambient_light_energy = lerpf(0.5, 0.4, aberto)
-	_sol.light_energy = lerpf(0.1, 0.55, aberto)
+	_ambiente_do_mundo.ambient_light_energy = lerpf(0.85, 0.4, aberto)
+	_sol.light_energy = lerpf(0.35, 0.55, aberto)
 
 
 func _enquadrar(tomada: Camera3D) -> void:
