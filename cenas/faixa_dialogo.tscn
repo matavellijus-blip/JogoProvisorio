@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/faixa_dialogo.gd" id="faixa"]
+
+[sub_resource type="StyleBoxFlat" id="fundo"]
+bg_color = Color(0.06, 0.06, 0.08, 0.86)
+border_width_top = 2
+border_color = Color(0.79, 0.73, 0.54, 0.7)
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.2, 0.21, 0.24, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.87, 0.92, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[node name="FaixaDialogo" type="CanvasLayer"]
+layer = 3
+script = ExtResource("faixa")
+
+[node name="Faixa" type="Panel" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -236.0
+offset_right = -200.0
+offset_bottom = -36.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("fundo")
+
+[node name="Foto" type="SubViewportContainer" parent="Faixa"]
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 186.0
+offset_bottom = 188.0
+stretch = true
+mouse_filter = 2
+
+[node name="Estudio" type="SubViewport" parent="Faixa/Foto"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(174, 174)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Faixa/Foto/Estudio"]
+position = Vector3(0, 0, 1.15)
+current = true
+fov = 24.0
+
+[node name="Mundo" type="WorldEnvironment" parent="Faixa/Foto/Estudio"]
+environment = SubResource("ambiente")
+
+[node name="Luz" type="DirectionalLight3D" parent="Faixa/Foto/Estudio"]
+rotation_degrees = Vector3(-35, 40, 0)
+light_energy = 0.9
+
+[node name="Nome" type="Label" parent="Faixa"]
+offset_left = 214.0
+offset_top = 16.0
+offset_right = 900.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.79, 0.73, 0.54, 1)
+
+[node name="Texto" type="RichTextLabel" parent="Faixa"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 214.0
+offset_top = 60.0
+offset_right = -30.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+bbcode_enabled = true
+scroll_active = false

@@ -4,7 +4,8 @@ extends CanvasLayer
 
 const LETRAS_POR_SEGUNDO := 15.0
 
-var em_portugues := false
+## Vale para todas as cenas: a escolha continua ao passar de uma para outra.
+static var em_portugues := false
 
 var _fala: Dictionary = {}
 
@@ -15,7 +16,7 @@ func _ready() -> void:
 	esconder()
 
 
-## Cada fala tem "quem", "en" e "pt". O texto aceita [i]itálico[/i].
+## Cada fala tem "quem", "en" e "pt" ("quem_pt" se o nome também muda). O texto aceita [i]itálico[/i].
 func mostrar(fala: Dictionary) -> void:
 	_fala = fala
 	_atualizar()
@@ -36,8 +37,13 @@ func duracao(fala: Dictionary) -> float:
 	return maxf(String(fala["en"]).length() / LETRAS_POR_SEGUNDO + 0.5, 1.5)
 
 
+## "quem_pt" só existe quando o nome muda de um idioma para o outro.
+static func nome_de(fala: Dictionary) -> String:
+	return fala.get("quem_pt", fala["quem"]) if em_portugues else fala["quem"]
+
+
 func _atualizar() -> void:
 	if _fala.is_empty():
 		return
 	var texto: String = _fala["pt" if em_portugues else "en"]
-	_texto.text = "[center][color=#c9b98a]%s[/color]\n%s[/center]" % [String(_fala["quem"]).to_upper(), texto]
+	_texto.text = "[center][color=#c9b98a]%s[/color]\n%s[/center]" % [nome_de(_fala).to_upper(), texto]

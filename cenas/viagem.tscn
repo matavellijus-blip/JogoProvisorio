@@ -57,6 +57,7 @@ size = Vector3(0.01, 1.05, 1.74)
 [node name="Viagem" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
+proxima_cena = "res://cenas/padre.tscn"
 
 [node name="Catedral" type="Node3D" parent="."]
 script = ExtResource("catedral")
@@ -208,6 +209,7 @@ cor_roupa = Color(0.36, 0.46, 0.6, 1)
 cor_cabelo = Color(0.24, 0.16, 0.1, 1)
 mochila = true
 comeca_sentado = true
+manga_curta = true
 
 [node name="Ombro" type="Camera3D" parent="Onibus/Raphael"]
 position = Vector3(0.6, 1.008, 2.248)
@@ -222,6 +224,14 @@ cor_roupa = Color(0.55, 0.27, 0.27, 1)
 cor_cabelo = Color(0.32, 0.22, 0.16, 1)
 cabelo_longo = true
 comeca_sentado = true
+
+[node name="Padre" parent="." instance=ExtResource("boneco")]
+position = Vector3(-27, -0.86, -5.4)
+rotation_degrees = Vector3(0, 150, 0)
+altura = 1.74
+cor_roupa = Color(0.13, 0.13, 0.15, 1)
+cor_cabelo = Color(0.6, 0.6, 0.6, 1)
+batina = true
 
 [node name="Celular" type="Node3D" parent="Onibus"]
 position = Vector3(-0.76, 1.38, -4.15)

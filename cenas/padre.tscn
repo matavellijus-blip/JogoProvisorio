@@ -1,0 +1,422 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cena_padre.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/catedral.gd" id="catedral"]
+[ext_resource type="Script" path="res://scripts/cidade.gd" id="cidade"]
+[ext_resource type="Script" path="res://scripts/ceu_do_jardim.gd" id="ceu"]
+[ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
+[ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
+[ext_resource type="PackedScene" path="res://cenas/onibus.tscn" id="onibus"]
+[ext_resource type="PackedScene" path="res://cenas/andarilho.tscn" id="andarilho"]
+[ext_resource type="PackedScene" path="res://cenas/boneco.tscn" id="boneco"]
+[ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
+
+[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
+ground_bottom_color = Color(0.5, 0.49, 0.47, 1)
+ground_horizon_color = Color(0.6, 0.6, 0.6, 1)
+sun_angle_max = 12.0
+
+[sub_resource type="Sky" id="abobada"]
+sky_material = SubResource("material_do_ceu")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("abobada")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.84, 0.9, 1)
+ambient_light_energy = 0.4
+reflected_light_source = 1
+tonemap_mode = 2
+ssao_radius = 1.6
+fog_light_color = Color(0.33, 0.35, 0.39, 1)
+
+[sub_resource type="StandardMaterial3D" id="branco"]
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.97, 0.98, 1, 1)
+
+[sub_resource type="SphereMesh" id="nuvem"]
+material = SubResource("branco")
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="raio"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.88, 0.55, 0)
+
+[sub_resource type="CylinderMesh" id="feixe"]
+material = SubResource("raio")
+top_radius = 0.17
+bottom_radius = 0.022
+height = 13.0
+
+[sub_resource type="BoxShape3D" id="chao_do_passeio"]
+size = Vector3(65.4, 0.2, 8)
+
+[node name="CenaPadre" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("cena")
+
+[node name="Catedral" type="Node3D" parent="."]
+script = ExtResource("catedral")
+referencias = false
+
+[node name="Cidade" type="Node3D" parent="."]
+script = ExtResource("cidade")
+
+[node name="Ceu" type="Node3D" parent="."]
+script = ExtResource("ceu")
+
+[node name="Nuvens" type="Node3D" parent="Ceu"]
+
+[node name="Nuvem1" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(26.0, 0, 0, 0, 17.0, 0, 0, 0, 36.0, 430, 255, -235)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem2" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(17.7, 0, 0, 0, 11.6, 0, 0, 0, 24.5, 436, 250, -269)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem3" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(19.2, 0, 0, 0, 12.6, 0, 0, 0, 26.6, 426, 249, -199)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem4" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(15.6, 0, 0, 0, 10.2, 0, 0, 0, 21.6, 433, 262, -221)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem5" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(20.8, 0, 0, 0, 13.6, 0, 0, 0, 28.8, 450, 330, -60)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem6" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(14.1, 0, 0, 0, 9.2, 0, 0, 0, 19.6, 455, 326, -87)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem7" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(15.4, 0, 0, 0, 10.1, 0, 0, 0, 21.3, 447, 325, -31)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem8" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(12.5, 0, 0, 0, 8.2, 0, 0, 0, 17.3, 452, 336, -49)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem9" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(26.0, 0, 0, 0, 17.0, 0, 0, 0, 36.0, 420, 215, 40)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem10" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(17.7, 0, 0, 0, 11.6, 0, 0, 0, 24.5, 426, 210, 6)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem11" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(19.2, 0, 0, 0, 12.6, 0, 0, 0, 26.6, 416, 209, 76)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem12" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(15.6, 0, 0, 0, 10.2, 0, 0, 0, 21.6, 423, 222, 54)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem13" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(28.6, 0, 0, 0, 18.7, 0, 0, 0, 39.6, 440, 300, 165)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem14" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(19.4, 0, 0, 0, 12.7, 0, 0, 0, 26.9, 447, 294, 128)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem15" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(21.2, 0, 0, 0, 13.8, 0, 0, 0, 29.3, 436, 293, 205)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem16" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(17.2, 0, 0, 0, 11.2, 0, 0, 0, 23.8, 443, 308, 180)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem17" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(23.4, 0, 0, 0, 15.3, 0, 0, 0, 32.4, 400, 190, -330)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem18" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(15.9, 0, 0, 0, 10.4, 0, 0, 0, 22.0, 405, 186, -361)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem19" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(17.3, 0, 0, 0, 11.3, 0, 0, 0, 24.0, 396, 185, -298)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem20" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(14.0, 0, 0, 0, 9.2, 0, 0, 0, 19.4, 403, 196, -317)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem21" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(26.0, 0, 0, 0, 17.0, 0, 0, 0, 36.0, 430, 205, 300)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem22" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(17.7, 0, 0, 0, 11.6, 0, 0, 0, 24.5, 436, 200, 266)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem23" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(19.2, 0, 0, 0, 12.6, 0, 0, 0, 26.6, 426, 199, 336)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Nuvem24" type="MeshInstance3D" parent="Ceu/Nuvens"]
+transform = Transform3D(15.6, 0, 0, 0, 10.2, 0, 0, 0, 21.6, 433, 212, 314)
+cast_shadow = 0
+mesh = SubResource("nuvem")
+
+[node name="Ambiente" type="WorldEnvironment" parent="Ceu"]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="Ceu"]
+rotation_degrees = Vector3(-30, 106.5, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 0.55
+shadow_enabled = true
+directional_shadow_max_distance = 160.0
+directional_shadow_pancake_size = 150.0
+
+[node name="Preenchimento" type="DirectionalLight3D" parent="Ceu"]
+rotation_degrees = Vector3(-35, 128, 0)
+light_color = Color(0.8, 0.87, 1, 1)
+light_energy = 0.0
+light_specular = 0.0
+sky_mode = 1
+
+[node name="Onibus" parent="." instance=ExtResource("onibus")]
+position = Vector3(-74.1, -0.87, 5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Porta" parent="Onibus"]
+position = Vector3(0, 0, -0.9)
+
+[node name="Passeio" type="StaticBody3D" parent="."]
+position = Vector3(-35.3, -0.96, 0)
+
+[node name="Chao" type="CollisionShape3D" parent="Passeio"]
+shape = SubResource("chao_do_passeio")
+
+[node name="Catequista" parent="." instance=ExtResource("boneco")]
+altura = 1.67
+cor_roupa = Color(0.55, 0.27, 0.27, 1)
+cor_cabelo = Color(0.32, 0.22, 0.16, 1)
+cabelo_longo = true
+comeca_sentado = true
+
+[node name="Raphael" parent="." instance=ExtResource("andarilho")]
+physics_interpolation_mode = 1
+position = Vector3(-66, -0.86, 0)
+collision_mask = 17
+
+[node name="Corpo" parent="Raphael"]
+manga_curta = true
+
+[node name="Padre" parent="." instance=ExtResource("boneco")]
+position = Vector3(-27, -0.86, -5.4)
+rotation_degrees = Vector3(0, 150, 0)
+altura = 1.74
+cor_roupa = Color(0.13, 0.13, 0.15, 1)
+cor_cabelo = Color(0.6, 0.6, 0.6, 1)
+batina = true
+
+[node name="RaioNaTesta" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("feixe")
+
+[node name="BrilhoNaTesta" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.88, 0.6, 1)
+light_energy = 0.0
+omni_range = 0.17
+light_specular = 0.0
+
+[node name="JuntoDeRaphael" type="Node3D" parent="."]
+
+[node name="Grandeza" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(-2.9, 0.45, 0.9)
+rotation_degrees = Vector3(17.132, -79.439, 0)
+fov = 62.0
+
+[node name="Esconderijo" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(-1.3, 1.65, -2.1)
+rotation_degrees = Vector3(-4.197, -155.943, 0)
+fov = 52.0
+
+[node name="Rosto" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(1.9, 1.45, 0.35)
+rotation_degrees = Vector3(-1.863, 77.385, 0)
+fov = 40.0
+
+[node name="Dois" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(2.7, 1.5, 0.1)
+rotation_degrees = Vector3(-2.837, 82.405, 0)
+fov = 38.0
+
+[node name="Lado" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(3.2, 1.45, 1.7)
+rotation_degrees = Vector3(-2.600, 55.886, 0)
+fov = 40.0
+
+[node name="LadoPerto" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(2.5, 1.42, 1.35)
+rotation_degrees = Vector3(-1.153, 53.591, 0)
+fov = 38.0
+
+[node name="Atras" type="Camera3D" parent="JuntoDeRaphael"]
+position = Vector3(-3.0, 1.0, 1.3)
+rotation_degrees = Vector3(14.328, -73.301, 0)
+fov = 60.0
+
+[node name="JuntoDoBraco" type="Node3D" parent="."]
+
+[node name="Braco" type="Camera3D" parent="JuntoDoBraco"]
+position = Vector3(0.12, 0.1, 0.62)
+rotation_degrees = Vector3(-10.759, 10.954, 0)
+fov = 32.0
+
+[node name="Tomadas" type="Node3D" parent="."]
+
+[node name="Despedida" type="Camera3D" parent="Tomadas"]
+position = Vector3(43.3, 1.6, -1.2)
+rotation_degrees = Vector3(-6.431, 125.340, 0)
+fov = 42.0
+
+[node name="Bencao" type="Camera3D" parent="Tomadas"]
+position = Vector3(41.1, 1.5, 2.75)
+rotation_degrees = Vector3(-1.329, 3.991, 0)
+fov = 34.0
+
+[node name="AltarAoLonge" type="Camera3D" parent="Tomadas"]
+position = Vector3(39.4, 1.75, 4.5)
+rotation_degrees = Vector3(2.143, -84.586, 0)
+fov = 46.0
+
+[node name="AltarMaisPerto" type="Camera3D" parent="Tomadas"]
+position = Vector3(39.7, 1.75, 4.3)
+rotation_degrees = Vector3(0.687, -85.131, 0)
+fov = 14.0
+
+[node name="Obras" type="Camera3D" parent="Tomadas"]
+position = Vector3(40.1, 1.7, 4.3)
+rotation_degrees = Vector3(3.086, -24.416, 0)
+fov = 40.0
+
+[node name="OlhosDeRaphael" type="Camera3D" parent="Tomadas"]
+position = Vector3(43.0, 1.35, 2.6)
+rotation_degrees = Vector3(-4.162, 112.834, 0)
+fov = 36.0
+
+[node name="Camera" type="Camera3D" parent="."]
+physics_interpolation_mode = 2
+current = true
+near = 0.08
+far = 700.0
+script = ExtResource("camera")
+
+[node name="Controles" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("controles")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Cortina" type="ColorRect" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Aviso" type="Label" parent="Tela"]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 1200.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "T: legenda em português     Segure Enter: pular esta parte     R: recomeçar"
+
+[node name="Fim" type="Label" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 34
+text = "Fim das cenas 4 a 10
+Aperte R para rever"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Titulo" type="Label" parent="Tela"]
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 84
+theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 14
+text = "THEY ALL LIVE IN THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dica" type="Label" parent="Tela"]
+anchor_right = 1.0
+offset_top = 110.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="Legenda" type="CanvasLayer" parent="."]
+layer = 3
+script = ExtResource("legenda")
+
+[node name="Texto" type="RichTextLabel" parent="Legenda"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -215.0
+offset_right = -120.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FaixaDialogo" parent="." instance=ExtResource("faixa")]
