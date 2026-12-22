@@ -255,12 +255,12 @@ rotation_degrees = Vector3(0, 20, 0)
 scale = Vector3(0.85, 0.85, 0.85)
 
 [node name="Croissant2" parent="Casa" instance=ExtResource("croissant")]
-position = Vector3(-0.13, 0.77, 0.36)
+position = Vector3(-0.135, 0.775, 0.375)
 rotation_degrees = Vector3(0, -60, 0)
 scale = Vector3(0.85, 0.85, 0.85)
 
 [node name="Croissant3" parent="Casa" instance=ExtResource("croissant")]
-position = Vector3(-0.2, 0.77, 0.46)
+position = Vector3(-0.2, 0.775, 0.425)
 rotation_degrees = Vector3(0, 95, 0)
 scale = Vector3(0.85, 0.85, 0.85)
 
