@@ -381,6 +381,11 @@ position = Vector3(12.3, 1.6, 1.9)
 rotation_degrees = Vector3(-5.76, 33.23, 0)
 fov = 44
 
+[node name="Nicostrato" type="Camera3D" parent="Tomadas"]
+position = Vector3(15.0, 1.6, 1.5)
+rotation_degrees = Vector3(-5.68, 22.99, 0)
+fov = 44
+
 [node name="Pao" type="Camera3D" parent="Tomadas"]
 position = Vector3(30.6, 1.5, 0.9)
 rotation_degrees = Vector3(-8.13, 48.01, 0)

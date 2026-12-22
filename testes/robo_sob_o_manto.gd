@@ -138,7 +138,8 @@ func _jogar_certo() -> void:
 	await _controle()
 	var maior := _cena.vigilancia.maior_suspeita()
 	_conferir("ninguém barra quem anda como oficial", _cena.barrado == 0, "suspeita %.2f" % maior)
-	_conferir("Zoé e Nicóstrato respondem sem palavras", _momentos.has("zoe") and _momentos.has("nicostrato") and _ditas == ["de_novo", "presos"], ", ".join(_ditas))
+	var conversas := _ditas.filter(func(id: String) -> bool: return FalasSobOManto.CONVERSAS.has(id))
+	_conferir("todo aviso de conversa produz fala", _momentos.has("zoe") and _momentos.has("nicostrato") and conversas == FalasSobOManto.CONVERSAS.keys(), ", ".join(_ditas))
 	await _ir_ate(17.2)
 	await _esperar_por(func() -> bool: return _cena.pontos["porta"].ativa)
 	var fim := _tempo + 3.0
@@ -162,7 +163,8 @@ func _jogar_certo() -> void:
 	await _dar_o_sinal(true)
 	await _esperar_por(func() -> bool: return _cena.acabou)
 	_conferir("o pai fica e a porta se fecha", _momentos.has("segura_a_corrente") and _momentos.has("baixa_os_olhos") and _momentos.has("porta_fechada"), "%.0f s" % _tempo)
-	_conferir("as catorze falas, na ordem do roteiro", _ditas == FalasSobOManto.FALAS.keys(), "%d ditas" % _ditas.size())
+	var historia := _ditas.filter(func(id: String) -> bool: return FalasSobOManto.FALAS.has(id))
+	_conferir("as catorze falas, na ordem do roteiro", historia == FalasSobOManto.FALAS.keys(), "%d ditas" % historia.size())
 	await _fechar()
 
 

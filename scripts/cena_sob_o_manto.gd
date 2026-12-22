@@ -87,8 +87,8 @@ func _preparar() -> void:
 
 
 func _criar_pontos() -> void:
-	_ponto("nicostrato", nicostrato, "cumprimentar", _cumprimentar_nicostrato)
-	_ponto("zoe", zoe, "cumprimentar", _cumprimentar_zoe)
+	_ponto("nicostrato", nicostrato, "falar", _falar_com_nicostrato)
+	_ponto("zoe", zoe, "falar", _falar_com_zoe)
 	_ponto("porta", guarda_do_quarto, "abrir", _mandar_abrir, false).alcance = 1.7
 	_ponto("pao", _marca(X_DO_PAO), "partir", _partir_o_pao, false).altura = 2.3
 
@@ -173,7 +173,7 @@ func _mostrar_visita(sim: bool) -> void:
 
 
 func _texto_da_fala(id: String) -> Dictionary:
-	return FalasSobOManto.FALAS[id]
+	return FalasSobOManto.FALAS[id] if FalasSobOManto.FALAS.has(id) else FalasSobOManto.CONVERSAS[id]
 
 
 func _dica(id: String) -> Dictionary:
@@ -278,25 +278,27 @@ func _ao_ser_barrado(guarda: Cidadao) -> void:
 	_mostrar_objetivo("passo", "", 5.0, false)
 
 
-func _cumprimentar_nicostrato() -> void:
+func _falar_com_nicostrato() -> void:
 	pontos["nicostrato"].ativa = false
 	_parar_o_jogo()
+	_camera.mover($Tomadas/Nicostrato, 1.4)
 	nicostrato.olhar(santo.boneco)
 	santo.boneco.olhar(nicostrato)
 	await _virar_o_corpo(0.6)
 	await nicostrato.levantar(0.6)
 	# Curva a cabeça: o oficial manda mais do que ele.
-	await nicostrato.posar_para({"inclinacao": -20.0}, 0.5)
-	await _esperar(0.6)
-	await nicostrato.posar_para({"inclinacao": 0.0}, 0.5)
+	await nicostrato.posar_para({"inclinacao": -20.0}, 0.4)
+	await nicostrato.posar_para({"inclinacao": 0.0}, 0.4)
+	await _falar(santo.boneco, "como_estao", 0.3, true)
+	await _falar(nicostrato, "agradecem", 0.6, true)
 	marcou.emit("nicostrato")
 	await _voltar_ao_jogo()
 	await nicostrato.sentar(0.7)
 	nicostrato.olhar(null)
 
 
-## Ela abre a boca, e a voz não vem. Leva a mão à garganta e baixa a cabeça. Ninguém explica.
-func _cumprimentar_zoe() -> void:
+## Ela abre a boca, e a voz não vem. Leva a mão à garganta e responde que não com a cabeça.
+func _falar_com_zoe() -> void:
 	pontos["zoe"].ativa = false
 	_parar_o_jogo()
 	_camera.mover($Tomadas/Zoe, 1.4)
@@ -304,20 +306,23 @@ func _cumprimentar_zoe() -> void:
 	santo.boneco.olhar(zoe)
 	zoe.virar_para(santo.global_position, 0.5)
 	await _virar_o_corpo(0.7)
-	await _esperar(0.7)
-	zoe.falando = true
+	await _falar(santo.boneco, "comeram", 0.3, true)
+	_comecar_fala(zoe, "sem_voz", true)
 	await _esperar(0.7)
 	zoe.falando = false
 	zoe.mudar_humor(0.8, 0.5)
 	await zoe.tocar(func() -> Vector3: return zoe.posicao_do_rosto() + zoe.global_basis * Vector3(0.0, -0.14, -0.1), 0.5)
-	await _esperar(0.7)
-	zoe.olhar(zoe.posicao_do_rosto() + zoe.global_basis * Vector3(0, -0.6, -0.6))
-	await _esperar(0.9)
+	await _esperar(0.5)
+	for lado: float in [-1.0, 1.0, -1.0, 1.0]:
+		zoe.olhar(zoe.posicao_do_rosto() + zoe.global_basis * Vector3(1.2 * lado, -0.2, -1.0))
+		await _esperar(0.32)
+	_terminar_fala()
 	zoe.olhar(santo.boneco)
 	await zoe.soltar(0.5)
 	# O volume debaixo do manto não escapa a ela.
 	zoe.olhar(_pano)
-	await _esperar(1.0)
+	await _esperar(0.7)
+	await _falar(santo.boneco, "deixa_comigo", 0.3, true)
 	marcou.emit("zoe")
 	await _voltar_ao_jogo()
 
@@ -725,7 +730,7 @@ func _fala() -> void:
 	tranquilino.olhar(santo.boneco)
 	await _falar(tranquilino, "por_que_nao", 0.5)
 	await _camera.mover($Tomadas/Luz, 1.8)
-	await _falar(santo.boneco, "a_palavra", 0.7)
+	await _falar(santo.boneco, "perto_de_deus", 0.7)
 	await _camera.mover($Tomadas/MarciaDeFrente, 1.8)
 	marcia.posar_para({"ajoelhado": 0.0}, 0.8)
 	marcia.ir([] as Array[Vector3], 1.0, santo.global_position)
