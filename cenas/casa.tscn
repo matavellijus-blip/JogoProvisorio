@@ -1,0 +1,1482 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cena_casa.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
+[ext_resource type="Script" path="res://scripts/terco.gd" id="terco"]
+[ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
+[ext_resource type="PackedScene" path="res://cenas/bloco.tscn" id="bloco"]
+[ext_resource type="PackedScene" path="res://cenas/boneco.tscn" id="boneco"]
+
+[sub_resource type="StandardMaterial3D" id="louca"]
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+
+[sub_resource type="StandardMaterial3D" id="vidro"]
+albedo_color = Color(0.75, 0.6, 0.3, 1)
+
+[sub_resource type="CylinderMesh" id="prato"]
+top_radius = 0.13
+bottom_radius = 0.09
+height = 0.02
+material = SubResource("louca")
+
+[sub_resource type="CylinderMesh" id="caneca"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.1
+material = SubResource("louca")
+
+[sub_resource type="CylinderMesh" id="copo"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.1
+material = SubResource("vidro")
+
+[sub_resource type="CylinderMesh" id="jarra"]
+top_radius = 0.06
+bottom_radius = 0.07
+height = 0.2
+material = SubResource("vidro")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.74, 0.77, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.77, 0.85, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+
+[node name="CenaCasa" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("cena")
+
+[node name="Casa" type="Node3D" parent="."]
+
+[node name="PisoNorte" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.075, 0, -0.575)
+tamanho = Vector3(7.15, 0.2, 5.15)
+cor = Color(0.4, 0.36, 0.32, 1)
+solido = false
+
+[node name="PisoOeste" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.35, 0, 2.575)
+tamanho = Vector3(2.3, 0.2, 1.15)
+cor = Color(0.4, 0.36, 0.32, 1)
+solido = false
+
+[node name="PisoLeste" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(2.725, 0, 2.575)
+tamanho = Vector3(1.85, 0.2, 1.15)
+cor = Color(0.4, 0.36, 0.32, 1)
+solido = false
+
+[node name="ParedeOeste" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-3.575, 2.6, 0)
+tamanho = Vector3(0.15, 2.8, 6.3)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeSul" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0, 2.6, 3.075)
+tamanho = Vector3(7.3, 5, 0.15)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeNorteBaixo" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.075, 1.05, -3.075)
+tamanho = Vector3(7.15, 1.25, 0.15)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeNorteAlto" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.075, 2.6, -3.075)
+tamanho = Vector3(7.15, 0.55, 0.15)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeNorteEsquerda" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.2, 2.05, -3.075)
+tamanho = Vector3(2.6, 1, 0.15)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeNorteDireita" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(2.275, 2.05, -3.075)
+tamanho = Vector3(2.75, 1, 0.15)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="CaixilhoJanela" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0, 2.05, -3.075)
+tamanho = Vector3(0.04, 1, 0.05)
+cor = Color(0.8, 0.8, 0.78, 1)
+solido = false
+
+[node name="ParedeLesteNorte" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(3.575, 2.6, -2.375)
+tamanho = Vector3(0.15, 2.8, 1.25)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeLesteSul" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(3.575, 2.6, 1.075)
+tamanho = Vector3(0.15, 2.8, 3.85)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="ParedeSobreAPorta" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(3.575, 2.6, -1.3)
+tamanho = Vector3(0.15, 0.5, 0.9)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="Teto" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0, 2.7, 0)
+tamanho = Vector3(7.3, 0.1, 6.3)
+cor = Color(0.68, 0.67, 0.64, 1)
+solido = false
+
+[node name="Telhado" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.75, 3, -0.8)
+tamanho = Vector3(13.5, 0.3, 8.8)
+cor = Color(0.36, 0.3, 0.29, 1)
+solido = false
+
+[node name="Cumeeira" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.75, 3.25, -0.8)
+tamanho = Vector3(13.5, 0.25, 3.6)
+cor = Color(0.4, 0.33, 0.32, 1)
+solido = false
+
+[node name="RestoDaCasa" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-6.5, 2.7, -0.8)
+tamanho = Vector3(5.6, 2.85, 8.4)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="RestoDaCasaNorte" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.025, 2.7, -4.975)
+tamanho = Vector3(7.35, 2.85, 0.05)
+cor = Color(0.62, 0.61, 0.57, 1)
+solido = false
+
+[node name="PoraoFundo" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.275, 0, 2.5)
+tamanho = Vector3(0.15, 2.4, 1)
+cor = Color(0.2, 0.2, 0.2, 1)
+solido = false
+
+[node name="PoraoLado" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.3, -0.2, 1.95)
+tamanho = Vector3(3, 2.2, 0.1)
+cor = Color(0.3, 0.29, 0.28, 1)
+solido = false
+
+[node name="PoraoChao" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.225, -2.4, 2.45)
+tamanho = Vector3(3.15, 0.2, 1.1)
+cor = Color(0.2, 0.2, 0.2, 1)
+solido = false
+
+[node name="Degrau1" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.075, -2.2, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau2" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.825, -2, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau3" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.575, -1.8, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau4" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.325, -1.6, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau5" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.075, -1.4, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau6" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.175, -1.2, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau7" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.425, -1, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau8" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.675, -0.8, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau9" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.925, -0.6, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau10" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.175, -0.4, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau11" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.425, -0.2, 2.5)
+tamanho = Vector3(0.25, 0.2, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Degrau12" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.675, -0.002, 2.5)
+tamanho = Vector3(0.25, 0.198, 1)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Balaustre1" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.175, 0.85, 1.955)
+tamanho = Vector3(0.05, 0.85, 0.05)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Balaustre2" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.175, 0.85, 1.955)
+tamanho = Vector3(0.05, 0.85, 0.05)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Balaustre3" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.825, 0.85, 1.955)
+tamanho = Vector3(0.05, 0.85, 0.05)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Balaustre4" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.775, 0.85, 1.955)
+tamanho = Vector3(0.05, 0.85, 0.05)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Corrimao" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0.3, 0.9, 1.955)
+tamanho = Vector3(3, 0.05, 0.07)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Bancada" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1, 0.88, -2.71)
+tamanho = Vector3(4.8, 0.88, 0.58)
+cor = Color(0.5, 0.52, 0.53, 1)
+solido = false
+
+[node name="TampoBancada" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1, 0.93, -2.69)
+tamanho = Vector3(4.9, 0.05, 0.62)
+cor = Color(0.3, 0.3, 0.31, 1)
+solido = false
+
+[node name="ArmarioAltoEsquerda" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.25, 2.3, -2.825)
+tamanho = Vector3(2.3, 0.8, 0.35)
+cor = Color(0.5, 0.52, 0.53, 1)
+solido = false
+
+[node name="ArmarioAltoDireita" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.65, 2.3, -2.825)
+tamanho = Vector3(1.1, 0.8, 0.35)
+cor = Color(0.5, 0.52, 0.53, 1)
+solido = false
+
+[node name="Fogao" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-2.4, 0.95, -2.675)
+tamanho = Vector3(0.6, 0.95, 0.63)
+cor = Color(0.2, 0.2, 0.21, 1)
+solido = false
+
+[node name="Geladeira" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.975, 1.45, -2.675)
+tamanho = Vector3(0.75, 1.45, 0.65)
+cor = Color(0.7, 0.71, 0.72, 1)
+solido = false
+
+[node name="Relogio" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-3.48, 2.05, -0.6)
+tamanho = Vector3(0.04, 0.3, 0.3)
+cor = Color(0.85, 0.84, 0.8, 1)
+solido = false
+
+[node name="PonteiroMinutos" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-3.455, 2.02, -0.6)
+tamanho = Vector3(0.01, 0.12, 0.01)
+cor = Color(0.1, 0.1, 0.1, 1)
+solido = false
+
+[node name="PonteiroHoras" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-3.455, 1.9, -0.5725)
+tamanho = Vector3(0.01, 0.08, 0.045)
+cor = Color(0.1, 0.1, 0.1, 1)
+solido = false
+
+[node name="Mesa" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(0, 0.75, 0.2)
+tamanho = Vector3(2.4, 0.05, 0.9)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="PeDaMesa1" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.085, 0.7, -0.135)
+tamanho = Vector3(0.07, 0.7, 0.07)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="PeDaMesa2" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.085, 0.7, -0.135)
+tamanho = Vector3(0.07, 0.7, 0.07)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="PeDaMesa3" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.085, 0.7, 0.535)
+tamanho = Vector3(0.07, 0.7, 0.07)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="PeDaMesa4" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.085, 0.7, 0.535)
+tamanho = Vector3(0.07, 0.7, 0.07)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraPaiAssento" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.68, 0.46, 0.2)
+tamanho = Vector3(0.42, 0.04, 0.42)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraPaiEncosto" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.87, 0.98, 0.2)
+tamanho = Vector3(0.04, 0.52, 0.4)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraPaiPes" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.68, 0.42, 0.05)
+tamanho = Vector3(0.34, 0.42, 0.04)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraPaiPes2" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-1.68, 0.42, 0.35)
+tamanho = Vector3(0.34, 0.42, 0.04)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraRaphaelAssento" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.63, 0.46, 0.2)
+tamanho = Vector3(0.42, 0.04, 0.42)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraRaphaelEncosto" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.82, 0.98, 0.2)
+tamanho = Vector3(0.04, 0.52, 0.4)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraRaphaelPes" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.63, 0.42, 0.05)
+tamanho = Vector3(0.34, 0.42, 0.04)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="CadeiraRaphaelPes2" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(1.63, 0.42, 0.35)
+tamanho = Vector3(0.34, 0.42, 0.04)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="PratoDeRaphael" type="Node3D" parent="Casa"]
+position = Vector3(0.93, 0.75, 0.2)
+
+[node name="Louca" type="MeshInstance3D" parent="Casa/PratoDeRaphael"]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("prato")
+
+[node name="Pao" parent="Casa/PratoDeRaphael" instance=ExtResource("bloco")]
+position = Vector3(-0.01, 0.07, -0.01)
+tamanho = Vector3(0.12, 0.05, 0.08)
+cor = Color(0.66, 0.48, 0.28, 1)
+solido = false
+
+[node name="Ovo" parent="Casa/PratoDeRaphael" instance=ExtResource("bloco")]
+position = Vector3(0.055, 0.04, 0.06)
+tamanho = Vector3(0.07, 0.02, 0.06)
+cor = Color(0.9, 0.78, 0.35, 1)
+solido = false
+
+[node name="Talher" parent="Casa/PratoDeRaphael" instance=ExtResource("bloco")]
+position = Vector3(-0.01, 0.008, 0.265)
+tamanho = Vector3(0.02, 0.008, 0.19)
+cor = Color(0.75, 0.75, 0.77, 1)
+solido = false
+
+[node name="PratoDeFatima" type="MeshInstance3D" parent="Casa"]
+position = Vector3(-0.35, 0.76, -0.02)
+mesh = SubResource("prato")
+
+[node name="PratoDoPai" type="MeshInstance3D" parent="Casa"]
+position = Vector3(-0.75, 0.76, 0.38)
+mesh = SubResource("prato")
+
+[node name="CanecaDoPai" type="MeshInstance3D" parent="Casa"]
+position = Vector3(-0.95, 0.8, 0.08)
+mesh = SubResource("caneca")
+
+[node name="CopoDeRaphael" type="MeshInstance3D" parent="Casa"]
+position = Vector3(0.72, 0.8, -0.03)
+mesh = SubResource("copo")
+
+[node name="Jarra" type="MeshInstance3D" parent="Casa"]
+position = Vector3(0.1, 0.85, 0.12)
+mesh = SubResource("jarra")
+
+[node name="CestaDePao" parent="Casa" instance=ExtResource("bloco")]
+position = Vector3(-0.2, 0.84, 0.4)
+tamanho = Vector3(0.3, 0.09, 0.2)
+cor = Color(0.5, 0.38, 0.24, 1)
+solido = false
+
+[node name="Porta" type="Node3D" parent="Casa"]
+position = Vector3(3.55, 0, -1.75)
+
+[node name="Folha" parent="Casa/Porta" instance=ExtResource("bloco")]
+position = Vector3(0, 2.1, 0.45)
+tamanho = Vector3(0.06, 2.09, 0.9)
+cor = Color(0.45, 0.33, 0.25, 1)
+solido = false
+
+[node name="Macaneta" parent="Casa/Porta" instance=ExtResource("bloco")]
+position = Vector3(0, 1.04, 0.8)
+tamanho = Vector3(0.16, 0.04, 0.04)
+cor = Color(0.75, 0.7, 0.5, 1)
+solido = false
+
+[node name="Terco" type="Node3D" parent="Casa"]
+position = Vector3(3.48, 1.85, -0.5)
+script = ExtResource("terco")
+
+[node name="Lampada" type="OmniLight3D" parent="Casa"]
+position = Vector3(0, 2.3, 0.2)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 6.5
+
+[node name="LuzDaJanela" type="OmniLight3D" parent="Casa"]
+position = Vector3(0, 1.7, -2.7)
+light_color = Color(0.8, 0.88, 1, 1)
+light_energy = 0.7
+omni_range = 5.0
+
+[node name="Quintal" type="Node3D" parent="."]
+
+[node name="GramaLeste" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(6.825, -0.15, 0)
+tamanho = Vector3(6.35, 0.2, 60)
+cor = Color(0.4, 0.46, 0.36, 1)
+solido = false
+
+[node name="GramaOeste" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-19.65, -0.15, 0)
+tamanho = Vector3(20.7, 0.2, 60)
+cor = Color(0.4, 0.46, 0.36, 1)
+solido = false
+
+[node name="GramaNorte" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-2.825, -0.15, -16.575)
+tamanho = Vector3(12.95, 0.2, 26.85)
+cor = Color(0.4, 0.46, 0.36, 1)
+solido = false
+
+[node name="GramaSul" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-2.825, -0.15, 16.575)
+tamanho = Vector3(12.95, 0.2, 26.85)
+cor = Color(0.4, 0.46, 0.36, 1)
+solido = false
+
+[node name="Calcada" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(10.875, -0.1, 0)
+tamanho = Vector3(1.75, 0.25, 120)
+cor = Color(0.62, 0.62, 0.6, 1)
+solido = false
+
+[node name="Rua" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.2, 0)
+tamanho = Vector3(8.25, 0.2, 120)
+cor = Color(0.3, 0.31, 0.33, 1)
+solido = false
+
+[node name="CalcadaDoOutroLado" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(20.85, -0.1, 0)
+tamanho = Vector3(1.7, 0.25, 120)
+cor = Color(0.62, 0.62, 0.6, 1)
+solido = false
+
+[node name="GramaDoOutroLado" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(35.85, -0.15, 0)
+tamanho = Vector3(28.3, 0.2, 120)
+cor = Color(0.4, 0.46, 0.36, 1)
+solido = false
+
+[node name="FaixaDaRua1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, -24.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, -18.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, -12.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, -6.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, -0.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua6" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, 5.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua7" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, 11.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua8" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, 17.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="FaixaDaRua9" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(15.875, -0.195, 23.5)
+tamanho = Vector3(0.15, 0.005, 3)
+cor = Color(0.7, 0.68, 0.5, 1)
+solido = false
+
+[node name="SoleiraDaPorta" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(4.175, -0.02, -1.3)
+tamanho = Vector3(1.05, 0.33, 1.4)
+cor = Color(0.58, 0.57, 0.55, 1)
+solido = false
+
+[node name="PedraDoCaminho1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(5.2571, -0.13, -0.9357)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(5.9714, -0.13, -0.4071)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(6.6857, -0.13, 0.1214)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(7.4, -0.13, 0.65)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(8.1143, -0.13, 1.1786)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho6" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(8.8286, -0.13, 1.7071)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="PedraDoCaminho7" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(9.5429, -0.13, 2.2357)
+tamanho = Vector3(0.6, 0.17, 0.7)
+cor = Color(0.6, 0.59, 0.57, 1)
+solido = false
+
+[node name="CercaViva1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(9.55, 0.55, -6.2)
+tamanho = Vector3(0.5, 0.7, 15.6)
+cor = Color(0.26, 0.36, 0.25, 1)
+solido = false
+
+[node name="CercaViva2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(9.55, 0.55, 9.6)
+tamanho = Vector3(0.5, 0.7, 8.8)
+cor = Color(0.26, 0.36, 0.25, 1)
+solido = false
+
+[node name="Tronco1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(6.6, 2, -6)
+tamanho = Vector3(0.3, 2.15, 0.3)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Copa1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(6.6, 3.6, -6)
+tamanho = Vector3(2.2, 1.6, 2.2)
+cor = Color(0.3, 0.42, 0.28, 1)
+solido = false
+
+[node name="Tronco2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(7.2, 2, 7.4)
+tamanho = Vector3(0.3, 2.15, 0.3)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Copa2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(7.2, 4.32, 7.4)
+tamanho = Vector3(2.64, 2.32, 2.64)
+cor = Color(0.3, 0.42, 0.28, 1)
+solido = false
+
+[node name="Tronco3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-1, 2, 8.5)
+tamanho = Vector3(0.3, 2.15, 0.3)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Copa3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-1, 4.68, 8.5)
+tamanho = Vector3(2.86, 2.68, 2.86)
+cor = Color(0.3, 0.42, 0.28, 1)
+solido = false
+
+[node name="Tronco4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(26, 2, -5)
+tamanho = Vector3(0.3, 2.15, 0.3)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Copa4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(26, 4.68, -5)
+tamanho = Vector3(2.86, 2.68, 2.86)
+cor = Color(0.3, 0.42, 0.28, 1)
+solido = false
+
+[node name="Tronco5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(25, 2, 6)
+tamanho = Vector3(0.3, 2.15, 0.3)
+cor = Color(0.42, 0.36, 0.3, 1)
+solido = false
+
+[node name="Copa5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(25, 3.96, 6)
+tamanho = Vector3(2.42, 1.96, 2.42)
+cor = Color(0.3, 0.42, 0.28, 1)
+solido = false
+
+[node name="Vizinho1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-3, 2.8, -15.5)
+tamanho = Vector3(12, 2.95, 9)
+cor = Color(0.55, 0.54, 0.52, 1)
+solido = false
+
+[node name="TelhadoVizinho1" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-3, 3.1, -15.5)
+tamanho = Vector3(12.6, 0.3, 9.6)
+cor = Color(0.38, 0.36, 0.38, 1)
+solido = false
+
+[node name="Vizinho2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-3, 2.8, 17)
+tamanho = Vector3(12, 2.95, 8)
+cor = Color(0.55, 0.54, 0.52, 1)
+solido = false
+
+[node name="TelhadoVizinho2" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(-3, 3.1, 17)
+tamanho = Vector3(12.6, 0.3, 8.6)
+cor = Color(0.38, 0.36, 0.38, 1)
+solido = false
+
+[node name="Vizinho3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 2.8, -11.5)
+tamanho = Vector3(11, 2.95, 9)
+cor = Color(0.55, 0.54, 0.52, 1)
+solido = false
+
+[node name="TelhadoVizinho3" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 3.1, -11.5)
+tamanho = Vector3(11.6, 0.3, 9.6)
+cor = Color(0.38, 0.36, 0.38, 1)
+solido = false
+
+[node name="Vizinho4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 2.8, 5.5)
+tamanho = Vector3(11, 2.95, 9)
+cor = Color(0.55, 0.54, 0.52, 1)
+solido = false
+
+[node name="TelhadoVizinho4" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 3.1, 5.5)
+tamanho = Vector3(11.6, 0.3, 9.6)
+cor = Color(0.38, 0.36, 0.38, 1)
+solido = false
+
+[node name="Vizinho5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 2.8, 21)
+tamanho = Vector3(11, 2.95, 10)
+cor = Color(0.55, 0.54, 0.52, 1)
+solido = false
+
+[node name="TelhadoVizinho5" parent="Quintal" instance=ExtResource("bloco")]
+position = Vector3(32.5, 3.1, 21)
+tamanho = Vector3(11.6, 0.3, 10.6)
+cor = Color(0.38, 0.36, 0.38, 1)
+solido = false
+
+[node name="Onibus" type="Node3D" parent="."]
+
+[node name="Assoalho" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 0.6, -0.7)
+tamanho = Vector3(2.4, 0.25, 10.6)
+cor = Color(0.35, 0.35, 0.36, 1)
+solido = false
+
+[node name="Teto" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 2.9, -0.7)
+tamanho = Vector3(2.44, 0.15, 10.64)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="FaixaDoTeto" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 2.95, -0.7)
+tamanho = Vector3(1.2, 0.05, 9.8)
+cor = Color(0.8, 0.7, 0.36, 1)
+solido = false
+
+[node name="LateralCasa" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 1.4, -1.4)
+tamanho = Vector3(0.06, 1.05, 9.2)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="LateralAltaCasa" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.75, -0.7)
+tamanho = Vector3(0.06, 0.3, 10.6)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="ColunaCasa1" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, -5.96)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaCasa2" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, -4.14)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaCasa3" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, -2.32)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaCasa4" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, -0.5)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaCasa5" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, 1.32)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaCasa6" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.03, 2.45, 3.14)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="LateralRua" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 1.4, -0.7)
+tamanho = Vector3(0.06, 1.05, 10.6)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="LateralAltaRua" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.75, -0.7)
+tamanho = Vector3(0.06, 0.3, 10.6)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="ColunaRua1" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, -5.96)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaRua2" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, -4.14)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaRua3" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, -2.32)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaRua4" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, -0.5)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaRua5" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, 1.32)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="ColunaRua6" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.37, 2.45, 3.14)
+tamanho = Vector3(0.06, 1.05, 0.08)
+cor = Color(0.16, 0.16, 0.17, 1)
+solido = false
+
+[node name="Traseira" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 2.75, -6.03)
+tamanho = Vector3(2.4, 2.4, 0.06)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="FrenteBaixa" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 1.4, 4.63)
+tamanho = Vector3(2.4, 1.05, 0.06)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="Capo" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.2, 1.25, 5.18)
+tamanho = Vector3(1.8, 0.9, 1.04)
+cor = Color(0.72, 0.6, 0.26, 1)
+solido = false
+
+[node name="Roda1" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.05, 0.55, 2.4)
+tamanho = Vector3(0.2, 0.75, 0.8)
+cor = Color(0.08, 0.08, 0.08, 1)
+solido = false
+
+[node name="Roda2" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.35, 0.55, 2.4)
+tamanho = Vector3(0.2, 0.75, 0.8)
+cor = Color(0.08, 0.08, 0.08, 1)
+solido = false
+
+[node name="Roda3" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.05, 0.55, -4)
+tamanho = Vector3(0.2, 0.75, 0.8)
+cor = Color(0.08, 0.08, 0.08, 1)
+solido = false
+
+[node name="Roda4" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(14.35, 0.55, -4)
+tamanho = Vector3(0.2, 0.75, 0.8)
+cor = Color(0.08, 0.08, 0.08, 1)
+solido = false
+
+[node name="Porta" type="Node3D" parent="Onibus"]
+position = Vector3(0, 0, -0.9)
+
+[node name="Folha" parent="Onibus/Porta" instance=ExtResource("bloco")]
+position = Vector3(11.98, 2.45, 3.65)
+tamanho = Vector3(0.04, 2.1, 0.86)
+cor = Color(0.3, 0.32, 0.34, 1)
+solido = false
+
+[node name="Degrau" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(11.85, 0.2, 3.65)
+tamanho = Vector3(0.3, 0.1, 0.8)
+cor = Color(0.35, 0.35, 0.36, 1)
+solido = false
+
+[node name="LuzInterna" type="OmniLight3D" parent="Onibus"]
+position = Vector3(13.2, 2.5, -1)
+light_energy = 1.4
+omni_range = 8.0
+
+[node name="Banco1A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, 2.4)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto1A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, 2.165)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco1B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, 2.4)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto1B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, 2.165)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco2A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, 1.45)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto2A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, 1.215)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco2B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, 1.45)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto2B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, 1.215)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco3A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, 0.5)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto3A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, 0.265)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco3B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, 0.5)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto3B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, 0.265)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco4A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -0.45)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto4A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -0.685)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco4B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -0.45)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto4B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -0.685)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco5A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -1.4)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto5A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -1.635)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco5B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -1.4)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto5B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -1.635)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco6A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -2.35)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto6A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -2.585)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco6B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -2.35)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto6B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -2.585)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco7A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -3.3)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto7A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -3.535)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco7B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -3.3)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto7B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -3.535)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco8A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -4.25)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto8A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -4.485)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco8B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -4.25)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto8B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -4.485)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco9A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.05, -5.2)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto9A" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(12.5, 1.6, -5.435)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Banco9B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.05, -5.2)
+tamanho = Vector3(0.8, 0.45, 0.44)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Encosto9B" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.9, 1.6, -5.435)
+tamanho = Vector3(0.8, 0.55, 0.07)
+cor = Color(0.34, 0.32, 0.31, 1)
+solido = false
+
+[node name="Colegas" type="Node3D" parent="Onibus"]
+
+[node name="BancoDoMotorista" parent="Onibus" instance=ExtResource("bloco")]
+position = Vector3(13.8, 1.05, 3.7)
+tamanho = Vector3(0.5, 0.45, 0.44)
+cor = Color(0.2, 0.2, 0.22, 1)
+solido = false
+
+[node name="Colega1" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, 2.42)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.54
+cor_roupa = Color(0.42, 0.48, 0.42, 1)
+cor_cabelo = Color(0.38, 0.26, 0.14, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Colega2" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(13.9, 0.6, 2.42)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.52
+cor_roupa = Color(0.55, 0.52, 0.42, 1)
+cor_cabelo = Color(0.55, 0.42, 0.24, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = true
+
+[node name="Colega3" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, 1.47)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.57
+cor_roupa = Color(0.5, 0.46, 0.5, 1)
+cor_cabelo = Color(0.1, 0.09, 0.09, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Colega4" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, 0.52)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.53
+cor_roupa = Color(0.55, 0.55, 0.55, 1)
+cor_cabelo = Color(0.16, 0.13, 0.12, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = true
+
+[node name="Colega5" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(13.9, 0.6, 0.52)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.51
+cor_roupa = Color(0.5, 0.5, 0.44, 1)
+cor_cabelo = Color(0.38, 0.26, 0.14, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Colega6" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, -0.43)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.57
+cor_roupa = Color(0.5, 0.42, 0.42, 1)
+cor_cabelo = Color(0.55, 0.42, 0.24, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = true
+
+[node name="Colega7" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(13.9, 0.6, -0.43)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.67
+cor_roupa = Color(0.42, 0.48, 0.42, 1)
+cor_cabelo = Color(0.1, 0.09, 0.09, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Colega8" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(13.9, 0.6, -1.38)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.64
+cor_roupa = Color(0.55, 0.52, 0.42, 1)
+cor_cabelo = Color(0.16, 0.13, 0.12, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = true
+
+[node name="Colega9" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, -2.33)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.64
+cor_roupa = Color(0.5, 0.46, 0.5, 1)
+cor_cabelo = Color(0.38, 0.26, 0.14, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Colega10" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(13.9, 0.6, -2.33)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.54
+cor_roupa = Color(0.55, 0.55, 0.55, 1)
+cor_cabelo = Color(0.55, 0.42, 0.24, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = true
+
+[node name="Colega11" parent="Onibus/Colegas" instance=ExtResource("boneco")]
+position = Vector3(12.5, 0.6, -3.28)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.60
+cor_roupa = Color(0.5, 0.5, 0.44, 1)
+cor_cabelo = Color(0.1, 0.09, 0.09, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Motorista" parent="Onibus" instance=ExtResource("boneco")]
+position = Vector3(13.8, 0.6, 3.7)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.75
+cor_roupa = Color(0.35, 0.4, 0.5, 1)
+cor_cabelo = Color(0.4, 0.4, 0.4, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Raphael" parent="." instance=ExtResource("boneco")]
+position = Vector3(-1.1, -2.4, 2.5)
+rotation_degrees = Vector3(0, -90, 0)
+altura = 1.62
+cor_roupa = Color(0.36, 0.46, 0.6, 1)
+cor_cabelo = Color(0.24, 0.16, 0.1, 1)
+cabelo_longo = false
+mochila = true
+comeca_sentado = false
+
+[node name="Reginald" parent="." instance=ExtResource("boneco")]
+position = Vector3(-1.65, 0, 0.2)
+rotation_degrees = Vector3(0, -90, 0)
+altura = 1.78
+cor_roupa = Color(0.46, 0.5, 0.44, 1)
+cor_cabelo = Color(0.3, 0.28, 0.27, 1)
+cabelo_longo = false
+mochila = false
+comeca_sentado = true
+
+[node name="Fatima" parent="." instance=ExtResource("boneco")]
+position = Vector3(0.85, 0, -0.62)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.65
+cor_roupa = Color(0.6, 0.45, 0.42, 1)
+cor_cabelo = Color(0.13, 0.1, 0.09, 1)
+cabelo_longo = true
+mochila = false
+comeca_sentado = false
+
+[node name="Controles" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("controles")
+
+[node name="Tomadas" type="Node3D" parent="."]
+
+[node name="Abertura" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.25, 1.6, 2.75)
+rotation_degrees = Vector3(-9.9721, 10.9807, 0)
+fov = 54.0
+
+[node name="PratoArrumado" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.1, 1.5, 1.55)
+rotation_degrees = Vector3(-11.4957, -19.2246, 0)
+fov = 42.0
+
+[node name="Pais" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.55, 1.42, 0.55)
+rotation_degrees = Vector3(-5.2583, 66.9745, 0)
+fov = 40.0
+
+[node name="Escada" type="Camera3D" parent="Tomadas"]
+position = Vector3(-0.2, 1.5, 0.3)
+rotation_degrees = Vector3(-10.7296, -137.793, 0)
+fov = 44.0
+
+[node name="Fatima" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.2, 1.4, 0.5)
+rotation_degrees = Vector3(-0.6105, 48.2397, 0)
+fov = 30.0
+
+[node name="Raphael" type="Camera3D" parent="Tomadas"]
+position = Vector3(-0.15, 1.3, 0.4)
+rotation_degrees = Vector3(-7.1194, -83.4802, 0)
+fov = 36.0
+
+[node name="RaphaelRaiva" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.4, 1.22, 0.35)
+rotation_degrees = Vector3(-4.727, -82.875, 0)
+fov = 34.0
+
+[node name="Reginald" type="Camera3D" parent="Tomadas"]
+position = Vector3(-0.05, 1.25, 0.45)
+rotation_degrees = Vector3(-4.2379, 81.1193, 0)
+fov = 30.0
+
+[node name="OlhosDoPai" type="Camera3D" parent="Tomadas"]
+position = Vector3(-1.42, 1.24, 0.2)
+rotation_degrees = Vector3(-1.644, -81.1556, 0)
+fov = 46.0
+
+[node name="Terco" type="Camera3D" parent="Tomadas"]
+position = Vector3(2.35, 1.6, -0.62)
+rotation_degrees = Vector3(-1.0138, -91.014, 0)
+fov = 42.0
+
+[node name="PratoIntocado" type="Camera3D" parent="Tomadas"]
+position = Vector3(0.1, 1.35, 0.3)
+rotation_degrees = Vector3(-35.1275, -81.7733, 0)
+fov = 36.0
+
+[node name="RostoDoPai" type="Camera3D" parent="Tomadas"]
+position = Vector3(-0.62, 1.22, 0.28)
+rotation_degrees = Vector3(-1.6633, 85.5588, 0)
+fov = 32.0
+
+[node name="Alto" type="Camera3D" parent="Tomadas"]
+position = Vector3(7, 15, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+fov = 46.0
+
+[node name="AltoOnibus" type="Camera3D" parent="Tomadas"]
+position = Vector3(10.6, 11.5, 2.6)
+rotation_degrees = Vector3(-90, 0, 0)
+fov = 46.0
+
+[node name="JanelaFrente" type="Camera3D" parent="Tomadas"]
+position = Vector3(8.4, 2, 2.2)
+rotation_degrees = Vector3(-1.7899, -90, 0)
+fov = 38.0
+
+[node name="JanelaFundo" type="Camera3D" parent="Tomadas"]
+position = Vector3(9.3, 1.95, -4.6)
+rotation_degrees = Vector3(-2.1938, -84.8718, 0)
+fov = 34.0
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, 65, 0)
+light_color = Color(0.86, 0.9, 1, 1)
+light_energy = 0.75
+shadow_enabled = true
+shadow_blur = 2.5
+directional_shadow_max_distance = 45.0
+
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Cortina" type="ColorRect" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Aviso" type="Label" parent="Tela"]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 1200.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "T: legenda em português     Segure Enter: pular a cena     R: recomeçar"
+
+[node name="Fim" type="Label" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 34
+text = "Fim das cenas 1 e 2
+Aperte R para rever"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Legenda" type="CanvasLayer" parent="."]
+layer = 3
+script = ExtResource("legenda")
+
+[node name="Texto" type="RichTextLabel" parent="Legenda"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -215.0
+offset_right = -120.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+scroll_active = false
