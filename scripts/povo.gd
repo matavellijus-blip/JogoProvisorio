@@ -97,6 +97,9 @@ func _passear(pessoa: Cidadao) -> void:
 	var ate := (de + _sorte.randi_range(1, Mercado.PORTAS.size() - 1)) % Mercado.PORTAS.size()
 	var por_tras := maxf(Mercado.PORTAS[de], Mercado.PORTAS[ate]) < X_DA_FILA and _sorte.randf() < 0.6
 	var linha: float = ATRAS if por_tras else NA_FRENTE[_sorte.randi() % 3]
+	# Ninguém sai de casa no meio de uma conversa filmada de perto.
+	while Mercado.PORTAS[de] > _trecho_livre.x and Mercado.PORTAS[de] < _trecho_livre.y:
+		await _esperar(0.5)
 	pessoa.position = _soleira(de)
 	pessoa.visible = true
 	await _andar(pessoa, [Vector3(Mercado.PORTAS[de], 0, linha)] as Array[Vector3])
