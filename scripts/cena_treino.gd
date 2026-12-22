@@ -1,12 +1,8 @@
 class_name CenaTreino
-extends Cinematica
+extends CenaDeFase
 ## Cena S1 da fase de São Sebastião: "O treino". Uma aula de luta no quartel dos pretorianos.
 ## Em cada lição, Sebastião mostra o golpe uma vez e o jogador repete, com trinta recrutas copiando.
 ## Segurar Enter pula para a parte seguinte.
-
-signal falou(id: String)
-## Avisa cada momento da cena, para o teste e para quem quiser continuar daqui.
-signal marcou(momento: String)
 
 enum Parte { ABERTURA, CORTE, DEFESA, ESQUIVA, ESCUDO, COSTAS, INCENSO }
 
@@ -26,15 +22,12 @@ const VELOCIDADE_DA_FLECHA := 13.0
 ## Quanto tempo o voluntário passa com o escudo alto e com ele baixo.
 const ESCUDO_ALTO := 1.7
 const ESCUDO_BAIXO := 1.35
-## Camada das paredes invisíveis: só o santo bate nelas.
-const CAMADA_DAS_CERCAS := 16
 
 ## Parte em que a cena começa. Volta a zero depois de usada, para o R recomeçar do início.
 static var comecar_em := Parte.ABERTURA
 static var _ultima_derrota := -1
 
 var parte := Parte.ABERTURA
-var quem_fala: Boneco
 ## O jogador está repetindo a lição (e não olhando a demonstração).
 var praticando := false
 var certos := 0
@@ -55,20 +48,14 @@ var _valente_junto := false
 var _valente_parado := false
 var _conversando := false
 var _flecha: Virote
-var _cercas: Array[StaticBody3D] = []
 var _fila: Array[Combatente] = []
 var _estilo: EstiloSanto
 
-@onready var santo: Santo = $Sebastiao
 @onready var valente: Combatente = $Valente
 @onready var turma: TurmaRecrutas = $Turma
 @onready var recruta: Inimigo = $Recruta
 @onready var sentinela: Inimigo = $Sentinela
 @onready var arqueiro: Combatente = $Arqueiro
-@onready var faixa: FaixaDialogo = $FaixaDialogo
-@onready var painel: PainelDeBotao = $Painel
-@onready var _camera: CameraCinematica = $Camera
-@onready var _lado: Camera3D = $Lado
 @onready var _poste: AlvoDeTreino = $Poste
 @onready var _voluntario: AlvoDeTreino = $Valente/Alvo
 @onready var _epoca: Label = $Tela/Epoca
@@ -180,20 +167,13 @@ func _process(delta: float) -> void:
 		painel.mostrar("sua_vez", "golpe_escudo" if perto else "baixo", FalasTreino.DICAS["agarrar" if perto else "furtivo"])
 
 
-func _exit_tree() -> void:
-	Impacto.tempo_normal()
-	AudioServer.set_bus_mute(0, false)
+func _texto_da_fala(id: String) -> Dictionary:
+	return FalasTreino.FALAS[id]
 
 
 func _trocar_idioma() -> void:
 	super()
-	faixa.atualizar_idioma()
-	painel.atualizar()
 	_epoca.text = _na_lingua(FalasTreino.EPOCA)
-
-
-func _na_lingua(texto: Dictionary) -> String:
-	return texto["pt" if Legenda.em_portugues else "en"]
 
 
 ## Vai para a parte seguinte; na última, termina a cena.
@@ -850,20 +830,6 @@ func _queimar_incenso() -> void:
 			_fila[i].andar_por([_lugar_na_fila(i - vez - 1)] as Array[Vector3], 1.1)
 
 
-## Na dobra do manto há um pano vazio, do tamanho de um pão.
-func _por_o_pano_no_manto() -> void:
-	var pano := MeshInstance3D.new()
-	var caixa := BoxMesh.new()
-	caixa.size = Vector3(0.025, 0.2, 0.17)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.78, 0.7, 0.55)
-	caixa.material = material
-	pano.mesh = caixa
-	pano.position = Vector3(0.262, -0.52, 0.0)
-	pano.rotation = Vector3(0.12, 0, -0.06)
-	santo.boneco.manto_no().add_child(pano)
-
-
 # Prática: acertos, erros e derrota
 
 
@@ -1029,72 +995,3 @@ func _valente_acompanha(delta: float) -> void:
 	if passo.length() > 0.5 * delta:
 		rumo = atan2(-passo.x, -passo.y)
 	valente.rotation.y = lerp_angle(valente.rotation.y, rumo, minf(6.0 * delta, 1.0))
-
-
-# Falas e miudezas
-
-
-## Na conversa durante o jogo, a fala vai na faixa com foto; na cinemática, só na legenda.
-## Sem ninguém em "quem", é uma voz: Raphael e o anjo só são ouvidos.
-func _falar(quem: Boneco, id: String, pausa: float, na_faixa := false) -> void:
-	_comecar_fala(quem, id, na_faixa)
-	await _esperar(legenda.duracao(FalasTreino.FALAS[id]))
-	_terminar_fala()
-	if pausa > 0.0:
-		await _esperar(pausa)
-
-
-func _comecar_fala(quem: Boneco, id: String, na_faixa: bool) -> void:
-	quem_fala = quem
-	if quem != null:
-		quem.falando = true
-	if na_faixa:
-		faixa.mostrar(quem, FalasTreino.FALAS[id])
-	else:
-		legenda.mostrar(FalasTreino.FALAS[id])
-	falou.emit(id)
-
-
-func _terminar_fala() -> void:
-	if quem_fala != null:
-		quem_fala.falando = false
-	quem_fala = null
-	legenda.esconder()
-	faixa.esconder()
-
-
-func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> void:
-	var balao := Label3D.new()
-	balao.text = _na_lingua(texto)
-	balao.font_size = 72
-	balao.pixel_size = 0.006
-	balao.outline_size = 20
-	balao.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	balao.no_depth_test = true
-	balao.position = onde
-	dono.add_child(balao)
-	await _esperar(duracao)
-	balao.queue_free()
-
-
-## Paredes invisíveis à esquerda e à direita, enquanto a lição não termina.
-func _cercar(esquerda: float, direita: float) -> void:
-	_cercar_nada()
-	for x: float in [esquerda - 0.85, direita + 0.85]:
-		var forma := BoxShape3D.new()
-		forma.size = Vector3(1, 8, 4)
-		var colisor := CollisionShape3D.new()
-		colisor.shape = forma
-		var cerca := StaticBody3D.new()
-		cerca.collision_layer = CAMADA_DAS_CERCAS
-		cerca.collision_mask = 0
-		cerca.position = Vector3(x, 3, 0)
-		cerca.add_child(colisor)
-		add_child(cerca)
-		_cercas.append(cerca)
-
-
-func _cercar_nada() -> void:
-	for cerca in _cercas:
-		cerca.queue_free()
-	_cercas.clear()

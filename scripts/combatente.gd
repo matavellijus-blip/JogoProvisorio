@@ -6,7 +6,7 @@ extends Boneco
 
 enum Arma { NENHUMA, MADEIRA, ACO }
 
-const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto"]
+const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha"]
 const MADEIRA := Color(0.55, 0.4, 0.24)
 const ACO := Color(0.75, 0.78, 0.84)
 const COURO := Color(0.3, 0.2, 0.13)
@@ -23,6 +23,8 @@ const BRONZE := Color(0.72, 0.55, 0.28)
 @export var cor_escudo := Color(0.5, 0.2, 0.17)
 @export var tamanho_escudo := 1.0
 @export var arco := false
+## Espada guardada do lado esquerdo, para quem está de serviço e não em luta.
+@export var bainha := false
 
 ## Quanto os braços obedecem à luta: 0 = braços soltos, 1 = em posição de combate.
 var empunhando := 0.0
@@ -46,6 +48,10 @@ var sorriso := 0.0
 var na_fivela := 0.0
 ## Braço direito em volta do pescoço de quem está na frente.
 var agarrando := 0.0
+## Carregando algo na frente do corpo, com as duas mãos. O objeto vai em nas_maos().
+var segurando := 0.0
+## Carregando um peso no ombro direito. O objeto vai em no_ombro().
+var carregando := 0.0
 ## Cor que avisa o golpe. Transparente: a arma fica com a cor dela.
 var aviso := Color.TRANSPARENT
 
@@ -57,6 +63,8 @@ var _flecha: Node3D
 var _material_arma := StandardMaterial3D.new()
 var _caida: Node3D
 var _cantos: Array[Node3D] = []
+var _nas_maos: Node3D
+var _no_ombro: Node3D
 
 
 func aparencia() -> Array[String]:
@@ -93,6 +101,15 @@ func espada_solta() -> Node3D:
 ## Nó que acompanha a mão. O zero dele fica na palma.
 func palma(esquerda: bool) -> Node3D:
 	return _pivo(_cotovelos[0 if esquerda else 1], Vector3(0, -0.17 * altura, 0))
+
+
+## Ponto entre as duas mãos, na frente da barriga.
+func nas_maos() -> Node3D:
+	return _nas_maos
+
+
+func no_ombro() -> Node3D:
+	return _no_ombro
 
 
 ## A espada fica no chão, ao lado dele.
@@ -202,6 +219,13 @@ func _posar_maos() -> void:
 		_levar_mao(1, Vector3(0.04 * a + puxao, 0.03 * a, -0.105 * a), na_fivela)
 	if agarrando > 0.0:
 		_levar_mao(1, Vector3(-0.03, 0.33, -0.27) * a, agarrando)
+	if segurando > 0.0:
+		_levar_mao(0, Vector3(-0.075, 0.12, -0.17) * a, segurando)
+		_levar_mao(1, Vector3(0.075, 0.12, -0.17) * a, segurando)
+	if carregando > 0.0:
+		_levar_mao(1, Vector3(0.16, 0.4, -0.13) * a, carregando)
+		_quadril.rotation.x -= 0.16 * carregando
+		_cabeca.rotation.z = lerpf(_cabeca.rotation.z, 0.22, carregando)
 
 
 func _posar_escudo() -> void:
@@ -261,6 +285,14 @@ func _montar() -> void:
 	_arco = _pivo(_quadril, Vector3.ZERO)
 	_arco.visible = arco
 	_criar_arco()
+	_nas_maos = _pivo(_quadril, Vector3(0, 0.13, -0.19) * a)
+	_no_ombro = _pivo(_quadril, Vector3(0.12, 0.4, 0.02) * a)
+	if bainha:
+		var bainha_no := _pivo(_quadril, Vector3(-0.135, 0.03, 0.02) * a)
+		bainha_no.rotation.x = -0.95
+		_caixa(bainha_no, Vector3(0.016, 0.034, 0.4) * a, Vector3(0, 0, 0.13 * a), COURO)
+		_caixa(bainha_no, Vector3(0.024, 0.055, 0.018) * a, Vector3(0, 0, -0.08 * a), BRONZE)
+		_caixa(bainha_no, Vector3(0.022, 0.026, 0.07) * a, Vector3(0, 0, -0.12 * a), MADEIRA)
 
 
 func _criar_espada(pai: Node3D) -> void:

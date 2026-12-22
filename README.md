@@ -38,6 +38,11 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - O texto fica em `scripts/falas_treino.gd`; o quartel, em `scripts/quartel.gd`; os trinta recrutas, em `scripts/turma_recrutas.gd` (cada número tem sempre o mesmo rosto).
 - Peças para as próximas cenas: `cenas/combatente.tscn` (boneco com espada, escudo, manto ou arco), `cenas/sebastiao.tscn`, `cenas/guarda.tscn` e `cenas/painel_de_botao.tscn` (o botão da lição na tela).
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_treino.tscn` confere as regras de vencer sem matar e joga a aula inteira, errando uma vez de propósito em cada lição.
+- `cenas/mercado.tscn`: cena S1B, "Um grão de incenso", em blocos cinzas. Vem logo depois do treino e também abre sozinha com F6. O jogador anda livre pela rua e consegue o pão por um de três caminhos: a fonte, o depósito da padaria ou o velho soldado.
+- Controles da cena do mercado: `E` (ou `X` no controle) fala, pega e entrega; `W` sobe a escada. O ponto dourado mostra, de longe, com o que dá para mexer.
+- As sete falas aprovadas estão em `FALAS`, em `scripts/falas_mercado.gd`. As seis conversas opcionais da rua, em `RUA`, são propostas à espera de aprovação.
+- A rua fica em `scripts/mercado.gd`, quem passa em `scripts/povo.gd` e a fila da água em `scripts/fila_da_fonte.gd`. `scripts/interacao.gd` serve para qualquer cena de exploração, e `scripts/cena_de_fase.gd` guarda o que as cenas de uma fase têm em comum.
+- Teste: `godot --headless --fixed-fps 60 res://testes/robo_mercado.tscn` joga cada caminho sozinho, depois os três juntos com todas as conversas, e confere que ninguém sai sem o pão.
 
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.

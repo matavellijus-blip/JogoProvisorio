@@ -10,7 +10,7 @@ const PELE := Color(0.72, 0.62, 0.55)
 const ESCURO := Color(0.12, 0.11, 0.11)
 const ALTURA_DO_ASSENTO := 0.5
 ## O que define a aparência, para fazer a cópia que aparece na foto da faixa de diálogo.
-const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina"]
+const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina", "pernas_nuas"]
 
 @export var altura := 1.75
 @export var cor_pele := PELE
@@ -22,6 +22,8 @@ const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo
 @export var manga_curta := false
 ## Batina preta comprida, com o colarinho branco.
 @export var batina := false
+## Só a túnica, sem calça.
+@export var pernas_nuas := false
 
 ## 0 = neutro, 1 = triste, -1 = com raiva. Muda a inclinação das sobrancelhas.
 var humor := 0.0
@@ -305,9 +307,9 @@ func _montar() -> void:
 		_bracos.append(braco)
 		_cotovelos.append(cotovelo)
 		var coxa := _pivo(_quadril, Vector3(x * 0.055, 0, 0))
-		_caixa(coxa, Vector3(0.085, 0.25, 0.09) * a, Vector3(0, -0.12 * a, 0), cor_roupa.darkened(0.45))
+		_caixa(coxa, Vector3(0.085, 0.25, 0.09) * a, Vector3(0, -0.12 * a, 0), cor_pele if pernas_nuas else cor_roupa.darkened(0.45))
 		var joelho := _pivo(coxa, Vector3(0, -0.24 * a, 0))
-		_caixa(joelho, Vector3(0.075, 0.22, 0.08) * a, Vector3(0, -0.11 * a, 0), cor_roupa.darkened(0.5))
+		_caixa(joelho, Vector3(0.075, 0.22, 0.08) * a, Vector3(0, -0.11 * a, 0), cor_pele if pernas_nuas else cor_roupa.darkened(0.5))
 		_caixa(joelho, Vector3(0.08, 0.035, 0.14) * a, Vector3(0, -0.2225 * a, -0.025 * a), ESCURO)
 		_coxas.append(coxa)
 		_joelhos.append(joelho)
