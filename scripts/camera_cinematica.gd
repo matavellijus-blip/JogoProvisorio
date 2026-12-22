@@ -1,0 +1,109 @@
+class_name CameraCinematica
+extends Camera3D
+## Câmera única das cenas que misturam cinemática e jogo: vai de uma tomada a outra sem cortar.
+## Cada tomada é uma Camera3D. Se ela estiver dentro de um nó que anda, o movimento anda junto.
+## Com o jogador no controle, a tomada é a própria câmera do ombro, então não há troca de câmera.
+
+## Tamanho do balanço de câmera na mão.
+const BALANCO := 0.004
+
+var tomada: Camera3D
+
+var _ancora: Node3D
+var _progresso := 1.0
+var _duracao := 1.0
+var _orbitar := false
+var _desvio := Vector3.ZERO
+var _giro_inicial := Vector3.ZERO
+var _giro_do_alvo := 0.0
+var _curva := 0.0
+var _volta := 0.0
+var _abertura := 0.0
+var _posicao := Vector3.ZERO
+var _giro := Vector3.ZERO
+var _tempo := 0.0
+var _peso_do_balanco := 1.0
+
+
+## Corte. Usado só no primeiro quadro da cena.
+func enquadrar(nova: Camera3D, ancora: Node3D = null) -> void:
+	tomada = nova
+	_ancora = ancora if ancora != null else nova.get_parent_node_3d()
+	_progresso = 1.0
+	_atualizar()
+
+
+## Movimento contínuo até a tomada. "ancora" é quem ela acompanha (sem isso, o nó pai).
+## "orbitar" dá a volta em torno da âncora, em vez de ir em linha reta.
+## "sentido" obriga a girar para a esquerda (1) ou para a direita (-1); 0 escolhe o mais curto.
+func mover(nova: Camera3D, duracao: float, orbitar := false, sentido := 0, ancora: Node3D = null) -> void:
+	tomada = nova
+	_ancora = ancora if ancora != null else nova.get_parent_node_3d()
+	_progresso = 0.0
+	_duracao = duracao
+	_orbitar = orbitar
+	_desvio = _posicao - _lugar(_ancora)
+	_giro_inicial = _giro
+	_abertura = fov
+	_giro_do_alvo = _giro_no_mundo(nova).y
+	_curva = _com_sentido(angle_difference(_giro.y, _giro_do_alvo), sentido)
+	var destino := _lugar(nova) - _lugar(_ancora)
+	_volta = _com_sentido(angle_difference(_angulo(_desvio), _angulo(destino)), sentido)
+	# Espera pelo tempo, porque um movimento novo pode interromper este.
+	await get_tree().create_timer(duracao, false).timeout
+
+
+func parada() -> bool:
+	return _progresso >= 1.0
+
+
+func _process(delta: float) -> void:
+	if tomada == null:
+		return
+	_tempo += delta
+	_progresso = minf(_progresso + delta / _duracao, 1.0)
+	# Na mão do jogador, a câmera não balança sozinha.
+	_peso_do_balanco = move_toward(_peso_do_balanco, 0.0 if tomada.get_parent() is SpringArm3D else 1.0, delta)
+	_atualizar()
+
+
+func _atualizar() -> void:
+	_posicao = _lugar(tomada)
+	_giro = _giro_no_mundo(tomada)
+	fov = tomada.fov
+	if _progresso < 1.0:
+		var suave := smoothstep(0.0, 1.0, _progresso)
+		var centro := _lugar(_ancora)
+		var destino := _posicao - centro
+		if _orbitar:
+			var raio := lerpf(Vector2(_desvio.x, _desvio.z).length(), Vector2(destino.x, destino.z).length(), suave)
+			var angulo := _angulo(_desvio) + _volta * suave
+			_posicao = centro + Vector3(sin(angulo) * raio, lerpf(_desvio.y, destino.y, suave), cos(angulo) * raio)
+		else:
+			_posicao = centro + _desvio.lerp(destino, suave)
+		# O alvo pode virar no meio do caminho; a volta escolhida no começo continua valendo.
+		var curva := _curva + angle_difference(_giro_do_alvo, _giro.y)
+		_giro = Vector3(lerpf(_giro_inicial.x, _giro.x, suave), _giro_inicial.y + curva * suave, 0)
+		fov = lerpf(_abertura, tomada.fov, suave)
+	var balanco := Vector3(sin(_tempo * 0.7), sin(_tempo * 0.9 + 1.0), 0) * BALANCO * _peso_do_balanco
+	global_position = _posicao
+	global_rotation = _giro + balanco
+
+
+func _lugar(no: Node3D) -> Vector3:
+	return no.get_global_transform_interpolated().origin
+
+
+func _giro_no_mundo(no: Node3D) -> Vector3:
+	var giro := no.get_global_transform_interpolated().basis.get_euler()
+	return Vector3(giro.x, giro.y, 0)
+
+
+func _angulo(desvio: Vector3) -> float:
+	return atan2(desvio.x, desvio.z)
+
+
+func _com_sentido(volta: float, sentido: int) -> float:
+	if sentido != 0 and signf(volta) != signf(sentido):
+		return volta + TAU * sentido
+	return volta

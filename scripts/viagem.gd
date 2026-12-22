@@ -78,6 +78,7 @@ func _preparar() -> void:
 	raphael.mudar_humor(0.4, 0.01)
 	raphael.olhar($Onibus/LaFora)
 	_pintar_ceu(0.0)
+	celular.mudar_idioma(Legenda.em_portugues)
 	for quem: Boneco in colegas + [raphael, catequista]:
 		quem.pisou.connect(_ao_pisar.bind(quem))
 	_enquadrar($Seguidor/AltoCidade)
@@ -91,7 +92,7 @@ func _process(delta: float) -> void:
 
 func _trocar_idioma() -> void:
 	super()
-	celular.mudar_idioma(legenda.em_portugues)
+	celular.mudar_idioma(Legenda.em_portugues)
 
 
 func _tocar_cenas() -> void:

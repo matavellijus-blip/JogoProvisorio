@@ -792,6 +792,7 @@ cor_cabelo = Color(0.24, 0.16, 0.1, 1)
 cabelo_longo = false
 mochila = true
 comeca_sentado = false
+manga_curta = true
 
 [node name="Reginald" parent="." instance=ExtResource("boneco")]
 position = Vector3(-1.65, 0, 0.2)

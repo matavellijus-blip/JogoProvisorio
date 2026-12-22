@@ -16,12 +16,17 @@ const ALTURA_DO_ASSENTO := 0.5
 @export var cabelo_longo := false
 @export var mochila := false
 @export var comeca_sentado := false
+@export var manga_curta := false
+## Batina preta comprida, com o colarinho branco.
+@export var batina := false
 
 ## 0 = neutro, 1 = triste, -1 = com raiva. Muda a inclinação das sobrancelhas.
 var humor := 0.0
 var falando := false
 ## 0 = em pé, 1 = sentado.
 var sentado := 0.0
+## Quem se desloca de verdade, quando o boneco é só o corpo de um personagem (como o Andarilho).
+var quem_anda: Node3D = self
 
 var _quadril: Node3D
 var _cabeca: Node3D
@@ -40,12 +45,15 @@ var _tempo := 0.0
 var _estender := 0.0
 var _colo := 0.0
 var _encostar := 0.0
+var _alcance := 0.0
+var _ponto_da_mao: Callable
+var _pelos: Array[Node3D] = []
 
 
 func _ready() -> void:
 	_montar()
 	sentado = 1.0 if comeca_sentado else 0.0
-	_posicao_anterior = position
+	_posicao_anterior = quem_anda.position
 	_posar(0.0)
 
 
@@ -108,6 +116,28 @@ func encostar(valor: float, duracao := 0.8) -> void:
 	await _mudar("_encostar", valor, duracao)
 
 
+## Leva a mão direita a um ponto do mundo e a mantém lá. "ponto" devolve um Vector3 a cada quadro,
+## para a mão acompanhar quem se mexe. Se for longe demais, o braço só aponta.
+func tocar(ponto: Callable, duracao := 0.6) -> void:
+	_ponto_da_mao = ponto
+	await _mudar("_alcance", 1.0, duracao)
+
+
+func soltar(duracao := 0.5) -> void:
+	await _mudar("_alcance", 0.0, duracao)
+
+
+## Os pelos do antebraço direito se levantam (1) ou se deitam até sumir (0).
+func arrepiar(valor: float, duracao := 0.5) -> void:
+	if _pelos.is_empty():
+		_criar_pelos()
+	var animacao := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for i in _pelos.size():
+		animacao.tween_property(_pelos[i], "rotation:z", lerpf(-0.12, -1.45, valor), duracao).set_delay(i * 0.004)
+		animacao.tween_property(_pelos[i], "scale", Vector3.ONE * maxf(valor, 0.01), duracao).set_delay(i * 0.004)
+	await animacao.finished
+
+
 ## Aceita um Vector3 (ponto fixo), um Boneco (olha para o rosto), qualquer outro nó
 ## (acompanha, mesmo em movimento) ou null (olha para a frente).
 func olhar(alvo: Variant) -> void:
@@ -116,6 +146,19 @@ func olhar(alvo: Variant) -> void:
 
 func posicao_do_rosto() -> Vector3:
 	return _cabeca.global_position + Vector3(0, 0.07 * altura, 0)
+
+
+## Meio do antebraço direito.
+func posicao_do_braco() -> Vector3:
+	return _cotovelos[1].global_transform * Vector3(0, -0.08 * altura, 0)
+
+
+func posicao_da_mao() -> Vector3:
+	return _cotovelos[1].global_transform * Vector3(0, -0.17 * altura, 0)
+
+
+func posicao_do_ombro(esquerdo: bool) -> Vector3:
+	return _bracos[0 if esquerdo else 1].global_position + Vector3(0, 0.015 * altura, 0)
 
 
 func _mudar(propriedade: String, valor: float, duracao: float) -> void:
@@ -134,11 +177,12 @@ func _girar(animacao: Tween, angulo: float, duracao: float) -> void:
 
 func _posar(delta: float) -> void:
 	# Ao entrar ou sair do ônibus a posição muda de referência, e isso não é um passo.
-	if get_parent() != _pai_anterior:
-		_pai_anterior = get_parent()
-		_posicao_anterior = position
-	var andado := Vector2(position.x - _posicao_anterior.x, position.z - _posicao_anterior.z).length()
-	_posicao_anterior = position
+	if quem_anda.get_parent() != _pai_anterior:
+		_pai_anterior = quem_anda.get_parent()
+		_posicao_anterior = quem_anda.position
+	var trecho := quem_anda.position - _posicao_anterior
+	var andado := Vector2(trecho.x, trecho.z).length()
+	_posicao_anterior = quem_anda.position
 	var andando := delta > 0.0 and andado / delta > 0.15
 	_intensidade_passo = move_toward(_intensidade_passo, 1.0 if andando else 0.0, 6.0 * delta)
 	var fase_antiga := _fase_passo
@@ -156,7 +200,7 @@ func _posar(delta: float) -> void:
 		_coxas[lado].rotation.x = lerpf(sinal * passada, PI / 2.0, sentado)
 		_joelhos[lado].position.y = -perna
 		_joelhos[lado].rotation.x = lerpf(-dobra, -PI / 2.0, sentado)
-		_bracos[lado].rotation.x = lerpf(-sinal * passada * 0.8, 0.55, sentado)
+		_bracos[lado].rotation = Vector3(lerpf(-sinal * passada * 0.8, 0.55, sentado), 0, 0)
 		_cotovelos[lado].rotation.x = lerpf(0.2 + 0.3 * _intensidade_passo, 1.0, sentado)
 	_bracos[1].rotation.x = lerpf(_bracos[1].rotation.x, 0.9, _estender)
 	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, 0.35, _estender)
@@ -164,8 +208,24 @@ func _posar(delta: float) -> void:
 	_bracos[1].rotation.z = -0.4 * _colo
 	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, 0.75, _colo)
 	_quadril.rotation.z = -0.24 * _encostar
+	if _alcance > 0.0:
+		_posar_alcance()
 
 	_posar_cabeca(delta)
+
+
+## Dobra o cotovelo na medida da distância e gira o ombro até a mão cair no ponto.
+func _posar_alcance() -> void:
+	var braco := _bracos[1]
+	var alvo: Vector3 = _quadril.global_transform.affine_inverse() * (_ponto_da_mao.call() as Vector3) - braco.position
+	var cima := 0.16 * altura
+	var baixo := 0.17 * altura
+	var distancia := clampf(alvo.length(), 0.1 * altura, cima + baixo - 0.005)
+	var dobra := acos((distancia * distancia - cima * cima - baixo * baixo) / (2.0 * cima * baixo))
+	var mao := Vector3(0, -cima - baixo * cos(dobra), -baixo * sin(dobra))
+	var giro := Quaternion(mao.normalized(), alvo.normalized())
+	braco.quaternion = braco.quaternion.slerp(giro, _alcance)
+	_cotovelos[1].rotation.x = lerpf(_cotovelos[1].rotation.x, dobra, _alcance)
 
 
 func _posar_cabeca(delta: float) -> void:
@@ -202,6 +262,9 @@ func _montar() -> void:
 	_caixa(_quadril, Vector3(0.21, 0.34, 0.13) * a, Vector3(0, 0.17 * a, 0), cor_roupa)
 	if mochila:
 		_caixa(_quadril, Vector3(0.18, 0.25, 0.1) * a, Vector3(0, 0.19 * a, 0.115 * a), Color(0.25, 0.3, 0.4))
+	if batina:
+		_caixa(_quadril, Vector3(0.225, 0.46, 0.17) * a, Vector3(0, -0.2 * a, 0), cor_roupa)
+		_caixa(_quadril, Vector3(0.075, 0.025, 0.075) * a, Vector3(0, 0.347 * a, 0), Color(0.95, 0.95, 0.93))
 	_cabeca = _pivo(_quadril, Vector3(0, 0.36 * a, 0))
 	# Assim ela tomba para o ombro mesmo quando está virada para o lado.
 	_cabeca.rotation_order = EULER_ORDER_ZYX
@@ -222,7 +285,7 @@ func _montar() -> void:
 		var braco := _pivo(_quadril, Vector3(x * 0.13, 0.32 * a, 0))
 		_caixa(braco, Vector3(0.055, 0.17, 0.06) * a, Vector3(0, -0.08 * a, 0), cor_roupa)
 		var cotovelo := _pivo(braco, Vector3(0, -0.16 * a, 0))
-		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), cor_roupa.darkened(0.1))
+		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), PELE if manga_curta else cor_roupa.darkened(0.1))
 		_caixa(cotovelo, Vector3(0.04, 0.05, 0.05) * a, Vector3(0, -0.165 * a, 0), PELE)
 		_bracos.append(braco)
 		_cotovelos.append(cotovelo)
@@ -233,6 +296,18 @@ func _montar() -> void:
 		_caixa(joelho, Vector3(0.08, 0.035, 0.14) * a, Vector3(0, -0.2225 * a, -0.025 * a), ESCURO)
 		_coxas.append(coxa)
 		_joelhos.append(joelho)
+
+
+func _criar_pelos() -> void:
+	var sorteio := RandomNumberGenerator.new()
+	sorteio.seed = 7
+	for i in 130:
+		var raiz := Vector3(0.0228, -sorteio.randf_range(0.01, 0.135), sorteio.randf_range(-0.022, 0.022)) * altura
+		var pelo := _pivo(_cotovelos[1], raiz)
+		pelo.rotation = Vector3(sorteio.randf_range(-0.25, 0.25), 0, -0.12)
+		pelo.scale = Vector3.ONE * 0.01
+		_caixa(pelo, Vector3(0.0003, 0.008, 0.0003) * altura, Vector3(0, 0.004 * altura, 0), cor_cabelo.lerp(PELE, 0.35))
+		_pelos.append(pelo)
 
 
 func _pivo(pai: Node3D, posicao: Vector3) -> Node3D:
