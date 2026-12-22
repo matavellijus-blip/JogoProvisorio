@@ -28,6 +28,22 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 
 `godot --headless --fixed-fps 120 res://testes/robo_estilos.tscn` põe cada santo contra cada tipo de inimigo, bem e mal jogado, para conferir o equilíbrio.
 
+## Batalha de Joana d'Arc
+Abra `cenas/batalha_joana.tscn` e aperte F6. Joana cavalga entre os dois exércitos e não luta: ergue o estandarte para ajudar as companhias francesas. A França vence quando a barra de equilíbrio fica toda azul.
+
+| Ação | Teclado e mouse | Controle |
+|---|---|---|
+| Galopar | A e D ou setas | Analógico esquerdo |
+| Estandarte: dano (sinal da espada laranja) | J ou clique esquerdo | X |
+| Estandarte: defesa (sinal do escudo azul) | L ou clique direito | LB |
+| Estandarte: vida (sinal da cruz verde) | I | Y |
+| Chamar a cavalaria | Espaço | RB |
+| Desviar | K ou Shift | B |
+| Começar | Enter | A |
+| Recomeçar | R | Back |
+
+Todos os números ficam em `estilos/batalhas/campo_aberto.tres` (abra no Godot e mude no Inspetor). O teste `godot --headless --fixed-fps 120 res://testes/robo_batalha.tscn` confere as regras e joga de três jeitos: parada, afobada e atenta. Leva alguns minutos; as opções para dividir estão no começo de `testes/robo_batalha.gd`.
+
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro em blocos cinzas, da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
 - `cenas/viagem.tscn`: cena 3 do roteiro, a viagem de ônibus e a chegada à catedral, até Raphael descer por último. Também pode ser aberta sozinha com F6.
