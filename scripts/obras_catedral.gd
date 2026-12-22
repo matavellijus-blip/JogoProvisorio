@@ -2,9 +2,10 @@ class_name ObrasCatedral
 extends RefCounted
 ## As obras da catedral: doze santos principais, seis secretos e três lugares vagos.
 ## Posições em metros: x para leste a partir da porta, z para sul a partir do meio da nave.
+## "modelo" é a arte da obra, com a base no chão e a frente para o sul; sem ele, aparecem blocos cinzas.
 
 const PRINCIPAIS: Array[Dictionary] = [
-	{"id": "1", "nome": "São Sebastião", "jogo": "Combate básico e flechas", "obra": "Escultura", "lugar": Vector3(47, 0, -10.9)},
+	{"id": "1", "nome": "São Sebastião", "jogo": "Combate básico e flechas", "obra": "Escultura", "lugar": Vector3(47, 0, -10.9), "modelo": "res://arte/modelos/cenario/sao_sebastiao/sao_sebastiao.gltf"},
 	{"id": "2", "nome": "São Paulo", "jogo": "Perseguição invertida", "obra": "Pintura", "lugar": Vector3(53, 0, 10.9)},
 	{"id": "3", "nome": "Santa Joana d'Arc", "jogo": "Batalha com o estandarte", "obra": "Estátua a cavalo", "lugar": Vector3(75, 0, -28)},
 	{"id": "4", "nome": "São Jorge", "jogo": "Duelo com um gigante", "obra": "Escultura com o dragão", "lugar": Vector3(75, 0, 28)},

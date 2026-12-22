@@ -354,7 +354,7 @@ func _duas_aguas(base: Vector3, largura: float, altura: float, comprimento: floa
 	malha(forma, Transform3D(giro, base + Vector3.UP * altura / 2.0), TELHA, CAMADA_TELHADO)
 
 
-## Marca provisória de uma obra: pedestal, uma forma simples e o nome.
+## Uma obra: pedestal, a arte (ou uma forma simples, enquanto ela não existe) e o nome.
 func _pedestal(obra: Dictionary, cor: Color) -> void:
 	var no := Node3D.new()
 	no.position = obra["lugar"]
@@ -375,8 +375,13 @@ func _pedestal(obra: Dictionary, cor: Color) -> void:
 		peca.call(Vector3(0.5, 0.35, 0.5), Vector3(0, 0.175, 0), cor)
 	else:
 		peca.call(Vector3(1.2, 0.8, 1.2), Vector3(0, 0.4, 0), cor)
-		peca.call(Vector3(0.45, 1.1, 0.35), Vector3(0, 1.6, 0), PEDRA_CLARA)
-		peca.call(Vector3(0.26, 0.3, 0.26), Vector3(0, 2.32, 0), PEDRA_CLARA)
+		if obra.has("modelo"):
+			var modelo: Node3D = (load(obra["modelo"]) as PackedScene).instantiate()
+			modelo.position.y = 0.8
+			no.add_child(modelo)
+		else:
+			peca.call(Vector3(0.45, 1.1, 0.35), Vector3(0, 1.6, 0), PEDRA_CLARA)
+			peca.call(Vector3(0.26, 0.3, 0.26), Vector3(0, 2.32, 0), PEDRA_CLARA)
 		var corpo := StaticBody3D.new()
 		var colisor := CollisionShape3D.new()
 		var forma_corpo := BoxShape3D.new()
@@ -386,10 +391,6 @@ func _pedestal(obra: Dictionary, cor: Color) -> void:
 		corpo.add_child(colisor)
 		no.add_child(corpo)
 	match obra["id"]:
-		"1": # Jovem amarrado ao tronco, cravado de flechas.
-			peca.call(Vector3(0.28, 2.6, 0.28), Vector3(0, 2.1, -0.35), MADEIRA)
-			for i in 4:
-				peca.call(Vector3(0.04, 0.04, 0.6), Vector3(-0.15 + i * 0.1, 1.25 + i * 0.22, 0.4), MADEIRA, Vector3(-15 + i * 12, i * 9 - 14, 0))
 		"3": # A cavalo, com o estandarte.
 			peca.call(Vector3(0.6, 0.7, 1.8), Vector3(0, 1.5, 0), PEDRA_ESCURA)
 			peca.call(Vector3(0.05, 2.6, 0.05), Vector3(0.4, 2.6, 0), MADEIRA)
