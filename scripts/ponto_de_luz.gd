@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func _ao_entrar(corpo: Node3D) -> void:
-	if aceso or not corpo is Raphael:
+	if aceso or not corpo is Santo:
 		return
 	aceso = true
 	($Luz as OmniLight3D).light_energy = 4.0

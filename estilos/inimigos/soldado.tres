@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+frequencia = 0.7
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+aviso = 0.85
+alcance = 2.6
+avanco = 6.0
+dano = 75
+pesado = true
+descanso = 1.2
+frequencia = 0.3
+angulo_arma = 65.0
+
+[resource]
+script = ExtResource("1")
+nome = "Soldado"
+tempo_virar = 0.1
+chance_recuar = 0.95
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2")])

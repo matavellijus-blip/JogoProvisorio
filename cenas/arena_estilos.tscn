@@ -1,0 +1,321 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fase_teste.gd" id="fase"]
+[ext_resource type="Script" path="res://scripts/camera_lateral.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://cenas/bloco.tscn" id="bloco"]
+[ext_resource type="PackedScene" path="res://cenas/plataforma.tscn" id="plataforma"]
+[ext_resource type="PackedScene" path="res://cenas/escada.tscn" id="escada"]
+[ext_resource type="PackedScene" path="res://cenas/santo.tscn" id="santo"]
+[ext_resource type="PackedScene" path="res://cenas/inimigo.tscn" id="inimigo"]
+[ext_resource type="PackedScene" path="res://cenas/ponto_de_luz.tscn" id="luz"]
+
+[ext_resource type="Resource" path="res://estilos/santos/joana.tres" id="joana"]
+[ext_resource type="Resource" path="res://estilos/santos/jorge.tres" id="jorge"]
+[ext_resource type="Resource" path="res://estilos/inimigos/saqueador.tres" id="saqueador"]
+[ext_resource type="Resource" path="res://estilos/inimigos/escudeiro.tres" id="escudeiro"]
+[ext_resource type="Resource" path="res://estilos/inimigos/besteiro.tres" id="besteiro"]
+[ext_resource type="Resource" path="res://estilos/inimigos/gigante.tres" id="gigante"]
+[ext_resource type="Script" path="res://scripts/estilo_santo.gd" id="estilo_santo"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.1, 0.1, 0.15, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.65, 0.85, 1)
+ambient_light_energy = 0.6
+
+[node name="ArenaEstilos" type="Node3D"]
+script = ExtResource("fase")
+estilos = Array[ExtResource("estilo_santo")]([ExtResource("joana"), ExtResource("jorge")])
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.321, 0.383, 0, 0.766, 0.643, -0.5, -0.557, 0.663, 0, 20, 10)
+shadow_enabled = true
+
+[node name="Cenario" type="Node3D" parent="."]
+
+[node name="Fundo" type="Node3D" parent="."]
+
+[node name="Avisos" type="Node3D" parent="."]
+
+[node name="Inimigos" type="Node3D" parent="."]
+
+[node name="PontosDeLuz" type="Node3D" parent="."]
+
+[node name="Chao" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.0, 0, 0)
+tamanho = Vector3(130, 14, 5)
+
+[node name="ParedeEsquerda" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 14, 0)
+tamanho = Vector3(2, 28, 5)
+
+[node name="ParedeDireita" parent="Cenario" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.0, 14, -1)
+tamanho = Vector3(2, 28, 3)
+
+[node name="Coluna1" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 18, -9)
+tamanho = Vector3(1.6, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna2" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 18, -9)
+tamanho = Vector3(1.5999999999999996, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna3" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 18, -9)
+tamanho = Vector3(1.5999999999999996, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna4" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 18, -9)
+tamanho = Vector3(1.6000000000000014, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna5" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 18, -9)
+tamanho = Vector3(1.6000000000000014, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna6" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.8, 18, -9)
+tamanho = Vector3(1.6000000000000014, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna7" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.8, 18, -9)
+tamanho = Vector3(1.6000000000000014, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna8" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.8, 18, -9)
+tamanho = Vector3(1.6000000000000014, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna9" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna10" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna11" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna12" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna13" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna14" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="Coluna15" parent="Fundo" instance=ExtResource("bloco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.8, 18, -9)
+tamanho = Vector3(1.5999999999999943, 32, 1.6)
+cor = Color(0.2, 0.2, 0.26, 1)
+solido = false
+
+[node name="AvisoSantos" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.7, -2.6)
+pixel_size = 0.012
+text = "Tab: trocar de santo\n\nJoana d'Arc: rápida e frágil.\nEsquive ATRAVÉS do golpe e ataque as costas.\nSão Jorge: lento e massivo.\nQuebra guardas e aguenta golpes ao atacar."
+font_size = 48
+outline_size = 12
+
+[node name="AvisoSoldado" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 3.0, -2.6)
+pixel_size = 0.012
+text = "Soldado: equilibrado, bloqueia e revida"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoSaqueador" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 3.4, -2.6)
+pixel_size = 0.012
+text = "Saqueadores: rápidos, três golpes seguidos, sem defesa"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoEscudeiro" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 3.4, -2.6)
+pixel_size = 0.012
+text = "Escudeiro: o escudo segura tudo de frente, mas ele demora a se virar"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoBesteiro" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 3.4, -2.6)
+pixel_size = 0.012
+text = "Besteiro: atira de longe e recua. Bloqueie ou esquive do virote"
+font_size = 48
+outline_size = 12
+
+[node name="AvisoGigante" type="Label3D" parent="Avisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 5.4, -2.6)
+pixel_size = 0.012
+text = "O Dragão"
+font_size = 48
+outline_size = 12
+
+[node name="Soldado" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
+[node name="Saqueador1" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
+estilo = ExtResource("saqueador")
+
+[node name="Saqueador2" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 0)
+estilo = ExtResource("saqueador")
+
+[node name="Escudeiro" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 0)
+estilo = ExtResource("escudeiro")
+
+[node name="SoldadoGuarda" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 0)
+
+[node name="Besteiro" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 0, 0)
+estilo = ExtResource("besteiro")
+
+[node name="Gigante" parent="Inimigos" instance=ExtResource("inimigo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 0, 0)
+estilo = ExtResource("gigante")
+
+[node name="Retorno1" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+
+[node name="Retorno2" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 0)
+
+[node name="Retorno3" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, 0)
+
+[node name="Retorno4" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 0, 0)
+
+[node name="Fim" parent="PontosDeLuz" instance=ExtResource("luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 0)
+fim_da_fase = true
+
+[node name="Santo" parent="." instance=ExtResource("santo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.2, 14)
+fov = 38.0
+current = true
+script = ExtResource("camera")
+alvo = NodePath("../Santo")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+
+[node name="Vida" type="ColorRect" parent="Tela"]
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 412.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Vida"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.65, 0.08, 0.08, 1)
+
+[node name="Folego" type="ColorRect" parent="Tela"]
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 332.0
+offset_bottom = 62.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Folego"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.35, 0.7, 0.4, 1)
+
+[node name="NomeSanto" type="Label" parent="Tela"]
+offset_left = 32.0
+offset_top = 68.0
+offset_right = 700.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 22
+
+[node name="Chefe" type="ColorRect" parent="Tela"]
+visible = false
+anchor_left = 0.2
+anchor_top = 1.0
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -50.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Chefe"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.5, 0.05, 0.05, 1)
+
+[node name="Nome" type="Label" parent="Tela/Chefe"]
+offset_top = -38.0
+offset_right = 500.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 24
+
+[node name="Tempo" type="Label" parent="Tela"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -432.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+
+[node name="Fim" type="Label" parent="Tela"]
+anchor_right = 1.0
+offset_top = 170.0
+offset_bottom = 340.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+aviso = 0.8
+duracao = 0.2
+alcance = 3.7
+avanco = 5.0
+dano = 52
+descanso = 1.0
+frequencia = 1.0
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+aviso = 1.15
+duracao = 0.22
+alcance = 3.9
+avanco = 6.0
+dano = 88
+pesado = true
+descanso = 2.0
+frequencia = 0.7
+angulo_arma = 80.0
+
+[sub_resource type="Resource" id="golpe3"]
+script = ExtResource("2")
+aviso = 0.7
+duracao = 0.5
+alcance = 2.4
+avanco = 15.0
+dano = 60
+pesado = true
+descanso = 1.5
+frequencia = 0.45
+angulo_arma = -25.0
+
+[resource]
+script = ExtResource("1")
+nome = "O Dragão"
+cor = Color(0.16, 0.13, 0.15, 1)
+escala = 1.75
+chefe = true
+vida = 1200
+velocidade_patrulha = 0.6
+velocidade_perseguicao = 2.6
+distancia_visao = 12.0
+distancia_ataque = 3.6
+distancia_minima = 1.9
+espera_minima = 0.4
+espera_maxima = 1.0
+tempo_virar = 0.6
+chance_bloqueio = 0.0
+chance_emendar = 0.25
+armadura = 0.6
+postura = 260.0
+tempo_aberto = 2.4
+dano_execucao = 220
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2"), SubResource("golpe3")])
