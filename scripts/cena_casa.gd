@@ -1,67 +1,38 @@
 class_name CenaCasa
-extends Node3D
+extends Cinematica
 ## Cenas 1 e 2 do roteiro (cozinha e porta) e a ida até o último banco do ônibus.
 ## Regras de direção: Raphael e os pais nunca dividem o quadro, e o único corte seco vem
 ## depois do "I love you, son". Cada enquadramento é uma câmera dentro do nó Tomadas.
 
 signal falou(id: String)
-signal terminou
 
-const SONS := "res://audio/provisorio/casa_%s.wav"
-const VIDRO_DO_FUNDO := Vector3(12.5, 0.6, -5.1)
-
-var acabou := false
 var quem_fala: Boneco
 
 var _tempo_camera := 0.0
 var _tomada_posicao := Vector3.ZERO
 var _tomada_giro := Vector3.ZERO
 var _movimento: Tween
-var _ambientes: Dictionary[String, AudioStreamPlayer] = {}
 var _fora_de_casa := false
 
 @onready var raphael: Boneco = $Raphael
 @onready var reginald: Boneco = $Reginald
 @onready var fatima: Boneco = $Fatima
-@onready var camera: Camera3D = $Camera
-@onready var legenda: Legenda = $Legenda
-@onready var onibus: Node3D = $Onibus
+@onready var onibus: Onibus = $Onibus
 @onready var _tomadas: Node3D = $Tomadas
 @onready var _porta: Node3D = $Casa/Porta
 @onready var _terco: Terco = $Casa/Terco
-@onready var _porta_onibus: Node3D = $Onibus/Porta
-@onready var _cortina: ColorRect = $Tela/Cortina
-@onready var _aviso: Label = $Tela/Aviso
-@onready var _fim: Label = $Tela/Fim
 
 
-func _ready() -> void:
-	_fim.visible = false
+func _preparar() -> void:
 	raphael.visible = false
 	raphael.pisou.connect(_ao_pisar)
-	fatima.pisou.connect(func() -> void: _som("passo_madeira", -16.0))
-	$Controles.pulou.connect(pular)
-	$Controles.trocou_idioma.connect(legenda.trocar_idioma)
+	fatima.pisou.connect(func() -> void: _som("casa_passo_madeira", -16.0))
 	_enquadrar("Abertura")
 	_atualizar_camera(0.0)
-	_tocar_cenas()
 
 
 func _process(delta: float) -> void:
 	_atualizar_camera(delta)
-
-
-## Vai direto para o fim. A cena seguinte do roteiro entra aqui quando existir.
-func pular() -> void:
-	if acabou:
-		return
-	acabou = true
-	legenda.esconder()
-	_aviso.visible = false
-	_cortina.color.a = 1.0
-	_fim.visible = true
-	terminou.emit()
-	get_tree().paused = true
 
 
 func _tocar_cenas() -> void:
@@ -73,14 +44,14 @@ func _tocar_cenas() -> void:
 
 
 func _cena_1_os_pais() -> void:
-	_ambiente("manha", -20.0)
-	_ambiente("relogio", -14.0)
+	_ambiente("casa_manha", -20.0)
+	_ambiente("casa_relogio", -14.0)
 	reginald.olhar(fatima)
 	fatima.olhar(Vector3(0.95, 0.76, 0.2))
 	fatima.estender_braco(1.0, 0.1)
 	_clarear(1.8)
 	await _esperar(1.2)
-	_som("prato", -10.0)
+	_som("casa_prato", -10.0)
 	fatima.estender_braco(0.0)
 	await _esperar(1.0)
 	await _falar(reginald, "acordar", 0.3)
@@ -91,7 +62,7 @@ func _cena_1_os_pais() -> void:
 	_mover_camera("PratoArrumado", 1.8)
 	fatima.olhar(Vector3(0.95, 0.76, 0.2))
 	await fatima.estender_braco(1.0, 0.6)
-	_som("prato", -14.0)
+	_som("casa_prato", -14.0)
 	await _girar_prato()
 	fatima.mudar_humor(0.7)
 	await _falar(fatima, "menino_doce", 0.4)
@@ -156,7 +127,7 @@ func _cena_1_raphael() -> void:
 	# A buzina corta a frase antes do insulto.
 	_comecar_fala(raphael, "bando_de")
 	await _esperar(3.0)
-	_som("buzina", -3.0)
+	_som("casa_buzina", -3.0)
 	_terminar_fala()
 	raphael.olhar(Vector3(3.4, 1.4, -1.3))
 	await _esperar(1.1)
@@ -164,22 +135,22 @@ func _cena_1_raphael() -> void:
 
 func _cena_2_a_porta() -> void:
 	await _mover_camera("OlhosDoPai", 1.5)
-	_som("cadeira", -8.0)
+	_som("casa_cadeira", -8.0)
 	await raphael.levantar()
 	raphael.olhar(null)
 	_raphael_vai_ate_a_porta()
 	await _falar(reginald, "aprende", 0.0)
-	_som("porta_abre", -8.0)
-	_ambiente("vento", -18.0)
+	_som("casa_porta_abre", -8.0)
+	_ambiente("casa_vento", -18.0)
 	raphael.olhar(Vector3(3.6, 1.5, 2.0))
 	await _girar_porta(-88.0, 0.55, Tween.EASE_IN_OUT)
 	await _falar(raphael, "duvido", 0.0)
 	raphael.olhar(null)
 	await raphael.andar_por([Vector3(4.3, 0, -1.3)] as Array[Vector3], 1.9)
 	await _girar_porta(0.0, 0.16, Tween.EASE_IN)
-	_som("porta_bate", 2.0)
-	_som("terco", -10.0)
-	_parar_ambiente("vento")
+	_som("casa_porta_bate", 2.0)
+	_som("casa_terco", -10.0)
+	_parar_ambiente("casa_vento")
 	_terco.balancar()
 	_fora_de_casa = true
 	raphael.andar_por([Vector3(5.2, -0.15, -1.3)] as Array[Vector3], 1.9)
@@ -197,10 +168,10 @@ func _cena_2_a_porta() -> void:
 
 func _quintal() -> void:
 	# O único corte seco do prólogo.
-	_parar_ambiente("manha")
-	_parar_ambiente("relogio")
-	_ambiente("vento", -12.0)
-	_ambiente("motor", -13.0)
+	_parar_ambiente("casa_manha")
+	_parar_ambiente("casa_relogio")
+	_ambiente("casa_vento", -12.0)
+	_ambiente("casa_motor", -13.0)
 	_enquadrar("Alto")
 	raphael.mudar_humor(-0.5)
 	_mover_camera("AltoOnibus", 5.6)
@@ -208,26 +179,24 @@ func _quintal() -> void:
 	_mover_camera("JanelaFrente", 2.8)
 	await raphael.andar_por([Vector3(12.1, 0.6, 3.65), Vector3(13.2, 0.6, 3.45)] as Array[Vector3], 1.2)
 	raphael.reparent(onibus)
-	_som("porta_onibus", -8.0)
-	create_tween().tween_property(_porta_onibus, "position:z", 0.0, 0.7)
+	_som("casa_porta_onibus", -8.0)
+	onibus.fechar_porta()
 	_mover_camera("JanelaFundo", 7.4)
-	await raphael.andar_por([Vector3(13.2, 0.6, -5.0)] as Array[Vector3], 1.25)
-	await raphael.andar_por([VIDRO_DO_FUNDO] as Array[Vector3], 1.0)
+	await raphael.andar_por([Onibus.CORREDOR_DO_FUNDO] as Array[Vector3], 1.25)
+	await raphael.andar_por([Onibus.BANCO_DO_FUNDO] as Array[Vector3], 1.0)
 	raphael.virar_para(raphael.global_position + Vector3(0, 0, 5), 0.5)
 	await raphael.sentar(0.7)
 	raphael.olhar(Vector3(8.0, 1.2, -4.0))
 	raphael.mudar_humor(0.4, 1.0)
 	await _esperar(1.8)
-	_parar_ambiente("motor")
-	_som("motor_parte", -8.0)
+	_parar_ambiente("casa_motor")
+	_som("casa_motor_parte", -8.0)
 	raphael.olhar(null)
 	var partida := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	partida.tween_property(onibus, "position:z", 32.0, 5.5)
+	partida.tween_property(onibus, "position:z", 32.0, 5.5).as_relative()
 	await _esperar(3.8)
-	_parar_ambiente("vento")
-	var escurecer := create_tween()
-	escurecer.tween_property(_cortina, "color:a", 1.0, 1.7)
-	await escurecer.finished
+	_parar_ambiente("casa_vento")
+	await _escurecer(1.7)
 
 
 func _girar_prato() -> void:
@@ -252,7 +221,7 @@ func _raphael_sobe() -> void:
 func _raphael_senta() -> void:
 	await raphael.andar_por([Vector3(2.35, 0, 0.9), Vector3(1.62, 0, 0.75), Vector3(1.6, 0, 0.2)] as Array[Vector3], 1.3)
 	await raphael.virar_para(Vector3(-1.6, 0, 0.2), 0.3)
-	_som("cadeira", -12.0)
+	_som("casa_cadeira", -12.0)
 	await raphael.sentar()
 
 
@@ -264,17 +233,6 @@ func _girar_porta(graus: float, duracao: float, curva: Tween.EaseType) -> void:
 	var giro := create_tween().set_trans(Tween.TRANS_SINE).set_ease(curva)
 	giro.tween_property(_porta, "rotation_degrees:y", graus, duracao)
 	await giro.finished
-
-
-func _clarear(duracao: float) -> void:
-	create_tween().tween_property(_cortina, "color:a", 0.0, duracao)
-	var sumir := create_tween()
-	sumir.tween_interval(5.0)
-	sumir.tween_property(_aviso, "modulate:a", 0.0, 1.0)
-
-
-func _esperar(segundos: float) -> void:
-	await get_tree().create_timer(segundos, false).timeout
 
 
 ## Mostra a fala inteira e espera a leitura, mais uma pausa em silêncio.
@@ -347,34 +305,6 @@ func _atualizar_camera(delta: float) -> void:
 
 func _ao_pisar() -> void:
 	if _fora_de_casa:
-		_som("passo_grama", -14.0)
+		_som("casa_passo_grama", -14.0)
 	else:
-		_som("passo_madeira", -7.0)
-
-
-func _som(nome: String, volume: float) -> void:
-	var tocador := AudioStreamPlayer.new()
-	tocador.stream = load(SONS % nome)
-	tocador.volume_db = volume
-	if nome.begins_with("passo"):
-		tocador.pitch_scale = randf_range(0.9, 1.1)
-	add_child(tocador)
-	tocador.finished.connect(tocador.queue_free)
-	tocador.play()
-
-
-func _ambiente(nome: String, volume: float) -> void:
-	var som: AudioStreamWAV = load(SONS % nome)
-	som.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	som.loop_end = int(som.get_length() * som.mix_rate)
-	var tocador := AudioStreamPlayer.new()
-	tocador.stream = som
-	tocador.volume_db = volume
-	add_child(tocador)
-	tocador.play()
-	_ambientes[nome] = tocador
-
-
-func _parar_ambiente(nome: String) -> void:
-	_ambientes[nome].queue_free()
-	_ambientes.erase(nome)
+		_som("casa_passo_madeira", -7.0)

@@ -208,6 +208,16 @@ func escada_quadrada(centro: Vector2, lado: float, largura: float, base: float, 
 				largura, cor, corrimao)
 
 
+func arvore(ponto: Vector2, chao: float, raio: float, solida := true) -> void:
+	cilindro(Vector3(ponto.x, chao, ponto.y), 0.25, 3, Catedral.MADEIRA, -1.0, 16, solida)
+	var copa := SphereMesh.new()
+	copa.radius = raio
+	copa.height = raio * 2.0
+	copa.radial_segments = 12
+	copa.rings = 6
+	malha(copa, Transform3D(Basis.IDENTITY, Vector3(ponto.x, chao + 2.4 + raio, ponto.y)), Catedral.FOLHA)
+
+
 func circulo(centro: Vector2, raio: float, de: float, ate: float, partes: int) -> PackedVector2Array:
 	var pontos := PackedVector2Array()
 	for i in partes + 1:

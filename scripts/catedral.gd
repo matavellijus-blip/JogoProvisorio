@@ -34,6 +34,11 @@ const POCO := Rect2(45.7, 33.7, 4.6, 4.6)
 const ESCADA_DA_CRIPTA := Rect2(83, -12.4, 4.6, 2.4)
 ## Banco de Raphael: no meio de um vão, para nenhuma coluna tapar a luz do vitral.
 const BANCO := Vector3(41, 0, 3.4)
+## Onde o ônibus da turma para, com a porta diante do passeio.
+const PARADA := Vector3(-74.1, JARDIM + 0.03, 5)
+
+## Peças que só servem para o passeio de teste: o ônibus parado e a marca do padre.
+@export var referencias := true
 
 
 func _ready() -> void:
@@ -293,18 +298,19 @@ func _exterior() -> void:
 	for z in range(-72, 88, 9):
 		bloco(Rect2(-77.1, z, 0.2, 4), JARDIM, JARDIM + 0.05, PEDRA_CLARA, false)
 	escada(Vector3(-2.6, JARDIM, 0), Vector3(-0.5, 0, 0), 16, PEDRA_CLARA)
-	# Ônibus parado diante do passeio.
-	bloco(Rect2(-75.4, -1, 2.6, 11), JARDIM + 0.5, JARDIM + 3.3, AMARELO)
-	bloco(Rect2(-75.45, -0.5, 2.7, 10), JARDIM + 1.7, JARDIM + 2.6, PEDRA_ESCURA, false)
-	# Marca de onde o padre alcança Raphael.
-	bloco(Rect2(-37.2, -4, 0.4, 8), JARDIM, JARDIM + 0.07, VERMELHO, false)
+	if referencias:
+		# Ônibus parado diante do passeio.
+		bloco(Rect2(PARADA.x - 1.3, PARADA.z - 6, 2.6, 11), JARDIM + 0.5, JARDIM + 3.3, AMARELO)
+		bloco(Rect2(PARADA.x - 1.35, PARADA.z - 5.5, 2.7, 10), JARDIM + 1.7, JARDIM + 2.6, PEDRA_ESCURA, false)
+		# Marca de onde o padre alcança Raphael.
+		bloco(Rect2(-37.2, -4, 0.4, 8), JARDIM, JARDIM + 0.07, VERMELHO, false)
 	for i in 5:
 		for z: float in [-9.5, 9.5]:
-			_arvore(Vector2(-62 + i * 11, z), 2.2)
+			arvore(Vector2(-62 + i * 11, z), JARDIM, 2.2)
 	for ponto: Vector2 in [Vector2(-60, -30), Vector2(-44, -38), Vector2(-25, -28), Vector2(-14, -42), Vector2(-58, 34), Vector2(-40, 46),
 			Vector2(-24, 30), Vector2(-12, 48), Vector2(-32, 22), Vector2(14, -42), Vector2(66, -44), Vector2(98, -42), Vector2(122, -28),
 			Vector2(128, 22), Vector2(110, 44), Vector2(88, 56), Vector2(-52, 20), Vector2(-16, 38)]:
-		_arvore(ponto, 3.2)
+		arvore(ponto, JARDIM, 3.2)
 	# Cemitério, ao norte.
 	for x in range(23, 60, 6):
 		for z: float in [-41, -35, -29]:
@@ -339,16 +345,6 @@ func _arcada(a: Vector2, b: Vector2, vaos: int, altura_vao: float, altura := LAT
 func _banco(ponto: Vector3, cor: Color) -> void:
 	bloco(Rect2(ponto.x - 0.25, ponto.z - 1.9, 0.5, 3.8), 0, 0.45, cor)
 	bloco(Rect2(ponto.x - 0.33, ponto.z - 1.9, 0.08, 3.8), 0, 0.95, cor)
-
-
-func _arvore(ponto: Vector2, raio: float) -> void:
-	cilindro(Vector3(ponto.x, JARDIM, ponto.y), 0.25, 3, MADEIRA)
-	var copa := SphereMesh.new()
-	copa.radius = raio
-	copa.height = raio * 2.0
-	copa.radial_segments = 12
-	copa.rings = 6
-	malha(copa, Transform3D(Basis.IDENTITY, Vector3(ponto.x, JARDIM + 2.4 + raio, ponto.y)), FOLHA)
 
 
 func _duas_aguas(base: Vector3, largura: float, altura: float, comprimento: float, no_eixo_x: bool) -> void:
