@@ -88,7 +88,7 @@ func _acompanhar(delta: float) -> void:
 	onde.y = dono.global_position.y + 0.1 * sin(PI * _avanco)
 	var mao := (alvo + Vector3(0, COMPRIDA, 0)).lerp(onde + Vector3(0, COMPRIDA, 0), 0.5)
 	# Erguida, ela sai do chão e aponta para cima e para trás.
-	var no_alto := dono.global_transform * Vector3(0.22, 1.72, -0.22)
+	var no_alto := dono.global_transform * Vector3(0.28, 1.78, -0.12)
 	var cima := (mao - onde).normalized().slerp((dono.global_transform.basis * Vector3(0, -0.55, -0.6)).normalized(), erguida * 0.999)
 	mao = mao.lerp(no_alto, erguida)
 	var lado := cima.cross(dono.global_basis.z).normalized()

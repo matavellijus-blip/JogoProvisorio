@@ -189,9 +189,10 @@ func _derrubar(nome: String, lado: int) -> void:
 		await _quadro()
 	var inicio := _tempo
 	while _tempo < inicio + 30.0 and estatua.de_pe():
-		# Pesada: primeiro para o outro lado, até ela parar de ir; depois para o lado certo.
+		# Pesada: ajuda a ir para o outro lado, sem exagero, e na volta empurra para o lado certo.
 		var agora := lado
-		if estatua.pesada and _tempo < inicio + 1.3:
+		var indo_ao_contrario := estatua._giro * lado < 0.0 or absf(estatua._giro) < 0.01 and absf(estatua.inclinada) < 0.01
+		if estatua.pesada and indo_ao_contrario and estatua.inclinada * lado > -0.1:
 			agora = -lado
 		_segurar(["direita" if agora > 0 else "esquerda"])
 		await _quadro()
@@ -297,15 +298,19 @@ func _jogar_errado() -> void:
 		_segurar(_so_no_controle("esquerda"))
 		await _quadro()
 	_segurar([])
-	# Só o que atira fica na luta, para medir o abrigo.
-	_cena.guardas[0].set_physics_process(false)
 	await _ir_ate(8.6)
 	var vida := _cena.santo.vida
+	var lancas: Array[Node] = []
 	fim = _tempo + 12.0
 	while _tempo < fim:
 		_segurar(["cima"])
+		# Só o que atira fica na luta, para medir o abrigo.
+		_cena.guardas[0].set_physics_process(false)
 		await _quadro()
-	_conferir("atrás do pedestal, as lanças passam", _momentos.has("abrigou") and _cena.santo.vida == vida, "vida %d de %d" % [_cena.santo.vida, vida])
+		for no in _cena.find_children("*", "Virote", true, false):
+			if no not in lancas:
+				lancas.append(no)
+	_conferir("atrás do pedestal, as lanças passam", _momentos.has("abrigou") and lancas.size() > 1 and _cena.santo.vida == vida, "%d lanças, vida %d de %d" % [lancas.size(), _cena.santo.vida, vida])
 	_segurar([])
 	_cena.guardas[0].set_physics_process(true)
 	while _tempo < LIMITE and _cena.derrotas == 0:

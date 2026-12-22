@@ -173,11 +173,23 @@ light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 1.0
 omni_range = 5.5
 
+[node name="RebateResposta" type="OmniLight3D" parent="Lamparinas"]
+position = Vector3(33.0, 2.4, -0.7)
+light_color = Color(1, 0.68, 0.36, 1)
+light_energy = 0.5
+omni_range = 3.2
+
 [node name="RebatePortao" type="OmniLight3D" parent="Lamparinas"]
 position = Vector3(3.0, 2.4, 0.8)
 light_color = Color(1, 0.68, 0.36, 1)
 light_energy = 0.7
 omni_range = 5.5
+
+[node name="LuarNoPortao" type="OmniLight3D" parent="Lamparinas"]
+position = Vector3(1.0, 2.0, -0.6)
+light_color = Color(0.7, 0.78, 1, 1)
+light_energy = 0.9
+omni_range = 3.0
 
 [node name="Estatuas" type="Node3D" parent="."]
 
@@ -340,9 +352,9 @@ rotation_degrees = Vector3(-3.63, 41.78, 0)
 fov = 52
 
 [node name="Pe" type="Camera3D" parent="Tomadas"]
-position = Vector3(31.75, 1.45, -0.55)
-rotation_degrees = Vector3(-25.06, 42.47, 0)
-fov = 40
+position = Vector3(32.0, 1.42, -1.42)
+rotation_degrees = Vector3(-19.36, 108.06, 0)
+fov = 44
 
 [node name="Banco" type="Camera3D" parent="Tomadas"]
 position = Vector3(33.6, 1.6, 1.45)
@@ -370,9 +382,9 @@ rotation_degrees = Vector3(-2.45, 47.89, 0)
 fov = 50
 
 [node name="Erguida" type="Camera3D" parent="Tomadas"]
-position = Vector3(32.9, 1.35, 0.75)
-rotation_degrees = Vector3(11.26, 45.81, 0)
-fov = 48
+position = Vector3(32.95, 1.5, -2.1)
+rotation_degrees = Vector3(2.69, 129.29, 0)
+fov = 50
 
 [node name="Tombo" type="Camera3D" parent="Tomadas"]
 position = Vector3(33.2, 1.7, 1.5)
@@ -436,6 +448,7 @@ far = 200.0
 script = ExtResource("lateral")
 alvo = NodePath("../Sebastiao")
 deslocamento = Vector3(0, 2.1, 10.0)
+limite_direito = 37.2
 fov_perto = 27.0
 
 [node name="Camera" type="Camera3D" parent="."]

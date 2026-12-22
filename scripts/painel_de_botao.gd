@@ -9,10 +9,10 @@ const FASES := {
 	"": {"en": "", "pt": ""},
 }
 const CONTROLE := {
-	"atacar": "X", "defender": "LB", "esquivar": "B", "golpe_escudo": "RT", "baixo": "LS", "direita": "LS",
+	"atacar": "X", "defender": "LB", "esquivar": "B", "golpe_escudo": "RT", "baixo": "LS", "direita": "LS", "esquerda": "LS",
 	"interagir": "X", "cima": "LS", "balancar": "LS"}
 const TECLADO := {
-	"atacar": "J", "defender": "L", "esquivar": "K", "golpe_escudo": "I", "baixo": "S+D", "direita": "D",
+	"atacar": "J", "defender": "L", "esquivar": "K", "golpe_escudo": "I", "baixo": "S+D", "direita": "D", "esquerda": "A",
 	"interagir": "E", "cima": "W", "balancar": "A D"}
 const MOUSE := {
 	"atacar": {"en": "or left click", "pt": "ou clique esquerdo"},
