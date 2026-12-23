@@ -74,11 +74,14 @@ func _enter_tree() -> void:
 	var numero := TurmaRecrutas.QUANTOS
 	for quem: Combatente in [$Recruta/Visual/Boneco, $Sentinela/Visual/Boneco, $Arqueiro]:
 		TurmaRecrutas.dar_rosto(quem, numero)
+		TurmaRecrutas.dar_corpo(quem, numero)
 		quem.tamanho_escudo = 1.0
 		quem.cor_escudo = Color(0.5, 0.2, 0.17)
 		numero += 1
 	($Arqueiro as Combatente).arma = Combatente.Arma.NENHUMA
 	($Arqueiro as Combatente).escudo = false
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao")
+	($Valente as Combatente).modelo = load(TurmaRecrutas.MODELOS % "valente")
 
 
 func _preparar() -> void:
@@ -141,6 +144,7 @@ func _montar_fila() -> void:
 	for i in 8:
 		var soldado: Combatente = (load("res://cenas/combatente.tscn") as PackedScene).instantiate()
 		TurmaRecrutas.dar_rosto(soldado, 50 + i)
+		TurmaRecrutas.dar_corpo(soldado, 50 + i)
 		soldado.cor_roupa = Color(0.86, 0.83, 0.77)
 		soldado.manto = true
 		soldado.gorro = i % 2 == 0
@@ -756,7 +760,7 @@ func _incenso() -> void:
 	santo.boneco.vestir_manto(true)
 	valente.mostrar_arma(false)
 	valente.mostrar_escudo(false)
-	_por_o_pano_no_manto()
+	_costurar(_por_o_pano_no_manto() as MeshInstance3D)
 	# A sentinela já se levantou e voltou para perto do portão.
 	sentinela.reviver()
 	sentinela.global_position = Vector3(51.6, 0.02, -2.9)
@@ -801,6 +805,16 @@ func _incenso() -> void:
 	valente.olhar(santo.boneco)
 	await _esperar(5.6)
 	await _escurecer(1.6)
+
+
+## O pano fica rente ao manto modelado, na lateral que a câmera vê.
+func _costurar(pano: MeshInstance3D) -> void:
+	(pano.mesh as BoxMesh).size = Vector3(0.007, 0.2, 0.17)
+	var linho: StandardMaterial3D = CorpoModelado.material("pano").duplicate()
+	linho.albedo_color = Color(0.5, 0.44, 0.34)
+	pano.material_override = linho
+	pano.position = Vector3(0.283, -0.55, -0.045)
+	pano.rotation = Vector3(0.05, -0.38, 0.05)
 
 
 func _entrar_na_fila(i: int) -> void:

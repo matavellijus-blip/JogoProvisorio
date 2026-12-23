@@ -4,6 +4,7 @@ extends Node3D
 ## cada um com o seu atraso, bate os escudos junto quando ele acerta e se embola quando ele erra.
 ## Os rostos saem sempre iguais, porque estes homens voltam no fim da fase.
 
+const MODELOS := "res://arte/modelos/personagens/soldados/%s.glb"
 const QUANTOS := 30
 const POR_FILA := 10
 const ESPACO := 1.42
@@ -31,12 +32,22 @@ func _ready() -> void:
 	for i in QUANTOS:
 		var recruta: Combatente = (load("res://cenas/combatente.tscn") as PackedScene).instantiate()
 		dar_rosto(recruta, i)
+		dar_corpo(recruta, i)
 		recruta.position = lugar(i)
 		recruta.rotation_degrees.y = -90
 		recruta.empunhando = 1.0
 		add_child(recruta)
 		recrutas.append(recruta)
 		_atrasos.append(_sorte.randf_range(0.09, 0.3))
+
+
+## Troca os blocos por um dos quatro corpos modelados de recruta.
+static func dar_corpo(quem: Combatente, numero: int) -> void:
+	quem.modelo = load(MODELOS % ["recruta_a", "recruta_b", "recruta_c", "recruta_d"][numero % 4])
+	if numero % 4 == 1:
+		# O segundo rosto tem traços africanos; a pele acompanha.
+		quem.cor_pele = PELES[3].lerp(PELES[2], fposmod(numero * 0.37, 1.0))
+	quem.escudo_gasto = 0.35 + 0.5 * fposmod(numero * 0.61, 1.0)
 
 
 ## A mesma pessoa para o mesmo número, em qualquer cena.

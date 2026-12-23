@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/escudo.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_cor.jpg" id="rough_wood_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_relevo.jpg" id="rough_wood_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "escudo"
+shader = ExtResource("sombra")
+shader_parameter/tabua_cor = ExtResource("rough_wood_cor")
+shader_parameter/tabua_relevo = ExtResource("rough_wood_relevo")
+shader_parameter/ruido = ExtResource("ruido")

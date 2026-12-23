@@ -6,11 +6,12 @@ extends Boneco
 
 enum Arma { NENHUMA, MADEIRA, ACO }
 
-const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha"]
+const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha", "escudo_gasto"]
 const MADEIRA := Color(0.55, 0.4, 0.24)
 const ACO := Color(0.75, 0.78, 0.84)
 const COURO := Color(0.3, 0.2, 0.13)
 const BRONZE := Color(0.72, 0.55, 0.28)
+const ARMAS := "res://arte/modelos/armas/%s.gltf"
 
 @export var barba := false
 @export var tunica := true
@@ -25,6 +26,8 @@ const BRONZE := Color(0.72, 0.55, 0.28)
 @export var arco := false
 ## Espada guardada do lado esquerdo, para quem está de serviço e não em luta.
 @export var bainha := false
+## Escudo com a tinta gasta: 0 = novo, 1 = quase sem tinta.
+@export_range(0.0, 1.0) var escudo_gasto := 0.45
 
 ## Quanto os braços obedecem à luta: 0 = braços soltos, 1 = em posição de combate.
 var empunhando := 0.0
@@ -67,10 +70,15 @@ var _manto: Node3D
 var _arco: Node3D
 var _flecha: Node3D
 var _material_arma := StandardMaterial3D.new()
+var _cor_da_arma := Color.WHITE
+## As duas metades da corda do arco modelado.
+var _corda: Array[Node3D] = []
 var _caida: Node3D
 var _cantos: Array[Node3D] = []
 var _nas_maos: Node3D
 var _no_ombro: Node3D
+var _base_de_luta := 0.0
+var _giro_do_tronco := 0.0
 
 
 func aparencia() -> Array[String]:
@@ -182,6 +190,8 @@ func posar_para(poses: Dictionary, duracao := 0.4) -> void:
 
 
 func _posar(delta: float) -> void:
+	_cabeca.rotation.y += _giro_do_tronco
+	_giro_do_tronco = 0.0
 	super(delta)
 	if _espada == null:
 		return
@@ -195,9 +205,74 @@ func _posar(delta: float) -> void:
 	_posar_maos()
 	for lado in 2:
 		_cantos[lado].rotation.z = (-0.75 if lado == 0 else 0.75) * sorriso
-	_material_arma.albedo_color = aviso if aviso.a > 0.0 else (ACO if arma == Arma.ACO else MADEIRA)
+	if modelo == null:
+		_material_arma.albedo_color = aviso if aviso.a > 0.0 else (ACO if arma == Arma.ACO else MADEIRA)
+	else:
+		_material_arma.albedo_color = _cor_da_arma.lerp(aviso, 0.6) if aviso.a > 0.0 else _cor_da_arma
 	_material_arma.emission_enabled = aviso.a > 0.0
 	_material_arma.emission = aviso
+	if modelo != null:
+		_assentar(delta)
+
+
+## Só no corpo modelado: posição de luta, tronco que gira com o golpe e os pés no chão.
+func _assentar(delta: float) -> void:
+	var de_pe := (1.0 - maxf(no_chao, maxf(deitado, ajoelhado))) * (1.0 - sentado)
+	var parado := 1.0 - _intensidade_passo
+	var luta := maxf(empunhando, puxando) * de_pe
+	_base_de_luta = lerpf(_base_de_luta, luta * parado * (1.0 - agachado), minf(9.0 * delta, 1.0))
+	_coxas[0].rotation.x += 0.42 * _base_de_luta
+	_joelhos[0].rotation.x -= 0.5 * _base_de_luta
+	_coxas[1].rotation.x -= 0.2 * _base_de_luta
+	_joelhos[1].rotation.x -= 0.34 * _base_de_luta
+	# O ombro da espada vai para trás quando ela sobe e entra com o corte. No golpe de escudo, entra o outro.
+	var giro := 0.0
+	if arco:
+		giro = -1.05 * puxando
+	else:
+		giro = remap(clampf(angulo_arma, -60.0, 130.0), -60.0, 130.0, 0.32, -0.42)
+		giro = lerpf(giro, -0.5, clampf(guarda - 1.0, 0.0, 1.0))
+	giro *= luta
+	_quadril.rotation.y = giro
+	# A cabeça continua olhando para onde olhava.
+	_cabeca.rotation.y -= giro
+	_giro_do_tronco = giro
+	for lado in 2:
+		_coxas[lado].rotation.y = -giro * 0.75
+		_coxas[lado].rotation.z = (-0.09 if lado == 0 else 0.09) * _base_de_luta
+	# Respiração.
+	if deitado < 0.5:
+		_quadril.rotation.x += sin(_tempo * 1.9 + altura * 40.0) * 0.007 * parado
+	var peso := de_pe
+	if peso > 0.0:
+		_quadril.position.y = lerpf(_quadril.position.y, _corpo_modelado.altura_do_quadril(), peso)
+
+
+func _acompanhar_modelo(delta: float) -> void:
+	_corpo_modelado.sorriso = maxf(sorriso, 0.8 if rindo else 0.0)
+	_corpo_modelado.falando = falando or rindo
+	_corpo_modelado.humor = humor
+	_corpo_modelado.mostrar("Manto", _manto.visible)
+	_corpo_modelado.acompanhar(delta, maxf(sentado, maxf(deitado, no_chao)))
+	if _manto.visible:
+		# O que está preso no manto balança com ele.
+		_manto.transform = _quadril.transform.affine_inverse() * _corpo_modelado.ponto_do_manto().translated_local(Vector3(0, 0.01, 0.015) * altura)
+
+
+func _vestir_modelo() -> void:
+	super()
+	_corpo_modelado.pintar(cor_pele, cor_cabelo, cor_roupa, cor_manto)
+	_corpo_modelado.mostrar("Barba", barba)
+	_corpo_modelado.mostrar("Gorro", gorro)
+	_corpo_modelado.mostrar("Manto", manto)
+
+
+## Uma peça de arte/modelos/armas, já com os materiais finais.
+func _peca(nome: String, pai: Node3D) -> Node3D:
+	var peca: Node3D = (load(ARMAS % nome) as PackedScene).instantiate()
+	pai.add_child(peca)
+	CorpoModelado.vestir(peca, {"lamina": _material_arma})
+	return peca
 
 
 func _posar_tronco() -> void:
@@ -287,10 +362,19 @@ func _posar_arco() -> void:
 	_arco.position = Vector3(-0.08, lerpf(0.05, 0.3, puxando), lerpf(-0.12, -0.42, puxando)) * a
 	_flecha.visible = puxando > 0.05
 	_flecha.position.z = lerpf(0.05, 0.22, puxando) * a
+	if not _corda.is_empty():
+		var meio := Vector3(0, 0, _flecha.position.z + 0.07 if _flecha.visible else 0.135)
+		for lado in 2:
+			var ponta := Vector3(0, -0.525 if lado == 0 else 0.525, 0.135)
+			_corda[lado].position = (ponta + meio) / 2.0
+			_corda[lado].basis = Basis(Quaternion(Vector3.UP, (ponta - meio).normalized())).scaled_local(Vector3(1, ponta.distance_to(meio), 1))
 
 
 func _montar() -> void:
 	super()
+	if modelo != null:
+		_material_arma = CorpoModelado.material("aco" if arma == Arma.ACO else "madeira").duplicate()
+		_cor_da_arma = _material_arma.albedo_color
 	var a := altura
 	var pano := cor_roupa
 	if tunica:
@@ -323,7 +407,11 @@ func _montar() -> void:
 	_criar_arco()
 	_nas_maos = _pivo(_quadril, Vector3(0, 0.13, -0.19) * a)
 	_no_ombro = _pivo(_quadril, Vector3(0.12, 0.4, 0.02) * a)
-	if bainha:
+	if bainha and modelo != null:
+		var guardada := _pivo(_quadril, Vector3(-0.125, 0.02, 0.0) * a)
+		guardada.rotation = Vector3(-0.95, 0.0, 0.0)
+		_peca("bainha", guardada)
+	elif bainha:
 		var bainha_no := _pivo(_quadril, Vector3(-0.135, 0.03, 0.02) * a)
 		bainha_no.rotation.x = -0.95
 		_caixa(bainha_no, Vector3(0.016, 0.034, 0.4) * a, Vector3(0, 0, 0.13 * a), COURO)
@@ -332,6 +420,9 @@ func _montar() -> void:
 
 
 func _criar_espada(pai: Node3D) -> void:
+	if modelo != null:
+		_peca("espata" if arma == Arma.ACO else "espada_de_madeira", pai)
+		return
 	var tamanho := 0.78
 	_caixa_com(pai, Vector3(0.045, 0.05, tamanho), Vector3(0, 0, -tamanho / 2.0 - 0.08), _material_arma)
 	_caixa(pai, Vector3(0.13, 0.06, 0.05), Vector3(0, 0, -0.07), COURO)
@@ -341,12 +432,38 @@ func _criar_espada(pai: Node3D) -> void:
 ## Escudo oval, com a peça redonda de metal no meio.
 func _criar_escudo() -> void:
 	var t := tamanho_escudo
+	if modelo != null:
+		var peca := _peca("escudo", _escudo)
+		peca.scale = Vector3.ONE * t
+		for no: MeshInstance3D in peca.find_children("*", "MeshInstance3D", true, false):
+			no.set_instance_shader_parameter("cor_do_escudo", cor_escudo)
+			no.set_instance_shader_parameter("gasto", escudo_gasto)
+			no.set_instance_shader_parameter("semente", fposmod(altura * 37.0, 1.0))
+		return
 	_disco(_escudo, Vector3(0.36, 0.52, 0.02) * t, Vector3.ZERO, cor_escudo.darkened(0.45))
 	_disco(_escudo, Vector3(0.33, 0.49, 0.025) * t, Vector3(0, 0, -0.006), cor_escudo)
 	_disco(_escudo, Vector3(0.1, 0.1, 0.09) * t, Vector3(0, 0, -0.02), BRONZE)
 
 
 func _criar_arco() -> void:
+	if modelo != null:
+		_peca("arco", _arco)
+		for lado in 2:
+			var metade := _pivo(_arco, Vector3.ZERO)
+			var fio := MeshInstance3D.new()
+			var malha := CylinderMesh.new()
+			malha.top_radius = 0.0022
+			malha.bottom_radius = 0.0022
+			malha.height = 1.0
+			malha.radial_segments = 6
+			malha.rings = 1
+			malha.material = CorpoModelado.material("corda")
+			fio.mesh = malha
+			metade.add_child(fio)
+			_corda.append(metade)
+		_flecha = _pivo(_arco, Vector3.ZERO)
+		_peca("flecha", _flecha)
+		return
 	for lado: float in [-1.0, 1.0]:
 		var haste := _pivo(_arco, Vector3(0, 0.27 * lado, 0.05))
 		haste.rotation.x = 0.4 * lado
