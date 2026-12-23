@@ -848,12 +848,15 @@ func _incenso() -> void:
 
 ## O pano fica rente ao manto modelado, na lateral que a câmera vê.
 func _costurar(pano: MeshInstance3D) -> void:
-	(pano.mesh as BoxMesh).size = Vector3(0.007, 0.2, 0.17)
-	var linho: StandardMaterial3D = CorpoModelado.material("pano").duplicate()
-	linho.albedo_color = Color(0.5, 0.44, 0.34)
-	pano.material_override = linho
-	pano.position = Vector3(0.283, -0.55, -0.045)
-	pano.rotation = Vector3(0.05, -0.38, 0.05)
+	var retalho := QuadMesh.new()
+	retalho.size = Vector2(0.17, 0.2)
+	retalho.subdivide_width = 12
+	retalho.subdivide_depth = 4
+	pano.mesh = retalho
+	pano.material_override = CorpoModelado.material("remendo")
+	pano.position = Vector3(0.287, -0.55, -0.045)
+	# O retalho nasce virado para +Z; o quarto de volta o encosta no lado do manto.
+	pano.basis = Basis.from_euler(Vector3(0.05, -0.38, 0.05)) * Basis(Vector3.UP, PI / 2)
 
 
 ## O grão queima e a fumaça engrossa por um momento.
