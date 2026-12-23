@@ -29,6 +29,8 @@ var _manto_de_cima := -1
 var _manto_de_baixo := -1
 var _rosto: Array[MeshInstance3D] = []
 var _malhas: Dictionary[String, MeshInstance3D] = {}
+## Fora da câmera (com folga para a sombra), os ossos não precisam se mexer.
+var _na_tela := VisibleOnScreenNotifier3D.new()
 var _tempo := 0.0
 var _boca := 0.0
 var _piscar_em := 0.0
@@ -82,12 +84,22 @@ func montar(modelo: PackedScene, quadril: Node3D, cabeca: Node3D, bracos: Array[
 	_pes = [_ossos.find_bone("PeE"), _ossos.find_bone("PeD")]
 	_manto_de_cima = _ossos.find_bone("Manto1")
 	_manto_de_baixo = _ossos.find_bone("Manto2")
+	_na_tela.aabb = AABB(Vector3(-1.5, 0, -1.5), Vector3(3, 1.5, 3))
+	add_child(_na_tela)
 	_tempo = randf() * 10.0
 	_piscar_em = _tempo + randf_range(0.5, 4.0)
 
 
 func malha(nome: String) -> MeshInstance3D:
 	return _malhas.get(nome)
+
+
+## Peça que esta pessoa nunca usa. Escondida, ela ainda daria trabalho à placa de vídeo.
+func tirar(nome: String) -> void:
+	if _malhas.has(nome):
+		_rosto.erase(_malhas[nome])
+		_malhas[nome].queue_free()
+		_malhas.erase(nome)
 
 
 func mostrar(nome: String, sim: bool) -> void:
@@ -134,6 +146,9 @@ func altura_do_quadril() -> float:
 ## Depois de cada pose. "solto" = 1 quando os pés não estão no chão (deitado, sentado).
 func acompanhar(delta: float, solto: float) -> void:
 	_tempo += delta
+	if delta > 0.0 and not _na_tela.is_on_screen():
+		_tem_lugar = false
+		return
 	for par: Array in _pares:
 		var pivo: Node3D = par[1]
 		_ossos.set_bone_pose_rotation(par[0], pivo.basis.get_rotation_quaternion())

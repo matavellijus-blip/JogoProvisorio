@@ -19,6 +19,8 @@ const X_DA_SENTINELA := 46.0
 const X_DO_PORTAO_FECHADO := 52.0
 const X_DA_CONVERSA := 43.9
 const VELOCIDADE_DA_FLECHA := 13.0
+## Nas lições de perto, a câmera fecha no golpe. Com o arqueiro, tudo precisa caber.
+const ABERTURA_DA_CAMERA: Array[float] = [38.0, 32.0, 33.0, 38.0, 32.0, 36.0, 38.0]
 ## Quanto tempo o voluntário passa com o escudo alto e com ele baixo.
 const ESCUDO_ALTO := 1.7
 const ESCUDO_BAIXO := 1.35
@@ -50,6 +52,7 @@ var _conversando := false
 var _flecha: Virote
 var _fila: Array[Combatente] = []
 var _estilo: EstiloSanto
+var _fumaca: CPUParticles3D
 
 @onready var valente: Combatente = $Valente
 @onready var turma: TurmaRecrutas = $Turma
@@ -64,6 +67,7 @@ var _estilo: EstiloSanto
 @onready var _folego: ColorRect = $Tela/Barras/Folego/Valor
 @onready var _fogo: OmniLight3D = $Fogo
 @onready var _chama: MeshInstance3D = $Fogo/Chama
+@onready var _madeiro: Node3D = $Quartel/Patio/PosteDeTreino
 
 
 # Preparação
@@ -82,9 +86,36 @@ func _enter_tree() -> void:
 	($Arqueiro as Combatente).escudo = false
 	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao")
 	($Valente as Combatente).modelo = load(TurmaRecrutas.MODELOS % "valente")
+	($Sebastiao/Visual/Boneco as Combatente).com_rastro = true
+	($Recruta/Visual/Boneco as Combatente).com_rastro = true
+
+
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+	Impacto.de_madeira = false
+
+
+## O ar do quartel: pó na luz da manhã, a fumaça do altar e a terra que os pés levantam.
+func _preparar_o_ar() -> void:
+	Impacto.detalhado = true
+	Impacto.de_madeira = true
+	var po := ParticulasDeLuta.po_no_ar(Vector3(56, 3.6, 9), 520)
+	po.position = Vector3(26, 1.9, -1.5)
+	add_child(po)
+	_fumaca = ParticulasDeLuta.fio_de_fumaca()
+	_fumaca.position = _fogo.position + Vector3(0, 0.25, 0)
+	add_child(_fumaca)
+	for quem: Combatente in [santo.boneco, valente, recruta.boneco, sentinela.boneco]:
+		quem.pisou.connect(_levantar_poeira.bind(quem))
+
+
+func _levantar_poeira(quem: Node3D) -> void:
+	Impacto.poeira(quem.global_position, 0.16)
 
 
 func _preparar() -> void:
+	_preparar_o_ar()
 	parte = comecar_em
 	comecar_em = Parte.ABERTURA
 	_estilo = santo.estilo.duplicate()
@@ -371,7 +402,11 @@ func _ao_atingir_poste(_golpe: GolpeSanto) -> void:
 	Impacto.som("madeira", -1.0)
 	Impacto.espirrar(Vector3(Quartel.X_DO_POSTE - 0.2, 1.1, 0.3), Impacto.FAISCA, 5, -1.0)
 	Impacto.congelar(0.04)
-	Impacto.tremer(0.1)
+	Impacto.tremer(0.16)
+	# O poste cravado no chão balança e para.
+	var balancar := create_tween().set_trans(Tween.TRANS_SINE)
+	for graus: float in [-1.5, 0.9, -0.45, 0.0]:
+		balancar.tween_property(_madeiro, "rotation_degrees:z", graus, 0.055)
 
 
 func _ao_golpear(_golpe: GolpeSanto, indice: int, acertou: bool) -> void:
@@ -597,13 +632,16 @@ func _ao_atingir_valente(golpe: GolpeSanto) -> void:
 		return
 	if not escudo_baixo:
 		Impacto.som("escudo", -5.0)
+		Impacto.espirrar(valente.global_position + Vector3(-0.5, 1.2, 0.2), Impacto.FAISCA, 6, -1.0)
+		valente.levar_pancada(0.6)
 		Impacto.congelar(0.05)
 		_errou()
 		return
 	Impacto.som("escudo", 3.0)
 	Impacto.camera_lenta(0.2, 0.4)
 	Impacto.aproximar_camera(0.7)
-	Impacto.tremer(0.5)
+	Impacto.tremer(0.6)
+	valente.levar_pancada(2.0)
 	_derrubar_valente()
 	_acertou()
 
@@ -614,6 +652,7 @@ func _derrubar_valente() -> void:
 	empurrar.tween_property(valente, "position:x", valente.position.x + 0.95, 0.4)
 	await empurrar.finished
 	Impacto.som("queda")
+	Impacto.poeira(valente.global_position, 1.0)
 	valente.largar_arma()
 	marcou.emit("valente_no_chao")
 
@@ -817,6 +856,16 @@ func _costurar(pano: MeshInstance3D) -> void:
 	pano.rotation = Vector3(0.05, -0.38, 0.05)
 
 
+## O grão queima e a fumaça engrossa por um momento.
+func _soltar_baforada() -> void:
+	var baforada := ParticulasDeLuta.poeira(0.35, Color(0.85, 0.83, 0.8))
+	baforada.gravity = Vector3(0.1, 0.9, 0)
+	baforada.lifetime = 2.6
+	baforada.position = _fumaca.position
+	add_child(baforada)
+	baforada.emitting = true
+
+
 func _entrar_na_fila(i: int) -> void:
 	await _esperar(0.15 * i)
 	await _fila[i].andar_por([_lugar_na_fila(i)] as Array[Vector3], 3.0)
@@ -836,6 +885,7 @@ func _queimar_incenso() -> void:
 		await soldado.tocar(func() -> Vector3: return fogo + Vector3(0.12, 0.1, 0), 0.5)
 		_som("quartel_incenso", -17.0)
 		create_tween().tween_property(_fogo, "light_energy", 1.2, 0.8).from(4.0)
+		_soltar_baforada()
 		soldado.soltar(0.4)
 		soldado.olhar(null)
 		await _esperar(0.4)
@@ -850,6 +900,7 @@ func _queimar_incenso() -> void:
 func _comecar_parte(nova: Parte) -> void:
 	parte = nova
 	marcou.emit(Parte.keys()[nova].to_lower())
+	_lado.call("abrir", ABERTURA_DA_CAMERA[nova])
 	santo.tirar_controle()
 	_retorno = Vector3(santo.global_position.x, 0.02, 0)
 	turma.copiando = nova in [Parte.CORTE, Parte.DEFESA, Parte.ESQUIVA, Parte.ESCUDO]

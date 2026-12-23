@@ -61,6 +61,10 @@ var segurando := 0.0
 var carregando := 0.0
 ## Quanto do sinal na testa já foi traçado com o polegar. A mão sobe com levar_a_testa().
 var sinal := 0.0
+## 0 = parado, 1 = passo longo à frente, com o peso no golpe. Só no corpo modelado.
+var investida := 0.0
+## A espada deixa um vulto no ar quando corta. Só no corpo modelado, e antes de ele entrar na cena.
+var com_rastro := false
 ## Cor que avisa o golpe. Transparente: a arma fica com a cor dela.
 var aviso := Color.TRANSPARENT
 
@@ -79,6 +83,9 @@ var _nas_maos: Node3D
 var _no_ombro: Node3D
 var _base_de_luta := 0.0
 var _giro_do_tronco := 0.0
+## Tranco de uma pancada: quanto o tronco cedeu e com que velocidade.
+var _tranco := Vector2.ZERO
+var _tranco_velocidade := Vector2.ZERO
 
 
 func aparencia() -> Array[String]:
@@ -173,6 +180,11 @@ func _ponto_do_sinal() -> Vector3:
 	return _cabeca.global_transform * (Vector3(x, y, -0.085) * altura)
 
 
+## O corpo cede a uma pancada e volta. "forca" positiva joga o tronco para trás; 1 é um golpe médio.
+func levar_pancada(forca: float) -> void:
+	_tranco_velocidade += Vector2(forca * 5.0, forca * randf_range(-3.5, 3.5))
+
+
 func posicao_do_peito() -> Vector3:
 	return _quadril.global_transform * Vector3(0, 0.24 * altura, -0.07 * altura)
 
@@ -240,12 +252,32 @@ func _assentar(delta: float) -> void:
 	for lado in 2:
 		_coxas[lado].rotation.y = -giro * 0.75
 		_coxas[lado].rotation.z = (-0.09 if lado == 0 else 0.09) * _base_de_luta
+	# O passo do golpe: a perna da frente avança e a de trás empurra.
+	_coxas[0].rotation.x += 0.42 * investida * de_pe
+	_joelhos[0].rotation.x -= 0.38 * investida * de_pe
+	_coxas[1].rotation.x -= 0.42 * investida * de_pe
+	_joelhos[1].rotation.x += 0.18 * investida * de_pe
+	_ceder(delta)
 	# Respiração.
 	if deitado < 0.5:
 		_quadril.rotation.x += sin(_tempo * 1.9 + altura * 40.0) * 0.007 * parado
 	var peso := de_pe
 	if peso > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, _corpo_modelado.altura_do_quadril(), peso)
+
+
+func _ceder(delta: float) -> void:
+	var passos := maxi(1, ceili(delta / 0.02))
+	for i in passos:
+		var dt := delta / passos
+		_tranco_velocidade += (-_tranco * 190.0 - _tranco_velocidade * 15.0) * dt
+		_tranco += _tranco_velocidade * dt
+	_tranco = _tranco.clampf(-0.5, 0.5)
+	_quadril.rotation.x += _tranco.x
+	_quadril.rotation.y += _tranco.y * 0.6
+	# A cabeça chega atrasada.
+	_cabeca.rotation.x -= clampf(_tranco_velocidade.x * 0.03, -0.35, 0.35)
+	_cabeca.rotation.z = lerpf(_cabeca.rotation.z, _tranco.y, 0.5)
 
 
 func _acompanhar_modelo(delta: float) -> void:
@@ -262,9 +294,15 @@ func _acompanhar_modelo(delta: float) -> void:
 func _vestir_modelo() -> void:
 	super()
 	_corpo_modelado.pintar(cor_pele, cor_cabelo, cor_roupa, cor_manto)
-	_corpo_modelado.mostrar("Barba", barba)
-	_corpo_modelado.mostrar("Gorro", gorro)
+	if not barba:
+		_corpo_modelado.tirar("Barba")
+	if not gorro:
+		_corpo_modelado.tirar("Gorro")
 	_corpo_modelado.mostrar("Manto", manto)
+	if com_rastro:
+		var rastro := RastroDaArma.new()
+		rastro.espada = _espada
+		add_child(rastro)
 
 
 ## Uma peça de arte/modelos/armas, já com os materiais finais.
@@ -351,8 +389,19 @@ func _posar_escudo() -> void:
 	_escudo.rotation = Vector3(0, lerpf(PI / 2.0, 0.0, frente), 0)
 	if de_pe < 1.0:
 		_escudo.position = onde.lerp(Vector3(-0.32, 0.0, 0.02) * a, 1.0 - de_pe)
+		if modelo != null:
+			_pousar_escudo(1.0 - de_pe)
 	if _escudo.visible:
 		_levar_mao(0, _escudo.position + Vector3(0, 0, 0.03 * a), de_pe * maxf(frente, 0.35 * empunhando))
+
+
+## Caído: sentado, o escudo fica apoiado no chão, ao lado; deitado, fica no chão com a frente para cima.
+func _pousar_escudo(peso: float) -> void:
+	var em_pe := Basis.from_euler(Vector3(-_quadril.rotation.x, 0, 0)) * Basis.from_euler(Vector3(0, PI / 2.0, 0)) * Basis.from_euler(Vector3(-0.3, 0, 0))
+	var apoiado := _quadril.basis.inverse() * Vector3(-0.3 * altura, 0.5 * tamanho_escudo - _quadril.position.y, 0.02)
+	var largado := Vector3(-0.42, -0.05, 0.045) * altura
+	_escudo.position = _escudo.position.lerp(apoiado.lerp(largado, deitado), peso)
+	_escudo.quaternion = _escudo.quaternion.slerp(em_pe.get_rotation_quaternion().slerp(Quaternion.IDENTITY, deitado), peso)
 
 
 func _posar_arco() -> void:

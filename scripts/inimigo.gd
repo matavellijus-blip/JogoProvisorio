@@ -173,6 +173,7 @@ func _sair_da_luta(rendeu: bool) -> void:
 	derrubado = not rendeu
 	_mudar_estado(Estado.MORTO)
 	Impacto.som("queda", -4.0)
+	Impacto.poeira(global_position, 0.9)
 	if boneco != null:
 		boneco.largar_arma()
 	caiu.emit()
@@ -243,6 +244,7 @@ func _sofrer_golpe_de_escudo(lado: float, santo: EstiloSanto) -> Resultado:
 	velocity.x = lado * 4.0
 	if estado not in [Estado.AVISO, Estado.GOLPE]:
 		_mudar_estado(Estado.ATORDOADO)
+	_abalar(1.0)
 	tontear(6.0, santo)
 	return Resultado.EMPURRADO
 
@@ -270,7 +272,13 @@ func _perder_vida_sem_morrer(dano: float, lado: float, santo: EstiloSanto) -> vo
 		_conferir_tontura(santo)
 
 
+func _abalar(forca: float) -> void:
+	if boneco != null:
+		boneco.levar_pancada(forca)
+
+
 func _reagir(golpe: GolpeSanto, lado: float) -> void:
+	_abalar((1.6 if golpe.forte else 1.0) * (1.0 if lado == -direcao else -1.0))
 	if not vivo() or tonto():
 		return
 	if estilo.postura > 0.0:
@@ -567,6 +575,7 @@ func _ser_defendido(aparado: bool, santo: EstiloSanto) -> void:
 	# O próprio cansaço já pode ter encerrado a luta.
 	if not vivo():
 		return
+	_abalar(1.5 if aparado else 0.5)
 	if aparado:
 		_repeticoes = 0
 		_emendar = false

@@ -432,7 +432,7 @@ def tunica(corpo):
     # Nas mangas as dobras dão a volta no braço, mais apertadas no cotovelo e no pulso.
     volta = np.sin((y + 0.012 * ruido(p * 6, 8) + 0.3 * (m.v[:, 0] * lado - X_DO_OMBRO) * lado) * 250)
     perto = np.exp(-((y - COTOVELO) / 0.05) ** 2) + 0.8 * suave(PUNHO + 0.06, PUNHO + 0.005, y) + 0.3
-    dobras += b * (0.0036 * volta * perto + 0.004 * ruido(p * [7, 9, 7], 3))
+    dobras += b * (0.0016 * volta * perto + 0.004 * ruido(p * [7, 9, 7], 3))
     m.v = m.v + n * (folga + dobras)[:, None]
     # Textura: volta do corpo ou do braço em metros, e altura.
     na_manga = (b[m.f].mean(1) > 0.5)[:, None]

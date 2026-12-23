@@ -271,6 +271,7 @@ func _resolver_golpe_recebido(dano: int, origem_x: float, pesado: bool) -> Resul
 			Impacto.espirrar(ponto, Impacto.FAISCA, 26, direcao)
 			Impacto.congelar(0.14)
 			Impacto.tremer(0.2)
+			_abalar(-0.5)
 			folego = minf(folego + 25.0, estilo.folego)
 			return Resultado.APARADO
 		if not pesado:
@@ -279,6 +280,7 @@ func _resolver_golpe_recebido(dano: int, origem_x: float, pesado: bool) -> Resul
 			Impacto.congelar(0.06)
 			Impacto.tremer(0.18)
 			velocity.x = -direcao * 4.5
+			_abalar(0.7)
 			_gastar(estilo.custo_bloqueio)
 			if folego <= 0.0:
 				_mudar_estado(Estado.GUARDA_QUEBRADA)
@@ -359,6 +361,7 @@ func _ferir(dano: int, lado: float, firme := false) -> void:
 	if not estilo.arma_de_treino:
 		Impacto.espirrar(global_position + Vector3(0, 1.1, 0.4), Impacto.SANGUE, 30, lado)
 	Impacto.tremer(0.4)
+	_abalar(1.6 if lado == -direcao else -1.6)
 	if vida == 0:
 		Impacto.camera_lenta(0.25, 0.7)
 		Impacto.aproximar_camera(1.0)
@@ -368,6 +371,11 @@ func _ferir(dano: int, lado: float, firme := false) -> void:
 		Impacto.congelar(0.12)
 		if not firme:
 			_mudar_estado(Estado.FERIDO)
+
+
+func _abalar(forca: float) -> void:
+	if boneco != null:
+		boneco.levar_pancada(forca)
 
 
 func _contar_tempos(delta: float) -> void:
@@ -555,6 +563,7 @@ func _aterrissar() -> void:
 	var queda := _pico_da_queda - global_position.y
 	_visual.scale = Vector3(1.12, 0.86, 1.12)
 	Impacto.som("passo", -6.0)
+	Impacto.poeira(global_position, clampf(queda * 0.3, 0.2, 1.0))
 	if queda > queda_segura and estado != Estado.MORTO:
 		_ferir(int((queda - queda_segura) * dano_por_metro) + 15, -direcao)
 
@@ -746,6 +755,7 @@ func _tentar_esquiva() -> bool:
 	var eixo := _eixo()
 	_lado_esquiva = signf(eixo) if eixo != 0.0 else -direcao
 	Impacto.som("passo", -4.0)
+	Impacto.poeira(global_position, 0.45)
 	_mudar_estado(Estado.ESQUIVA)
 	return true
 
@@ -865,6 +875,7 @@ func _resolver_golpe(alvo: Inimigo, golpe: GolpeSanto) -> void:
 			Impacto.congelar(0.05)
 			velocity.x = -direcao * 3.0
 			_gastar(8.0)
+			_abalar(0.9)
 			# Golpe na guarda do inimigo rebate a arma e deixa o santo exposto.
 			_mudar_estado(Estado.REBATIDO)
 
@@ -899,6 +910,11 @@ func _animar(delta: float) -> void:
 			angulo = ANGULO_DEFESA
 		Estado.BEIRADA, Estado.SUBINDO, Estado.ESCADA:
 			angulo = -90.0
+	if boneco != null and boneco.modelo != null:
+		# O corpo modelado dobra a cintura e as pernas, em vez de tombar inteiro como um poste.
+		boneco.inclinacao = lerpf(boneco.inclinacao, _inclinacao_do_modelo(inclinacao), minf(13.0 * delta, 1.0))
+		boneco.deitado = move_toward(boneco.deitado, 1.0 if estado == Estado.MORTO else 0.0, 2.4 * delta)
+		inclinacao = 0.0
 	_visual.rotation_degrees.z = move_toward(_visual.rotation_degrees.z, inclinacao, 320.0 * delta)
 	_corpo.visible = _invencivel <= 0.0 or estado != Estado.NORMAL or fmod(_invencivel, 0.16) < 0.09
 	if estado == Estado.ATAQUE:
@@ -911,14 +927,38 @@ func _animar(delta: float) -> void:
 
 ## Os blocos simples ficam invisíveis e o boneco repete a pose deles.
 func _animar_boneco(delta: float) -> void:
-	boneco.visible = _corpo.visible
+	boneco.visible = _corpo.visible or boneco.modelo != null
 	var em_luta := boneco.tem_arma_na_mao() and estado != Estado.AGARRANDO
 	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_luta else 0.0, 5.0 * delta)
 	boneco.angulo_arma = _espada.rotation_degrees.z
 	boneco.guarda = lerpf(boneco.guarda, guarda_do_escudo(), minf((26.0 if estado == Estado.ATAQUE else 14.0) * delta, 1.0))
 	var furtivo := estado == Estado.NORMAL and is_on_floor() and _segurando("baixo")
 	boneco.agarrando = move_toward(boneco.agarrando, 1.0 if estado == Estado.AGARRANDO else 0.0, 5.0 * delta)
-	boneco.agachado = move_toward(boneco.agachado, 1.0 if furtivo else 0.0, 6.0 * delta)
+	var abaixado := 1.0 if furtivo else 0.0
+	if boneco.modelo != null:
+		if estado == Estado.ESQUIVA:
+			abaixado = 0.75
+		elif estado == Estado.DEFESA:
+			abaixado = 0.18
+		var investindo := estado == Estado.ATAQUE and _tempo_estado > _golpe_atual().preparo * 0.7 and _tempo_estado < _golpe_atual().preparo + _golpe_atual().ativo + _golpe_atual().fim * 0.45
+		boneco.investida = lerpf(boneco.investida, 1.0 if investindo else 0.0, minf((20.0 if investindo else 7.0) * delta, 1.0))
+	boneco.agachado = move_toward(boneco.agachado, abaixado, 6.0 * delta)
+
+
+## Graus do tronco no corpo modelado: arma o golpe para trás e joga o peso para a frente quando ele sai.
+func _inclinacao_do_modelo(graus: float) -> float:
+	match estado:
+		Estado.MORTO:
+			return 0.0
+		Estado.ESQUIVA:
+			return graus * 0.8
+		Estado.ATAQUE:
+			var golpe := _golpe_atual()
+			var peso := (1.35 if golpe.forte else 1.0) * (1.0 if estilo.tamanho_arma < 1.3 else 1.3)
+			if _tempo_estado < golpe.preparo:
+				return 9.0 * peso
+			return -15.0 * peso if _tempo_estado < golpe.preparo + golpe.ativo + golpe.fim * 0.4 else -4.0
+	return graus
 
 
 func _animar_golpe(delta: float) -> void:
