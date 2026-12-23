@@ -33,9 +33,12 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 `godot --headless --fixed-fps 120 res://testes/robo_estilos.tscn` põe cada santo contra cada tipo de inimigo, bem e mal jogado, para conferir o equilíbrio.
 
 ## São Sebastião
-- `cenas/treino.tscn`: cena S1, "O treino", em blocos cinzas. Abra a cena no Godot e aperte F6. Segurar Enter pula para a lição seguinte, T troca o idioma e R recomeça.
+- `cenas/treino.tscn`: cena S1, "O treino", com cenário e soldados modelados. Abra a cena no Godot e aperte F6. Segurar Enter pula para a lição seguinte, T troca o idioma e R recomeça.
 - Ele nunca mata. O dano, o bloqueio e o parry enchem a tontura do inimigo (barra amarela). Cheia, ela pisca em branco: é a hora do golpe de escudo. Quem perde a hora pode continuar, e com 10% da vida o inimigo se rende. Os números ficam em `estilos/santos/sebastiao.tres`, no grupo "Vencer sem matar".
 - O texto fica em `scripts/falas_treino.gd`; o quartel, em `scripts/quartel.gd`; os trinta recrutas, em `scripts/turma_recrutas.gd` (cada número tem sempre o mesmo rosto).
+- Aparência final: o quartel está em `cenas/quartel.tscn`, em peças soltas. Os soldados são os mesmos bonecos de antes, com o campo `modelo` preenchido: `scripts/corpo_modelado.gd` veste o boneco, sem mudar poses nem regras. Sem `modelo`, o boneco continua em blocos, como nas outras cenas.
+- Para trocar o rosto ou o corpo de alguém, ponha outro `.glb` com os mesmos ossos em `arte/modelos/personagens/soldados/`. Para refazer os nossos: `python ferramentas/construir_soldados.py PASTA_DO_MPFB2` (a pasta é um clone de https://github.com/makehumancommunity/mpfb2).
+- Lascas, poeira e faíscas ficam em `scripts/particulas_de_luta.gd` e só aparecem onde a cena liga `Impacto.detalhado`.
 - Peças para as próximas cenas: `cenas/combatente.tscn` (boneco com espada, escudo, manto ou arco), `cenas/sebastiao.tscn`, `cenas/guarda.tscn` e `cenas/painel_de_botao.tscn` (o botão da lição na tela).
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_treino.tscn` confere as regras de vencer sem matar e joga a aula inteira, errando uma vez de propósito em cada lição.
 - `cenas/mercado.tscn`: cena S1B, "Um grão de incenso", em blocos cinzas. Vem logo depois do treino e também abre sozinha com F6. O jogador anda livre pela rua e consegue o pão por um de três caminhos: a fonte, o depósito da padaria ou o velho soldado.
