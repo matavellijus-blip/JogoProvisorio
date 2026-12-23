@@ -43,11 +43,12 @@ void fragment() {
 		float marca = 0.0;
 		if (feitio.g > 0.5) {
 			marca = step(0.517, UV2.y) * step(UV2.y, 0.523) + step(0.529, UV2.y) * step(UV2.y, 0.543);
-			marca = max(marca, rodela(vec2(UV.x * 1.0, (UV2.y - 0.755) * 1.75), 0.044));
 		} else if (UV2.y < 0.53) {
-			marca = rodela(vec2(abs(UV2.x) - 0.062, UV2.y - 0.325) * 1.75, 0.058) * step(0.0, 1.0);
+			marca = rodela(vec2(abs(UV2.x) - 0.062, UV2.y - 0.325) * 1.75, 0.058);
 			marca = max(marca, step(0.93, feitio.b) * step(feitio.b, 0.97));
 		}
+		// Pelo lugar no corpo, e não pela manga: assim a rodela passa inteira pela costura do ombro.
+		marca = max(marca, rodela(vec2(abs(UV2.x) - 0.115, UV2.y - 0.752) * 1.75, 0.042));
 		cor = mix(cor, cor_do_enfeite * (0.7 + 0.6 * t), clamp(marca, 0.0, 1.0) * 0.92);
 	}
 	cor *= (0.86 + 0.28 * grande) * mix(0.5, 1.06, feitio.r);

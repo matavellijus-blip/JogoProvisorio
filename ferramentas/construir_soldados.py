@@ -154,6 +154,32 @@ def giro(eixo, angulo):
     return np.array([[c + x * x * (1 - c), x * y * (1 - c) - z * s, x * z * (1 - c) + y * s], [y * x * (1 - c) + z * s, c + y * y * (1 - c), y * z * (1 - c) - x * s], [z * x * (1 - c) - y * s, z * y * (1 - c) + x * s, c + z * z * (1 - c)]])
 
 
+def alcancar(nos, alvo, limites, voltas=60):
+    """Dobra uma cadeia de juntas até a ponta chegar perto do alvo. Devolve o giro e o deslocamento de cada pedaço."""
+    giros = [np.eye(3) for _ in limites]
+
+    def cadeia():
+        A, t, pedacos, onde = np.eye(3), np.zeros(3), [], []
+        for no, R in zip(nos, giros):
+            aqui = A @ no + t
+            onde.append(aqui)
+            A = A @ R
+            t = aqui - A @ no
+            pedacos.append((A, t))
+        return pedacos, onde, A @ nos[-1] + t
+    for _ in range(voltas):
+        for i in reversed(range(len(giros))):
+            pedacos, onde, ponta = cadeia()
+            antes = pedacos[i - 1][0] if i else np.eye(3)
+            novo = antes.T @ alinhar(ponta - onde[i], alvo - onde[i]) @ antes @ giros[i]
+            angulo = math.acos(np.clip((np.trace(novo) - 1) / 2, -1, 1))
+            if angulo > limites[i]:
+                eixo = np.array([novo[2, 1] - novo[1, 2], novo[0, 2] - novo[2, 0], novo[1, 0] - novo[0, 1]])
+                novo = giro(eixo / np.linalg.norm(eixo), limites[i])
+            giros[i] = novo
+    return cadeia()[0]
+
+
 class Corpo:
     """A pessoa de pé, com os braços retos ao lado do corpo e as mãos fechadas em volta de um cabo."""
 
@@ -232,17 +258,25 @@ class Corpo:
                 return np.stack([c * q[:, 0] + sn * q[:, 2], q[:, 1], -sn * q[:, 0] + c * q[:, 2]], 1) + eixo
             passos.append((w["lowerarm_" + s], antebraco))
             passos.append((w["hand_" + s], mao))
-            for f, nome in ((2, "index"), (3, "middle"), (4, "ring"), (5, "pinky"), (1, "thumb")):
+            fechados = {}
+            for f, nome in ((2, "index"), (3, "middle"), (4, "ring"), (5, "pinky")):
                 A, t = np.eye(3), np.zeros(3)
                 for i in range(1, 4):
                     no = mao(junta(f"{s}-finger-{f}-{i}")[None])[0]
-                    fecha = (1.2, 1.45, 0.8)[i - 1] if f > 1 else (0.25, 0.5, 0.55)[i - 1]
                     aqui = A @ no + t
-                    # Os dedos fecham para dentro, em volta do eixo Z; o polegar cruza por cima deles.
-                    eixo_do_dedo = (0, 0, 1) if f > 1 else (0.2, 0.75 , 0.6)
-                    R = giro(eixo_do_dedo, -lado * fecha)
+                    fechados[f, i] = aqui
+                    # Os dedos fecham para dentro, em volta do eixo Z.
+                    R = giro((0, 0, 1), -lado * (1.2, 1.45, 0.8)[i - 1])
                     A, t = R @ A, R @ (t - aqui) + aqui
                     passos.append((w[f"{nome}_0{i}_{s}"], lambda p, A=A.copy(), t=t.copy(), mao=mao: mao(p) @ A.T + t))
+            # O polegar cruza por cima do indicador e do médio já fechados.
+            cabo = np.mean([fechados[f, i] for f in (2, 3) for i in (1, 2, 3)], 0)
+            alvo = np.mean([fechados[f, i] for f in (2, 3) for i in (2, 3)], 0)
+            fora = (alvo - cabo) * [1, 1, 0]
+            alvo = alvo + fora / np.linalg.norm(fora) * 0.0095
+            nos_do_polegar = [mao(junta(f"{s}-finger-1-{i}")[None])[0] for i in range(1, 5)]
+            for i, (A, t) in enumerate(alcancar(nos_do_polegar, alvo, (0.75, 0.7, 0.8))):
+                passos.append((w[f"thumb_0{i + 1}_{s}"], lambda p, A=A, t=t, mao=mao: mao(p) @ A.T + t))
         total = sum(p[0] for p in passos)
 
         def transformar(v):
@@ -426,9 +460,11 @@ def tunica(corpo):
     fofo = (1 - b) * np.exp(-((y - ALTURA_DO_CINTO - 0.05) / 0.024) ** 2)
     folga += 0.015 * fofo
     folga *= 1 - 0.75 * (1 - b) * suave(ALTURA_DO_CINTO + 0.03, ALTURA_DO_CINTO + 0.012, y)
+    # A ponta que fica por baixo do cinto entra, para não furar a saia.
+    folga -= 0.012 * (1 - b) * suave(ALTURA_DO_CINTO - 0.004, ALTURA_DO_CINTO - 0.014, y)
     p = m.v * 1.75
-    caida = np.sin(np.arctan2(m.v[:, 0], -m.v[:, 2]) * 11 + ruido(p * 3, 5) * 2.2)
-    dobras = (1 - b) * suave(ALTURA_DO_CINTO + 0.01, ALTURA_DO_CINTO + 0.04, y) * (0.0062 * caida * suave(0.77, 0.62, y) + 0.004 * ruido(p * [9, 5, 9], 2))
+    caida = np.sin(np.arctan2(m.v[:, 0], -m.v[:, 2]) * 21 + ruido(p * 3, 5) * 2.2)
+    dobras = (1 - b) * suave(ALTURA_DO_CINTO + 0.01, ALTURA_DO_CINTO + 0.04, y) * (0.0026 * caida * suave(0.77, 0.62, y) + 0.004 * ruido(p * [9, 5, 9], 2))
     # Nas mangas as dobras dão a volta no braço, mais apertadas no cotovelo e no pulso.
     volta = np.sin((y + 0.012 * ruido(p * 6, 8) + 0.3 * (m.v[:, 0] * lado - X_DO_OMBRO) * lado) * 250)
     perto = np.exp(-((y - COTOVELO) / 0.05) ** 2) + 0.8 * suave(PUNHO + 0.06, PUNHO + 0.005, y) + 0.3
@@ -445,6 +481,27 @@ def tunica(corpo):
     m.uv2 = c[:, :, :2].copy()
     # Vermelho: fundo das dobras escuro, crista clara.
     m.cor = np.stack([np.clip(0.62 + dobras * 48, 0, 1), b, np.zeros(len(m.v))], 1)
+    return m
+
+
+def gola(corpo, pano):
+    """Bainha arredondada que cobre a borda da gola."""
+    borda = pano.bordas()
+    borda = borda[(pano.v[borda, 1] > 0.78) & (np.abs(pano.v[borda, 0]) < 0.09)]
+    p = pano.v[borda]
+    meio = np.array([0, 0, (p[:, 2].min() + p[:, 2].max()) / 2])
+    volta = np.arctan2(p[:, 0], meio[2] - p[:, 2])
+    theta = np.linspace(-math.pi, math.pi, 73)
+    perto = np.cos(theta[:, None] - volta[None])
+    peso = np.exp((perto - 1) / 0.02)
+    peso /= peso.sum(1, keepdims=True)
+    linha = peso @ p
+    fora = (linha - meio) * [1, 0, 1]
+    fora /= np.linalg.norm(fora, axis=1)[:, None]
+    u = np.linspace(0, math.tau, 9)
+    grade = np.stack([linha + fora * 0.0045 * math.cos(a) + np.array([0, 0.0045, 0]) * math.sin(a) for a in u])
+    m = tira(grade, np.broadcast_to(peso @ pano.w[borda], (9, 73, len(OSSOS))).copy(), np.stack(np.meshgrid(theta * 0.12, u * 0.006), -1), False, grade[:, :, :2].copy())
+    m.cor = np.stack([np.full(len(m.v), 0.62), np.zeros(len(m.v)), np.zeros(len(m.v))], 1)
     return m
 
 
@@ -651,6 +708,8 @@ def pele(corpo):
     cabeca = Malha.da_base(corpo, f[qual])
     # A pele que entra por baixo da túnica afunda, para não furar o pano.
     fundo = suave(0.06, 0.078, np.hypot(cabeca.v[:, 0], cabeca.v[:, 2])) * (cabeca.v[:, 1] < 0.845)
+    costas = np.maximum(suave(0.0, 0.02, cabeca.v[:, 2]), suave(0.03, 0.045, np.abs(cabeca.v[:, 0]))) * suave(0.004, -0.006, cabeca.v[:, 1] - 0.818 - 0.12 * np.maximum(cabeca.v[:, 2], -0.03))
+    fundo = np.maximum(fundo, costas)
     cabeca.v = cabeca.v - cabeca.normais() * (0.011 * fundo)[:, None]
     return cabeca, Malha.da_base(corpo, f[mao[f[:, :, 0]].any(1) & ~qual])
 
@@ -828,7 +887,8 @@ def soldado(base, nome):
         tris += a.malha(objeto, partes)
     cinto, raio = faixa(corpo, ALTURA_DO_CINTO, 0.0125, 0.0135)
     fivela = toro((0, ALTURA_DO_CINTO, -raio * 1.02 - 0.003), 0.0135, 0.0032)
-    tunica_ = [("tunica", tunica(corpo)), ("tunica", saia(corpo))]
+    pano = tunica(corpo)
+    tunica_ = [("tunica", pano), ("tunica", gola(corpo, pano)), ("tunica", saia(corpo))]
     tris += a.malha("Corpo", [("pele", maos)] + tunica_ + pernas(corpo) + [("couro", cinto), ("bronze", fivela)])
     tris += a.malha("Manto", manto(corpo))
     tris += a.malha("Gorro", [("feltro", gorro(corpo))])
