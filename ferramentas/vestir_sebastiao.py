@@ -190,6 +190,8 @@ def corpo_e_manto(v, f, uv, cor):
     baixou = descer_bracos(v, w)
     lados = lambda p: np.linalg.norm(p[f] - p[np.roll(f, 1, 1)], axis=2).max(1)
     frente &= ~((tom[:, 0] > 2.3 * tom[:, 1]) & (np.abs(cx) > 0.08) & (cy > 0.66)) & ~((lados(baixou) > 3 * lados(v)) & (lados(baixou) > 0.01))
+    # As ombreiras também: no lugar delas entram as tiras de ombreiras().
+    frente &= ~(w[f][:, :, [NUMERO["BracoE"], NUMERO["BracoD"]]].sum(2).max(1) > 0.45)
     corpo = triangulos(baixou, f[frente], uv[frente], w)
     alisar_borda(corpo, 6)
     return corpo, manto, costas(v, f, w, frente, uv)
@@ -214,18 +216,12 @@ def plano(v, f):
 
 
 def costas(v, f, w, frente, uv):
-    """O que o manto esconde: ombreiras de trás, costas da couraça e tiras."""
+    """O que o manto esconde: costas da couraça e tiras."""
     partes = []
     p = v[f].mean(1)
     giro, wg = v * [-1, 1, -1], w.copy()
-    for a in ("Coxa", "Joelho", "Pe", "Braco"):
+    for a in ("Coxa", "Joelho", "Pe"):
         wg[:, [NUMERO[a + "E"], NUMERO[a + "D"]]] = w[:, [NUMERO[a + "D"], NUMERO[a + "E"]]]
-    # Ombreiras e mangas: as da frente, com meia volta.
-    lado = np.abs(p[:, 0])
-    ombreiras = frente & (p[:, 1] > 0.66) & (p[:, 2] < 0.012) & (lado > 0.082 + 0.25 * np.maximum(0.80 - p[:, 1], 0))
-    m = triangulos(descer_bracos(giro, wg), f[ombreiras], uv[ombreiras], wg)
-    alisar_borda(m, 6)
-    partes.append(("sebastiao", m))
     # Couraça: o contorno da frente, sem os músculos, virado para trás.
     c = v[np.unique(f[frente])]
     c = c[(np.abs(c[:, 0]) < 0.125) & (c[:, 2] < 0.045) & (c[:, 1] > 0.4)]
@@ -255,7 +251,7 @@ def costas(v, f, w, frente, uv):
     # Entre o pescoço e as ombreiras.
     volta = np.linspace(-math.pi, math.pi, 49)
     aneis = [(0.838, 0.047, 0.056), (0.833, 0.055, 0.060), (0.820, 0.076, 0.058), (0.798, 0.090, 0.042), (0.765, 0.080, 0.025)]
-    desce = 0.05 * suave(0.1, 0.75, np.cos(volta)) + 0.006 * np.sin(volta) ** 2
+    desce = 0.075 * suave(0.1, 0.75, np.cos(volta)) + 0.006 * np.sin(volta) ** 2
     alto = np.stack([cs.anel(volta, rx, np.where(np.cos(volta) > 0, rz * 0.8, rz), y - desce, 0.004) for y, rx, rz in aneis])
     b = cs.tira(alto, cs.so("Quadril", alto.shape[:2]), np.zeros((*alto.shape[:2], 2)))
     b.uv = plano(b.v, b.f)
@@ -319,18 +315,18 @@ def tunica(corpo):
     m = cs.tunica(corpo)
     braco = m.w[:, [NUMERO[o] for o in ("BracoE", "CotoveloE", "BracoD", "CotoveloD")]].sum(1)
     y, x = m.v[:, 1], np.abs(m.v[:, 0])
-    fica = np.where(braco > 0.5, y > 0.688, (y > 0.76) & (x > 0.035) & ((m.v[:, 2] > 0.0) | (y > 0.79)) | ((x > 0.084) & (y > 0.70)))
+    fica = np.where(braco > 0.5, y > 0.688, (y > 0.76) & (x > 0.035) & ((m.v[:, 2] > 0.0) | ((y > 0.79) & (x < 0.06))) | ((x > 0.084) & (y > 0.70) & (y < 0.80)))
     f = m.f[fica[m.f].all(1)]
     uv = m.uv[fica[m.f].all(1)]
     usados, novo = np.unique(f, return_inverse=True)
     n = Malha(m.v[usados], novo.reshape(-1, 4), m.w[usados], uv * 6.5)
-    n.alisar_borda(lambda p: p[:, 1] < 0.73)
+    n.alisar_borda(lambda p: p[:, 1] < 0.84, 40)
     lado = np.sign(n.v[:, 0])
     abre = suave(0.05, 0.10, np.abs(n.v[:, 0])) * (OMBRO_DE_COURACA - cs.X_DO_OMBRO)
     n.v[:, 0] += lado * abre
     # Por baixo das ombreiras: só aparece onde elas não cobrem.
     b = n.w[:, [NUMERO[o] for o in ("BracoE", "CotoveloE", "BracoD", "CotoveloD")]].sum(1)
-    afunda = 0.002 + (0.018 * (1 - b) + 0.012 * suave(0.765, 0.80, n.v[:, 1])) * suave(0.03, 0.0, n.v[:, 2])
+    afunda = 0.002 + 0.004 * b + (0.018 * (1 - b) + 0.012 * suave(0.765, 0.80, n.v[:, 1])) * suave(0.03, 0.0, n.v[:, 2])
     n.v -= n.normais() * afunda[:, None]
     return n
 
@@ -637,6 +633,48 @@ def remendo(manto):
     return Malha(manto.v + n * 0.0022, f, manto.w, p[f] + 0.5)
 
 
+def ombreiras():
+    """Tiras de couro com tachas de bronze, presas numa capa que cobre o ombro."""
+    partes = []
+    # De cima para baixo: altura e distância do meio do braço.
+    perfil = np.array([(0.830, 0.0), (0.828, 0.016), (0.822, 0.029), (0.811, 0.040), (0.795, 0.048), (0.770, 0.0525), (0.740, 0.055), (0.705, 0.058)])
+    for lado, osso in ((-1, "BracoE"), (1, "BracoD")):
+        def pontos(angulo, altura, folga):
+            r = np.interp(-altura, -perfil[:, 0], perfil[:, 1]) + folga
+            return np.stack([lado * (OMBRO_DE_COURACA + np.cos(angulo) * r), altura, np.sin(angulo) * r * 1.05], -1)
+
+        def folha(a0, a1, y0, y1, folga, linhas, colunas, ponta=0.0):
+            a, y = np.meshgrid(np.linspace(a0, a1, colunas), np.linspace(y0, y1, linhas))
+            u = np.linspace(-1, 1, colunas)
+            y = y - ponta * (1 - u ** 2) * np.linspace(0, 1, linhas)[:, None] ** 4
+            # O meio de cada tira é mais alto que as bordas.
+            g = pontos(a, y, folga + 0.0022 * (1 - np.abs(u) ** 4))
+            m = cs.tira(g, cs.so(osso, g.shape[:2]), np.stack([a * 0.1, y * 1.75], -1))
+            fora = m.v[m.f].mean(1) - [lado * OMBRO_DE_COURACA, 0.77, 0]
+            c = m.v[m.f]
+            if (np.cross(c[:, 2] - c[:, 0], c[:, 3] - c[:, 1]) * fora).sum() < 0:
+                m.f, m.uv = m.f[:, ::-1], m.uv[:, ::-1]
+            return m
+        meia = math.radians(10.4)
+        for k in range(-5, 6):
+            a = k * math.radians(25.5)
+            partes.append(("sebastiao_couro", folha(a - meia, a + meia, 0.808, 0.706, 0.001, 9, 7, 0.006)))
+            t = cs.disco((0, 0, 0), 0.0058, 0.0032, 10)
+            # A tacha nasce virada para a frente e gira até a sua tira.
+            fora = np.array([lado * math.cos(a), 0, math.sin(a)])
+            t.v = t.v[:, :1] * np.array([-fora[2], 0, fora[0]]) + t.v[:, 1:2] * np.array([0, 1.0, 0]) - t.v[:, 2:] * fora + pontos(np.array(a), np.array(0.712), 0.0028)
+            c = t.v[t.f]
+            if (np.cross(c[:, 2] - c[:, 0], c[:, 3] - c[:, 1]) @ fora).sum() < 0:
+                t.f, t.uv = t.f[:, ::-1], t.uv[:, ::-1]
+            t.w = cs.so(osso, (len(t.v),))
+            partes.append(("bronze", t))
+        partes.append(("sebastiao_couro", folha(-math.pi, math.pi, 0.830, 0.792, 0.0025, 14, 49)))
+    juntas = {}
+    for nome, m in partes:
+        juntas.setdefault(nome, []).append(m)
+    return [(nome, cs.juntar(l)) for nome, l in juntas.items()]
+
+
 def cinto(corpo):
     """Cinto de couro com fivela, por cima da barra da couraça: é o que ele fecha na abertura da cena."""
     altura = 0.548
@@ -675,7 +713,7 @@ def principal():
             OSSOS[i] = (nome, pai, (math.copysign(OMBRO_DE_COURACA, onde[0]), *onde[1:]))
     a = cs.Arquivo()
     tris = a.malha("Rosto", cabeca)
-    tris += a.malha("Corpo", [("pele", bracos(pessoa)), ("sebastiao", corpo_do_modelo), ("sebastiao_tunica", tunica(pessoa))] + cinto(corpo_do_modelo) + atras)
+    tris += a.malha("Corpo", [("pele", bracos(pessoa)), ("sebastiao", corpo_do_modelo), ("sebastiao_tunica", tunica(pessoa))] + cinto(corpo_do_modelo) + ombreiras() + atras)
     tris += a.malha("Manto", [("sebastiao", manto)])
     tris += a.malha("Remendo", [("remendo_costurado", remendo(manto))])
     caminho = os.path.join(cs.SAIDA, "sebastiao_oficial.glb")
