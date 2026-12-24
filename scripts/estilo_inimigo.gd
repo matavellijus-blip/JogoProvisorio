@@ -34,6 +34,8 @@ extends Resource
 @export var armadura := 0.0
 ## Se maior que zero, só cai atordoado depois de acumular este tanto de impacto.
 @export var postura := 0.0
+## Quanto pesa na tontura dele cada golpe que o santo bloqueia ou apara. Menor que 1: precisa ser cansado aos poucos.
+@export var peso_da_defesa := 1.0
 @export var tempo_aberto := 1.7
 ## Dano da execução. Zero mata na hora.
 @export var dano_execucao := 0

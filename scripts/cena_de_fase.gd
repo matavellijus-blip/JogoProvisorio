@@ -90,7 +90,8 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 	balao.position = onde
 	dono.add_child(balao)
 	await _esperar(duracao)
-	balao.queue_free()
+	if is_instance_valid(balao):
+		balao.queue_free()
 
 
 ## Derrota: a imagem congela, o som some, e o anjo fala, sem repetir a última frase.
@@ -118,13 +119,13 @@ func _cercar(esquerda: float, direita: float) -> void:
 	_cercar_nada()
 	for x: float in [esquerda - 0.85, direita + 0.85]:
 		var forma := BoxShape3D.new()
-		forma.size = Vector3(1, 8, 4)
+		forma.size = Vector3(1, 24, 4)
 		var colisor := CollisionShape3D.new()
 		colisor.shape = forma
 		var cerca := StaticBody3D.new()
 		cerca.collision_layer = CAMADA_DAS_CERCAS
 		cerca.collision_mask = 0
-		cerca.position = Vector3(x, 3, 0)
+		cerca.position = Vector3(x, 8, 0)
 		cerca.add_child(colisor)
 		add_child(cerca)
 		_cercas.append(cerca)

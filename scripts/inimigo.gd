@@ -39,6 +39,11 @@ var ataque: GolpeInimigo
 var rendido := false
 ## Vencido pelo golpe de escudo ou agarrado por trás: no chão, respirando.
 var derrubado := false
+## De ronda: quem escolhe o passo e o olhar é a Ronda, até entrar_na_luta().
+var conduzido := false
+var passo_da_ronda := 0.0
+## Distância da linha do santo. Só quem está de ronda anda fora dela.
+var linha := 0.0
 
 var _tempo_estado := 0.0
 var _duracao_aviso := 0.5
@@ -147,6 +152,15 @@ func distraido(x_do_santo: float) -> bool:
 	return estado == Estado.PATRULHA and signf(x_do_santo - global_position.x) == -direcao
 
 
+## A ronda acabou: ele viu o santo ou ouviu o alarme.
+func entrar_na_luta() -> void:
+	if not vivo():
+		return
+	conduzido = false
+	_mudar_estado(Estado.PERSEGUIR)
+	percebeu.emit()
+
+
 func ser_agarrado() -> void:
 	velocity = Vector3.ZERO
 	_mudar_estado(Estado.AGARRADO)
@@ -164,7 +178,7 @@ func cansar(valor: float, santo: EstiloSanto) -> void:
 
 ## O resultado do bloqueio ou do parry do santo pesa na cabeça de quem atacou.
 func tontear(valor: float, santo: EstiloSanto) -> void:
-	_tontura_extra += valor
+	_tontura_extra += valor * estilo.peso_da_defesa
 	_conferir_tontura(santo)
 
 
@@ -202,6 +216,11 @@ func tempo_ate_golpe() -> float:
 func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Resultado:
 	if not vivo():
 		return Resultado.NADA
+	if conduzido:
+		# Pego de surpresa, antes de gritar.
+		velocity = Vector3(lado * 4.5, 1.2, 0)
+		_sair_da_luta(false)
+		return Resultado.DERRUBADO
 	if golpe.surpreende:
 		_cortes_seguidos = 0
 	if golpe.escudo:
@@ -346,7 +365,7 @@ func _physics_process(delta: float) -> void:
 	match estado:
 		Estado.PATRULHA:
 			_patrulhar()
-			if _ve(alvo):
+			if not conduzido and _ve(alvo):
 				# Ao notar o santo, já se vira para ele.
 				direcao = signf(alvo.global_position.x - global_position.x + 0.001)
 				_mudar_estado(Estado.PERSEGUIR)
@@ -393,7 +412,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 	velocity.z = 0.0
 	move_and_slide()
-	position.z = 0.0
+	if not conduzido or estado == Estado.AGARRADO:
+		linha = move_toward(linha, 0.0, 2.5 * delta)
+	position.z = linha
 	_animar(delta)
 
 
@@ -427,6 +448,9 @@ func _ve(alvo: Santo) -> bool:
 
 
 func _patrulhar() -> void:
+	if conduzido:
+		velocity.x = passo_da_ronda
+		return
 	if sentinela:
 		velocity.x = 0.0
 		return
@@ -728,6 +752,8 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 		guarda = 1.0
 	_mover_boneco()
 	var em_pe := vivo()
+	if boneco.arco:
+		boneco.puxando = move_toward(boneco.puxando, 1.0 if estado == Estado.AVISO else 0.0, (2.2 if estado == Estado.AVISO else 9.0) * delta)
 	if em_pe and boneco.arma == Combatente.Arma.LANCA:
 		# Depois de atirar, a mão fica vazia até ele pegar outra.
 		boneco.mostrar_arma(not (ataque.lanca and estado in [Estado.GOLPE, Estado.DESCANSO]))
