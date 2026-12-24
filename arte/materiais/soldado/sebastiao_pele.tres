@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/pele_pintada.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/sebastiao/pele_cor.png" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/sebastiao/pele_relevo.png" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "sebastiao_pele"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("cor")
+shader_parameter/relevo = ExtResource("relevo")
+shader_parameter/ruido = ExtResource("ruido")

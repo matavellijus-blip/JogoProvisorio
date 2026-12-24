@@ -9,10 +9,12 @@ uniform vec3 cor : source_color = vec3(0.42, 0.36, 0.27);
 uniform vec3 linha : source_color = vec3(0.1, 0.07, 0.05);
 /// Largura e altura do pano, em metros.
 uniform vec2 tamanho = vec2(0.17, 0.2);
+/// 0 quando a malha já tem as dobras do manto.
+uniform float ondula = 1.0;
 
 void vertex() {
 	// O pano acompanha as dobras do manto.
-	VERTEX.z += 0.004 * sin(UV.x * 9.0 + UV.y * 2.0) - 0.012 * pow(abs(UV.x - 0.5) * 2.0, 2.0);
+	VERTEX.z += ondula * (0.004 * sin(UV.x * 9.0 + UV.y * 2.0) - 0.012 * pow(abs(UV.x - 0.5) * 2.0, 2.0));
 }
 
 void fragment() {

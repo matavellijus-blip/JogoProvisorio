@@ -18,6 +18,8 @@ var altura := 1.75
 var falando := false
 var sorriso := 0.0
 var humor := 0.0
+## Num golpe de corpo inteiro (1), a sola fica plana e virada para a frente, esteja a perna como estiver.
+var pes_no_chao := 0.0
 
 var _ossos: Skeleton3D
 var _pares: Array = []
@@ -73,6 +75,7 @@ func montar(modelo: PackedScene, quadril: Node3D, cabeca: Node3D, bracos: Array[
 		_malhas[no.name] = no
 		if no.get_blend_shape_count() > 0:
 			_rosto.append(no)
+	mostrar("Remendo", false)
 	_quadril = quadril
 	_coxas = coxas
 	_joelhos = joelhos
@@ -88,6 +91,15 @@ func montar(modelo: PackedScene, quadril: Node3D, cabeca: Node3D, bracos: Array[
 	add_child(_na_tela)
 	_tempo = randf() * 10.0
 	_piscar_em = _tempo + randf_range(0.5, 4.0)
+
+
+## Distância do meio do corpo até o ombro, com altura 1. Quem usa couraça tem os braços mais afastados.
+static func largura_do_ombro(modelo: PackedScene) -> float:
+	var corpo := modelo.instantiate()
+	var ossos: Skeleton3D = corpo.find_children("*", "Skeleton3D", true, false)[0]
+	var x := ossos.get_bone_rest(ossos.find_bone("BracoD")).origin.x
+	corpo.free()
+	return x
 
 
 func malha(nome: String) -> MeshInstance3D:
@@ -156,7 +168,11 @@ func acompanhar(delta: float, solto: float) -> void:
 	for lado in 2:
 		var canela := _quadril.rotation.x + _coxas[lado].rotation.x + _joelhos[lado].rotation.x
 		var plano := clampf(-canela, -0.6, 0.85)
-		_ossos.set_bone_pose_rotation(_pes[lado], Quaternion(Vector3.RIGHT, lerpf(plano, -0.35, solto)))
+		var pe := Quaternion(Vector3.RIGHT, lerpf(plano, -0.35, solto))
+		if pes_no_chao > 0.0:
+			var perna := _quadril.basis * _coxas[lado].basis * _joelhos[lado].basis
+			pe = pe.slerp(perna.inverse().get_rotation_quaternion(), pes_no_chao)
+		_ossos.set_bone_pose_rotation(_pes[lado], pe)
 	if delta > 0.0:
 		_animar_rosto(delta)
 		_balancar_manto(delta, solto)
@@ -215,7 +231,9 @@ func _balancar_manto(delta: float, solto: float) -> void:
 		var atraso := (_balanco[0] - alvo) * -0.6 + Vector2(clampf(dele.z * 0.05, -0.5, 0.1), 0.0)
 		_impulso[1] += ((atraso - _balanco[1]) * 38.0 - _impulso[1] * 6.0) * dt
 		_balanco[1] += _impulso[1] * dt
-	_balanco[0].x = clampf(_balanco[0].x, -1.3, 0.2)
-	_balanco[1].x = clampf(_balanco[1].x, -0.9, 0.25)
+	# O manto que já vem rente ao corpo não tem espaço para entrar.
+	var rente := _malhas.has("Remendo")
+	_balanco[0].x = clampf(_balanco[0].x, -1.3, -0.02 if rente else 0.2)
+	_balanco[1].x = clampf(_balanco[1].x, -0.9, 0.04 if rente else 0.25)
 	_ossos.set_bone_pose_rotation(_manto_de_cima, Quaternion.from_euler(Vector3(_balanco[0].x, 0, _balanco[0].y)))
 	_ossos.set_bone_pose_rotation(_manto_de_baixo, Quaternion.from_euler(Vector3(_balanco[1].x, 0, _balanco[1].y)))

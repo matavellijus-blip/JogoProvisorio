@@ -11,6 +11,22 @@ alcance = 2.3
 avanco = 5.0
 dano = 16
 descanso = 0.9
+frequencia = 0.6
+movimento = "machadada"
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+aviso = 0.7
+duracao = 0.2
+alcance = 2.3
+avanco = 4.5
+dano = 13
+descanso = 1.0
+frequencia = 0.4
+repeticoes = 1
+intervalo = 0.42
+movimento = "traves"
+movimento_da_repeticao = "reves"
 
 [resource]
 script = ExtResource("1")
@@ -28,4 +44,4 @@ tempo_virar = 0.4
 chance_bloqueio = 0.0
 chance_emendar = 0.25
 cortes_ate_ler = 3
-golpes = Array[ExtResource("2")]([SubResource("golpe1")])
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2")])
