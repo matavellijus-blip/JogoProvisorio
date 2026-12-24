@@ -26,11 +26,17 @@ func _ready() -> void:
 	$Controles.pulou.connect(pular)
 	$Controles.trocou_idioma.connect(_trocar_idioma)
 	_preparar()
+	await _antes_de_comecar()
 	_tocar_cenas()
 
 
 ## Posições e câmera do primeiro quadro.
 func _preparar() -> void:
+	pass
+
+
+## Com a tela ainda escura.
+func _antes_de_comecar() -> void:
 	pass
 
 
