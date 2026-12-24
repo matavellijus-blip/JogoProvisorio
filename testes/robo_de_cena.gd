@@ -21,7 +21,11 @@ func _pedacos() -> Dictionary[String, Callable]:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(5)
-	var pedidos := OS.get_cmdline_user_args()
+	var pedidos := Array(OS.get_cmdline_user_args())
+	# "semente=3" muda a sorte da luta, para medir se ela é justa e não só possível.
+	for pedido: String in pedidos.filter(func(texto: String) -> bool: return texto.begins_with("semente=")):
+		seed(int(pedido.trim_prefix("semente=")))
+		pedidos.erase(pedido)
 	var todos := _pedacos()
 	for nome in todos:
 		if pedidos.is_empty() or nome in pedidos:

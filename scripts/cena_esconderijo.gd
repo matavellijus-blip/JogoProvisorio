@@ -10,6 +10,8 @@ const X_DO_SOTAO := 220.0
 const LINHAS: Array[float] = [-0.35, -0.75, -0.45, -0.8, -0.4, -0.7, -0.5]
 const DO_GRUPO: Array[String] = ["Tiburcio", "Tranquilino", "Marcos", "Zoe", "Nicostrato", "Marceliano", "Torquato"]
 const REFORCOS: Array[String] = ["guarda", "arqueiro", "guarda", "blindado", "guarda"]
+## Vieram correndo: chegam com menos vida, senão seis juntos são quase impossíveis de segurar.
+const VIDA_DOS_REFORCOS := 0.6
 ## Onde cada parte começa.
 const COMECOS: Array[Vector3] = [
 	Vector3(4.6, 0.02, 0), Vector3(9.6, 0.02, 0), Vector3(57.6, 5.02, 0), Vector3(91.6, 0.02, 0),
@@ -362,6 +364,7 @@ func _segurar_os_reforcos(vigias: Array, volta: Vector3) -> bool:
 	_preparar_para_lutar(true)
 	santo.vida = santo.estilo.vida
 	for guarda in grupo:
+		guarda.vida = roundi(guarda.vida * VIDA_DOS_REFORCOS)
 		guarda.set_physics_process(true)
 		guarda.entrar_na_luta()
 	var venceu := await _ate_o_fim(grupo)
