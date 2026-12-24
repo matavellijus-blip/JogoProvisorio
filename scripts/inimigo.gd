@@ -9,6 +9,8 @@ extends CharacterBody3D
 signal percebeu
 ## Saiu da luta: derrubado, rendido, desmaiado ou morto.
 signal caiu
+## Defendeu porque o santo repetiu o corte.
+signal leu_o_corte
 
 enum Estado { PATRULHA, PERSEGUIR, RONDAR, RECUO, AVISO, GOLPE, DESCANSO, BLOQUEIO, ATORDOADO, ABERTO, AGARRADO, MORTO }
 enum Resultado { NADA, ACERTO, PONTO_FRACO, ARMADURA, BLOQUEADO, EXECUCAO, DERRUBADO, RENDIDO, EMPURRADO }
@@ -48,6 +50,7 @@ var _ja_leu_golpe := false
 ## Multiplica o avanço do próximo golpe (o revide depois de recuar vem de mais longe).
 var _bote := 1.0
 var _emendar := false
+var _cortes_seguidos := 0
 var _impacto := 0.0
 var _brilho_dano := 0.0
 ## Tontura que não vem do dano: bloqueios e parries somam, perder a hora desconta.
@@ -91,6 +94,7 @@ func reviver() -> void:
 	vida = estilo.vida
 	rendido = false
 	derrubado = false
+	_cortes_seguidos = 0
 	_impacto = 0.0
 	_tontura_extra = 0.0
 	_tonto = false
@@ -117,6 +121,7 @@ func em_combate() -> bool:
 ## Recupera o fôlego sem sair do lugar, entre uma lição e outra.
 func descansar() -> void:
 	vida = estilo.vida
+	_cortes_seguidos = 0
 	_tontura_extra = 0.0
 	_tonto = false
 	_mudar_estado(Estado.PATRULHA)
@@ -173,6 +178,7 @@ func _sair_da_luta(rendeu: bool) -> void:
 	derrubado = not rendeu
 	_mudar_estado(Estado.MORTO)
 	Impacto.som("queda", -4.0)
+	Impacto.poeira(global_position, 0.9)
 	if boneco != null:
 		boneco.largar_arma()
 	caiu.emit()
@@ -192,12 +198,16 @@ func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Result
 	if not vivo():
 		return Resultado.NADA
 	if golpe.escudo:
+		_cortes_seguidos = 0
 		return _sofrer_golpe_de_escudo(lado, santo)
 	if estado == Estado.ABERTO and santo.golpe_escudo == null:
 		return _sofrer_execucao(lado, santo)
 	var de_frente := lado != direcao
 	var fraco := not de_frente or estado == Estado.DESCANSO
-	if de_frente and _pode_bloquear() and randf() < estilo.chance_bloqueio:
+	var leu := de_frente and lendo()
+	if leu:
+		leu_o_corte.emit()
+	if leu or de_frente and _pode_bloquear() and randf() < estilo.chance_bloqueio:
 		if not golpe.quebra_guarda:
 			velocity.x = lado * 3.0
 			_mudar_estado(Estado.BLOQUEIO)
@@ -206,6 +216,7 @@ func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Result
 		_perder_vida(golpe.dano / 2.0, lado, santo)
 		_reagir(golpe, lado)
 		return Resultado.ACERTO
+	_cortes_seguidos += 1
 	var dano := float(golpe.dano)
 	if fraco:
 		dano *= santo.dano_ponto_fraco
@@ -218,6 +229,11 @@ func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Result
 	if fraco and santo.dano_ponto_fraco > 1.5:
 		return Resultado.PONTO_FRACO
 	return Resultado.ARMADURA if not fraco and estilo.armadura > 0.0 and not golpe.quebra_guarda else Resultado.ACERTO
+
+
+## Já entendeu que vem outro corte e está de guarda alta. Aparar, bloquear, esquivar ou usar o escudo o confunde.
+func lendo() -> bool:
+	return estilo.cortes_ate_ler > 0 and _cortes_seguidos >= estilo.cortes_ate_ler and (_pode_bloquear() or estado == Estado.ATORDOADO)
 
 
 func _pode_bloquear() -> bool:
@@ -243,6 +259,7 @@ func _sofrer_golpe_de_escudo(lado: float, santo: EstiloSanto) -> Resultado:
 	velocity.x = lado * 4.0
 	if estado not in [Estado.AVISO, Estado.GOLPE]:
 		_mudar_estado(Estado.ATORDOADO)
+	_abalar(1.0)
 	tontear(6.0, santo)
 	return Resultado.EMPURRADO
 
@@ -270,7 +287,13 @@ func _perder_vida_sem_morrer(dano: float, lado: float, santo: EstiloSanto) -> vo
 		_conferir_tontura(santo)
 
 
+func _abalar(forca: float) -> void:
+	if boneco != null:
+		boneco.levar_pancada(forca)
+
+
 func _reagir(golpe: GolpeSanto, lado: float) -> void:
+	_abalar((1.6 if golpe.forte else 1.0) * (1.0 if lado == -direcao else -1.0))
 	if not vivo() or tonto():
 		return
 	if estilo.postura > 0.0:
@@ -333,7 +356,8 @@ func _physics_process(delta: float) -> void:
 			_frear(14.0, delta)
 			if _tempo_estado >= 0.15:
 				_emendar = false
-				_avisar(estilo.golpes[0], 0.85)
+				# Quem leu o corte já esperava por ele: o revide pega o santo ainda rebatido.
+				_avisar(estilo.golpes[0], estilo.ritmo_do_revide_lido if _cortes_seguidos >= estilo.cortes_ate_ler and estilo.cortes_ate_ler > 0 else 0.85)
 		Estado.ATORDOADO:
 			_esperar(0.5, delta)
 		Estado.ABERTO:
@@ -549,9 +573,11 @@ func _golpear(alvo: Santo) -> void:
 		Santo.Resultado.ESQUIVADO:
 			# Esquiva no instante exato: ele se atrapalha e expõe o ponto fraco.
 			_desequilibrado = true
+			_cortes_seguidos = 0
 			_repeticoes = 0
 			_emendar = false
 		Santo.Resultado.APARADO:
+			_cortes_seguidos = 0
 			_repeticoes = 0
 			velocity.x = -direcao * 3.0
 			if estilo.postura > 0.0:
@@ -567,6 +593,8 @@ func _ser_defendido(aparado: bool, santo: EstiloSanto) -> void:
 	# O próprio cansaço já pode ter encerrado a luta.
 	if not vivo():
 		return
+	_cortes_seguidos = 0
+	_abalar(1.5 if aparado else 0.5)
 	if aparado:
 		_repeticoes = 0
 		_emendar = false
@@ -666,6 +694,10 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 		Estado.AGARRADO:
 			angulo = -80.0
 			inclinado = 12.0
+	if lendo():
+		# A guarda sobe antes do próximo corte, para o jogador ver que foi lido.
+		angulo = 80.0
+		guarda = 1.0
 	var em_pe := vivo()
 	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_pe else 0.0, 6.0 * delta)
 	boneco.angulo_arma = lerpf(boneco.angulo_arma, angulo, minf((30.0 if estado == Estado.GOLPE else 12.0) * delta, 1.0))

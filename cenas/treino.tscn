@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/cena_treino.gd" id="cena"]
-[ext_resource type="Script" path="res://scripts/quartel.gd" id="quartel"]
+[ext_resource type="PackedScene" path="res://cenas/quartel.tscn" id="quartel"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ceu_da_manha.hdr" id="ceu"]
+[ext_resource type="Material" path="res://arte/materiais/quartel/chama.tres" id="chama"]
 [ext_resource type="Script" path="res://scripts/turma_recrutas.gd" id="turma"]
 [ext_resource type="Script" path="res://scripts/alvo_de_treino.gd" id="alvo"]
 [ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
@@ -14,38 +16,86 @@
 [ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
 [ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
 
-[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
-sky_top_color = Color(0.36, 0.5, 0.7, 1)
-sky_horizon_color = Color(0.95, 0.76, 0.56, 1)
-ground_bottom_color = Color(0.45, 0.38, 0.3, 1)
-ground_horizon_color = Color(0.8, 0.66, 0.5, 1)
+[sub_resource type="PanoramaSkyMaterial" id="material_do_ceu"]
+panorama = ExtResource("ceu")
 
 [sub_resource type="Sky" id="abobada"]
 sky_material = SubResource("material_do_ceu")
 
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 2
+background_energy_multiplier = 0.55
 sky = SubResource("abobada")
-ambient_light_source = 2
-ambient_light_color = Color(0.74, 0.76, 0.86, 1)
-ambient_light_energy = 0.55
-reflected_light_source = 1
-tonemap_mode = 2
+sky_rotation = Vector3(0, 0.6, 0)
+ambient_light_source = 3
+ambient_light_energy = 1.3
+tonemap_mode = 3
+tonemap_exposure = 1.0
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 2.4
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.9
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.03
 fog_enabled = true
-fog_light_color = Color(0.85, 0.72, 0.58, 1)
-fog_density = 0.006
+fog_light_color = Color(0.8, 0.78, 0.76, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.009
+volumetric_fog_albedo = Color(0.98, 0.95, 0.9, 1)
+volumetric_fog_anisotropy = 0.55
+volumetric_fog_length = 60.0
+volumetric_fog_ambient_inject = 0.15
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.94
 
-[sub_resource type="StandardMaterial3D" id="brasa"]
-shading_mode = 0
-albedo_color = Color(1, 0.62, 0.2, 1)
+[sub_resource type="QuadMesh" id="chama"]
+material = ExtResource("chama")
+size = Vector2(0.42, 0.75)
+center_offset = Vector3(0, 0.3, 0)
 
-[sub_resource type="CylinderMesh" id="chama"]
-material = SubResource("brasa")
-top_radius = 0.0
-bottom_radius = 0.13
-height = 0.34
-radial_segments = 7
-rings = 1
+[sub_resource type="CameraAttributesPractical" id="foco_manto"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 3.6
+dof_blur_far_transition = 7
+dof_blur_amount = 0.05
+
+[sub_resource type="CameraAttributesPractical" id="foco_fivela"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 1.6
+dof_blur_far_transition = 2.5
+dof_blur_amount = 0.09
+
+[sub_resource type="CameraAttributesPractical" id="foco_rosto"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 2.0
+dof_blur_far_transition = 3.5
+dof_blur_amount = 0.075
+
+[sub_resource type="CameraAttributesPractical" id="foco_roda"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 8
+dof_blur_far_transition = 10
+dof_blur_amount = 0.035
+
+[sub_resource type="CameraAttributesPractical" id="foco_conversa"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 5
+dof_blur_far_transition = 9
+dof_blur_amount = 0.045
+
+[sub_resource type="CameraAttributesPractical" id="foco_lado"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 13.5
+dof_blur_far_transition = 12
+dof_blur_amount = 0.025
 
 [node name="Treino" type="Node3D"]
 physics_interpolation_mode = 2
@@ -56,14 +106,16 @@ proxima_cena = "res://cenas/mercado.tscn"
 environment = SubResource("ambiente")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-32, 38, 0)
-light_color = Color(1, 0.86, 0.68, 1)
-light_energy = 1.25
+rotation_degrees = Vector3(-27, -58, 0)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 2.7
+light_angular_distance = 0.6
+shadow_blur = 1.2
 shadow_enabled = true
-directional_shadow_max_distance = 45.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 60.0
 
-[node name="Quartel" type="Node3D" parent="."]
-script = ExtResource("quartel")
+[node name="Quartel" parent="." instance=ExtResource("quartel")]
 
 [node name="Fogo" type="OmniLight3D" parent="."]
 position = Vector3(45, 1.5, -7.6)
@@ -89,6 +141,7 @@ tamanho = Vector3(0.4, 1.95, 1)
 position = Vector3(1, 0.02, 0)
 
 [node name="Manto" type="Camera3D" parent="Sebastiao"]
+attributes = SubResource("foco_manto")
 position = Vector3(0.35, 1.0, 2.3)
 rotation_degrees = Vector3(-1.23, 7.43, 0)
 fov = 38
@@ -128,16 +181,19 @@ arco = true
 [node name="Tomadas" type="Node3D" parent="."]
 
 [node name="Fivela" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_fivela")
 position = Vector3(1.13, 0.94, 0.85)
 rotation_degrees = Vector3(-2.66, 8.70, 0)
 fov = 27
 
 [node name="Rosto" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(1.28, 1.6, 1.4)
 rotation_degrees = Vector3(-0.80, 11.31, 0)
 fov = 30
 
 [node name="Roda" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_roda")
 position = Vector3(23.6, 1.95, 5.4)
 rotation_degrees = Vector3(-8.04, -11.14, 0)
 fov = 44
@@ -148,18 +204,21 @@ rotation_degrees = Vector3(-8.04, -41.88, 0)
 fov = 46
 
 [node name="Conversa" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(44.7, 1.6, 3.5)
 rotation_degrees = Vector3(-4.21, -3.01, 0)
 fov = 42
 
 [node name="Lado" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
-rotation_degrees = Vector3(-2.4, 0, 0)
+attributes = SubResource("foco_lado")
+rotation_degrees = Vector3(-1.4, 0, 0)
 fov = 38.0
 far = 200.0
 script = ExtResource("lateral")
 alvo = NodePath("../Sebastiao")
-deslocamento = Vector3(0, 1.85, 8.8)
+deslocamento = Vector3(0, 1.45, 8.8)
 fov_perto = 27.0
+tremor_suave = true
 
 [node name="Camera" type="Camera3D" parent="."]
 current = true

@@ -24,6 +24,10 @@ extends Resource
 @export_group("Defesa")
 @export var chance_bloqueio := 0.75
 @export var chance_emendar := 0.35
+## Depois de levar este tanto de cortes seguidos, defende os próximos até o santo variar. Zero = nunca aprende.
+@export var cortes_ate_ler := 0
+## Tempo do aviso no revide de quem leu o corte, em relação ao aviso normal.
+@export var ritmo_do_revide_lido := 0.55
 ## Chance de saltar para trás ao ver um golpe lento, e revidar em seguida.
 @export var chance_recuar := 0.0
 ## Parte do dano que a armadura absorve de frente (0 a 1).

@@ -7,7 +7,13 @@ signal aproximacao_pedida(duracao: float)
 const NOMES_SONS: Array[String] = ["golpe", "acerto", "bloqueio", "parry", "execucao", "passo", "escudo", "madeira", "queda",
 	"quartel_escudos", "quartel_embola"]
 const SANGUE := Color(0.5, 0.02, 0.02)
+const LASCA := Color(0.72, 0.55, 0.36)
 const FAISCA := Color(1.0, 0.85, 0.4)
+
+## Ligado pelas cenas com acabamento final: lascas, gotas e poeira no lugar dos quadradinhos coloridos.
+var detalhado := false
+## Com "detalhado": as armas são de madeira, e o choque solta lascas em vez de faíscas.
+var de_madeira := false
 
 var _pedido_atual := 0
 var _sons: Dictionary[String, AudioStream] = {}
@@ -34,6 +40,8 @@ func tempo_normal() -> void:
 
 func tremer(forca: float) -> void:
 	tremor_pedido.emit(forca)
+	for controle in Input.get_connected_joypads():
+		Input.start_joy_vibration(controle, clampf(forca * 1.2, 0.0, 1.0), clampf(forca * 1.6 - 0.2, 0.0, 1.0), 0.08 + 0.2 * forca)
 
 
 func aproximar_camera(duracao: float) -> void:
@@ -52,6 +60,15 @@ func som(nome: String, volume := 0.0) -> void:
 
 ## Espirra partículas (sangue ou faíscas) na direção do golpe.
 func espirrar(ponto: Vector3, cor: Color, quantidade: int, lado: float) -> void:
+	if detalhado:
+		if cor == SANGUE:
+			_soltar(ParticulasDeLuta.gotas(cor, quantidade, lado), ponto)
+		elif de_madeira:
+			_soltar(ParticulasDeLuta.estilhacos(LASCA, quantidade, lado, false), ponto)
+			_soltar(ParticulasDeLuta.poeira(0.12, LASCA), ponto)
+		else:
+			_soltar(ParticulasDeLuta.estilhacos(cor, quantidade, lado, true), ponto)
+		return
 	var malha := BoxMesh.new()
 	malha.size = Vector3.ONE * 0.07
 	var material := StandardMaterial3D.new()
@@ -71,6 +88,21 @@ func espirrar(ponto: Vector3, cor: Color, quantidade: int, lado: float) -> void:
 	particulas.gravity = Vector3(0, -18, 0)
 	particulas.position = ponto
 	particulas.finished.connect(particulas.queue_free)
+	get_tree().current_scene.add_child(particulas)
+	particulas.emitting = true
+
+
+## Terra levantada por um passo (0,2) até uma queda (1).
+func poeira(ponto: Vector3, forca: float) -> void:
+	if detalhado:
+		_soltar(ParticulasDeLuta.poeira(forca), ponto)
+
+
+func _soltar(particulas: CPUParticles3D, ponto: Vector3) -> void:
+	if get_tree().current_scene == null:
+		particulas.free()
+		return
+	particulas.position = ponto
 	get_tree().current_scene.add_child(particulas)
 	particulas.emitting = true
 

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_relevo.jpg" id="relevo"]
+
+[resource]
+resource_name = "cabo"
+albedo_texture = ExtResource("cor")
+normal_enabled = true
+normal_texture = ExtResource("relevo")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+albedo_color = Color(0.6, 0.44, 0.3, 1)
+roughness = 0.6

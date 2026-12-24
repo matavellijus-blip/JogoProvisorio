@@ -4,6 +4,8 @@ extends Camera3D
 ## Cada tomada é uma Camera3D. Se ela estiver dentro de um nó que anda, o movimento anda junto.
 ## Com o jogador no controle, a tomada é a própria câmera do ombro, então não há troca de câmera.
 
+## O desfoque do fundo vem do "attributes" de cada tomada, e passa de um para o outro durante o movimento.
+
 ## Tamanho do balanço de câmera na mão.
 const BALANCO := 0.004
 
@@ -23,6 +25,10 @@ var _posicao := Vector3.ZERO
 var _giro := Vector3.ZERO
 var _tempo := 0.0
 var _peso_do_balanco := 1.0
+var _foco := CameraAttributesPractical.new()
+## Distância em que o desfoque começa, tamanho da passagem e força.
+var _foco_inicial := Vector3.ZERO
+var _tem_foco := false
 
 
 ## Corte. Usado só no primeiro quadro da cena.
@@ -40,6 +46,7 @@ func mover(nova: Camera3D, duracao: float, orbitar := false, sentido := 0, ancor
 	tomada = nova
 	_ancora = ancora if ancora != null else nova.get_parent_node_3d()
 	_progresso = 0.0
+	_foco_inicial = _foco_atual()
 	_duracao = duracao
 	_orbitar = orbitar
 	_desvio = _posicao - _lugar(_ancora)
@@ -85,9 +92,33 @@ func _atualizar() -> void:
 		var curva := _curva + angle_difference(_giro_do_alvo, _giro.y)
 		_giro = Vector3(lerpf(_giro_inicial.x, _giro.x, suave), _giro_inicial.y + curva * suave, 0)
 		fov = lerpf(_abertura, tomada.fov, suave)
+	_focar()
 	var balanco := Vector3(sin(_tempo * 0.7), sin(_tempo * 0.9 + 1.0), 0) * BALANCO * _peso_do_balanco
 	global_position = _posicao
 	global_rotation = _giro + balanco
+
+
+func _foco_atual() -> Vector3:
+	return Vector3(_foco.dof_blur_far_distance, _foco.dof_blur_far_transition, _foco.dof_blur_amount if _foco.dof_blur_far_enabled else 0.0)
+
+
+func _focar() -> void:
+	var dela := tomada.attributes as CameraAttributesPractical
+	_tem_foco = _tem_foco or dela != null
+	if not _tem_foco:
+		return
+	var de := _foco_inicial
+	var ate := Vector3(de.x, de.y, 0.0)
+	if dela != null and dela.dof_blur_far_enabled:
+		ate = Vector3(dela.dof_blur_far_distance, dela.dof_blur_far_transition, dela.dof_blur_amount)
+	if de.z <= 0.0:
+		de = Vector3(ate.x, ate.y, 0.0)
+	var agora := de.lerp(ate, smoothstep(0.0, 1.0, _progresso))
+	_foco.dof_blur_far_enabled = agora.z > 0.001
+	_foco.dof_blur_far_distance = agora.x
+	_foco.dof_blur_far_transition = agora.y
+	_foco.dof_blur_amount = agora.z
+	attributes = _foco
 
 
 func _lugar(no: Node3D) -> Vector3:

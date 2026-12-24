@@ -1,0 +1,70 @@
+shader_type spatial;
+// Lã e linho das roupas. UV em metros; UV2 = lugar no corpo (altura 1); COLOR.g = manga, COLOR.b = distância do cinto.
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D trama_cor : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trama_relevo : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ruido : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float escala = 5.0;
+uniform float forca = 0.9;
+/// Barra escura nos punhos e na borda, e as rodelas bordadas dos ombros e da saia.
+uniform bool enfeites = false;
+uniform vec3 cor_do_enfeite : source_color = vec3(0.24, 0.1, 0.12);
+/// Para tingir uma peça de outra cor com a mesma cor da pessoa (a calça, por exemplo).
+uniform vec3 banho : source_color = vec3(1.0);
+instance uniform vec3 cor_do_pano : source_color, instance_index(3) = vec3(0.8, 0.77, 0.7);
+/// Poeira do pátio, que sobe da barra.
+instance uniform float poeira : hint_range(0.0, 1.0), instance_index(4) = 0.4;
+
+varying vec3 feitio;
+
+void vertex() {
+	feitio = COLOR.rgb;
+}
+
+float rodela(vec2 p, float raio) {
+	// Disco escuro com um anel e um trançado de linha clara.
+	float d = length(p) / raio;
+	float anel = smoothstep(1.0, 0.95, d);
+	anel -= 0.8 * smoothstep(0.045, 0.02, abs(d - 0.8));
+	vec2 q = p / raio * 4.6;
+	float linha = min(abs(sin(q.x + q.y)), abs(sin(q.x - q.y)));
+	anel -= 0.7 * smoothstep(0.2, 0.08, linha) * step(d, 0.68);
+	return clamp(anel, 0.0, 1.0);
+}
+
+void fragment() {
+	vec3 trama = texture(trama_cor, UV * escala).rgb;
+	float t = dot(trama, vec3(0.33));
+	float grande = texture(ruido, UV * 0.9).r;
+	float media = texture(ruido, UV * 3.1 + 0.4).r;
+	vec3 cor = cor_do_pano * banho * (0.62 + 0.44 * smoothstep(0.35, 0.85, t));
+	if (enfeites) {
+		float marca = 0.0;
+		if (feitio.g > 0.5) {
+			marca = step(0.517, UV2.y) * step(UV2.y, 0.523) + step(0.529, UV2.y) * step(UV2.y, 0.543);
+		} else if (UV2.y < 0.53) {
+			marca = rodela(vec2(abs(UV2.x) - 0.062, UV2.y - 0.325) * 1.75, 0.058);
+			marca = max(marca, step(0.93, feitio.b) * step(feitio.b, 0.97));
+		}
+		// Pelo lugar no corpo, e não pela manga: assim a rodela passa inteira pela costura do ombro.
+		marca = max(marca, rodela(vec2(abs(UV2.x) - 0.115, UV2.y - 0.752) * 1.75, 0.042));
+		cor = mix(cor, cor_do_enfeite * (0.7 + 0.6 * t), clamp(marca, 0.0, 1.0) * 0.92);
+	}
+	cor *= (0.86 + 0.28 * grande) * mix(0.5, 1.06, feitio.r);
+	AO = mix(0.35, 1.0, feitio.r);
+	AO_LIGHT_AFFECT = 0.45;
+	float suja = poeira * (smoothstep(0.35, 1.0, feitio.b) * 0.7 + smoothstep(0.35, 0.95, media) * 0.16);
+	cor = mix(cor, vec3(0.45, 0.35, 0.25) * (0.7 + 0.5 * t), clamp(suja, 0.0, 0.75));
+	ALBEDO = cor;
+	float h = texture(ruido, UV * vec2(2.4, 1.1)).r;
+	float hx = texture(ruido, UV * vec2(2.4, 1.1) + vec2(0.006, 0.0)).r;
+	float hy = texture(ruido, UV * vec2(2.4, 1.1) + vec2(0.0, 0.006)).r;
+	vec3 n = texture(trama_relevo, UV * escala).rgb * 2.0 - 1.0;
+	n.xy += vec2(h - hx, h - hy) * 0.4;
+	NORMAL_MAP = n * 0.5 + 0.5;
+	NORMAL_MAP_DEPTH = forca;
+	ROUGHNESS = 0.92;
+	SPECULAR = 0.22;
+	BACKLIGHT = cor * 0.12;
+}

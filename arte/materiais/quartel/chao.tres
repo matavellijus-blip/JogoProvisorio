@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/chao_de_terra.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dry_ground_rocks_cor.jpg" id="dry_ground_rocks_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dry_ground_rocks_relevo.jpg" id="dry_ground_rocks_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dry_ground_rocks_arm.jpg" id="dry_ground_rocks_arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dirt_floor_cor.jpg" id="dirt_floor_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dirt_floor_relevo.jpg" id="dirt_floor_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/dirt_floor_arm.jpg" id="dirt_floor_arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/stony_dirt_path_cor.jpg" id="stony_dirt_path_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/stony_dirt_path_relevo.jpg" id="stony_dirt_path_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "chao"
+shader = ExtResource("sombra")
+shader_parameter/solta_cor = ExtResource("dry_ground_rocks_cor")
+shader_parameter/solta_relevo = ExtResource("dry_ground_rocks_relevo")
+shader_parameter/solta_arm = ExtResource("dry_ground_rocks_arm")
+shader_parameter/batida_cor = ExtResource("dirt_floor_cor")
+shader_parameter/batida_relevo = ExtResource("dirt_floor_relevo")
+shader_parameter/batida_arm = ExtResource("dirt_floor_arm")
+shader_parameter/cascalho_cor = ExtResource("stony_dirt_path_cor")
+shader_parameter/cascalho_relevo = ExtResource("stony_dirt_path_relevo")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tinta_solta = Color(0.78, 0.78, 0.78, 1)
+shader_parameter/tinta_batida = Color(0.72, 0.72, 0.7, 1)
+shader_parameter/tinta_cascalho = Color(0.95, 0.98, 1.0, 1)
