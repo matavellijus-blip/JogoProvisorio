@@ -120,6 +120,13 @@ static func bengala() -> Node3D:
 	return no
 
 
+## Copo de água. O zero fica no fundo.
+static func copo() -> Node3D:
+	var no := Node3D.new()
+	_tubo(no, 0.028, 0.045, 0.1, 0.05, Color(0.72, 0.55, 0.28))
+	return no
+
+
 ## Tábua coberta de cera, onde o vigia marca quem queimou.
 static func tabua_de_cera() -> Node3D:
 	var no := Node3D.new()

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/cena_da_fase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/cena_flechas.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/campo_das_flechas.gd" id="campo_das_flechas"]
+
+[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
+sky_top_color = Color(0.3, 0.42, 0.62, 1)
+sky_horizon_color = Color(0.97, 0.72, 0.46, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.4, 0.36, 0.26, 1)
+ground_horizon_color = Color(0.9, 0.68, 0.45, 1)
+
+[sub_resource type="Sky" id="abobada"]
+sky_material = SubResource("material_do_ceu")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("abobada")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.74, 0.78, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 1
+tonemap_mode = 2
+
+[node name="Flechas" instance=ExtResource("base")]
+script = ExtResource("cena")
+proxima_cena = "res://cenas/casa_de_irene.tscn"
+
+[node name="Ambiente" parent="." index="0"]
+environment = SubResource("ambiente")
+
+[node name="Sol" parent="." index="1"]
+rotation_degrees = Vector3(-19, 163, 0)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 1.5
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+bainha = false
+cor_manto = Color(0.46, 0.35, 0.2, 1)
+
+[node name="CampoDasFlechas" type="Node3D" parent="."]
+script = ExtResource("campo_das_flechas")
+
+[editable path="Sebastiao"]

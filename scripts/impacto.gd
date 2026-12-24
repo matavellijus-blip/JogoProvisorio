@@ -61,6 +61,8 @@ func som(nome: String, volume := 0.0, tom := 1.0) -> void:
 
 ## Espirra partículas (sangue ou faíscas) na direção do golpe.
 func espirrar(ponto: Vector3, cor: Color, quantidade: int, lado: float) -> void:
+	if cor == SANGUE and Ajustes.sem_sangue:
+		return
 	if detalhado:
 		if cor == SANGUE:
 			_soltar(ParticulasDeLuta.gotas(cor, quantidade, lado), ponto)

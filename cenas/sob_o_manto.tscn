@@ -69,6 +69,7 @@ size = Vector3(0.3, 3.3, 1.6)
 [node name="SobOManto" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
+proxima_cena = "res://cenas/casa_do_prefeito.tscn"
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")

@@ -4,9 +4,9 @@ extends Boneco
 ## Boneco que luta: túnica, manto, barba, espada, escudo ou arco, e as poses de combate.
 ## Quem manda na pose é outro nó (Santo, Inimigo ou a Turma), que muda angulo_arma, guarda e companhia.
 
-enum Arma { NENHUMA, MADEIRA, ACO }
+enum Arma { NENHUMA, MADEIRA, ACO, LANCA, BASTAO }
 
-const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha", "escudo_gasto"]
+const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha", "escudo_gasto", "elmo"]
 const MADEIRA := Color(0.55, 0.4, 0.24)
 const ACO := Color(0.75, 0.78, 0.84)
 const COURO := Color(0.3, 0.2, 0.13)
@@ -17,6 +17,8 @@ const ARMAS := "res://arte/modelos/armas/%s.gltf"
 @export var tunica := true
 ## Gorro redondo dos soldados desta época.
 @export var gorro := false
+## Elmo e couraça de placas, sobre a túnica.
+@export var elmo := false
 @export var manto := false
 @export var cor_manto := Color(0.5, 0.4, 0.2)
 @export var arma := Arma.NENHUMA
@@ -65,6 +67,14 @@ var sinal := 0.0
 var investida := 0.0
 ## A espada deixa um vulto no ar quando corta. Só no corpo modelado, e antes de ele entrar na cena.
 var com_rastro := false
+## As duas mãos cobrindo o rosto, no choro.
+var maos_no_rosto := 0.0
+## Os braços atrás das costas, presos a uma estaca.
+var amarrado := 0.0
+## A cabeça cai no peito e o tronco cede.
+var desfalecido := 0.0
+## A mão esquerda aberta, apontada para a frente: o gesto de mandar parar.
+var apontando := 0.0
 ## Golpe ou reação de corpo inteiro (ver MovimentosDeLuta). Vazio: valem as poses simples acima.
 var movimento := ""
 ## Em que ponto do movimento ele está: 0 a 1 prepara, 1 a 2 corta, 2 a 3 volta.
@@ -90,6 +100,8 @@ var _giro_do_tronco := 0.0
 ## Tranco de uma pancada: quanto o tronco cedeu e com que velocidade.
 var _tranco := Vector2.ZERO
 var _tranco_velocidade := Vector2.ZERO
+var _pano_do_rosto: Node3D
+var _cinto: Node3D
 var _movimento_atual := ""
 var _peso_do_movimento := 0.0
 var _pose := PackedFloat32Array()
@@ -105,6 +117,32 @@ func aparencia() -> Array[String]:
 
 func vestir_manto(sim: bool) -> void:
 	_manto.visible = sim
+
+
+## Puxa o manto sobre a cabeça e cobre o rosto até os olhos.
+func cobrir_rosto(sim: bool) -> void:
+	_pano_do_rosto.visible = sim
+
+
+## O cinto com a fivela, que era a marca do soldado.
+func mostrar_cinto(sim: bool) -> void:
+	_cinto.visible = sim
+
+
+## Parte do corpo em que se prende alguma coisa: uma flecha, uma atadura.
+func membro(nome: String) -> Node3D:
+	match nome:
+		"cabeca":
+			return _cabeca
+		"braco_e":
+			return _bracos[0]
+		"braco_d":
+			return _bracos[1]
+		"coxa_e":
+			return _coxas[0]
+		"coxa_d":
+			return _coxas[1]
+	return _quadril
 
 
 func manto_no() -> Node3D:
@@ -129,6 +167,10 @@ func mostrar_escudo(sim: bool) -> void:
 
 func tem_arma_na_mao() -> bool:
 	return _espada.visible
+
+
+func tem_escudo_na_mao() -> bool:
+	return escudo and _escudo.visible
 
 
 ## Uma espada igual à dele, para jogar ou segurar com a outra mão.
@@ -238,7 +280,7 @@ func _posar(delta: float) -> void:
 	for lado in 2:
 		_cantos[lado].rotation.z = (-0.75 if lado == 0 else 0.75) * sorriso
 	if modelo == null:
-		_material_arma.albedo_color = aviso if aviso.a > 0.0 else (ACO if arma == Arma.ACO else MADEIRA)
+		_material_arma.albedo_color = aviso if aviso.a > 0.0 else (MADEIRA if arma in [Arma.MADEIRA, Arma.BASTAO] else ACO)
 	else:
 		_material_arma.albedo_color = _cor_da_arma.lerp(aviso, 0.6) if aviso.a > 0.0 else _cor_da_arma
 	_material_arma.emission_enabled = aviso.a > 0.0
@@ -513,6 +555,21 @@ func _posar_maos() -> void:
 	if segurando > 0.0:
 		_levar_mao(0, Vector3(-0.075, 0.12, -0.17) * a, segurando)
 		_levar_mao(1, Vector3(0.075, 0.12, -0.17) * a, segurando)
+	if apontando > 0.0:
+		_levar_mao(0, Vector3(-0.05, 0.33, -0.33) * a, apontando)
+	if maos_no_rosto > 0.0:
+		var rosto := _quadril.global_transform.affine_inverse() * posicao_do_rosto()
+		for lado in 2:
+			_levar_mao(lado, rosto + Vector3(-0.026 if lado == 0 else 0.026, 0.0, -0.085) * a, maos_no_rosto)
+		_quadril.rotation.x -= 0.4 * maos_no_rosto
+		_cabeca.rotation.x = lerpf(_cabeca.rotation.x, -0.5, maos_no_rosto)
+	if amarrado > 0.0:
+		_levar_mao(0, Vector3(-0.04, -0.01, 0.15) * a, amarrado)
+		_levar_mao(1, Vector3(0.04, -0.01, 0.15) * a, amarrado)
+	if desfalecido > 0.0:
+		_quadril.rotation.x -= 0.22 * desfalecido
+		_cabeca.rotation.x = lerpf(_cabeca.rotation.x, -0.85, desfalecido)
+		_cabeca.rotation.z = lerpf(_cabeca.rotation.z, 0.12, desfalecido)
 	if carregando > 0.0:
 		_levar_mao(1, Vector3(0.16, 0.4, -0.13) * a, carregando)
 		_quadril.rotation.x -= 0.16 * carregando
@@ -568,12 +625,13 @@ func _montar() -> void:
 		_cor_da_arma = _material_arma.albedo_color
 	var a := altura
 	var pano := cor_roupa
+	_cinto = _pivo(_quadril, Vector3.ZERO)
 	if tunica:
 		_caixa(_quadril, Vector3(0.23, 0.2, 0.16) * a, Vector3(0, -0.07 * a, 0), pano)
-		_caixa(_quadril, Vector3(0.225, 0.03, 0.15) * a, Vector3(0, 0.03 * a, 0), COURO)
+		_caixa(_cinto, Vector3(0.225, 0.03, 0.15) * a, Vector3(0, 0.03 * a, 0), COURO)
 		# Fivela em anel, no meio do cinto.
-		_caixa(_quadril, Vector3(0.036, 0.04, 0.012) * a, Vector3(0, 0.03 * a, -0.08 * a), BRONZE)
-		_caixa(_quadril, Vector3(0.018, 0.022, 0.014) * a, Vector3(0, 0.03 * a, -0.0805 * a), COURO)
+		_caixa(_cinto, Vector3(0.036, 0.04, 0.012) * a, Vector3(0, 0.03 * a, -0.08 * a), BRONZE)
+		_caixa(_cinto, Vector3(0.018, 0.022, 0.014) * a, Vector3(0, 0.03 * a, -0.0805 * a), COURO)
 	if barba:
 		_caixa(_cabeca, Vector3(0.104, 0.05, 0.075) * a, Vector3(0, 0.018 * a, -0.024 * a), cor_cabelo)
 		_caixa(_cabeca, Vector3(0.05, 0.01, 0.008) * a, Vector3(0, 0.05 * a, -0.058 * a), cor_cabelo)
@@ -583,10 +641,25 @@ func _montar() -> void:
 		_cantos.append(canto)
 	if gorro:
 		_caixa(_cabeca, Vector3(0.122, 0.055, 0.13) * a, Vector3(0, 0.165 * a, 0.004 * a), COURO)
+	if elmo:
+		var ferro := Color(0.56, 0.58, 0.62)
+		_caixa(_cabeca, Vector3(0.126, 0.07, 0.136) * a, Vector3(0, 0.155 * a, 0.004 * a), ferro)
+		_caixa(_cabeca, Vector3(0.126, 0.09, 0.03) * a, Vector3(0, 0.085 * a, 0.06 * a), ferro.darkened(0.1))
+		_caixa(_cabeca, Vector3(0.016, 0.06, 0.014) * a, Vector3(0, 0.1 * a, -0.066 * a), ferro)
+		_caixa(_quadril, Vector3(0.226, 0.25, 0.155) * a, Vector3(0, 0.2 * a, 0), ferro.darkened(0.15))
+		for i in 4:
+			_caixa(_quadril, Vector3(0.23, 0.012, 0.16) * a, Vector3(0, (0.11 + 0.055 * i) * a, 0), ferro.darkened(0.35))
 	_manto = _pivo(_quadril, Vector3(0, 0.33 * a, 0.075 * a))
 	_caixa(_manto, Vector3(0.29, 0.05, 0.2) * a, Vector3(0, -0.005 * a, -0.065 * a), cor_manto)
 	_caixa(_manto, Vector3(0.29, 0.62, 0.035) * a, Vector3(0, -0.3 * a, 0.03 * a), cor_manto)
 	_manto.visible = manto
+	_pano_do_rosto = _pivo(_cabeca, Vector3.ZERO)
+	_caixa(_pano_do_rosto, Vector3(0.13, 0.03, 0.135) * a, Vector3(0, 0.172 * a, 0.01 * a), cor_manto)
+	_caixa(_pano_do_rosto, Vector3(0.13, 0.2, 0.03) * a, Vector3(0, 0.08 * a, 0.072 * a), cor_manto)
+	for lado: float in [-1.0, 1.0]:
+		_caixa(_pano_do_rosto, Vector3(0.016, 0.19, 0.11) * a, Vector3(0.062 * lado * a, 0.085 * a, 0.022 * a), cor_manto)
+	_caixa(_pano_do_rosto, Vector3(0.126, 0.075, 0.05) * a, Vector3(0, 0.03 * a, -0.046 * a), cor_manto.darkened(0.12))
+	_pano_do_rosto.visible = false
 	_espada = _pivo(_cotovelos[1], Vector3(0, -0.17 * a, 0))
 	_criar_espada(_espada)
 	_espada.visible = arma != Arma.NENHUMA
@@ -611,8 +684,16 @@ func _montar() -> void:
 
 
 func _criar_espada(pai: Node3D) -> void:
-	if modelo != null:
+	if arma == Arma.BASTAO:
+		_caixa(pai, Vector3(0.05, 0.05, 1.05), Vector3(0, 0, -0.42), MADEIRA)
+		return
+	if modelo != null and arma != Arma.LANCA:
 		_peca("espata" if arma == Arma.ACO else "espada_de_madeira", pai)
+		return
+	if arma == Arma.LANCA:
+		# Lança leve, de arremesso. A mão segura no meio.
+		_caixa(pai, Vector3(0.028, 0.028, 1.5), Vector3(0, 0, -0.05), MADEIRA)
+		_caixa_com(pai, Vector3(0.05, 0.02, 0.2), Vector3(0, 0, -0.88), _material_arma)
 		return
 	var tamanho := 0.78
 	_caixa_com(pai, Vector3(0.045, 0.05, tamanho), Vector3(0, 0, -tamanho / 2.0 - 0.08), _material_arma)

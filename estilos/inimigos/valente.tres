@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="EstiloInimigo" format=3]
+
+[ext_resource type="Script" path="res://scripts/estilo_inimigo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/golpe_inimigo.gd" id="2"]
+
+[sub_resource type="Resource" id="golpe1"]
+script = ExtResource("2")
+aviso = 0.62
+duracao = 0.18
+alcance = 2.4
+avanco = 6.0
+dano = 22
+descanso = 0.8
+frequencia = 0.4
+movimento = "machadada"
+
+[sub_resource type="Resource" id="golpe2"]
+script = ExtResource("2")
+aviso = 0.6
+duracao = 0.18
+alcance = 2.4
+avanco = 5.0
+dano = 18
+descanso = 0.85
+frequencia = 0.4
+repeticoes = 2
+intervalo = 0.38
+movimento = "traves"
+movimento_da_repeticao = "reves"
+
+[sub_resource type="Resource" id="golpe3"]
+script = ExtResource("2")
+aviso = 0.95
+duracao = 0.2
+alcance = 2.5
+avanco = 7.5
+dano = 34
+pesado = true
+descanso = 1.2
+frequencia = 0.25
+movimento = "carregado"
+
+[resource]
+script = ExtResource("1")
+nome = "Valente"
+cor = Color(0.84, 0.81, 0.74, 1)
+vida = 420
+velocidade_patrulha = 0.0
+velocidade_perseguicao = 3.2
+distancia_visao = 24.0
+distancia_ataque = 2.2
+distancia_minima = 1.4
+espera_minima = 0.3
+espera_maxima = 0.8
+tempo_virar = 0.25
+chance_bloqueio = 0.35
+chance_emendar = 0.35
+cortes_ate_ler = 2
+chance_recuar = 0.6
+peso_da_defesa = 0.22
+golpes = Array[ExtResource("2")]([SubResource("golpe1"), SubResource("golpe2"), SubResource("golpe3")])

@@ -53,6 +53,26 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Controles da cena: `D` e `A` andam em passo de oficial, `Shift` (ou `B` no controle) apressa e `E` (ou `X`) fala, parte o pão e faz o sinal na testa. No fim, o sinal pede para segurar o botão; quem solta deixa a mão parada no ar.
 - Os guardas ficam em `scripts/vigilancia.gd`: quem corre ou fica parado perto deles vê crescer um "?" e é barrado, mas a cena continua. A casa está em `scripts/casa_de_nicostrato.gd`, as falas em `scripts/falas_sob_o_manto.gd`, e `scripts/porta.gd` e `scripts/corrente.gd` servem para outras cenas. `scripts/cena_de_exploracao.gd` é a base das cenas em que se anda e se conversa, como esta e a do mercado.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_sob_o_manto.tscn` joga a cena em passo de oficial, depois correndo e parando, e depois a partir de cada parte.
+- `cenas/casa_do_prefeito.tscn`: cena S2B, "A casa do prefeito", em blocos cinzas. Vem logo depois de "Sob o manto" e também abre sozinha com F6. Sebastião acompanha Cromácio pela galeria dos deuses, derruba as estátuas com Tibúrcio e segura a patrulha no pátio, sem matar ninguém.
+- Controles da cena: `A` e `D` andam e, com a estátua nas mãos, empurram para um lado e para o outro; `E` (ou `X` no controle) fala, segura e larga a estátua, e pega o escudo. Na luta valem os botões do treino, e segurar `W` perto de um pedestal protege das lanças.
+- `scripts/estatua.gd` balança como um peso: a leve cai com um empurrão, a pesada pede ritmo, e a marca vermelha no chão avisa que os pedaços fechariam a passagem. A casa está em `scripts/casa_de_cromacio.gd`, a bengala em `scripts/bengala.gd`, as falas em `scripts/falas_casa_do_prefeito.gd`, e os guardas em `estilos/inimigos/guarda.tres` e `lanceiro.tres`.
+- Teste: `godot --headless --fixed-fps 60 res://testes/robo_casa_do_prefeito.tscn` joga a cena inteira, depois fecha passagens de propósito, se abriga das lanças e perde uma luta, e por fim começa de cada parte. Para rodar só um pedaço, escreva no fim `-- certo`, `-- errado` ou `-- partes`.
+- As cenas S3 a S10 estão em blocos cinzas, com falas, regras e movimento completos. Cada uma vem logo depois da anterior e também abre sozinha com F6:
+
+| Cena | Arquivo em `cenas/` | O que o jogador faz | Cenário em `scripts/` |
+|---|---|---|---|
+| S3 O esconderijo | `esconderijo.tscn` | leva os cristãos pela cidade à noite, sem ser visto, e segura três escadas; na última está Valente | `becos.gd`, `caminho_do_palacio.gd` |
+| S4 As lâmpadas | `lampadas.tscn` | anda pelo corredor enquanto as lâmpadas se apagam; ergue o portão e salva as famílias | `sotao.gd`, `portao_de_ferro.gd` |
+| S5 A denúncia | `denuncia.tscn` | vai até o trono, responde a Diocleciano e entrega a espada, o escudo e o cinto | `sala_do_trono.gd` |
+| S6 As flechas | `flechas.tscn` | `E` trava o corpo na hora de cada flecha; no fim, apertar rápido para não desmaiar | `campo_das_flechas.gd` |
+| S7 A casa de Irene | `casa_de_irene.tscn` | repete sequências de memória para voltar a mover o corpo; escolhe a carroça ou a escada | `casa_de_irene.gd` |
+| S8 Os degraus | `degraus.tscn` | sobe de bengala: `J` dá a rasteira, `E` manda ficar; no alto, fala com o imperador | `palatino.gd` |
+| S9 O fim | `o_fim.tscn` | anda entre as fileiras; `E` pode parar tudo, e ele escolhe não parar | `palatino.gd` |
+| S10 Lucina | `lucina.tscn` | assiste ao sonho, ao resgate do corpo e às oito lâmpadas | `subterraneo.gd` |
+
+- As falas de cada cena estão em `scripts/falas_NOME.gd`, e o que é narrado, em `scripts/narracoes.gd`. O começo de cada `scripts/cena_NOME.gd` diz o que vem da Paixão e o que é criação.
+- Violência reduzida, ainda sem menu: o arquivo `ajustes.cfg`, na pasta de dados do jogo (no Godot: Projeto > Abrir Pasta de Dados do Usuário), aceita `[violencia]` com `sem_sangue=true` e `martirio_escuro=true`, e `[comandos]` com `segurar_para_resistir=true`. Tudo começa desligado. Ver `scripts/ajustes.gd`.
+- Testes: `testes/robo_NOME.tscn` joga cada cena, e `testes/robo_da_fase.tscn` confere que as doze cenas se encadeiam, do treino ao resgate do corpo.
 
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.

@@ -73,6 +73,8 @@ var travadas: Array[String] = []
 var golpes_de_situacao := true
 ## Menor que 1, os golpes saem em câmera lenta (para demonstrar).
 var ritmo := 1.0
+## Encolhido atrás de um pedestal: o que é atirado de longe não o acerta. Quem decide é a cena.
+var abrigado := false
 
 var _destino := INF
 var _passo_do_roteiro := 0.0
@@ -382,6 +384,10 @@ func curar_tudo() -> void:
 
 
 func reaparecer(ponto: Vector3) -> void:
+	# Quem ia a pé para outro lugar não continua a caminhada depois de mudar de cena.
+	if _destino != INF:
+		_destino = INF
+		chegou.emit()
 	global_position = ponto
 	velocity = Vector3.ZERO
 	vida = estilo.vida
@@ -1077,7 +1083,7 @@ func _animar_boneco(delta: float) -> void:
 	boneco.guarda = lerpf(boneco.guarda, guarda_do_escudo(), minf((26.0 if estado == Estado.ATAQUE else 14.0) * delta, 1.0))
 	var furtivo := estado == Estado.NORMAL and is_on_floor() and _segurando("baixo")
 	boneco.agarrando = move_toward(boneco.agarrando, 1.0 if estado == Estado.AGARRANDO else 0.0, 5.0 * delta)
-	var abaixado := 1.0 if furtivo else 0.0
+	var abaixado := 1.0 if furtivo or abrigado else 0.0
 	if boneco.modelo != null:
 		if estado == Estado.ESQUIVA:
 			abaixado = 0.75
