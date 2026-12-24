@@ -5,6 +5,7 @@ extends RefCounted
 
 const MADEIRA := Color(0.42, 0.31, 0.2)
 const MODELOS := "res://arte/modelos/cenario/mercado/%s.gltf"
+const MODELOS_DE_ROMA := "res://arte/modelos/cenario/roma/%s.gltf"
 const MODELOS_DA_CASA := "res://arte/modelos/cenario/casa_romana/%s.gltf"
 
 
@@ -33,6 +34,35 @@ static func pao() -> Node3D:
 ## O zero é o ponto onde a mão segura.
 static func bastao() -> Node3D:
 	return _modelo("bastao")
+
+
+## Prato fundo de barro. O zero é o fundo dele.
+static func prato() -> Node3D:
+	return _modelo("prato_de_barro", MODELOS_DE_ROMA)
+
+
+## O que vai no prato numa casa pobre: meio pão e um pedaço de queijo. O zero é o meio do prato.
+static func ceia() -> Node3D:
+	var no := Node3D.new()
+	var metade := meio_pao(-1.0)
+	metade.scale = Vector3.ONE * 0.72
+	metade.position = Vector3(-0.012, 0.018, -0.01)
+	metade.rotation = Vector3(0, 0.6, 0.06)
+	no.add_child(metade)
+	var queijo := MeshInstance3D.new()
+	var fatia := PrismMesh.new()
+	fatia.size = Vector3(0.075, 0.05, 0.03)
+	var massa := StandardMaterial3D.new()
+	massa.albedo_color = Color(0.86, 0.78, 0.6)
+	massa.roughness = 0.6
+	massa.subsurf_scatter_enabled = true
+	massa.subsurf_scatter_strength = 0.2
+	fatia.material = massa
+	queijo.mesh = fatia
+	queijo.position = Vector3(0.05, 0.032, 0.042)
+	queijo.rotation = Vector3(PI / 2, 0, 0.5)
+	no.add_child(queijo)
+	return no
 
 
 ## Metade de um pão partido. O miolo fica do lado de "lado" (-1 ou 1).

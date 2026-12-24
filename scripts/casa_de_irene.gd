@@ -61,7 +61,8 @@ func _quarto() -> void:
 
 func _moveis() -> void:
 	peca("cama", Transform3D(Basis.IDENTITY, Vector3(X_DA_CAMA, 0, Z_DA_CAMA)))
-	peca("res://arte/modelos/cenario/casa_romana/mesa_de_trabalho.gltf", Transform3D(Basis.from_scale(Vector3(1.04, 0.762 / 0.9, 1.25)), Vector3(X_DA_MESA, 0, -1.35)))
+	peca("res://arte/modelos/cenario/casa_romana/mesa_de_trabalho.gltf", Transform3D(Basis.from_scale(Vector3(1.04, 1, 1.25)), Vector3(X_DA_MESA, 0, -1.35)),
+			{"papiro": "", "madeira_escura": "", "cera": "", "pano_vermelho": "", "bronze": "", "poste": ""})
 	for lado: float in [-1.15, 1.15]:
 		coisa("cenario/casa_romana/banqueta", Vector3(X_DA_MESA + lado, 0, -1.38), PI / 2 + 0.08 * lado, 0.9)
 	peca("fogareiro", Transform3D(Basis.IDENTITY, Vector3(-0.1, 0, -2.32)))

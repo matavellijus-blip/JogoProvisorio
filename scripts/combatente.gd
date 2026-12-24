@@ -39,6 +39,8 @@ var angulo_arma := -35.0
 var guarda := 0.0
 ## Graus de inclinação do corpo: positivo para trás.
 var inclinacao := 0.0
+## Graus que a luta soma à inclinação, no corpo modelado.
+var balanco := 0.0
 ## 0 = de pé, 1 = caído sentado no chão.
 var no_chao := 0.0
 ## Com no_chao: 1 = jogado para trás, com as mãos no chão; 0 = sentado reto, com as mãos livres.
@@ -122,6 +124,12 @@ func vestir_manto(sim: bool) -> void:
 ## Puxa o manto sobre a cabeça e cobre o rosto até os olhos.
 func cobrir_rosto(sim: bool) -> void:
 	_pano_do_rosto.visible = sim
+
+
+## Tiras de linho no peito e num dos braços, por cima da túnica. Só no corpo modelado.
+func enfaixar(sim := true) -> void:
+	if _corpo_modelado != null:
+		_corpo_modelado.usar_na_roupa("Corpo", {"enfaixado": 1.0 if sim else 0.0})
 
 
 ## O cinto com a fivela, que era a marca do soldado.
@@ -499,7 +507,7 @@ func _peca(nome: String, pai: Node3D) -> Node3D:
 
 func _posar_tronco() -> void:
 	var a := altura
-	_quadril.rotation.x += deg_to_rad(inclinacao)
+	_quadril.rotation.x += deg_to_rad(inclinacao + balanco)
 	if rindo:
 		_quadril.position.y += absf(sin(_tempo * 14.0)) * 0.012 * a
 		_quadril.rotation.x += 0.12
@@ -514,7 +522,7 @@ func _posar_tronco() -> void:
 		_quadril.position.y = lerpf(_quadril.position.y, 0.275 * a, ajoelhado)
 		for lado in 2:
 			# As coxas ficam em pé, mesmo com o corpo curvado para a frente.
-			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, -deg_to_rad(inclinacao), ajoelhado)
+			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, -deg_to_rad(inclinacao + balanco), ajoelhado)
 			_joelhos[lado].rotation.x = lerpf(_joelhos[lado].rotation.x, -PI / 2.0, ajoelhado)
 	if no_chao > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, 0.05 * a, no_chao)
@@ -685,6 +693,14 @@ func _montar() -> void:
 
 
 func _criar_espada(pai: Node3D) -> void:
+	if arma == Arma.BASTAO and modelo != null:
+		# O cajado do mercado, encurtado: a mão segura perto de uma das pontas.
+		var bastao := Adereco.bastao()
+		bastao.scale = Vector3(0.85, 0.64, 0.85)
+		bastao.rotation.x = -PI / 2.0
+		bastao.position.z = -0.42
+		pai.add_child(bastao)
+		return
 	if arma == Arma.BASTAO:
 		_caixa(pai, Vector3(0.05, 0.05, 1.05), Vector3(0, 0, -0.42), MADEIRA)
 		return

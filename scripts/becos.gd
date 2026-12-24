@@ -87,6 +87,8 @@ func _tunel() -> void:
 	chao(X_DO_ULTIMO + 9.5, 141, 0, PEDRA.darkened(0.3), -3.0)
 	bloco(Rect2(X_DOS_TELHADOS, -3.4, 21, 0.5), 0, 4, TIJOLO.darkened(0.35), false)
 	bloco(Rect2(140, -3.4, 1, 5.1), 0, 4, CORTE)
+	parede_da_frente(X_DO_ULTIMO, X_DOS_TELHADOS, 0, 5.0, FRENTE + 0.05, TIJOLO.darkened(0.1))
+	parede_da_frente(X_DOS_TELHADOS, 140, 0, 3.4, FRENTE + 0.05, TIJOLO.darkened(0.2))
 	for x: float in [X_DOS_TELHADOS, 122.4]:
 		bloco(Rect2(x, -3.0, 0.4, 1.45), 0, 3.2, TIJOLO, false)
 	bloco(Rect2(X_DOS_TELHADOS, -3.0, 21, 4.68), 3.2, Y_DOS_TELHADOS - 0.6, TIJOLO.darkened(0.2), false)

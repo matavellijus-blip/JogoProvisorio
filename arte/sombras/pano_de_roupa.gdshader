@@ -19,6 +19,8 @@ instance uniform float listras : hint_range(0.0, 1.0), instance_index(5) = 0.0;
 instance uniform float poeira : hint_range(0.0, 1.0), instance_index(4) = 0.4;
 /// Altura do banco, no corpo de altura 1: a parte de trás da saia para em cima dele (0 = de pé).
 instance uniform float assento : instance_index(6) = 0.0;
+/// Tiras de linho limpo enroladas no peito e num dos braços, por cima da túnica.
+instance uniform float enfaixado : hint_range(0.0, 1.0), instance_index(7) = 0.0;
 
 varying vec3 feitio;
 
@@ -70,6 +72,17 @@ void fragment() {
 		float lado = abs(UV2.x) - 0.052 - 0.012 * smoothstep(0.53, 0.3, UV2.y);
 		float faixa = smoothstep(0.0095, 0.008, abs(lado)) * smoothstep(0.835, 0.825, UV2.y);
 		cor = mix(cor, cor_do_enfeite * (0.7 + 0.6 * t), faixa * listras * 0.9);
+	}
+	if (enfaixado > 0.0) {
+		// Cada volta sai um pouco torta e cobre a beirada da anterior.
+		bool manga = feitio.g > 0.5;
+		float torta = UV2.y + (manga ? 0.0 : 0.09 * UV2.x) + 0.006 * (media - 0.5);
+		vec2 trecho = manga ? vec2(0.655, 0.715) : vec2(0.625, 0.765);
+		float dentro = smoothstep(trecho.x - 0.0015, trecho.x + 0.0015, torta) * smoothstep(trecho.y + 0.0015, trecho.y - 0.0015, torta);
+		dentro *= manga ? step(UV2.x, 0.0) : 1.0;
+		float volta = fract((torta - trecho.x) / 0.0235);
+		vec3 linho = vec3(0.78, 0.735, 0.64) * (0.7 + 0.36 * t) * mix(0.5, 1.0, smoothstep(0.0, 0.16, volta)) * (0.88 + 0.12 * volta);
+		cor = mix(cor, linho, dentro * enfaixado);
 	}
 	cor *= (0.86 + 0.28 * grande) * mix(0.5, 1.06, feitio.r);
 	AO = mix(0.35, 1.0, feitio.r);

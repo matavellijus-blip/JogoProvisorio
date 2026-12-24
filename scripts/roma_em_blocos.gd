@@ -154,8 +154,12 @@ static func _malhas_de(nome: String, trocas: Dictionary) -> Array:
 		var modelo := (load(caminho) as PackedScene).instantiate()
 		for dela: MeshInstance3D in modelo.find_children("*", "MeshInstance3D", true, false):
 			var nova := dela.mesh.duplicate() as ArrayMesh
-			for i in nova.get_surface_count():
+			for i in range(nova.get_surface_count() - 1, -1, -1):
 				var antiga := nova.surface_get_material(i)
+				# Trocar um material por "" tira do modelo as partes feitas dele.
+				if trocas.get(antiga.resource_name) is String and trocas[antiga.resource_name] == "":
+					nova.surface_remove(i)
+					continue
 				var troca: Variant = trocas.get(antiga.resource_name, antiga.resource_name)
 				var material := troca as Material if troca is Material else Mercado.material(troca)
 				if material != null:

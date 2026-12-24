@@ -10,7 +10,6 @@ const FERIDAS: Array[Array] = [
 	["", Vector3(-0.09, 0.18, -0.04)], ["", Vector3(0.02, 0.16, -0.07)], ["", Vector3(-0.03, 0.22, -0.07)], ["braco_e", Vector3(0.01, -0.02, -0.04)],
 	["", Vector3(-0.08, 0.05, -0.05)], ["coxa_d", Vector3(-0.02, -0.06, -0.04)], ["", Vector3(0.08, 0.13, -0.05)], ["braco_d", Vector3(-0.01, -0.04, -0.04)],
 	["", Vector3(0.0, 0.05, -0.07)], ["coxa_e", Vector3(0.03, -0.04, -0.04)]]
-const SANGUE := Color(0.42, 0.03, 0.04)
 
 
 var _voo: Tween
@@ -44,22 +43,10 @@ func cravar(quem: Combatente, numero: int, de: Vector3, fora: float) -> void:
 	reparent(quem.membro(FERIDAS[numero % FERIDAS.size()][0]))
 	if Ajustes.sem_sangue:
 		return
-	var mancha := MeshInstance3D.new()
-	var disco := SphereMesh.new()
-	disco.radius = 0.034
-	disco.height = 0.03
-	disco.radial_segments = 8
-	disco.rings = 4
-	disco.material = _tinta(SANGUE)
-	mancha.mesh = disco
+	var membro := quem.membro(FERIDAS[numero % FERIDAS.size()][0])
+	var mancha := ManchaDeSangue.nova(0.034, Vector3.FORWARD)
+	var giro := mancha.quaternion
 	add_child(mancha)
 	mancha.global_position = ponto
-	mancha.global_rotation = Vector3(PI / 2, 0, 0)
-	mancha.create_tween().tween_property(mancha, "scale", Vector3(1.3, 1.0, 2.6 if fora < 0.3 else 1.5), 5.0)
-
-
-func _tinta(cor: Color) -> StandardMaterial3D:
-	var tinta := StandardMaterial3D.new()
-	tinta.albedo_color = cor
-	tinta.roughness = 0.35
-	return tinta
+	mancha.global_basis = membro.global_basis.orthonormalized() * Basis(giro)
+	mancha.espalhar(Vector2(1.6, 2.6) if fora < 0.3 else Vector2(1.4, 1.7), 5.0)

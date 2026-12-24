@@ -999,7 +999,14 @@ def vao_da_catacumba():
     return g
 
 
-MODELOS = [casa_vazia, frontao, porta_do_templo, vao_do_portico, sebe, quarteirao_a, quarteirao_b, quarteirao_c, balaustre_do_patamar, tramo_da_cloaca, vao_da_catacumba, cama, fogareiro, ervas, prateleira_da_casa, tufo_de_capim, tufo_alto, estaca, arco_do_aqueduto, tramo_de_palacio, forro_de_palacio, trono, braseiro, coluna, janela_aberta, janela_meio_aberta, janela_fechada, janela_acesa, porta_de_predio, telhas, beira, cumeeira_de_telhas,
+def prato_de_barro():
+    """Prato fundo de barro vermelho. O fundo fica na altura zero."""
+    g = Grupo("prato_de_barro")
+    torneado((0, 0, 0), [(0, 0.004), (0.055, 0.004), (0.058, 0), (0.066, 0.0), (0.07, 0.009), (0.11, 0.02), (0.13, 0.036), (0.128, 0.04), (0.122, 0.039), (0.104, 0.027), (0.07, 0.017), (0, 0.014)], "telha", 36, None, 50)
+    return g
+
+
+MODELOS = [prato_de_barro, casa_vazia, frontao, porta_do_templo, vao_do_portico, sebe, quarteirao_a, quarteirao_b, quarteirao_c, balaustre_do_patamar, tramo_da_cloaca, vao_da_catacumba, cama, fogareiro, ervas, prateleira_da_casa, tufo_de_capim, tufo_alto, estaca, arco_do_aqueduto, tramo_de_palacio, forro_de_palacio, trono, braseiro, coluna, janela_aberta, janela_meio_aberta, janela_fechada, janela_acesa, porta_de_predio, telhas, beira, cumeeira_de_telhas,
            calcamento, tocha, anfora, anfora_bojuda, chamine, viga_do_telhado, lampada_de_barro]
 
 

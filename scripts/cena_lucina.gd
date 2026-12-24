@@ -17,7 +17,7 @@ var _ar: Environment
 var _corpo: Cidadao
 var _lampada: Lampada
 var _servos: Array[Cidadao] = []
-var _marcas: Array[MeshInstance3D] = []
+var _marcas: Array[ManchaDeSangue] = []
 var _lencol: MeshInstance3D
 var _na_tela: Label
 
@@ -152,21 +152,11 @@ func _a_mesa() -> void:
 	irene.sentado = 1.0
 	irene.mudar_humor(0.8, 0.1)
 	for lado: float in [-0.28, 0.42]:
-		var prato := MeshInstance3D.new()
-		var disco := CylinderMesh.new()
-		disco.top_radius = 0.13
-		disco.bottom_radius = 0.08
-		disco.height = 0.03
-		var barro := StandardMaterial3D.new()
-		barro.albedo_color = Color(0.68, 0.4, 0.28)
-		disco.material = barro
-		prato.mesh = disco
-		prato.position = Vector3(mesa + lado, 0.78, -1.45)
+		var prato := Adereco.prato()
+		prato.position = Vector3(mesa + lado, 0.762, -1.45)
 		add_child(prato)
 		if lado < 0.0:
-			var comida := _pano(Vector3(0.13, 0.03, 0.11), Color(0.72, 0.58, 0.32))
-			comida.position.y = 0.03
-			prato.add_child(comida)
+			prato.add_child(Adereco.ceia())
 			irene.olhar(prato)
 	_lampada.position = Vector3(mesa + 0.05, 0.76, -1.25)
 	_cortar_para("Mesa")
@@ -324,18 +314,7 @@ func _pendurar_o_corpo() -> void:
 	if Ajustes.sem_sangue:
 		return
 	for i in 13:
-		var mancha := MeshInstance3D.new()
-		var disco := SphereMesh.new()
-		disco.radius = 0.035 if i < 9 else 0.022
-		disco.height = disco.radius
-		disco.radial_segments = 8
-		disco.rings = 4
-		var tinta := StandardMaterial3D.new()
-		tinta.albedo_color = CenaOFim.SANGUE
-		tinta.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		disco.material = tinta
-		mancha.mesh = disco
-		mancha.rotation.x = PI / 2
+		var mancha := ManchaDeSangue.nova(0.055 if i < 9 else 0.028, Vector3.FORWARD)
 		if i < 9:
 			var ferida: Array = FlechaCravada.FERIDAS[2 * i]
 			mancha.position = (ferida[1] as Vector3) * _corpo.altura
@@ -403,8 +382,7 @@ func _limpar_o_rosto() -> void:
 		await lucina.tocar(func() -> Vector3: return _corpo.posicao_do_rosto() + Vector3(0.05 * (i - 1), 0.05, 0.0), 0.7)
 		await _esperar(0.5)
 		for mancha in _marcas:
-			var tinta := (mancha.mesh as SphereMesh).material as StandardMaterial3D
-			create_tween().tween_property(tinta, "albedo_color:a", 0.66 - 0.33 * i, 0.6)
+			create_tween().tween_property(mancha, "modulate:a", 0.66 - 0.33 * i, 0.6)
 	marcou.emit("limpa")
 	await _esperar(1.4)
 	lucina.soltar(0.6)

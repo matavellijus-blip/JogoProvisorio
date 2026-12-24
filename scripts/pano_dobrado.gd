@@ -78,23 +78,36 @@ static func amortalhado(tamanho: Vector3, cor: Color) -> MeshInstance3D:
 	return _com_linho(pele.commit(), cor)
 
 
-## Faixa em volta de um braço, de uma perna ou do peito: três voltas que se cruzam.
-static func faixa(tamanho: Vector3, cor: Color) -> Node3D:
-	var tudo := Node3D.new()
-	for i in 3:
-		var tubo := CylinderMesh.new()
-		tubo.top_radius = 0.5
-		tubo.bottom_radius = 0.5
-		tubo.height = tamanho.y * 0.62
-		tubo.radial_segments = 32
-		tubo.cap_top = false
-		tubo.cap_bottom = false
-		var volta := _com_linho(tubo, cor.darkened(0.05 * i))
-		var folga := 1.02 + 0.025 * i
-		volta.basis = Basis.from_euler(Vector3(0.05 * (i - 1), 0, 0.13 * (i - 1))) * Basis.from_scale(Vector3(tamanho.x * folga, 1, tamanho.z * folga))
-		volta.position.y = tamanho.y * 0.24 * (i - 1)
-		tudo.add_child(volta)
-	return tudo
+## As coisas de uma pessoa embrulhadas num pano: o zero fica embaixo, e as quatro pontas saem do nó, em cima.
+static func trouxa(largura: float, cor: Color) -> MeshInstance3D:
+	const VOLTAS := 64
+	const ALTURAS := 30
+	# Do fundo ao nó: altura e raio, em partes da largura; acima do nó, as pontas se abrem.
+	var perfil: Array[Vector2] = [Vector2(0.0, 0.0), Vector2(0.005, 0.3), Vector2(0.06, 0.43), Vector2(0.2, 0.5), Vector2(0.36, 0.45), Vector2(0.5, 0.29), Vector2(0.58, 0.12), Vector2(0.615, 0.055), Vector2(0.65, 0.06), Vector2(0.7, 0.13), Vector2(0.72, 0.2)]
+	var pele := SurfaceTool.new()
+	pele.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in ALTURAS + 1:
+		var passo := float(j) / ALTURAS * (perfil.size() - 1)
+		var qual := mini(int(passo), perfil.size() - 2)
+		var ponto := perfil[qual].cubic_interpolate(perfil[qual + 1], perfil[maxi(qual - 1, 0)], perfil[mini(qual + 2, perfil.size() - 1)], passo - qual)
+		var pregas := smoothstep(0.2, 0.55, ponto.x)
+		var pontas := smoothstep(0.625, 0.72, ponto.x)
+		for i in VOLTAS + 1:
+			var volta := TAU * i / VOLTAS
+			var raio := ponto.y * (1.0 + 0.13 * pregas * sin(volta * 11.0 + 0.7 * sin(volta * 3.0)) + 0.05 * sin(volta * 2.0 + 0.8) + 0.04 * sin(volta * 3.0 + ponto.x * 9.0))
+			raio *= lerpf(1.0, 0.45 + 0.85 * pow(absf(cos(volta * 2.0)), 1.5), pontas)
+			var alto := ponto.x - 0.09 * pontas * pow(absf(cos(volta * 2.0)), 2.0)
+			pele.set_uv(Vector2(float(i) / VOLTAS * largura * 9.0, passo * largura * 0.45))
+			pele.add_vertex(Vector3(cos(volta) * raio, alto, sin(volta) * raio * 0.86) * largura)
+	for j in ALTURAS:
+		for i in VOLTAS:
+			var a := j * (VOLTAS + 1) + i
+			var b := a + VOLTAS + 1
+			for k: int in [a, a + 1, b, a + 1, b + 1, b]:
+				pele.add_index(k)
+	pele.generate_normals()
+	pele.generate_tangents()
+	return _com_linho(pele.commit(), cor)
 
 
 static func _quadrado(valor: float, expoente: float) -> float:

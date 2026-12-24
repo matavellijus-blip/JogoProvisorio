@@ -66,7 +66,13 @@ func _tomadas() -> Dictionary:
 # Preparação
 
 
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _montar_cena() -> void:
+	Impacto.detalhado = true
 	_tocha = Lampada.new()
 	_tocha.forca = 2.6
 	_tocha.alcance = 8.0

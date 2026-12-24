@@ -59,7 +59,7 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Controles da cena: `A` e `D` andam e, com a estátua nas mãos, empurram para um lado e para o outro; `E` (ou `X` no controle) fala, segura e larga a estátua, e pega o escudo. Na luta valem os botões do treino, e segurar `W` perto de um pedestal protege das lanças.
 - `scripts/estatua.gd` balança como um peso: a leve cai com um empurrão, a pesada pede ritmo, e a marca vermelha no chão avisa que os pedaços fechariam a passagem. A casa está em `scripts/casa_de_cromacio.gd`, a bengala em `scripts/bengala.gd`, as falas em `scripts/falas_casa_do_prefeito.gd`, e os guardas em `estilos/inimigos/guarda.tres` e `lanceiro.tres`.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_casa_do_prefeito.tscn` joga a cena inteira, depois fecha passagens de propósito, se abriga das lanças e perde uma luta, e por fim começa de cada parte. Para rodar só um pedaço, escreva no fim `-- certo`, `-- errado` ou `-- partes`.
-- As cenas S3 a S10 estão em blocos cinzas, com falas, regras e movimento completos. Cada uma vem logo depois da anterior e também abre sozinha com F6:
+- As cenas S3 a S10 têm cenário, luz e gente modelados, com falas, regras e movimento completos. Cada uma vem logo depois da anterior e também abre sozinha com F6:
 
 | Cena | Arquivo em `cenas/` | O que o jogador faz | Cenário em `scripts/` |
 |---|---|---|---|
@@ -72,6 +72,7 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 | S9 O fim | `o_fim.tscn` | anda entre as fileiras; `E` pode parar tudo, e ele escolhe não parar | `palatino.gd` |
 | S10 Lucina | `lucina.tscn` | assiste ao sonho, ao resgate do corpo e às oito lâmpadas | `subterraneo.gd` |
 
+- Os cenários de S3 a S10 herdam de `scripts/roma_em_blocos.gd`: o script diz as medidas e a colisão, e cada bloco ganha o material da sua cor ou um modelo de `arte/modelos/cenario/roma/`. As peças saem de `python ferramentas/construir_pecas_de_roma.py [nomes]`. Trocar um material por `""` tira do modelo as partes feitas dele. Panos pequenos ficam em `scripts/pano_dobrado.gd`, e o sangue pintado, em `scripts/mancha_de_sangue.gd` (some com `Ajustes.sem_sangue`).
 - As falas de cada cena estão em `scripts/falas_NOME.gd`, e o que é narrado, em `scripts/narracoes.gd`. O começo de cada `scripts/cena_NOME.gd` diz o que vem da Paixão e o que é criação.
 - Violência reduzida, ainda sem menu: o arquivo `ajustes.cfg`, na pasta de dados do jogo (no Godot: Projeto > Abrir Pasta de Dados do Usuário), aceita `[violencia]` com `sem_sangue=true` e `martirio_escuro=true`, e `[comandos]` com `segurar_para_resistir=true`. Tudo começa desligado. Ver `scripts/ajustes.gd`.
 - Testes: `testes/robo_NOME.tscn` joga cada cena, e `testes/robo_da_fase.tscn` confere que as doze cenas se encadeiam, do treino ao resgate do corpo.

@@ -20,7 +20,7 @@ const QUEM_BATE := 7
 const TEMPOS: Array[float] = [22.0, 30.0, 34.0]
 const PAUSAS: Array[Vector2] = [Vector2(2.6, 1.7), Vector2(2.2, 1.3), Vector2(0.9, 1.7)]
 const TEMPO_PARADO := 5.5
-const SANGUE := Color(0.33, 0.02, 0.03)
+const PASSO_DO_RASTRO := 0.8
 
 var postura := Postura.DE_PE
 var golpes := 0
@@ -35,7 +35,7 @@ var _roda: Array[Cidadao] = []
 var _escolta: Array[Cidadao] = []
 var _batendo := false
 var _luz_agora := 0.75
-var _mancha_no_chao: MeshInstance3D
+var _mancha_no_chao: ManchaDeSangue
 var _escuro := false
 
 
@@ -65,7 +65,13 @@ func _tomadas() -> Dictionary:
 # Preparação
 
 
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _montar_cena() -> void:
+	Impacto.detalhado = true
 	_estilo.velocidade = PASSO
 	var boneco := santo.boneco
 	boneco.vestir_manto(false)
@@ -459,40 +465,22 @@ func _ferir(numero: int) -> void:
 func _marca_de_sangue(membro: String, onde: Vector3, raio: float) -> void:
 	if Ajustes.sem_sangue:
 		return
-	var mancha := MeshInstance3D.new()
-	var disco := SphereMesh.new()
-	disco.radius = raio * santo.boneco.altura / 1.76
-	disco.height = disco.radius * 0.9
-	disco.radial_segments = 8
-	disco.rings = 4
-	var tinta := StandardMaterial3D.new()
-	tinta.albedo_color = SANGUE
-	disco.material = tinta
-	mancha.mesh = disco
+	var mancha := ManchaDeSangue.nova(raio * 1.5 * santo.boneco.altura / 1.76, Vector3(0, 0, signf(onde.z)))
 	mancha.position = onde * santo.boneco.altura
-	mancha.rotation.x = PI / 2
 	santo.boneco.membro(membro).add_child(mancha)
-	mancha.create_tween().tween_property(mancha, "scale", Vector3(1.5, 1.0, 2.3), 8.0)
+	mancha.espalhar(Vector2(1.5, 1.9), 8.0)
 
 
 func _escurecer_a_grama() -> void:
 	if Ajustes.sem_sangue:
 		return
 	if _mancha_no_chao == null:
-		_mancha_no_chao = MeshInstance3D.new()
-		var disco := CylinderMesh.new()
-		disco.top_radius = 1.0
-		disco.bottom_radius = 1.0
-		disco.height = 0.01
-		var tinta := StandardMaterial3D.new()
-		tinta.albedo_color = Color(0.2, 0.12, 0.08)
-		disco.material = tinta
-		_mancha_no_chao.mesh = disco
-		_mancha_no_chao.position = Vector3(X_DO_FIM - 0.35, Palatino.Y_DO_ALTO + 0.006, 0.05)
-		_mancha_no_chao.scale = Vector3(0.15, 1, 0.12)
+		_mancha_no_chao = ManchaDeSangue.nova(0.15, Vector3.UP, 0.12)
+		_mancha_no_chao.modulate = Color(0.12, 0.02, 0.015)
+		_mancha_no_chao.position = Vector3(X_DO_FIM - 0.35, Palatino.Y_DO_ALTO, 0.05)
 		add_child(_mancha_no_chao)
-	var atual := _mancha_no_chao.scale.x
-	_mancha_no_chao.create_tween().tween_property(_mancha_no_chao, "scale", Vector3(minf(atual + 0.045, 0.95), 1, minf(atual * 0.7 + 0.03, 0.6)), 0.8)
+	var atual := _mancha_no_chao.size.x
+	_mancha_no_chao.create_tween().tween_property(_mancha_no_chao, "size", Vector3(minf(atual + 0.12, 2.4), 0.12, minf(atual * 0.7 + 0.08, 1.6)), 0.8)
 
 
 func _quebrar_a_perna() -> void:
@@ -646,7 +634,7 @@ func _arrastar() -> void:
 	await _esperar(0.9)
 	marcou.emit("arrasta")
 	_ambiente("fase_arrasto", -16.0, 0.6)
-	var rastro := _novo_rastro()
+	var rastros := 0
 	var corpo := santo.boneco
 	var andado := 0.0
 	var tempo := 0.0
@@ -656,25 +644,23 @@ func _arrastar() -> void:
 		tempo += delta
 		andado += 1.15 * delta
 		corpo.position.x = andado
-		rastro.position.x = X_DO_FIM + andado / 2.0 - 0.5
-		rastro.scale.x = andado + 0.02
+		if andado > rastros * PASSO_DO_RASTRO:
+			_deixar_rastro(X_DO_FIM - 0.5 + rastros * PASSO_DO_RASTRO)
+			rastros += 1
 		for i in 2:
 			dois[i].position = Vector3(X_DO_FIM + 1.75 + andado, y, -0.3 + 0.6 * i)
 			dois[i].rotation.y = PI / 2
 	_ambiente("fase_arrasto", -60.0, 4.0)
 
 
-func _novo_rastro() -> MeshInstance3D:
-	var rastro := MeshInstance3D.new()
-	var faixa_no_chao := BoxMesh.new()
-	faixa_no_chao.size = Vector3(1.0, 0.008, 0.42)
-	var tinta := StandardMaterial3D.new()
-	tinta.albedo_color = Color(0.3, 0.33, 0.19) if Ajustes.sem_sangue else Color(0.24, 0.13, 0.09)
-	faixa_no_chao.material = tinta
-	rastro.mesh = faixa_no_chao
-	rastro.position = Vector3(X_DO_FIM, Palatino.Y_DO_ALTO + 0.008, 0)
-	add_child(rastro)
-	return rastro
+## A grama amassada e escura por onde o corpo passou, um pedaço por vez.
+func _deixar_rastro(x: float) -> void:
+	var pedaco := ManchaDeSangue.nova(0.34 + 0.05 * sin(x * 5.3), Vector3.UP, 0.12)
+	pedaco.rotation = Vector3(0, 0.2 * sin(x * 3.1), 0)
+	pedaco.modulate = Color(0.1, 0.12, 0.05, 0.75) if Ajustes.sem_sangue else Color(0.12, 0.03, 0.018, 0.85)
+	pedaco.position = Vector3(x, Palatino.Y_DO_ALTO, 0.05 * sin(x * 2.3))
+	add_child(pedaco)
+	pedaco.espalhar(Vector2(2.4, 1.0), 0.7)
 
 
 ## Com o martírio em tela preta, a imagem só volta com o jardim vazio. A fala e o som do arrasto ficam no escuro.

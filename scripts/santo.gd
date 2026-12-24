@@ -79,6 +79,8 @@ var abrigado := false
 var _destino := INF
 var _passo_do_roteiro := 0.0
 var _prazo := 0.0
+## Derrubado na luta: ao voltar, ele se levanta sozinho.
+var _caiu := false
 var _defesa_do_roteiro := false
 ## Só no roteiro: anda agachado, sem barulho.
 var furtivo_do_roteiro := false
@@ -1055,8 +1057,14 @@ func _animar(delta: float) -> void:
 			angulo = -90.0
 	if boneco != null and boneco.modelo != null:
 		# O corpo modelado dobra a cintura e as pernas, em vez de tombar inteiro como um poste.
-		boneco.inclinacao = lerpf(boneco.inclinacao, _inclinacao_do_modelo(inclinacao), minf(13.0 * delta, 1.0))
-		boneco.deitado = move_toward(boneco.deitado, 1.0 if estado == Estado.MORTO else 0.0, 2.4 * delta)
+		# Vai à parte da pose que a cena pedir, para não a desfazer.
+		boneco.balanco = lerpf(boneco.balanco, _inclinacao_do_modelo(inclinacao), minf(13.0 * delta, 1.0))
+		if estado == Estado.MORTO:
+			_caiu = true
+			boneco.deitado = move_toward(boneco.deitado, 1.0, 2.4 * delta)
+		elif _caiu:
+			boneco.deitado = move_toward(boneco.deitado, 0.0, 2.4 * delta)
+			_caiu = boneco.deitado > 0.0
 		inclinacao = 0.0
 	_visual.rotation_degrees.z = move_toward(_visual.rotation_degrees.z, inclinacao, 320.0 * delta)
 	_corpo.visible = _invencivel <= 0.0 or estado != Estado.NORMAL or fmod(_invencivel, 0.16) < 0.09

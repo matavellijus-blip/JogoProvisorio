@@ -153,3 +153,6 @@ func _palacio() -> void:
 			bloco(Rect2(onde.x + lado, -2.1, 0.15, 0.16), onde.y, onde.y + 2.4, MADEIRA, false)
 		bloco(Rect2(onde.x - 0.85, -2.1, 1.7, 0.16), onde.y + 2.4, onde.y + 2.55, MADEIRA, false)
 	bloco(Rect2(fim, -2.6, 6.0, 4.3), 3, 15, CORTE)
+	bloco(Rect2(fim - 0.05, -2.1, 0.05, 3.75), PATAMARES[2].z + 1.2, 15, REBOCO, false)
+	bloco(Rect2(fim - 0.07, -2.1, 0.07, 3.75), PATAMARES[2].z, PATAMARES[2].z + 1.2, PORFIRO, false)
+	parede_da_frente(X_DO_PALACIO, fim, -0.5, 15.5, FRENTE + 0.05, REBOCO)

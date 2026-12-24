@@ -70,7 +70,8 @@ func _sonho() -> void:
 		bloco(Rect2(x + lado * 2.45 - 0.25, -30, 0.5, 42), -0.5, 3.6, MOLHADA.darkened(0.2), false)
 		for i in 9:
 			bloco(Rect2(x + lado * 2.1 - 0.16, 8 - 4.4 * i, 0.32, 0.6), -0.4, 3.6, MOLHADA.lightened(0.05), false)
-	bloco(Rect2(x - 2.7, 12, 5.4, 0.3), -0.5, 3.9, CORTE, false)
+	bloco(Rect2(x - 2.7, 12, 5.4, 0.3), -0.5, 3.9, MOLHADA.lightened(0.45), false)
+	bloco(Rect2(x - 2.7, -30.3, 5.4, 0.3), -0.5, 3.9, MOLHADA.lightened(0.45), false)
 	bloco(Rect2(x - 2.7, -30, 5.4, 42), 3.6, 3.9, MOLHADA.darkened(0.3), false)
 
 

@@ -49,7 +49,13 @@ func _tomadas() -> Dictionary:
 # Preparação
 
 
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _montar_cena() -> void:
+	Impacto.detalhado = true
 	_portao = PortaoDeFerro.new()
 	_portao.position = Vector3(Becos.X_DO_PORTAO, 0, -1.0)
 	add_child(_portao)

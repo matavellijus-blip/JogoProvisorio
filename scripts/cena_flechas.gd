@@ -54,7 +54,13 @@ func _tomadas() -> Dictionary:
 # Preparação
 
 
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _montar_cena() -> void:
+	Impacto.detalhado = true
 	var boneco := santo.boneco
 	boneco.vestir_manto(false)
 	boneco.mostrar_cinto(false)

@@ -12,6 +12,8 @@ const DIAS: Array[Vector2] = [Vector2(9, 1.5), Vector2(7, 2.5), Vector2(6, 3.5),
 const PRIMEIRO_SEM_DESMAIO := 2
 const VEZES_NO_ULTIMO := 3
 const PASSO := 1.5
+const CEU_DA_NOITE := preload("res://arte/texturas/ceu_da_noite.hdr")
+const CEU_DO_DIA := preload("res://arte/texturas/ceu_da_manha.hdr")
 const DEITADO := Vector3(CasaDeIrene.X_DA_CAMA + 0.12, 0.02, 0)
 const CICATRIZES := [0, 2, 3, 5, 7, 8, 12]
 
@@ -25,6 +27,7 @@ var _bengala: Bengala
 var _lampada: Lampada
 var _trouxa: Node3D
 var _ar: Environment
+var _ceu := PanoramaSkyMaterial.new()
 var _flechas: Array[FlechaCravada] = []
 var _pratos: Array[Node3D] = []
 var _presos: Array[Cidadao] = []
@@ -68,6 +71,9 @@ func _montar_cena() -> void:
 	boneco.mostrar_cinto(false)
 	_ar = ($Ambiente as WorldEnvironment).environment.duplicate()
 	($Ambiente as WorldEnvironment).environment = _ar
+	_ar.sky = Sky.new()
+	_ar.sky.sky_material = _ceu
+	_ar.background_mode = Environment.BG_SKY
 	_pessoa("Irene", Vector3(CasaDeIrene.X_DO_CAMPO + 9.0, 0, -5.0), PI / 2)
 	_pessoa("Homem", Vector3(-1.0, 0, 0.5), -PI / 2).visible = false
 	_pessoa("Mercador", Vector3(-1.4, 0, 0.4), -PI / 2).visible = false
@@ -111,7 +117,10 @@ func _montar_cena() -> void:
 func _luz(ambiente: Color, forca: float, ceu: Color, sol: float, cor_do_sol := Color(1, 0.94, 0.84)) -> void:
 	_ar.ambient_light_color = ambiente
 	_ar.ambient_light_energy = forca
-	_ar.background_color = ceu
+	# O céu fotografado, na força que a cor pedida tem.
+	var noite := ceu.v < 0.2
+	_ceu.panorama = CEU_DA_NOITE if noite else CEU_DO_DIA
+	_ceu.energy_multiplier = 0.18 if noite else 0.75 * ceu.v
 	($Sol as DirectionalLight3D).light_energy = sol
 	($Sol as DirectionalLight3D).light_color = cor_do_sol
 
@@ -143,7 +152,7 @@ func _arrumar_o_quarto() -> void:
 	for flecha in _flechas:
 		flecha.queue_free()
 	_flechas.clear()
-	_enfaixar()
+	santo.boneco.enfaixar()
 	santo.reaparecer(DEITADO)
 	santo.direcao = 1.0
 	_lampada.position = Vector3(CasaDeIrene.X_DA_CAMA - 1.5, 0.0, -2.0)
@@ -184,17 +193,6 @@ func _sentar_a_mesa() -> void:
 	boneco.position = Vector3(0, 0, -1.38)
 
 
-## Faixas de linho no peito, no braço e na perna.
-func _enfaixar() -> void:
-	var boneco := santo.boneco
-	var a := boneco.altura
-	for faixa: Array in [["", Vector3(0.236, 0.05, 0.17), Vector3(0, 0.2, 0)], ["", Vector3(0.236, 0.05, 0.17), Vector3(0, 0.27, 0)],
-			["braco_e", Vector3(0.07, 0.07, 0.07), Vector3(0, -0.1, 0)], ["coxa_d", Vector3(0.09, 0.08, 0.09), Vector3(0, -0.13, 0)]]:
-		var volta := PanoDobrado.faixa(faixa[1] * a, Color(0.92, 0.89, 0.82))
-		volta.position = faixa[2] * a
-		boneco.membro(faixa[0]).add_child(volta)
-
-
 func _pano(tamanho: Vector3, onde: Vector3, cor: Color) -> MeshInstance3D:
 	var pano := PanoDobrado.dobrado(tamanho, cor)
 	pano.position = onde
@@ -205,21 +203,12 @@ func _por_na_mesa() -> void:
 	_trouxa = Node3D.new()
 	_trouxa.position = Vector3(CasaDeIrene.X_DA_MESA - 0.58, 0.76, -1.58)
 	add_child(_trouxa)
-	_trouxa.add_child(_pano(Vector3(0.34, 0.2, 0.28), Vector3(0, 0.1, 0), Color(0.56, 0.46, 0.34)))
-	_trouxa.add_child(_pano(Vector3(0.1, 0.09, 0.1), Vector3(0, 0.24, 0), Color(0.5, 0.4, 0.3)))
+	_trouxa.add_child(PanoDobrado.trouxa(0.34, Color(0.56, 0.46, 0.34)))
 	for lado: float in [-0.28, 0.42]:
-		var prato := MeshInstance3D.new()
-		var disco := CylinderMesh.new()
-		disco.top_radius = 0.13
-		disco.bottom_radius = 0.08
-		disco.height = 0.03
-		var barro := StandardMaterial3D.new()
-		barro.albedo_color = Color(0.68, 0.4, 0.28)
-		disco.material = barro
-		prato.mesh = disco
-		prato.position = Vector3(CasaDeIrene.X_DA_MESA + lado, 0.78, -1.45)
+		var prato := Adereco.prato()
+		prato.position = Vector3(CasaDeIrene.X_DA_MESA + lado, 0.762, -1.45)
 		add_child(prato)
-		var comida := _pano(Vector3(0.13, 0.03, 0.11), Vector3(0, 0.03, 0), Color(0.72, 0.58, 0.32))
+		var comida := Adereco.ceia()
 		comida.visible = parte > Parte.CONVERSA
 		prato.add_child(comida)
 		_pratos.append(prato)
@@ -586,7 +575,7 @@ func _conversa() -> void:
 	for prato in _pratos:
 		irene.tocar(func() -> Vector3: return prato.global_position + Vector3(0, 0.14, 0.04), 0.4)
 		await _esperar(0.7)
-		(prato.get_child(0) as Node3D).visible = true
+		(prato.get_child(-1) as Node3D).visible = true
 		_som("casa_prato", -16.0)
 	irene.soltar(0.4)
 	_mandar(irene, [Vector3(CasaDeIrene.X_DA_MESA + 1.15, 0, -0.62), Vector3(CasaDeIrene.X_DA_MESA + 1.15, 0, -1.38)], 1.2, Vector3(CasaDeIrene.X_DA_MESA - 1.0, 0, -1.38))

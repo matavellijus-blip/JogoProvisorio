@@ -39,7 +39,13 @@ func _tomadas() -> Dictionary:
 # Preparação
 
 
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _montar_cena() -> void:
+	Impacto.detalhado = true
 	_estilo.velocidade = PASSO
 	var imperador := _pessoa("Diocleciano", Vector3(SalaDoTrono.X_DO_TRONO - 0.05, SalaDoTrono.ALTO_DO_ESTRADO, 0), PI / 2)
 	imperador.sentado = 1.0

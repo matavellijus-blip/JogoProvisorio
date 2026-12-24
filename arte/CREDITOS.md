@@ -12,6 +12,7 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - [Concrete Pavement](https://polyhaven.com/a/concrete_pavement), de Charlotte Baglioni
 - [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008), de Dario Barresi, Charlotte Baglioni
 - [Dirt Floor](https://polyhaven.com/a/dirt_floor), de eye-candy.xyz
+- [Dry Ground 01](https://polyhaven.com/a/dry_ground_01), de Rob Tuytel
 - [Dry Ground Rocks](https://polyhaven.com/a/dry_ground_rocks), de Rob Tuytel
 - [Gingham Check](https://polyhaven.com/a/gingham_check), de colormass, Rico Cilliers
 - [Grass Ground](https://polyhaven.com/a/grass_ground), de Charlotte Baglioni
@@ -34,10 +35,12 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - [White Maple Veneer](https://polyhaven.com/a/white_maple_veneer), de Jenelle van Heerden
 - [White Planks Clean](https://polyhaven.com/a/white_planks_clean), de Rob Tuytel
 - [White Stucco](https://polyhaven.com/a/white_stucco), de Amal Kumar
+- [Withered Grass](https://polyhaven.com/a/withered_grass), de Charlotte Baglioni
 - [Wooden Floor 02](https://polyhaven.com/a/wooden_floor_02), de Charlotte Baglioni, Rico Cilliers
 - Céu nublado (`ceu_nublado.hdr`): [Kloofendal Overcast (Pure Sky)](https://polyhaven.com/a/kloofendal_overcast_puresky), de Greg Zaal
 - Céu da manhã (`ceu_da_manha.hdr`): [Kloppenheim 06 (Pure Sky)](https://polyhaven.com/a/kloppenheim_06_puresky), de Greg Zaal, Jarod Guest
 - Céu da noite (`ceu_da_noite.hdr`): [Qwantani Night (Pure Sky)](https://polyhaven.com/a/qwantani_night_puresky), de Greg Zaal, Jarod Guest
+- Céu do fim da tarde (`ceu_do_fim_da_tarde.hdr`): [Qwantani Sunset (Pure Sky)](https://polyhaven.com/a/qwantani_sunset_puresky), de Greg Zaal, Jarod Guest
 
 ## Modelos (`arte/modelos/props/`)
 - [All Purpose Cleaner](https://polyhaven.com/a/all_purpose_cleaner), de Kuutti Siitonen
@@ -84,7 +87,7 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 ## Corpos dos soldados (`arte/modelos/personagens/soldados/`)
 - Forma do corpo, do rosto e das expressões: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), do MakeHuman Community. Os dados usados (malha básica e formas) são CC0, como diz a seção C do [LICENSE.md](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md) deles. O programa em si é GPL e não faz parte do jogo.
 - Túnica, manto, calça, botas, gorro, barba, cabelo, ossos e a pintura da pele foram feitos por nós, em `ferramentas/construir_soldados.py`.
-- São Sebastião (`sebastiao_oficial.glb` e `arte/texturas/sebastiao/`): modelo 3D gerado por Rafael no [Artlist](https://artlist.io/ai/3d-model-generator), adaptado em `ferramentas/vestir_sebastiao.py`. Braços, olhos, dentes e a malha da cabeça vêm do MakeHuman (CC0).
+- São Sebastião (`sebastiao_oficial.glb` e `arte/texturas/sebastiao/`): modelo 3D gerado por Rafael no [Artlist](https://artlist.io/ai/3d-model-generator), adaptado em `ferramentas/vestir_sebastiao.py`. Braços, olhos, dentes e a malha da cabeça vêm do MakeHuman (CC0). `sebastiao_de_tunica.glb`, das cenas S6 a S10, é o mesmo homem com a túnica de linho feita por nós.
 
 ## Corpos do povo (`arte/modelos/personagens/povo/`)
 - Mesma origem dos soldados: formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Túnicas, véus, aventais, mantos e cabelos foram feitos por nós, em `ferramentas/construir_povo.py`.
@@ -93,6 +96,7 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - Corpo e rosto partem das formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Panos, barbas, armas, coroas e a quebra em pedaços foram feitos por nós, em `ferramentas/esculpir_deuses.py`.
 
 ## Feito no projeto
+- `arte/modelos/cenario/roma/`: peças de Roma das cenas S3 a S10 (janelas, telhas, prédios, palácio, trono, templo, aqueduto, casa de Irene, esgoto e catacumba), modeladas por `ferramentas/construir_pecas_de_roma.py`.
 - `arte/modelos/cenario/casa_do_prefeito/`: casa, galeria, móveis, escudo e pedestais da cena S2B, modelados por `ferramentas/construir_casa_do_prefeito.py`.
 - `arte/texturas/afresco_da_galeria.png`, `afresco_da_sala.png`, `afresco_do_peristilo.png`, `piso_de_marmore_*` e `placas_de_marmore_*`: desenhados por `ferramentas/pintar_casa_do_prefeito.py`, com o veio da textura Marble 01.
 - `arte/modelos/cenario/casa_romana/`: casa, rua, móveis, correntes, lança, dado e bebê da cena S2, modelados por `ferramentas/construir_casa_romana.py`.
