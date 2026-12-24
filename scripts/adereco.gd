@@ -103,6 +103,16 @@ static func _bloco(pai: Node3D, tamanho: Vector3, onde: Vector3, cor: Color) -> 
 	return _peca(pai, malha, onde, cor)
 
 
+static func _tubo(pai: Node3D, raio_baixo: float, raio_cima: float, alto: float, y: float, cor: Color) -> MeshInstance3D:
+	var malha := CylinderMesh.new()
+	malha.bottom_radius = raio_baixo
+	malha.top_radius = raio_cima
+	malha.height = alto
+	malha.radial_segments = 12
+	malha.rings = 1
+	return _peca(pai, malha, Vector3(0, y, 0), cor)
+
+
 static func _peca(pai: Node3D, malha: PrimitiveMesh, onde: Vector3, cor: Color) -> MeshInstance3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = cor
