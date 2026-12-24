@@ -120,8 +120,8 @@ const TEXTOS: Dictionary[String, Dictionary] = {
 				"pt": "Na escada não havia onde se esconder. As famílias vinham logo atrás, e os guardas estavam no caminho. Ele ia abrir passagem sem matar ninguém."},
 		],
 		"valente": [
-			{"en": "Sebastian knew that voice. Valens had been his friend for twenty years, and he had learned every blow from him. He did not recognize the man with the covered face.",
-				"pt": "Sebastião conhecia aquela voz. Valente era seu amigo havia vinte anos e tinha aprendido com ele todos os golpes. Ele não reconheceu o homem de rosto coberto."},
+			{"en": "At the top of the last stairs, an officer was standing guard alone. It was Valens, his friend of twenty years. Every blow he knew, he had learned from Sebastian.",
+				"pt": "No alto da última escada, um oficial montava guarda sozinho. Era Valente, seu amigo havia vinte anos. Todos os golpes que ele sabia, tinha aprendido com Sebastião."},
 		],
 	},
 	"lampadas": {

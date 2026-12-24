@@ -411,6 +411,8 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not _abrigos.is_empty():
 		_abrigar(delta)
+	if narrador != null:
+		narrador.em_luta = not na_luta.is_empty()
 	if not na_luta.is_empty():
 		_vigiar_tontos()
 		_segurar_na_luta()

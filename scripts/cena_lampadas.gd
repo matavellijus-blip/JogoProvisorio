@@ -40,8 +40,8 @@ func _tomadas() -> Dictionary:
 		"Contando": [Vector3(249.6, 1.5, 3.2), Vector3(254.0, 0.95, -0.4), 44.0],
 		"Rosto": [Vector3(256.4, 1.55, 1.1), Vector3(253.6, 1.45, -0.3), 36.0],
 		"Janela": [Vector3(253.8, 1.7, 3.6), Vector3(256.0, 13.6, -9.7), 40.0],
-		"Fim": [Vector3(22.7, 1.15, 1.45), Vector3(26.5, 0.85, -1.4), 50.0],
-		"FimPerto": [Vector3(23.6, 0.95, 0.95), Vector3(25.8, 0.75, -0.75), 40.0],
+		"Fim": [Vector3(23.6, 1.2, 1.6), Vector3(25.9, 0.85, -1.4), 52.0],
+		"FimPerto": [Vector3(24.7, 1.0, 1.4), Vector3(25.35, 0.68, -1.0), 46.0],
 		"Palacio": [Vector3(26.0, 1.25, 0.5), Vector3(28.0, 1.55, -3.0), 52.0],
 	}
 
@@ -225,6 +225,9 @@ func _primeiras_lampadas() -> void:
 	_de_lado(Vector3(0, 2.1, 10.4))
 	_camera.enquadrar(_lado)
 	_lado.call("centralizar")
+	_narrados.append("seguir")
+	_objetivo = "seguir"
+	await _narrar("seguir", true)
 	_clarear(0.7)
 
 
@@ -264,7 +267,6 @@ func _beco() -> void:
 	_preparar_para_lutar(true)
 	_de_lado(Vector3(0, 2.1, 10.4))
 	await _voltar_ao_jogo()
-	_mostrar_objetivo("seguir", "direita")
 	_torquato_vai(76.0)
 	_cercar(59.6, 200)
 	await _emboscada(68.5, 60.0, 82.0, [_inimigo("guarda", Vector3(79.0, 0.02, 0), 21), _inimigo("guarda", Vector3(80.6, 0.02, 0), 22)], COMECOS[Parte.BECO], "beco")
@@ -413,6 +415,8 @@ func _telhados() -> void:
 	_barras.visible = false
 	await santo.ir_ate(178.2, 1.6)
 	santo.direcao = -1.0
+	while not _comitiva.juntos():
+		await get_tree().process_frame
 	_mandar_para_dentro()
 	marcou.emit("familias_a_salvo")
 	await _esperar(3.4)
@@ -490,6 +494,8 @@ func _botas_na_escada() -> void:
 	_de_lado(Vector3(0, 2.1, 10.4))
 	_camera.enquadrar(_lado)
 	_lado.call("centralizar")
+	_objetivo = "descer"
+	await _narrar("descer", true)
 	_clarear(0.7)
 
 
@@ -535,7 +541,6 @@ func _escada_de_servico() -> void:
 	_preparar_para_lutar(true)
 	_de_lado(Vector3(0, 2.1, 10.4))
 	await _voltar_ao_jogo()
-	_mostrar_objetivo("descer", "direita")
 	_cercar(200.4, 300)
 	await _emboscada(203.6, 200.6, 209.4, [_inimigo("guarda", _na_escada(211.0), 36), _inimigo("guarda", _na_escada(212.6), 37)],
 		COMECOS[Parte.ESCADA], "patamar_1")
@@ -559,6 +564,8 @@ func _na_rua() -> void:
 	var irene := pessoas["Irene"]
 	santo.ir_ate(255.0, 1.8)
 	await _esperar(1.0)
+	while not _comitiva.juntos():
+		await get_tree().process_frame
 	_comitiva.gente.clear()
 	for i in 3:
 		_mandar(criancas[i], [Vector3(252.0 + 0.62 * i, 0, 0.1 - 0.25 * (i % 2))], 1.9, Vector3(254.4, 0, -0.6))

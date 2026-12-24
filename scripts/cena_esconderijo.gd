@@ -424,13 +424,13 @@ func _lutar_no_patamar(qual: int, grupo: Array[Inimigo], dica: String) -> void:
 	for guarda in grupo:
 		guarda.set_physics_process(true)
 		guarda.conduzido = true
+	_mostrar_objetivo(dica, "", 6.0, false)
 	while santo.global_position.x < patamar.x + 0.6:
 		_comitiva.seguindo = santo.global_position.x < patamar.x - 3.0
 		await get_tree().process_frame
 	_comitiva.parar()
 	_cercar(patamar.x + 0.3, patamar.y - 0.4)
 	_balao(grupo[0], Vector3(0, 2.4, 0), FalasEsconderijo.BALOES["na_escada"] if qual == 0 else AO_VER, 1.6)
-	_mostrar_objetivo(dica, "", 6.0, false)
 	await _vencer(grupo, volta, dica)
 	_preparar_para_lutar(false)
 	_curar(60)
@@ -478,6 +478,7 @@ func _com_valente() -> void:
 	valente.conduzido = true
 	valente.set_physics_process(true)
 	_cercar(157.0, 171.0)
+	_mostrar_objetivo("valente", "", 6.0, false)
 	while santo.global_position.x < 169.4:
 		await get_tree().process_frame
 	_parar_o_jogo()
@@ -495,7 +496,6 @@ func _com_valente() -> void:
 	_camera.mover(_lado, 1.0)
 	await _esperar(0.7)
 	_cercar(CaminhoDoPalacio.PATAMARES[2].x + 0.3, CaminhoDoPalacio.PATAMARES[2].y - 1.0)
-	_mostrar_objetivo("valente", "", 6.0, false)
 	await _vencer([valente] as Array[Inimigo], Vector3(168.4, 9.02, 0), "valente")
 	await _so_um_homem()
 
