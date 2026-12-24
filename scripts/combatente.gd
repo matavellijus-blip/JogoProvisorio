@@ -73,6 +73,8 @@ var maos_no_rosto := 0.0
 var amarrado := 0.0
 ## A cabeça cai no peito e o tronco cede.
 var desfalecido := 0.0
+## A mão esquerda aberta, apontada para a frente: o gesto de mandar parar.
+var apontando := 0.0
 ## Golpe ou reação de corpo inteiro (ver MovimentosDeLuta). Vazio: valem as poses simples acima.
 var movimento := ""
 ## Em que ponto do movimento ele está: 0 a 1 prepara, 1 a 2 corta, 2 a 3 volta.
@@ -553,6 +555,8 @@ func _posar_maos() -> void:
 	if segurando > 0.0:
 		_levar_mao(0, Vector3(-0.075, 0.12, -0.17) * a, segurando)
 		_levar_mao(1, Vector3(0.075, 0.12, -0.17) * a, segurando)
+	if apontando > 0.0:
+		_levar_mao(0, Vector3(-0.05, 0.33, -0.33) * a, apontando)
 	if maos_no_rosto > 0.0:
 		var rosto := _quadril.global_transform.affine_inverse() * posicao_do_rosto()
 		for lado in 2:

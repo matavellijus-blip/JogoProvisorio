@@ -25,6 +25,7 @@ var na_luta: Array[Inimigo] = []
 var pessoas: Dictionary[String, Cidadao] = {}
 
 var _estilo: EstiloSanto
+var _icones: IconesDeLuta
 var _derrotado := false
 var _abrigos: Array[Interacao] = []
 var _tomadas_prontas: Dictionary[String, Camera3D] = {}
@@ -78,6 +79,8 @@ func _preparar() -> void:
 	_interacoes.pausado = true
 	_travar([])
 	_barras.visible = false
+	_icones = IconesDeLuta.new()
+	_barras.add_child(_icones)
 	var tomadas := _tomadas()
 	for nome: String in tomadas:
 		_criar_tomada(nome, tomadas[nome][0], tomadas[nome][1], tomadas[nome][2])

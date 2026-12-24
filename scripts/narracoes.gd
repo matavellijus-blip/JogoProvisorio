@@ -147,6 +147,55 @@ const TEXTOS: Dictionary[String, Dictionary] = {
 				"pt": "Cástulo ficou para abrir a porta devagar, e cada minuto que ele ganhasse era para os outros. Sebastião desceu pela escada de serviço com Irene, a mulher dele, e as crianças."},
 		],
 	},
+	"denuncia": {
+		"abertura": [
+			{"en": "Fabian, the prefect of Rome, had been hunting Christians for months. At last he learned who was protecting them: an officer of the emperor’s own guard.",
+				"pt": "Fabiano, o prefeito de Roma, caçava cristãos havia meses. Enfim descobriu quem os protegia: um oficial da guarda do próprio imperador."},
+			{"en": "Diocletian sent for Sebastian. All those years he had kept his faith hidden so that he could reach the prisoners. Now there was no one left to hide it for. He put on his full uniform and went.",
+				"pt": "Diocleciano mandou chamar Sebastião. Todos aqueles anos ele tinha escondido a fé para poder chegar aos presos. Agora não havia mais por quem esconder. Ele vestiu o uniforme completo e foi."},
+		],
+		"trono": [],
+		"entrega": [
+			{"en": "The sword, the shield and the soldier’s belt: everything he wore had come from the emperor. Sebastian’s answer was to give it all back.",
+				"pt": "A espada, o escudo e o cinto de soldado: tudo o que ele vestia tinha vindo do imperador. A resposta de Sebastião foi devolver."},
+		],
+	},
+	"flechas": {
+		"abertura": [
+			{"en": "Diocletian handed Sebastian over to the archers he had commanded himself. They took him to an open field, outside the palace, with nothing around it to hide behind.",
+				"pt": "Diocleciano entregou Sebastião aos arqueiros que ele mesmo tinha comandado. Levaram-no a um campo aberto, longe do palácio, sem nada em volta."},
+			{"en": "To tie him to the stake, they chose his friend.",
+				"pt": "Para amarrá-lo à estaca, escolheram o amigo dele."},
+		],
+		"firme": [
+			{"en": "One word was still enough to save his life. Sebastian had already given his answer. Now he only had to hold on to it.",
+				"pt": "Uma palavra ainda bastava para salvar a vida dele. Sebastião já tinha dado a resposta. Agora só faltava ficar firme nela."},
+		],
+	},
+	"casa_de_irene": {
+		"abertura": [
+			{"en": "The archers left, sure that Sebastian was dead. That night, Irene, the widow of Castulus, went out to the field to bring back his body and bury it.",
+				"pt": "Os arqueiros foram embora certos de que Sebastião estava morto. Naquela noite, Irene, a viúva de Cástulo, foi ao campo buscar o corpo para enterrar."},
+		],
+		"acordar": [
+			{"en": "Irene hid him in her house, by the high stairs of the palace, and took out the arrows. His body no longer obeyed him. Every movement had to be remembered.",
+				"pt": "Irene o escondeu na casa dela, junto à escada alta do palácio, e tirou as flechas. O corpo dele não obedecia mais. Cada movimento precisava ser lembrado."},
+		],
+		"sair": [
+			{"en": "Sebastian was free. He could leave by the Appian Way, and no one would ever look for him. But there were still Christians in prison, and the emperor had never heard, face to face, what they were accused of.",
+				"pt": "Sebastião estava livre. Podia ir embora pela Via Ápia, e ninguém jamais o procuraria. Mas ainda havia cristãos presos, e ninguém tinha dito ao imperador, frente a frente, que eles eram inocentes."},
+		],
+	},
+	"degraus": {
+		"abertura": [
+			{"en": "His friends begged Sebastian to leave Rome. He prayed, and then went the other way: to the steps of the temple of Heliogabalus, where the emperors were going to pass.",
+				"pt": "Os amigos pediam que Sebastião saísse de Roma. Ele rezou, e foi para o outro lado: os degraus do templo de Heliogábalo, por onde os imperadores iam passar."},
+		],
+		"subir": [
+			{"en": "His wounds had barely closed, and he carried no weapon, only his friend’s cane. He had not come to defeat the soldiers. He wanted to reach the emperor and speak for those who had no voice.",
+				"pt": "As feridas mal tinham fechado, e ele não levava arma, só a bengala do amigo. Não tinha vindo vencer os soldados. Queria chegar até o imperador e falar por quem não tinha voz."},
+		],
+	},
 }
 
 

@@ -3,6 +3,8 @@ extends CanvasLayer
 ## Legenda das cinemáticas: só texto embaixo da tela, sem foto nem balão.
 
 const LETRAS_POR_SEGUNDO := 15.0
+## Altura comum do texto. Uma fala mais longa cresce para cima, sem perder a última linha.
+const ALTURA := 175.0
 
 ## Vale para todas as cenas: a escolha continua ao passar de uma para outra.
 static var em_portugues := false
@@ -47,3 +49,4 @@ func _atualizar() -> void:
 		return
 	var texto: String = _fala["pt" if em_portugues else "en"]
 	_texto.text = "[center][color=#c9b98a]%s[/color]\n%s[/center]" % [nome_de(_fala).to_upper(), texto]
+	_texto.offset_top = _texto.offset_bottom - maxf(ALTURA, _texto.get_content_height())

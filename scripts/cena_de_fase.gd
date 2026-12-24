@@ -126,7 +126,8 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 
 ## Derrota: a imagem congela, o som some, e o anjo fala, sem repetir a última frase.
 ## Quem chama põe o santo de volta no ponto anterior.
-func _ouvir_o_anjo() -> void:
+## Com "so_daqui", ele diz a frase que só vale para esta cena.
+func _ouvir_o_anjo(so_daqui := {}) -> void:
 	await get_tree().create_timer(0.5, true, false, true).timeout
 	Impacto.tempo_normal()
 	AudioServer.set_bus_mute(0, true)
@@ -135,7 +136,7 @@ func _ouvir_o_anjo() -> void:
 	if sorteio == _ultima_do_anjo:
 		sorteio = (sorteio + 1) % DO_ANJO.size()
 	_ultima_do_anjo = sorteio
-	var fala := DO_ANJO[sorteio]
+	var fala: Dictionary = DO_ANJO[sorteio] if so_daqui.is_empty() else so_daqui
 	faixa.esconder()
 	legenda.mostrar(fala)
 	await get_tree().create_timer(legenda.duracao(fala), true).timeout

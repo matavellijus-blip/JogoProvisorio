@@ -623,7 +623,7 @@ func _irene_no_fim() -> void:
 	_por(irene, Vector3(X_DA_IRENE_NO_FIM, 0, -1.0), 0.25)
 	irene.no_chao = 1.0
 	irene.recostado = 0.35
-	irene.mudar_humor(-0.5, 0.1)
+	irene.mudar_humor(0.6, 0.1)
 	_lampada_dela.visible = true
 	irene.olhar(_lampada_dela)
 

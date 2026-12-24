@@ -36,6 +36,13 @@ func chao(de_x: float, ate_x: float, y: float, cor: Color, fundo := -8.0, baixo 
 	bloco(Rect2(de_x, FRENTE - 1.0, ate_x - de_x, 1.02), y + baixo, y - 0.6, CORTE, false)
 
 
+## Parede entre a câmera de lado e a sala. Só aparece para quem está dentro, então as tomadas internas não mostram o céu.
+func parede_da_frente(de_x: float, ate_x: float, y: float, alto: float, z: float, cor: Color) -> void:
+	var plano := QuadMesh.new()
+	plano.size = Vector2(ate_x - de_x, alto)
+	malha(plano, Transform3D(Basis(Vector3.UP, PI), Vector3((de_x + ate_x) / 2.0, y + alto / 2.0, z)), cor)
+
+
 ## Pedras da rua ou lajes do piso, desenhadas por cima do chão.
 func pedras(de_x: float, ate_x: float, y: float, cor: Color, semente: int, por_metro := 2.2) -> void:
 	var sorte := RandomNumberGenerator.new()
