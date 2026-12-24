@@ -386,15 +386,14 @@ func _limpar_o_rosto() -> void:
 	marcou.emit("limpa")
 	await _esperar(1.4)
 	lucina.soltar(0.6)
+	# A imagem escurece um instante, e ele já está envolto no lençol.
+	await _escurecer(0.7)
 	_lencol = _pano(Vector3(2.05, 0.34, 0.72), PANO_BRANCO)
 	add_child(_lencol)
-	_lencol.position = Vector3(Subterraneo.X_DO_GANCHO + 1.45, 0.17, 0.15)
-	_lencol.scale.x = 0.02
-	var cobrir := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	cobrir.tween_property(_lencol, "scale:x", 1.0, 2.6)
-	cobrir.tween_property(_lencol, "position:x", Subterraneo.X_DO_GANCHO + 0.45, 2.6)
-	await cobrir.finished
+	_lencol.position = Vector3(Subterraneo.X_DO_GANCHO + 0.45, 0.17, 0.15)
 	_corpo.visible = false
+	await _esperar(0.7)
+	await _clarear(1.2)
 	marcou.emit("cobre")
 	await _esperar(1.6)
 
