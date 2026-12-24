@@ -31,6 +31,7 @@ var _abrigos: Array[Interacao] = []
 var _tomadas_prontas: Dictionary[String, Camera3D] = {}
 var _tontos: Array[Inimigo] = []
 var _avisou_tonto := 0
+var _dica_do_tonto := false
 var _avisou_no_chao := false
 ## Velocidade fora do abrigo, para devolver ao sair dele.
 var _velocidade := 3.0
@@ -347,6 +348,8 @@ func _ao_cair_guarda(guarda: Inimigo) -> void:
 
 
 func _vigiar_tontos() -> void:
+	if na_luta.is_empty():
+		_tontos.clear()
 	for guarda in na_luta:
 		if guarda.tonto() and guarda not in _tontos:
 			_tontos.append(guarda)
@@ -354,16 +357,14 @@ func _vigiar_tontos() -> void:
 			_avisou_tonto += 1
 			if _avisou_tonto <= 2:
 				painel.mostrar("", "golpe_escudo", _dica("tonto"))
-				_esconder_dica_do_tonto(guarda)
+				_dica_do_tonto = true
 		elif not guarda.tonto():
 			_tontos.erase(guarda)
-
-
-func _esconder_dica_do_tonto(guarda: Inimigo) -> void:
-	while guarda.tonto():
-		await get_tree().process_frame
-	if painel.mostra(_dica("tonto")):
-		painel.esconder()
+	# Sem esperar por um guarda só: ele pode sair da cena enquanto está tonto.
+	if _dica_do_tonto and _tontos.is_empty():
+		_dica_do_tonto = false
+		if painel.mostra(_dica("tonto")):
+			painel.esconder()
 
 
 # Abrigos
@@ -416,6 +417,6 @@ func _physics_process(delta: float) -> void:
 		_abrigar(delta)
 	if narrador != null:
 		narrador.em_luta = not na_luta.is_empty()
+	_vigiar_tontos()
 	if not na_luta.is_empty():
-		_vigiar_tontos()
 		_segurar_na_luta()
