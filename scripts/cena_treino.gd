@@ -29,6 +29,11 @@ const ESCUDO_BAIXO := 1.35
 static var comecar_em := Parte.ABERTURA
 static var _ultima_derrota := -1
 
+## Luta de verdade depois da lição do escudo, contra quem lê o corte repetido. Sem ela, a aula fica como era.
+@export var com_luta := true
+## Para ele só não ler os cortes, ponha zero em cortes_ate_ler neste estilo.
+@export var estilo_da_luta: EstiloInimigo = preload("res://estilos/inimigos/veterano.tres")
+
 var parte := Parte.ABERTURA
 ## O jogador está repetindo a lição (e não olhando a demonstração).
 var praticando := false
@@ -39,6 +44,8 @@ var derrotas := 0
 var escudo_baixo := false
 
 var _meta := 0
+var _lutando := false
+var _lido_ate := 0.0
 var _combo := false
 var _parry := false
 var _sequencia := 0
@@ -128,6 +135,7 @@ func _preparar() -> void:
 	santo.recebeu.connect(_ao_receber)
 	santo.morreu.connect(_ao_ser_derrotado)
 	santo.agarrou.connect(_ao_agarrar)
+	recruta.leu_o_corte.connect(func() -> void: _lido_ate = _tempo + 2.2)
 	sentinela.percebeu.connect(_ao_ser_percebido)
 	_voluntario.atingido.connect(_ao_atingir_valente)
 	_poste.atingido.connect(_ao_atingir_poste)
@@ -195,7 +203,9 @@ func _process(delta: float) -> void:
 		_folego.anchor_right = santo.folego / santo.estilo.folego
 		_folego.color = Color(0.5, 0.5, 0.5) if santo.exausto else Color(0.35, 0.7, 0.4)
 	_chama.scale = Vector3(1.0, 1.0 + 0.22 * sin(_tempo * 11.0) + 0.1 * sin(_tempo * 23.0), 1.0) * (0.6 + _fogo.light_energy * 0.35)
-	if praticando and parte == Parte.CORTE and _combo:
+	if _lutando:
+		_mostrar_dica_da_luta()
+	elif praticando and parte == Parte.CORTE and _combo:
 		_vigiar_combo()
 	elif praticando and parte == Parte.COSTAS and certos == 0:
 		var perto := sentinela.global_position.x - santo.global_position.x < 1.3
@@ -242,6 +252,8 @@ func _tocar_cenas() -> void:
 		await _licao_da_esquiva()
 	if inicio <= Parte.ESCUDO:
 		await _licao_do_escudo()
+		if com_luta:
+			await _luta()
 		await _homem_cansado()
 	if inicio <= Parte.COSTAS:
 		await _licao_das_costas()
@@ -485,7 +497,7 @@ func _aparar_sozinho() -> void:
 
 
 func _ao_receber(resultado: Santo.Resultado) -> void:
-	if not praticando:
+	if not praticando or _lutando:
 		return
 	if parte == Parte.ESCUDO:
 		if resultado == Santo.Resultado.BLOQUEADO:
@@ -680,19 +692,77 @@ func _conversa_depois_da_queda() -> void:
 	turma.olhar(santo.boneco)
 
 
-## O recruta da segunda lição ataca de novo. Ninguém precisa derrubá-lo: ele mesmo desiste.
-func _homem_cansado() -> void:
-	marcou.emit("homem_cansado")
+## Tudo o que foi ensinado, junto: o recruta da segunda lição luta a sério e aprende com quem se repete.
+func _luta() -> void:
+	marcou.emit("luta")
+	await _chamar_o_recruta()
+	var de_antes := recruta.estilo
+	recruta.estilo = estilo_da_luta
+	recruta.descansar()
+	_acordar(recruta)
+	_preparar_pratica("atacar", "luta", [], 0)
+	_lutando = true
+	while recruta.vivo():
+		await get_tree().process_frame
+	_lutando = false
+	_terminar_pratica()
+	painel.esconder()
+	marcou.emit("venceu_a_luta")
+	await _esperar(1.6)
+	recruta.estilo = de_antes
+	await _levantar_o_recruta()
+
+
+func _mostrar_dica_da_luta() -> void:
+	if not santo.no_controle or not recruta.vivo():
+		return
+	if recruta.tonto():
+		painel.mostrar("sua_vez", "golpe_escudo", FalasTreino.DICAS["tonto_agora"])
+	elif _tempo < _lido_ate:
+		painel.mostrar("sua_vez", "defender", FalasTreino.DICAS["leu"])
+	else:
+		painel.mostrar("sua_vez", "atacar", FalasTreino.DICAS["luta"])
+
+
+## Ele se levanta onde caiu e recua um passo, do mesmo lado do santo.
+func _levantar_o_recruta() -> void:
+	var onde := recruta.global_position
+	recruta.set_physics_process(false)
+	recruta.reviver()
+	recruta.global_position = Vector3(onde.x, 0.02, 0)
+	recruta.reset_physics_interpolation()
+	recruta.boneco.posar_para({"deitado": 0.0, "inclinacao": 0.0}, 0.8)
+	await _esperar(0.9)
+	var lado := recruta_do_lado_do_santo()
+	if santo.global_position.x + 3.3 * lado < 17.6 or santo.global_position.x + 3.3 * lado > 26.4:
+		await santo.ir_ate(clampf(santo.global_position.x, 20.9, 23.1), 1.6)
+	recruta.direcao = -lado
+	santo.direcao = lado
+	await _ao_plano(recruta, santo.global_position.x + 3.3 * lado)
+
+
+func recruta_do_lado_do_santo() -> float:
+	return 1.0 if recruta.global_position.x > santo.global_position.x else -1.0
+
+
+func _chamar_o_recruta() -> void:
 	valente.olhar(santo.boneco)
 	valente.andar_por([Vector3(X_DO_VOLUNTARIO + 1.8, 0, -1.5)] as Array[Vector3], 1.8)
 	_camera.mover(_lado, 1.6)
 	santo.boneco.olhar(null)
 	await recruta.boneco.virar_para(Vector3(X_DO_ESCUDO, 0, 0), 0.2)
 	recruta.boneco.rotation_degrees.y = -90
-	recruta.vida = 60
 	_cercar(17.0, 27.0)
 	await _ao_plano(recruta, 20.9)
 	recruta.direcao = 1.0
+
+
+## O recruta da segunda lição ataca de novo. Ninguém precisa derrubá-lo: ele mesmo desiste.
+func _homem_cansado() -> void:
+	marcou.emit("homem_cansado")
+	if not com_luta:
+		await _chamar_o_recruta()
+	recruta.vida = 60
 	_acordar(recruta)
 	_preparar_pratica("defender", "cansar", ["golpe_escudo", "atacar", "pular"], 0)
 	while recruta.vivo():

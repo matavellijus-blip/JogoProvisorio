@@ -9,7 +9,7 @@ const LIMITE := 420.0
 const SEM_AVANCO := 60.0
 const MOMENTOS: Array[String] = [
 	"rosto", "espada", "de_lado", "controle", "corte", "defesa", "tonto", "esquiva", "escudo", "valente_no_chao",
-	"homem_cansado", "rendido", "costas", "agarrou", "incenso", "trombeta", "mao_no_ombro"]
+	"luta", "venceu_a_luta", "homem_cansado", "rendido", "costas", "agarrou", "incenso", "trombeta", "mao_no_ombro"]
 
 var _falhas := 0
 var _cena: CenaTreino
@@ -288,7 +288,10 @@ func _jogar() -> void:
 		CenaTreino.Parte.ESQUIVA:
 			_esquivar(santo)
 		CenaTreino.Parte.ESCUDO:
-			_bater_com_o_escudo()
+			if _cena.get("_lutando"):
+				_lutar(santo, _cena.recruta, true)
+			else:
+				_bater_com_o_escudo()
 		CenaTreino.Parte.COSTAS:
 			_chegar_por_tras(santo)
 

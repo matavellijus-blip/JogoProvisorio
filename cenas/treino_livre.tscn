@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://cenas/treino.tscn" id="treino"]
 [ext_resource type="Script" path="res://scripts/treino_livre.gd" id="livre"]
-[ext_resource type="Resource" path="res://estilos/inimigos/veterano.tres" id="veterano"]
 
 [node name="TreinoLivre" instance=ExtResource("treino")]
 script = ExtResource("livre")
-estilo_do_adversario = ExtResource("veterano")
