@@ -10,7 +10,7 @@ enum Parte { SUBIDA, LANCE1, LANCE2, LANCE3, LANCE4, TOPO, IMPERADOR }
 const LANCES: Array[Array] = [
 	[[1.0, 0.8, false]],
 	[[1.0, 0.4, false], [1.0, 2.7, false]],
-	[[1.0, 0.4, false], [-1.0, 2.4, false]],
+	[[1.0, 0.4, false], [-1.0, 0.9, false]],
 	[[1.0, 0.4, true]]]
 const PASSO := 1.15
 ## Quanto antes ou depois da pisada ainda vale.
@@ -18,6 +18,8 @@ const FOLGA := 0.17
 const QUEDAS_ATE_VOLTAR := 3
 const X_DO_SANTO := 57.5
 const DO_TOPO := 10
+## O último quadro desta cena é o primeiro da próxima.
+const FIM := [Vector3(X_DO_SANTO - 0.6, Palatino.Y_DO_ALTO + 1.7, 4.6), Vector3(X_DO_SANTO + 1.6, Palatino.Y_DO_ALTO + 1.05, 0), 46.0]
 
 const FIQUE := {"en": "STAY!", "pt": "FIQUE!"}
 
@@ -50,11 +52,11 @@ func _tomadas() -> Dictionary:
 		"Praca": [Vector3(-12.5, 1.5, 7.5), Vector3(8.0, 4.6, -4.0), 60.0],
 		"Luz": [Vector3(-3.6, 1.5, 3.4), Vector3(-1.6, 1.15, 0), 42.0],
 		"Templo": [Vector3(x - 6.5, y + 2.2, 7.5), Vector3(x + 3.4, y + 3.4, -8.0), 60.0],
-		"Imperador": [Vector3(x + 2.6, y + 1.9, -1.0), Vector3(x + 3.7, y + 1.75, -4.4), 38.0],
+		"Imperador": [Vector3(x + 2.6, y + 1.8, -1.0), Vector3(x + 3.65, y + 1.62, -4.4), 36.0],
 		"Rosto": [Vector3(x + 1.8, y + 1.55, -1.7), Vector3(x - 0.1, y + 1.45, 0), 36.0],
 		"Caidos": [Vector3(x - 1.8, y + 2.2, 3.6), Vector3(x + 2.2, y + 0.4, -1.2), 54.0],
 		"Familia": [Vector3(x - 1.4, y + 1.0, -1.0), Vector3(x - 3.6, y + 0.75, -3.6), 40.0],
-		"Fim": [Vector3(x - 0.6, y + 1.7, 4.6), Vector3(x + 1.6, y + 1.05, 0), 46.0],
+		"Fim": FIM,
 	}
 
 
@@ -73,6 +75,7 @@ func _montar_cena() -> void:
 	_bengala.segurar(0.1)
 	_bengala.bateu.connect(func() -> void: _som("prefeito_bengala", -14.0))
 	_claridade = Claridade.new()
+	_claridade.forca = 0.45
 	santo.add_child(_claridade)
 	_circulo = CirculoDeTempo.new()
 	_circulo.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -84,6 +87,7 @@ func _montar_cena() -> void:
 			turma.append(_soldado(130 + 4 * i + j, LANCES[i][j][2]))
 			turma[j].position = _posto(i, j)
 			turma[j].rotation.y = PI / 2
+			turma[j].visible = LANCES[i][j][0] > 0.0
 		_corpos.append(turma)
 	for i in DO_TOPO:
 		var guarda := _soldado(150 + i, i % 5 == 2)
@@ -108,10 +112,10 @@ func _soldado(numero: int, armadura: bool) -> Cidadao:
 	return guarda
 
 
-## Os da direita esperam no lance de cima; o da esquerda vem de trás.
+## Os da direita esperam no lance de cima; o da esquerda vem de longe, por trás, e só aparece quando corre.
 func _posto(lance: int, qual: int) -> Vector3:
 	var patamar := Palatino.PATAMARES[lance]
-	var x: float = patamar.y - 1.2 + 1.3 * qual if LANCES[lance][qual][0] > 0.0 else patamar.x - 1.6
+	var x: float = patamar.y - 1.2 + 1.3 * qual if LANCES[lance][qual][0] > 0.0 else patamar.x - 9.0
 	return Vector3(x, Palatino.altura_em(x), 0)
 
 
@@ -137,27 +141,34 @@ func _por_o_povo() -> void:
 		quem.rotation.y = -PI / 2 - 0.2
 		add_child(quem)
 		_povo.append(quem)
-	for i in 3:
-		var parente := Elenco.desconhecido(41 + 3 * i, i == 2)
-		parente.position = Vector3(X_DO_SANTO - 4.2 + 0.75 * i, Palatino.Y_DO_ALTO, -3.3 - 0.3 * (i % 2))
-		_familia.append(parente)
+	var do_alto := gente_do_alto(self)
+	_familia = do_alto.slice(-3)
+	_povo.append_array(do_alto)
+
+
+## A multidão em volta do templo, a mesma em S8 e no começo de S9. Os três últimos são a família salva.
+static func gente_do_alto(cena: Node3D) -> Array[Cidadao]:
+	var gente: Array[Cidadao] = []
 	for i in 14:
 		var quem := Elenco.desconhecido(360 + 7 * i, i % 5 == 4)
 		var lado := -1.0 if i < 7 else 1.0
-		quem.position = Vector3(X_DO_SANTO + 3.8 + lado * (5.6 + 0.85 * (i % 7)) , Palatino.Y_DO_ALTO, -4.6 - 1.1 * (i % 3))
-		_povo.append(quem)
-		add_child(quem)
+		quem.position = Vector3(X_DO_SANTO + 3.8 + lado * (5.6 + 0.85 * (i % 7)), Palatino.Y_DO_ALTO, -4.6 - 1.1 * (i % 3))
 		quem.rotation.y = PI * 0.9 * -lado
-	for parente in _familia:
-		add_child(parente)
+		gente.append(quem)
+	for i in 3:
+		var parente := Elenco.desconhecido(41 + 3 * i, i == 2)
+		parente.position = Vector3(X_DO_SANTO - 4.2 + 0.75 * i, Palatino.Y_DO_ALTO, -3.3 - 0.3 * (i % 2))
 		parente.rotation.y = -2.4
-		_povo.append(parente)
+		gente.append(parente)
+	for quem in gente:
+		cena.add_child(quem)
+	return gente
 
 
 func _por_os_imperadores() -> void:
 	var porta := Vector3(Palatino.X_DO_TEMPLO, Palatino.Y_DO_ALTO + 1.0, Palatino.Z_DO_TEMPLO - 4.0)
 	_pessoa("Diocleciano", porta + Vector3(-0.8, 0, 0), PI).visible = false
-	_pessoa("Maximiano", porta + Vector3(0.8, 0, -0.8), PI).visible = false
+	_pessoa("Maximiano", porta + Vector3(1.7, 0, -0.8), PI).visible = false
 
 
 func _texto_da_fala(id: String) -> Dictionary:
@@ -242,6 +253,7 @@ func _devolver_ao_posto(lance: int) -> void:
 		var guarda: Cidadao = _corpos[lance][i]
 		guarda.posar_para({"deitado": 0.0, "empunhando": 0.0, "investida": 0.0, "inclinacao": 0.0}, 0.05)
 		guarda.position = _posto(lance, i)
+		guarda.visible = LANCES[lance][i][0] > 0.0
 		guarda.rotation.y = PI / 2
 
 
@@ -286,8 +298,13 @@ func _um_lance(lance: int) -> bool:
 		investida.queue_free()
 	investidas.clear()
 	if venceu and lance == 0:
-		_falar_em_balao(_corpos[0][0], "nao_consigo", 3.0)
+		_reclamar(_corpos[0][0])
 	return venceu
+
+
+func _reclamar(caido: Cidadao) -> void:
+	await _esperar(1.9)
+	await _falar_em_balao(caido, "nao_consigo", 3.2)
 
 
 ## O círculo se fecha no pé de quem está dando o último passo.
@@ -490,7 +507,7 @@ func _diante_do_imperador() -> void:
 	await _esperar(1.4)
 	imperador.olhar(_familia[0])
 	await _esperar(1.0)
-	imperador.olhar(_povo[-5])
+	imperador.olhar(_povo[20])
 	await _esperar(1.0)
 	imperador.mudar_humor(-0.3, 0.6)
 	await _falar(imperador, "hipodromo", 0.8)

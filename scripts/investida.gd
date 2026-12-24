@@ -79,6 +79,7 @@ func _process(delta: float) -> void:
 	match estado:
 		Estado.ESPERA:
 			if _tempo >= espera:
+				corpo.visible = true
 				_mudar(Estado.CORRE)
 		Estado.CORRE:
 			corpo.position.x -= lado * velocidade * delta

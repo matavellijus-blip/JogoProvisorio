@@ -4,7 +4,7 @@ extends Boneco
 ## Boneco que luta: túnica, manto, barba, espada, escudo ou arco, e as poses de combate.
 ## Quem manda na pose é outro nó (Santo, Inimigo ou a Turma), que muda angulo_arma, guarda e companhia.
 
-enum Arma { NENHUMA, MADEIRA, ACO, LANCA }
+enum Arma { NENHUMA, MADEIRA, ACO, LANCA, BASTAO }
 
 const APARENCIA_DE_LUTA: Array[String] = ["barba", "tunica", "gorro", "manto", "cor_manto", "bainha", "escudo_gasto", "elmo"]
 const MADEIRA := Color(0.55, 0.4, 0.24)
@@ -280,7 +280,7 @@ func _posar(delta: float) -> void:
 	for lado in 2:
 		_cantos[lado].rotation.z = (-0.75 if lado == 0 else 0.75) * sorriso
 	if modelo == null:
-		_material_arma.albedo_color = aviso if aviso.a > 0.0 else (MADEIRA if arma == Arma.MADEIRA else ACO)
+		_material_arma.albedo_color = aviso if aviso.a > 0.0 else (MADEIRA if arma in [Arma.MADEIRA, Arma.BASTAO] else ACO)
 	else:
 		_material_arma.albedo_color = _cor_da_arma.lerp(aviso, 0.6) if aviso.a > 0.0 else _cor_da_arma
 	_material_arma.emission_enabled = aviso.a > 0.0
@@ -684,6 +684,9 @@ func _montar() -> void:
 
 
 func _criar_espada(pai: Node3D) -> void:
+	if arma == Arma.BASTAO:
+		_caixa(pai, Vector3(0.05, 0.05, 1.05), Vector3(0, 0, -0.42), MADEIRA)
+		return
 	if modelo != null and arma != Arma.LANCA:
 		_peca("espata" if arma == Arma.ACO else "espada_de_madeira", pai)
 		return

@@ -196,6 +196,28 @@ const TEXTOS: Dictionary[String, Dictionary] = {
 				"pt": "As feridas mal tinham fechado, e ele não levava arma, só a bengala do amigo. Não tinha vindo vencer os soldados. Queria chegar até o imperador e falar por quem não tinha voz."},
 		],
 	},
+	"o_fim": {
+		"andar": [
+			{"en": "Diocletian ordered that Sebastian be taken to the palace hippodrome, a long garden closed in by porticoes, and beaten until he died.",
+				"pt": "Diocleciano mandou levar Sebastião ao hipódromo do palácio, um jardim comprido cercado de pórticos, e bater nele até a morte."},
+			{"en": "He had already said what he had come to say. No one had to drag him there.",
+				"pt": "Ele já tinha dito o que tinha ido dizer. Ninguém precisou arrastá-lo."},
+		],
+	},
+	"lucina": {
+		"abertura": [
+			{"en": "They threw Sebastian’s body into the Cloaca Maxima, the great sewer of Rome, so that the Christians would never find it.",
+				"pt": "Jogaram o corpo de Sebastião na Cloaca Máxima, o grande esgoto de Roma, para que os cristãos nunca o encontrassem."},
+		],
+		"busca": [
+			{"en": "Lucina did not wait for morning. In the middle of the night she took her servants and went to the place the dream had shown her.",
+				"pt": "Lucina não esperou amanhecer. No meio da noite, chamou os servos e foi até o lugar que o sonho tinha mostrado."},
+		],
+		"catacumba": [
+			{"en": "She took him where he had asked to go: the catacombs of the Appian Way, close to the Apostles.",
+				"pt": "Ela o levou para onde ele tinha pedido: as catacumbas da Via Ápia, junto dos Apóstolos."},
+		],
+	},
 }
 
 

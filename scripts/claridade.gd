@@ -33,6 +33,9 @@ func _ready() -> void:
 	_tinta.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_tinta.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_tinta.billboard_keep_scale = true
+	# Sem isto, o clarão corta o chão numa linha reta.
+	_tinta.proximity_fade_enabled = true
+	_tinta.proximity_fade_distance = 1.2
 	var quadro := QuadMesh.new()
 	quadro.size = Vector2.ONE * 3.4
 	quadro.material = _tinta
@@ -58,7 +61,8 @@ func crescer(ate: float, duracao: float) -> void:
 func _process(delta: float) -> void:
 	_tempo += delta
 	var agora := forca * (1.0 + 0.06 * sin(_tempo * 1.7)) + _pulso
-	_luz.light_energy = agora * 2.6
+	# A luz tem teto e o clarão não: quem está na frente dele vira sombra, em vez de ficar branco.
+	_luz.light_energy = minf(agora * 2.6, 1.8)
 	_luz.omni_range = 4.0 + 2.5 * agora
 	_tinta.albedo_color = Color(COR, clampf(agora * 0.55, 0.0, 1.0))
 	_halo.scale = Vector3.ONE * (0.9 + 0.5 * agora)

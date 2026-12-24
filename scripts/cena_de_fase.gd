@@ -115,6 +115,9 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 	balao.font_size = 72
 	balao.pixel_size = 0.006
 	balao.outline_size = 20
+	balao.width = 760
+	balao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	balao.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	balao.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	balao.no_depth_test = true
 	balao.position = onde

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://testes/robo_lucina.gd" id="1"]
+
+[node name="RoboLucina" type="Node"]
+script = ExtResource("1")

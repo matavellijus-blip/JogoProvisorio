@@ -42,7 +42,7 @@ func _tomadas() -> Dictionary:
 	return {
 		"Longe": [Vector3(campo - 3.4, 0.8, 4.6), Vector3(campo + 3.0, 1.2, -3.0), 48.0],
 		"Joelhos": [Vector3(campo - 2.6, 1.0, 3.0), Vector3(campo - 0.3, 0.6, 0.5), 42.0],
-		"Chama": [Vector3(campo - 2.05, 0.7, 1.75), Vector3(campo - 0.75, 0.36, 0.72), 42.0],
+		"Chama": [Vector3(campo - 2.7, 1.05, 2.3), Vector3(campo - 0.65, 0.62, 0.5), 46.0],
 		"Teto": [Vector3(cama - 0.62, 0.95, -1.3), Vector3(cama + 0.9, 1.25, -1.55), 66.0],
 		"Mao": [Vector3(cama - 0.55, 1.12, -1.1), Vector3(cama + 0.2, 0.45, -1.15), 58.0],
 		"DeLado": [Vector3(cama - 0.6, 0.95, -1.3), Vector3(cama + 1.4, 1.3, 0.35), 62.0],

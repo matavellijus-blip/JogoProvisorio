@@ -117,6 +117,15 @@ func _jardim() -> void:
 
 
 func _longe() -> void:
+	# A cidade do outro lado, atrás da câmera de lado: aparece quando se olha dos degraus para fora.
+	bloco(Rect2(COMECO - 30, 22, 190, 60), -6.5, -6, CALCARIO.darkened(0.2), false)
+	for i in 16:
+		var x := COMECO - 6.0 + 10.0 * i
+		var alto := 9.0 + 2.6 * ((i * 5) % 4)
+		bloco(Rect2(x, 30 + 4 * (i % 3), 9.2, 6.0), -6, alto, [CALCARIO, TIJOLO, REBOCO][i % 3], false)
+		for j in 5:
+			for k in 3:
+				bloco(Rect2(x + 0.8 + 1.6 * j, 29.95 + 4 * (i % 3), 0.8, 0.05), alto - 3.2 - 3.0 * k, alto - 1.8 - 3.0 * k, VAO.lightened(0.12), false)
 	for i in 9:
 		var x := COMECO + 7.5 * i
 		var alto := 9.0 + 2.5 * (i % 3)
