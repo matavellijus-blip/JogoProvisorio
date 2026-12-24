@@ -21,6 +21,9 @@ extends Resource
 ## Distâncias do santo em que este golpe pode ser escolhido.
 @export var de := 0.0
 @export var ate := 99.0
+## Nome em MovimentosDeLuta, e o da repetição, se houver. Vazio: a arma só sobe e desce.
+@export var movimento := ""
+@export var movimento_da_repeticao := ""
 
 
 func cor() -> Color:

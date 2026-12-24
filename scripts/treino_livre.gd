@@ -30,9 +30,11 @@ func _tocar_cenas() -> void:
 	_clarear(0.4)
 	santo.reaparecer(Vector3(X_DA_LUTA, 0.02, 0))
 	_retorno = santo.global_position
+	_lado.call("abrir", ABERTURA_DA_CAMERA[Parte.ESCUDO])
 	_lado.call("centralizar")
 	_cercar(14.0, 30.0)
 	santo.travadas = []
+	santo.golpes_de_situacao = true
 	_barras.visible = true
 	_lutando = true
 	_comecar_luta()

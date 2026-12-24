@@ -71,6 +71,7 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 ## Corpos dos soldados (`arte/modelos/personagens/soldados/`)
 - Forma do corpo, do rosto e das expressões: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), do MakeHuman Community. Os dados usados (malha básica e formas) são CC0, como diz a seção C do [LICENSE.md](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md) deles. O programa em si é GPL e não faz parte do jogo.
 - Túnica, manto, calça, botas, gorro, barba, cabelo, ossos e a pintura da pele foram feitos por nós, em `ferramentas/construir_soldados.py`.
+- São Sebastião (`sebastiao_oficial.glb` e `arte/texturas/sebastiao/`): modelo 3D gerado por Rafael no [Artlist](https://artlist.io/ai/3d-model-generator), adaptado em `ferramentas/vestir_sebastiao.py`. Braços, olhos, dentes e a malha da cabeça vêm do MakeHuman (CC0).
 
 ## Feito no projeto
 - `arte/modelos/cenario/quartel/`: quartel da cena S1, modelado por `ferramentas/construir_quartel.py`.

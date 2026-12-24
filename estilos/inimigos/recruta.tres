@@ -11,6 +11,7 @@ alcance = 2.3
 avanco = 5.0
 dano = 9
 descanso = 1.1
+movimento = "machadada"
 
 [resource]
 script = ExtResource("1")

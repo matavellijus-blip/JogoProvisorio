@@ -19,6 +19,8 @@ const COR_ABERTO := Color(0.7, 0.85, 1.0)
 const COR_BLOQUEIO := Color(0.45, 0.45, 0.5)
 const MASCARA_CHAO := 9
 const RAIO := 0.42
+## Segundos para recolher a arma depois de um golpe de corpo inteiro.
+const VOLTA_DO_GOLPE := 0.45
 const ALTURA := 1.9
 ## Depois de o jogador perder o momento do golpe de escudo, a tontura volta para este valor.
 const TONTURA_DEPOIS := 45.0
@@ -50,6 +52,9 @@ var _ja_leu_golpe := false
 ## Multiplica o avanço do próximo golpe (o revide depois de recuar vem de mais longe).
 var _bote := 1.0
 var _emendar := false
+## Reação de corpo inteiro ao último golpe, e quanto ela dura.
+var _reacao := ""
+var _atordoado_por := 0.5
 var _cortes_seguidos := 0
 var _impacto := 0.0
 var _brilho_dano := 0.0
@@ -197,6 +202,8 @@ func tempo_ate_golpe() -> float:
 func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Resultado:
 	if not vivo():
 		return Resultado.NADA
+	if golpe.surpreende:
+		_cortes_seguidos = 0
 	if golpe.escudo:
 		_cortes_seguidos = 0
 		return _sofrer_golpe_de_escudo(lado, santo)
@@ -236,6 +243,16 @@ func lendo() -> bool:
 	return estilo.cortes_ate_ler > 0 and _cortes_seguidos >= estilo.cortes_ate_ler and (_pode_bloquear() or estado == Estado.ATORDOADO)
 
 
+## A borda do escudo do santo bateu na arma dele: o próximo corte entra. Quem já atacava continua.
+func abrir_a_guarda() -> void:
+	_cortes_seguidos = 0
+	_abalar(0.8)
+	if _pode_bloquear():
+		_atordoado_por = 0.5
+		_reacao = "braco_aberto"
+		_mudar_estado(Estado.ATORDOADO)
+
+
 func _pode_bloquear() -> bool:
 	return estado in [Estado.PATRULHA, Estado.PERSEGUIR, Estado.RONDAR, Estado.BLOQUEIO]
 
@@ -258,6 +275,8 @@ func _sofrer_golpe_de_escudo(lado: float, santo: EstiloSanto) -> Resultado:
 	# Fora de hora, o escudo só empurra; quem já estava atacando nem para.
 	velocity.x = lado * 4.0
 	if estado not in [Estado.AVISO, Estado.GOLPE]:
+		_atordoado_por = 0.5
+		_reacao = "guarda_rompida" if santo.golpe_escudo.movimento != "" else ""
 		_mudar_estado(Estado.ATORDOADO)
 	_abalar(1.0)
 	tontear(6.0, santo)
@@ -302,6 +321,8 @@ func _reagir(golpe: GolpeSanto, lado: float) -> void:
 	velocity.x = lado * (5.0 if golpe.forte else 2.0)
 	# Já preparando o golpe, ele aguenta um golpe leve e continua: trocar golpes custa caro.
 	if golpe.forte or estado not in [Estado.AVISO, Estado.GOLPE]:
+		_atordoado_por = golpe.atordoa
+		_reacao = golpe.reacao
 		_mudar_estado(Estado.ATORDOADO)
 
 
@@ -359,7 +380,7 @@ func _physics_process(delta: float) -> void:
 				# Quem leu o corte já esperava por ele: o revide pega o santo ainda rebatido.
 				_avisar(estilo.golpes[0], estilo.ritmo_do_revide_lido if _cortes_seguidos >= estilo.cortes_ate_ler and estilo.cortes_ate_ler > 0 else 0.85)
 		Estado.ATORDOADO:
-			_esperar(0.5, delta)
+			_esperar(_atordoado_por, delta)
 		Estado.ABERTO:
 			_esperar(_tempo_aberto if _tonto else estilo.tempo_aberto, delta)
 			_tonto = _tonto and estado == Estado.ABERTO
@@ -379,6 +400,9 @@ func _physics_process(delta: float) -> void:
 func _mudar_estado(novo: Estado) -> void:
 	estado = novo
 	_tempo_estado = 0.0
+	if novo != Estado.ATORDOADO:
+		_reacao = ""
+		_atordoado_por = 0.5
 
 
 func _frear(taxa: float, delta: float) -> void:
@@ -702,6 +726,7 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 		# A guarda sobe antes do próximo corte, para o jogador ver que foi lido.
 		angulo = 80.0
 		guarda = 1.0
+	_mover_boneco()
 	var em_pe := vivo()
 	if em_pe and boneco.arma == Combatente.Arma.LANCA:
 		# Depois de atirar, a mão fica vazia até ele pegar outra.
@@ -711,3 +736,25 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 	boneco.guarda = lerpf(boneco.guarda, guarda, minf(12.0 * delta, 1.0))
 	boneco.inclinacao = lerpf(boneco.inclinacao, inclinado if em_pe else 0.0, minf(12.0 * delta, 1.0))
 	boneco.deitado = move_toward(boneco.deitado, 0.0 if em_pe else 1.0, 2.6 * delta)
+
+
+## Nos golpes e nas reações, o corpo inteiro se move (ver MovimentosDeLuta).
+func _mover_boneco() -> void:
+	boneco.movimento = ""
+	match estado:
+		Estado.AVISO, Estado.GOLPE, Estado.DESCANSO:
+			var repetindo := ataque.repeticoes > 0 and _repeticoes < ataque.repeticoes and ataque.movimento_da_repeticao != ""
+			var nome := ataque.movimento_da_repeticao if repetindo else ataque.movimento
+			if nome == "" or estado == Estado.DESCANSO and _tempo_estado > VOLTA_DO_GOLPE:
+				return
+			boneco.movimento = nome
+			if estado == Estado.AVISO:
+				boneco.momento = _tempo_estado / _duracao_aviso
+			elif estado == Estado.GOLPE:
+				boneco.momento = 1.0 + _tempo_estado / ataque.duracao
+			else:
+				boneco.momento = 2.0 + _tempo_estado / VOLTA_DO_GOLPE
+		Estado.ATORDOADO:
+			if _reacao != "" and not lendo():
+				boneco.movimento = _reacao
+				boneco.momento = 3.0 * _tempo_estado / _atordoado_por

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/remendo.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_relevo.jpg" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "remendo_costurado"
+shader = ExtResource("sombra")
+shader_parameter/trama_cor = ExtResource("cor")
+shader_parameter/trama_relevo = ExtResource("relevo")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/ondula = 0.0

@@ -2,7 +2,7 @@ extends Node
 ## Robô da cena S1 (o treino): confere as regras de vencer sem matar e joga a aula inteira
 ## com os botões do jogador, errando de propósito uma vez em cada lição.
 ## Rodar: godot --headless --fixed-fps 60 res://testes/robo_treino.tscn
-## Para rodar só um pedaço, depois de "--": regras, leitura, aula ou partes.
+## Para rodar só um pedaço, depois de "--": regras, golpes, leitura, aula ou partes.
 
 const LIMITE := 420.0
 ## Se nada acontece por este tempo, a cena travou.
@@ -27,6 +27,8 @@ func _ready() -> void:
 	var pedacos := OS.get_cmdline_user_args()
 	if pedacos.is_empty() or "regras" in pedacos:
 		await _regras_de_vencer_sem_matar()
+	if pedacos.is_empty() or "golpes" in pedacos:
+		await _golpes_de_situacao()
 	if pedacos.is_empty() or "leitura" in pedacos:
 		await _regras_da_leitura()
 		await _lutar_livre()
@@ -110,6 +112,95 @@ func _regras_de_vencer_sem_matar() -> void:
 	guarda.queue_free()
 	chao.queue_free()
 	await get_tree().process_frame
+
+
+## O mesmo botão faz golpes diferentes conforme a situação, e cada um tem o seu efeito.
+func _golpes_de_situacao() -> void:
+	var livre: TreinoLivre = (load("res://cenas/treino_livre.tscn") as PackedScene).instantiate()
+	add_child(livre)
+	await _esperar(0.3)
+	var santo := livre.santo
+	var rival := livre.recruta
+	# Um adversário que lê os cortes, mas não ataca.
+	var quieto: EstiloInimigo = rival.estilo.duplicate()
+	quieto.vida = 2000
+	quieto.espera_minima = 999.0
+	quieto.espera_maxima = 999.0
+	rival.estilo = quieto
+	await _por_frente_a_frente(santo, rival, 1.5)
+	await _golpear("atacar")
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	_conferir("um toque dá o corte comum", rival.vida == 2000 - 24, "vida %d" % rival.vida)
+	await _por_frente_a_frente(santo, rival, 1.5)
+	for i in 14:
+		await _tocar("atacar")
+		await _esperar(0.05)
+	_conferir("apertar várias vezes faz o combo, e não a carga", santo.golpe_em_curso() in [0, 1, 2, -2] and rival.vida <= 2000 - 48, "vida %d" % rival.vida)
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	await _por_frente_a_frente(santo, rival, 1.5)
+	_enviar("atacar", true)
+	await _esperar(0.9)
+	_conferir("segurar arma o golpe pesado e ele espera", santo.carregando() and rival.vida == 2000, "golpe %d" % santo.golpe_em_curso())
+	rival.set("_cortes_seguidos", 3)
+	_enviar("atacar", false)
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	_conferir("solto, ele rompe a guarda de quem já lia os cortes", rival.vida == 2000 - 52, "vida %d" % rival.vida)
+	await _por_frente_a_frente(santo, rival, 1.5)
+	_enviar("baixo", true)
+	await _golpear("atacar")
+	_conferir("com 'baixo', o corte vai nas pernas", santo.golpe_em_curso() == Santo.Situacao.BAIXO, "golpe %d" % santo.golpe_em_curso())
+	_enviar("baixo", false)
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	await _por_frente_a_frente(santo, rival, 1.5)
+	rival.set("_cortes_seguidos", 3)
+	_enviar("defender", true)
+	await _esperar(0.3)
+	await _golpear("atacar")
+	_conferir("da guarda sai o golpe por baixo do escudo", santo.golpe_em_curso() == Santo.Situacao.DA_GUARDA, "golpe %d" % santo.golpe_em_curso())
+	_enviar("defender", false)
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	_conferir("e ele também passa por quem lia os cortes", rival.vida == 2000 - 22, "vida %d" % rival.vida)
+	await _por_frente_a_frente(santo, rival, 1.9)
+	await _golpear("esquivar")
+	await _ate(func() -> bool: return santo.estado == Santo.Estado.NORMAL)
+	await _golpear("atacar")
+	_conferir("depois da esquiva sai o contra-ataque", santo.golpe_em_curso() == Santo.Situacao.DA_ESQUIVA, "golpe %d" % santo.golpe_em_curso())
+	await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+	for distancia: float in [1.3, 1.9]:
+		await _por_frente_a_frente(santo, rival, distancia)
+		rival.tontear(100.0, santo.estilo)
+		await _golpear("golpe_escudo")
+		var qual := santo.golpe_em_curso()
+		await _ate(func() -> bool: return santo.golpe_em_curso() == -2)
+		var certo := Santo.Situacao.POMO if distancia < 1.6 else Santo.GOLPE_DE_ESCUDO
+		_conferir("tonto a %.1f m: %s, e ele cai vivo" % [distancia, "pomo" if distancia < 1.6 else "escudo"], qual == certo and rival.derrubado and rival.vida > 0, "golpe %d" % qual)
+		await _esperar(3.4)
+	livre.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _por_frente_a_frente(santo: Santo, rival: Inimigo, distancia: float) -> void:
+	rival.reviver()
+	rival.global_position = Vector3(santo.global_position.x + distancia, 0.02, 0)
+	rival.direcao = -1.0
+	santo.folego = santo.estilo.folego
+	santo.exausto = false
+	santo.direcao = 1.0
+	await _esperar(0.15)
+
+
+## Toca o botão e dá tempo de o golpe começar.
+func _golpear(acao: String) -> void:
+	await _tocar(acao)
+	await _esperar(0.05)
+
+
+func _ate(chegou: Callable) -> void:
+	for i in 240:
+		if chegou.call():
+			return
+		await get_tree().physics_frame
 
 
 ## Quem repete o corte é lido; variar confunde o adversário. Quem não aprende segue como antes.
