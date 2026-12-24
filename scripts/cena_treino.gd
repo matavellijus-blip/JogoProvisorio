@@ -91,7 +91,7 @@ func _enter_tree() -> void:
 		numero += 1
 	($Arqueiro as Combatente).arma = Combatente.Arma.NENHUMA
 	($Arqueiro as Combatente).escudo = false
-	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao")
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao_oficial")
 	($Valente as Combatente).modelo = load(TurmaRecrutas.MODELOS % "valente")
 	($Sebastiao/Visual/Boneco as Combatente).com_rastro = true
 	($Recruta/Visual/Boneco as Combatente).com_rastro = true
@@ -869,7 +869,8 @@ func _incenso() -> void:
 	santo.boneco.vestir_manto(true)
 	valente.mostrar_arma(false)
 	valente.mostrar_escudo(false)
-	_costurar(_por_o_pano_no_manto() as MeshInstance3D)
+	if not santo.boneco.costurar_remendo():
+		_costurar(_por_o_pano_no_manto() as MeshInstance3D)
 	# A sentinela já se levantou e voltou para perto do portão.
 	sentinela.reviver()
 	sentinela.global_position = Vector3(51.6, 0.02, -2.9)

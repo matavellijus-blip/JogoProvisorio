@@ -100,6 +100,14 @@ func manto_no() -> Node3D:
 	return _manto
 
 
+## Mostra o pano costurado que já vem no manto modelado. Falso se o modelo não tem um.
+func costurar_remendo() -> bool:
+	if _corpo_modelado == null or _corpo_modelado.malha("Remendo") == null:
+		return false
+	_corpo_modelado.mostrar("Remendo", true)
+	return true
+
+
 func mostrar_arma(sim: bool) -> void:
 	_espada.visible = sim
 

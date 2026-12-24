@@ -321,13 +321,14 @@ func _montar() -> void:
 	_caixa(_cabeca, Vector3(0.014, 0.025, 0.018) * a, Vector3(0, 0.07 * a, -0.06 * a), cor_pele)
 	_boca = _pivo(_cabeca, Vector3(0, 0.037 * a, -0.0555 * a))
 	_caixa(_boca, Vector3(0.036, 0.004, 0.002) * a, Vector3.ZERO, Color(0.35, 0.18, 0.16))
+	var ombro := 0.13 if modelo == null else CorpoModelado.largura_do_ombro(modelo)
 	for lado in 2:
 		var x := (-1.0 if lado == 0 else 1.0) * a
 		_caixa(_cabeca, Vector3(0.014, 0.014, 0.003) * a, Vector3(x * 0.024, 0.086 * a, -0.055 * a), ESCURO)
 		var sobrancelha := _pivo(_cabeca, Vector3(x * 0.024, 0.102 * a, -0.056 * a))
 		_caixa(sobrancelha, Vector3(0.026, 0.005, 0.004) * a, Vector3.ZERO, cor_cabelo)
 		_sobrancelhas.append(sobrancelha)
-		var braco := _pivo(_quadril, Vector3(x * (0.13 if modelo == null else 0.112), 0.32 * a, 0))
+		var braco := _pivo(_quadril, Vector3(x * ombro, 0.32 * a, 0))
 		_caixa(braco, Vector3(0.055, 0.17, 0.06) * a, Vector3(0, -0.08 * a, 0), cor_roupa)
 		var cotovelo := _pivo(braco, Vector3(0, -0.16 * a, 0))
 		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), cor_pele if manga_curta else cor_roupa.darkened(0.1))
