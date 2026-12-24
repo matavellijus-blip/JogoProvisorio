@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://cenas/sebastiao.tscn" id="sebastiao"]
 [ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
 [ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/sebastiao_oficial.glb" id="corpo"]
 
 [node name="CenaDaFase" type="Node3D"]
 physics_interpolation_mode = 2
@@ -25,6 +26,7 @@ directional_shadow_max_distance = 50.0
 position = Vector3(0, 0.02, 0)
 
 [node name="Boneco" parent="Sebastiao/Visual" index="4"]
+modelo = ExtResource("corpo")
 bainha = true
 arma = 2
 cor_escudo = Color(0.62, 0.46, 0.22, 1)

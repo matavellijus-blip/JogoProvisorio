@@ -14,7 +14,6 @@ const Y_DO_ALTO := 8.0
 const X_DO_ARCO := 78.0
 const X_DO_JARDIM := 82.0
 const FIM_DO_JARDIM := 132.0
-const CALCARIO := Color(0.7, 0.66, 0.57)
 
 
 func _ready() -> void:

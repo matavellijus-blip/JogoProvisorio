@@ -5,7 +5,7 @@ extends OmniLight3D
 @export_range(0.0, 1.0) var tremor := 0.22
 
 var _forca := 1.0
-var _tempo := randf() * 20.0
+var _tempo := RandomNumberGenerator.new().randf() * 20.0
 
 
 func _ready() -> void:

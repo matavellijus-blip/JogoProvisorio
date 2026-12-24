@@ -13,4 +13,4 @@ shader_parameter/trama_relevo = ExtResource("hessian_230_relevo")
 shader_parameter/ruido = ExtResource("ruido")
 shader_parameter/escala = 3.0
 shader_parameter/forca = 1.2
-shader_parameter/banho = Color(0.62, 0.58, 0.55, 1)
+shader_parameter/banho = Color(1.05, 1.0, 0.95, 1)

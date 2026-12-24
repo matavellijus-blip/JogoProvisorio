@@ -25,7 +25,7 @@ const PORTAS: Array[float] = [4.2, 12.3, 28.4, 38.4, 49.3, 56.0]
 ## Onde estão os materiais finais. Um nome que não aparece em nenhuma pasta fica como veio do modelo.
 const PASTAS: Array[String] = [
 	"res://arte/materiais/mercado/%s.tres", "res://arte/materiais/quartel/%s.tres", "res://arte/materiais/casa_romana/%s.tres",
-	"res://arte/materiais/casa_do_prefeito/%s.tres",
+	"res://arte/materiais/casa_do_prefeito/%s.tres", "res://arte/materiais/roma/%s.tres",
 ]
 
 ## Cor de cada toldo e das listras dele; a última medida é a largura da listra, em metros.

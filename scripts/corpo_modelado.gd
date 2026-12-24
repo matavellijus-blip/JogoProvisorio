@@ -38,6 +38,8 @@ var _na_tela := VisibleOnScreenNotifier3D.new()
 var _tempo := 0.0
 var _boca := 0.0
 var _assento := 0.0
+## Sorteio só do visual, para piscar os olhos não mudar o que os inimigos sorteiam.
+var _sorte := RandomNumberGenerator.new()
 var _piscar_em := 0.0
 var _lugar := Vector3.ZERO
 var _tem_lugar := false
@@ -92,8 +94,8 @@ func montar(modelo: PackedScene, quadril: Node3D, cabeca: Node3D, bracos: Array[
 	_manto_de_baixo = _ossos.find_bone("Manto2")
 	_na_tela.aabb = AABB(Vector3(-1.5, 0, -1.5), Vector3(3, 1.5, 3))
 	add_child(_na_tela)
-	_tempo = randf() * 10.0
-	_piscar_em = _tempo + randf_range(0.5, 4.0)
+	_tempo = _sorte.randf() * 10.0
+	_piscar_em = _tempo + _sorte.randf_range(0.5, 4.0)
 
 
 ## Distância do meio do corpo até o ombro, com altura 1. Quem usa couraça tem os braços mais afastados.
@@ -218,7 +220,7 @@ func _animar_rosto(delta: float) -> void:
 		var t := (_tempo - _piscar_em) / 0.16
 		fechado = sin(clampf(t, 0.0, 1.0) * PI)
 		if t > 1.0:
-			_piscar_em = _tempo + randf_range(1.6, 5.0)
+			_piscar_em = _tempo + _sorte.randf_range(1.6, 5.0)
 	for no in _rosto:
 		_mudar(no, "fala", _boca * 0.85)
 		_mudar(no, "sorriso", sorriso)
