@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/treino.tscn" id="treino"]
+[ext_resource type="Script" path="res://scripts/treino_livre.gd" id="livre"]
+
+[node name="TreinoLivre" instance=ExtResource("treino")]
+script = ExtResource("livre")

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+
+[resource]
+resource_name = "dente"
+albedo_color = Color(0.66, 0.6, 0.5, 1)
+roughness = 0.35

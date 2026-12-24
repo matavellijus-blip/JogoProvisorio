@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+
+[resource]
+resource_name = "bronze"
+metallic = 0.9
+roughness = 0.36
+albedo_color = Color(0.66, 0.46, 0.2, 1)
