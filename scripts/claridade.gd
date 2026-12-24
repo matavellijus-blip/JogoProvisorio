@@ -17,7 +17,8 @@ var _tempo := 0.0
 func _ready() -> void:
 	_luz.light_color = COR
 	_luz.omni_range = 5.0
-	_luz.position.y = 1.2
+	# Acima da cabeça: de dentro do corpo, ela acenderia só o queixo.
+	_luz.position.y = 2.35
 	add_child(_luz)
 	var degrade := Gradient.new()
 	degrade.colors = PackedColorArray([Color(COR, 1.0), Color(COR, 0.42), Color(COR, 0.0)])

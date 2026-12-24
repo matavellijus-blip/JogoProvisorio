@@ -100,17 +100,17 @@ func _flechas_antes_da(leva: int) -> int:
 
 
 func _corda_na_estaca() -> void:
-	for y: float in [0.86, 0.94, 1.02]:
+	for y: float in [0.86, 0.89, 0.92, 0.96, 0.99]:
 		var volta := MeshInstance3D.new()
 		var anel := TorusMesh.new()
-		anel.inner_radius = 0.13
-		anel.outer_radius = 0.17
-		anel.rings = 14
-		anel.ring_segments = 6
-		anel.material = _tinta(Color(0.62, 0.5, 0.32))
+		anel.inner_radius = 0.14
+		anel.outer_radius = 0.164
+		anel.rings = 28
+		anel.ring_segments = 8
+		anel.material = CorpoModelado.material("corda")
 		volta.mesh = anel
 		volta.position = Vector3(0, y, -0.16)
-		volta.rotation.z = 0.06
+		volta.rotation = Vector3(0.05 * sin(y * 90.0), 0, 0.06 * cos(y * 70.0))
 		add_child(volta)
 
 

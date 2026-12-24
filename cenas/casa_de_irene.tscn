@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/cena_casa_de_irene.gd" id="cena"]
 [ext_resource type="Script" path="res://scripts/casa_de_irene.gd" id="casa_de_irene"]
 
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/sebastiao_de_tunica.glb" id="de_tunica"]
+
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 1
 background_color = Color(0.045, 0.06, 0.13, 1)
@@ -58,6 +60,7 @@ directional_shadow_max_distance = 60
 
 [node name="Boneco" parent="Sebastiao/Visual" index="4"]
 bainha = false
+modelo = ExtResource("de_tunica")
 cor_manto = Color(0.46, 0.35, 0.2, 1)
 
 [node name="CasaDeIrene" type="Node3D" parent="."]

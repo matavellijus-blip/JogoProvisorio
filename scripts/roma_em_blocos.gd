@@ -179,6 +179,10 @@ static func _obra(familia: String) -> Material:
 			return Mercado.material("janela_acesa")
 		"agua":
 			return Mercado.material("agua_quieta")
+		"agua_escura":
+			return Mercado.material("agua_da_cloaca")
+		"limo":
+			return Mercado.material("limo_molhado")
 		"ceu":
 			return Mercado.material("ceu_na_janela")
 	return Mercado.material("obra_" + familia)
@@ -571,6 +575,20 @@ func varal(x: float, y: float, z: float, largura: float, sorteio: int) -> void:
 ## Um objeto já modelado de outra cena, pelo caminho dentro de arte/modelos.
 func coisa(caminho: String, onde: Vector3, giro := 0.0, escala := 1.0, trocas := {}) -> void:
 	peca("res://arte/modelos/%s.gltf" % caminho, Transform3D(Basis(Vector3.UP, giro).scaled(Vector3.ONE * escala), onde), trocas)
+
+
+## Uma das estátuas da casa de Cromácio, inteira. No tamanho 1 ela tem 1,85 m.
+func deus(quem: String, onde: Vector3, tamanho := 1.0, trocas := {}) -> void:
+	if not aparece:
+		return
+	var modelo := (load("res://arte/modelos/cenario/casa_do_prefeito/deus_%s.glb" % quem) as PackedScene).instantiate() as Node3D
+	for pedaco: Node in modelo.get_children():
+		if pedaco.name != "Inteira":
+			pedaco.free()
+	Mercado.gastar(modelo, trocas)
+	modelo.position = onde
+	modelo.scale = Vector3.ONE * tamanho
+	add_child(modelo)
 
 
 func vaso(x: float, y: float, z: float, planta := true) -> void:

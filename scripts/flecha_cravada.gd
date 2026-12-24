@@ -23,25 +23,10 @@ static func ferida(quem: Combatente, numero: int) -> Vector3:
 
 
 func _init() -> void:
-	var haste := MeshInstance3D.new()
-	var vara := CylinderMesh.new()
-	vara.top_radius = 0.009
-	vara.bottom_radius = 0.009
-	vara.height = 0.74
-	vara.radial_segments = 6
-	vara.material = _tinta(Color(0.6, 0.47, 0.3))
-	haste.mesh = vara
-	haste.rotation.x = PI / 2
-	add_child(haste)
-	for giro: float in [0.0, PI / 2]:
-		var pena := MeshInstance3D.new()
-		var folha := BoxMesh.new()
-		folha.size = Vector3(0.07, 0.004, 0.15)
-		folha.material = _tinta(Color(0.86, 0.82, 0.74))
-		pena.mesh = folha
-		pena.position.z = 0.29
-		pena.rotation.z = giro
-		add_child(pena)
+	var flecha := (load("res://arte/modelos/armas/flecha.gltf") as PackedScene).instantiate() as Node3D
+	flecha.position.z = 0.35
+	CorpoModelado.vestir(flecha)
+	add_child(flecha)
 
 
 func voar(ate: Vector3, duracao: float) -> void:
@@ -76,5 +61,5 @@ func cravar(quem: Combatente, numero: int, de: Vector3, fora: float) -> void:
 func _tinta(cor: Color) -> StandardMaterial3D:
 	var tinta := StandardMaterial3D.new()
 	tinta.albedo_color = cor
-	tinta.roughness = 0.9
+	tinta.roughness = 0.35
 	return tinta

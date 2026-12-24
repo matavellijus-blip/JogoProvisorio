@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/capim.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "capim"
+shader = ExtResource("sombra")
+shader_parameter/ruido = ExtResource("ruido")

@@ -122,14 +122,7 @@ func _tocar_partes() -> void:
 
 
 func _pano(tamanho: Vector3, cor: Color) -> MeshInstance3D:
-	var pano := MeshInstance3D.new()
-	var caixa := BoxMesh.new()
-	caixa.size = tamanho
-	var tinta := StandardMaterial3D.new()
-	tinta.albedo_color = cor
-	caixa.material = tinta
-	pano.mesh = caixa
-	return pano
+	return PanoDobrado.amortalhado(tamanho, cor) if tamanho.x > 1.5 else PanoDobrado.dobrado(tamanho, cor)
 
 
 ## Tomada feita na hora, para o que muda de lugar durante a cena.

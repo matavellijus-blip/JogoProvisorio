@@ -55,7 +55,7 @@ func _paredes() -> void:
 	# Quatro tramos de dez metros, e um pedaço de parede em cada ponta.
 	for i in 4:
 		peca("tramo_de_palacio", Transform3D(Basis.IDENTITY, Vector3(-5.0 + 10.0 * i, 0, 0)))
-		_deus(DEUSES[i], Vector3(-2.5 + 10.0 * i, 2.08, FUNDO - 0.2))
+		deus(DEUSES[i], Vector3(-2.5 + 10.0 * i, 2.08, FUNDO - 0.2), 1.85, {"marmore_de_estatua": "basalto_de_estatua"})
 	for i in 5:
 		peca("forro_de_palacio", Transform3D(Basis.IDENTITY, Vector3(COMECO + 9.0 * i, ALTO, 0)), {}, false)
 	for ponta: Rect2 in [Rect2(COMECO, 0, 2, ALTO), Rect2(35, 0, FIM - 35, ALTO)]:
@@ -81,20 +81,6 @@ func _paredes() -> void:
 		parede_da_frente(j - 0.35, j + 0.35, 1.3, 6.3, DA_FRENTE - 0.05, MARMORE_AMARELO)
 		j += 5.0
 	bloco(Rect2(FIM - 0.1, -4.0, 0.1, 5.2), 0.6, 7.4, PORFIRO, false)
-
-
-## Estátua de basalto escuro, com o dobro do tamanho de um homem.
-func _deus(quem: String, onde: Vector3) -> void:
-	if not aparece:
-		return
-	var modelo := (load("res://arte/modelos/cenario/casa_do_prefeito/deus_%s.glb" % quem) as PackedScene).instantiate() as Node3D
-	for pedaco: Node in modelo.get_children():
-		if pedaco.name != "Inteira":
-			pedaco.free()
-	Mercado.gastar(modelo, {"marmore_de_estatua": "basalto_de_estatua"})
-	modelo.position = onde
-	modelo.scale = Vector3.ONE * 1.85
-	add_child(modelo)
 
 
 func _estrado() -> void:

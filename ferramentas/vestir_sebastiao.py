@@ -5,7 +5,8 @@ O original é uma peça só, sem ossos e de braços abertos. Aqui ele ganha o me
 (no original, o manto está colado nelas) e o rosto passa para a cabeça que fala, pisca e muda de expressão.
 
 Precisa de: pip install numpy pillow scipy bpy, e a pasta do MPFB2 (CC0)
-Uso: python ferramentas/vestir_sebastiao.py PASTA_DO_MPFB2 sao_sebastiao.glb"""
+Uso: python ferramentas/vestir_sebastiao.py PASTA_DO_MPFB2 sao_sebastiao.glb [tunica]
+Com "tunica", só refaz o corpo sem couraça."""
 import io
 import json
 import math
@@ -702,12 +703,30 @@ def bracos(corpo):
     return m
 
 
+def de_tunica(pessoa, cabeca):
+    """Ele depois de preso (cenas S6 em diante): a túnica de linho com um cordão, as pernas de fora e sapatos."""
+    # Só aqui, porque o outro construtor também muda a tabela de variantes.
+    import construir_povo as povo
+    pano = cs.tunica(pessoa)
+    cordao, _ = cs.faixa(pessoa, povo.ALTURA_DO_CINTO, 0.005, 0.0125)
+    roupa = [("tunica_de_preso", pano), ("tunica_de_preso", cs.gola(pessoa, pano)), ("tunica_de_preso", cs.saia(pessoa, 0.25)), ("corda", cordao)]
+    a = cs.Arquivo()
+    tris = a.malha("Rosto", cabeca)
+    tris += a.malha("Corpo", [("pele", cs.pele(pessoa)[1]), ("pele", povo.canelas(pessoa, 0.33))] + roupa + [("sapato", povo.sapatos(pessoa))])
+    caminho = os.path.join(cs.SAIDA, "sebastiao_de_tunica.glb")
+    a.gravar(caminho)
+    print("GRAVADO", tris, "triangulos", os.path.getsize(caminho) // 1024, "KB")
+
+
 def principal():
     base = cs.Base(sys.argv[1])
     v, uv, f, imagens = abrir(sys.argv[2])
     sv, sf, suv = simplificar(v, uv, f, TRIANGULOS)
     corpo_do_modelo, manto, atras = corpo_e_manto(sv, sf, suv, imagens["cor"])
     pessoa, cabeca, (pele, relevo) = rosto(base, v, f, uv[f], imagens["cor"])
+    de_tunica(pessoa, cabeca)
+    if "tunica" in sys.argv[3:]:
+        return
     for i, (nome, pai, onde) in enumerate(OSSOS):
         if nome[:-1] in ("Braco", "Cotovelo"):
             OSSOS[i] = (nome, pai, (math.copysign(OMBRO_DE_COURACA, onde[0]), *onde[1:]))

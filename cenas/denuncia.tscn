@@ -9,7 +9,7 @@ background_mode = 1
 background_color = Color(0.8, 0.84, 0.92, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.9, 0.88, 0.86, 1)
-ambient_light_energy = 0.34
+ambient_light_energy = 0.42
 tonemap_mode = 3
 tonemap_exposure = 0.95
 tonemap_white = 6.0
@@ -61,6 +61,7 @@ directional_shadow_blend_splits = true
 directional_shadow_max_distance = 60
 
 [node name="Boneco" parent="Sebastiao/Visual" index="4"]
+manto = true
 cor_manto = Color(0.46, 0.35, 0.2, 1)
 
 [node name="SalaDoTrono" type="Node3D" parent="."]

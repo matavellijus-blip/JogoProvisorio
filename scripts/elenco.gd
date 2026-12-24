@@ -27,7 +27,7 @@ const PESSOAS: Dictionary[String, Dictionary] = {
 	"Valente": {"modelo": "soldados/valente", "altura": 1.8, "cor_pele": Color(0.66, 0.5, 0.39), "cor_roupa": Color(0.84, 0.8, 0.72), "cor_cabelo": Color(0.2, 0.14, 0.1), "barba": true, "manto": true, "cor_manto": Color(0.52, 0.4, 0.2), "soldado": true, "cor_escudo": Color(0.56, 0.2, 0.16)},
 	"Homem": {"modelo": "povo/homem_b", "altura": 1.7, "cor_pele": Color(0.66, 0.5, 0.4), "cor_roupa": Color(0.5, 0.46, 0.38), "cor_cabelo": Color(0.32, 0.26, 0.22), "barba": true, "comprida": true},
 	"Mercador": {"modelo": "povo/homem_c", "altura": 1.69, "cor_pele": Color(0.56, 0.4, 0.3), "cor_roupa": Color(0.7, 0.5, 0.26), "cor_cabelo": Color(0.14, 0.11, 0.1), "barba": true, "avental": true},
-	"Sebastiao": {"modelo": "soldados/sebastiao_oficial", "altura": 1.76, "cor_pele": Color(0.68, 0.53, 0.43), "cor_roupa": Color(0.86, 0.84, 0.78), "cor_cabelo": Color(0.47, 0.46, 0.45), "barba": true, "cor_manto": Color(0.38, 0.46, 0.54)},
+	"Sebastiao": {"modelo": "soldados/sebastiao_de_tunica", "altura": 1.76, "cor_pele": Color(0.68, 0.53, 0.43), "cor_roupa": Color(0.86, 0.84, 0.78), "cor_cabelo": Color(0.47, 0.46, 0.45), "barba": true, "cor_manto": Color(0.38, 0.46, 0.54)},
 }
 
 

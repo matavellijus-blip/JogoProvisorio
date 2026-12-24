@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://scripts/palatino.gd" id="palatino"]
 [ext_resource type="Texture2D" path="res://arte/texturas/ceu_da_manha.hdr" id="ceu"]
 
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/sebastiao_de_tunica.glb" id="de_tunica"]
+
 [sub_resource type="PanoramaSkyMaterial" id="material_do_ceu"]
 panorama = ExtResource("ceu")
 energy_multiplier = 0.55
@@ -66,6 +68,7 @@ directional_shadow_max_distance = 90
 
 [node name="Boneco" parent="Sebastiao/Visual" index="4"]
 bainha = false
+modelo = ExtResource("de_tunica")
 cor_manto = Color(0.46, 0.35, 0.2, 1)
 
 [node name="Palatino" type="Node3D" parent="."]

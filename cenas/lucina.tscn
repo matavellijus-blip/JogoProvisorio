@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://scripts/subterraneo.gd" id="subterraneo"]
 [ext_resource type="Script" path="res://scripts/casa_de_irene.gd" id="casa_de_irene"]
 
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/sebastiao_de_tunica.glb" id="de_tunica"]
+
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 1
 background_color = Color(0.03, 0.04, 0.09, 1)
@@ -58,6 +60,7 @@ directional_shadow_max_distance = 60
 visible = false
 
 [node name="Boneco" parent="Sebastiao/Visual" index="4"]
+modelo = ExtResource("de_tunica")
 cor_manto = Color(0.46, 0.35, 0.2, 1)
 
 [node name="Subterraneo" type="Node3D" parent="."]
@@ -66,5 +69,6 @@ script = ExtResource("subterraneo")
 [node name="CasaDeIrene" type="Node3D" parent="."]
 position = Vector3(-60, 0, 0)
 script = ExtResource("casa_de_irene")
+com_campo = false
 
 [editable path="Sebastiao"]

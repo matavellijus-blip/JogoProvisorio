@@ -190,17 +190,13 @@ func _enfaixar() -> void:
 	var a := boneco.altura
 	for faixa: Array in [["", Vector3(0.236, 0.05, 0.17), Vector3(0, 0.2, 0)], ["", Vector3(0.236, 0.05, 0.17), Vector3(0, 0.27, 0)],
 			["braco_e", Vector3(0.07, 0.07, 0.07), Vector3(0, -0.1, 0)], ["coxa_d", Vector3(0.09, 0.08, 0.09), Vector3(0, -0.13, 0)]]:
-		boneco.membro(faixa[0]).add_child(_pano(faixa[1] * a, faixa[2] * a, Color(0.92, 0.89, 0.82)))
+		var volta := PanoDobrado.faixa(faixa[1] * a, Color(0.92, 0.89, 0.82))
+		volta.position = faixa[2] * a
+		boneco.membro(faixa[0]).add_child(volta)
 
 
 func _pano(tamanho: Vector3, onde: Vector3, cor: Color) -> MeshInstance3D:
-	var pano := MeshInstance3D.new()
-	var caixa := BoxMesh.new()
-	caixa.size = tamanho
-	var tinta := StandardMaterial3D.new()
-	tinta.albedo_color = cor
-	caixa.material = tinta
-	pano.mesh = caixa
+	var pano := PanoDobrado.dobrado(tamanho, cor)
 	pano.position = onde
 	return pano
 

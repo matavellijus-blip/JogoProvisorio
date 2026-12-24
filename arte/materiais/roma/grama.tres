@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/capim.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "grama"
+shader = ExtResource("sombra")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/raiz = Color(0.1, 0.13, 0.04, 1)
+shader_parameter/ponta = Color(0.32, 0.4, 0.14, 1)
+shader_parameter/outra_ponta = Color(0.42, 0.42, 0.18, 1)
+shader_parameter/vento = 0.02

@@ -513,7 +513,8 @@ func _posar_tronco() -> void:
 	if ajoelhado > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, 0.275 * a, ajoelhado)
 		for lado in 2:
-			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, 0.0, ajoelhado)
+			# As coxas ficam em pé, mesmo com o corpo curvado para a frente.
+			_coxas[lado].rotation.x = lerpf(_coxas[lado].rotation.x, -deg_to_rad(inclinacao), ajoelhado)
 			_joelhos[lado].rotation.x = lerpf(_joelhos[lado].rotation.x, -PI / 2.0, ajoelhado)
 	if no_chao > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, 0.05 * a, no_chao)
