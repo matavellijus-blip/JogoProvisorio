@@ -120,8 +120,9 @@ light_volumetric_fog_energy = 0.45
 light_angular_distance = 0.6
 shadow_enabled = true
 shadow_blur = 1.2
+directional_shadow_mode = 1
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 50.0
+directional_shadow_max_distance = 42.0
 
 [node name="Casa" type="Node3D" parent="."]
 script = ExtResource("casa")
@@ -198,6 +199,7 @@ light_color = Color(1, 0.64, 0.3, 1)
 light_energy = 2.0
 light_volumetric_fog_energy = 0.4
 omni_range = 6.0
+omni_shadow_mode = 0
 shadow_enabled = true
 script = ExtResource("fogo")
 tremor = 0.1
