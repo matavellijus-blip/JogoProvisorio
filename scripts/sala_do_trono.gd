@@ -15,20 +15,26 @@ const FUNDO := -7.0
 const DA_FRENTE := 6.6
 const PURPURA_DO_PANO := Color(0.34, 0.1, 0.2)
 const OURO := Color(0.76, 0.6, 0.26)
+const CLARAO := Color(0.95, 0.93, 0.86)
+const CHAO := Color(0.5, 0.48, 0.45)
+## Quem está em cada nicho. Hércules e Baco de basalto, colossais, vieram mesmo da sala de audiências do Palatino.
+const DEUSES: Array[String] = ["hercules", "baco", "marte", "jupiter"]
 ## A fileira de trás e a da frente ficam à mesma distância de quem passa.
 const GUARDAS: Array[float] = [2.5, 6.0, 9.5, 13.0, 16.5, 20.0]
 
 
 func _ready() -> void:
+	_da_casa = {PURPURA_DO_PANO: "pano", OURO: "metal", CLARAO: "ceu", CHAO: "marmore"}
 	comecar()
 	_piso()
 	_paredes()
 	_estrado()
 	terminar()
+	_sombra_do_teto()
 
 
 func _piso() -> void:
-	chao(COMECO, FIM, 0, MARMORE.darkened(0.12), FUNDO)
+	chao(COMECO, FIM, 0, CHAO, FUNDO)
 	var cores: Array[Color] = [PORFIRO, MARMORE_VERDE, MARMORE_AMARELO]
 	var i := 0
 	var x := COMECO + 1.0
@@ -38,7 +44,7 @@ func _piso() -> void:
 		bloco(Rect2(x, -2.4, 3.0, 0.5), 0, 0.004, MARMORE_ESCURO, false)
 		x += 3.5
 		i += 1
-	bloco(Rect2(COMECO, FRENTE, FIM - COMECO, DA_FRENTE - FRENTE), -0.6, 0, MARMORE.darkened(0.12), false)
+	bloco(Rect2(COMECO, FRENTE, FIM - COMECO, DA_FRENTE - FRENTE), -0.6, 0, CHAO, false)
 	# A passadeira da porta ao trono.
 	bloco(Rect2(COMECO, -0.85, X_DO_TRONO - COMECO - 2.6, 1.7), 0, 0.006, PURPURA_DO_PANO, false)
 	for z: float in [-0.85, 0.75]:
@@ -46,28 +52,25 @@ func _piso() -> void:
 
 
 func _paredes() -> void:
-	bloco(Rect2(COMECO, FUNDO - 0.4, FIM - COMECO, 0.4), 0, ALTO, MARMORE.darkened(0.05), false)
-	bloco(Rect2(COMECO, FUNDO, FIM - COMECO, 0.08), 0, 1.3, PORFIRO, false)
-	bloco(Rect2(COMECO, FUNDO, FIM - COMECO, 0.14), 1.3, 1.45, MARMORE, false)
-	bloco(Rect2(COMECO, FUNDO, FIM - COMECO, 0.5), 7.6, 8.2, MARMORE.lightened(0.05), false)
-	var x := COMECO + 2.0
-	var i := 0
-	while x < FIM - 1.0:
-		coluna(x, 0, FUNDO + 0.9, 7.6, MARMORE_AMARELO, 0.42)
-		if x + 5.0 < FIM:
-			if i % 2 == 0:
-				_nicho(x + 2.5, i)
-			else:
-				bloco(Rect2(x + 1.1, FUNDO, 2.8, 0.06), 2.0, 6.4, MARMORE_VERDE, false)
-				bloco(Rect2(x + 1.5, FUNDO, 2.0, 0.09), 2.5, 5.9, MARMORE_AMARELO.darkened(0.1), false)
-		# Janelas altas, por onde entra o dia.
-		bloco(Rect2(x + 1.4, FUNDO, 2.2, 0.05), 8.7, 10.5, Color(0.93, 0.95, 1.0), false)
-		x += 5.0
-		i += 1
+	# Quatro tramos de dez metros, e um pedaço de parede em cada ponta.
+	for i in 4:
+		peca("tramo_de_palacio", Transform3D(Basis.IDENTITY, Vector3(-5.0 + 10.0 * i, 0, 0)))
+		_deus(DEUSES[i], Vector3(-2.5 + 10.0 * i, 2.08, FUNDO - 0.2))
+	for i in 5:
+		peca("forro_de_palacio", Transform3D(Basis.IDENTITY, Vector3(COMECO + 9.0 * i, ALTO, 0)), {}, false)
+	for ponta: Rect2 in [Rect2(COMECO, 0, 2, ALTO), Rect2(35, 0, FIM - 35, ALTO)]:
+		bloco(Rect2(ponta.position.x, FUNDO - 0.4, ponta.size.x, 0.4), 0, ALTO, MARMORE, false)
+		bloco(Rect2(ponta.position.x, FUNDO, ponta.size.x, 0.06), 0, 1.42, PORFIRO, false)
+		bloco(Rect2(ponta.position.x, FUNDO, ponta.size.x, 1.38), 7.6, 8.5, MARMORE, false)
+	for i in 9:
+		coluna(-5.0 + 5.0 * i, 0, FUNDO + 0.9, 7.6, MARMORE_AMARELO, 0.42)
 	# A porta, à esquerda, e a parede do trono, à direita.
 	bloco(Rect2(COMECO - 0.4, FUNDO, 0.4, 5.6), 0, ALTO, MARMORE_ESCURO)
 	bloco(Rect2(COMECO - 0.4, -1.4, 0.4, 3.1), 4.6, ALTO, MARMORE_ESCURO)
-	bloco(Rect2(COMECO - 0.38, -1.4, 0.1, 3.1), 0, 4.6, Color(0.95, 0.93, 0.86), false)
+	bloco(Rect2(COMECO - 0.38, -1.4, 0.1, 3.1), 0, 4.6, CLARAO, false)
+	for z: float in [-1.62, 1.4]:
+		bloco(Rect2(COMECO - 0.05, z, 0.16, 0.3), 0, 4.75, MARMORE, false)
+	bloco(Rect2(COMECO - 0.05, -1.75, 0.26, 3.6), 4.6, 5.0, MARMORE, false)
 	bloco(Rect2(FIM, FUNDO, 0.4, FRENTE - FUNDO), 0, ALTO, MARMORE_ESCURO)
 	bloco(Rect2(FIM, FRENTE, 0.4, DA_FRENTE - FRENTE), 0, ALTO, MARMORE_ESCURO, false)
 	bloco(Rect2(COMECO - 0.4, FRENTE, 0.4, DA_FRENTE - FRENTE), 0, ALTO, MARMORE_ESCURO, false)
@@ -80,34 +83,39 @@ func _paredes() -> void:
 	bloco(Rect2(FIM - 0.1, -4.0, 0.1, 5.2), 0.6, 7.4, PORFIRO, false)
 
 
-## Nicho com a estátua de um deus, em basalto escuro.
-func _nicho(x: float, i: int) -> void:
-	bloco(Rect2(x - 1.2, FUNDO, 2.4, 0.05), 1.45, 6.6, VAO.lightened(0.12), false)
-	bloco(Rect2(x - 1.35, FUNDO, 0.15, 0.25), 1.45, 6.6, MARMORE, false)
-	bloco(Rect2(x + 1.2, FUNDO, 0.15, 0.25), 1.45, 6.6, MARMORE, false)
-	bloco(Rect2(x - 0.7, FUNDO + 0.05, 1.4, 0.9), 1.45, 1.9, MARMORE, false)
-	var pedra := Color(0.2, 0.22, 0.24)
-	cilindro(Vector3(x, 1.9, FUNDO + 0.55), 0.42, 1.7, pedra, 0.34, 10, false)
-	bloco(Rect2(x - 0.55, FUNDO + 0.3, 1.1, 0.5), 3.6, 4.5, pedra, false)
-	bloco(Rect2(x - 0.22, FUNDO + 0.33, 0.44, 0.44), 4.6, 5.15, pedra, false)
-	bloco(Rect2(x + (0.55 if i % 4 == 0 else -0.8), FUNDO + 0.4, 0.25, 0.25), 3.1, 5.4, pedra, false)
+## Estátua de basalto escuro, com o dobro do tamanho de um homem.
+func _deus(quem: String, onde: Vector3) -> void:
+	if not aparece:
+		return
+	var modelo := (load("res://arte/modelos/cenario/casa_do_prefeito/deus_%s.glb" % quem) as PackedScene).instantiate() as Node3D
+	for pedaco: Node in modelo.get_children():
+		if pedaco.name != "Inteira":
+			pedaco.free()
+	Mercado.gastar(modelo, {"marmore_de_estatua": "basalto_de_estatua"})
+	modelo.position = onde
+	modelo.scale = Vector3.ONE * 1.85
+	add_child(modelo)
 
 
 func _estrado() -> void:
 	for i in 3:
 		bloco(Rect2(X_DO_TRONO - 2.2 + 0.45 * i, -3.0, FIM - X_DO_TRONO + 2.2 - 0.45 * i, 4.6), 0.2 * i, 0.2 * (i + 1), MARMORE if i % 2 == 0 else MARMORE.darkened(0.12), false)
 	var y := ALTO_DO_ESTRADO
-	bloco(Rect2(X_DO_TRONO - 0.35, -0.55, 0.85, 1.1), y, y + 0.44, OURO.darkened(0.15), false)
-	bloco(Rect2(X_DO_TRONO + 0.35, -0.6, 0.2, 1.2), y, y + 1.9, OURO, false)
-	for z: float in [-0.6, 0.48]:
-		bloco(Rect2(X_DO_TRONO - 0.35, z, 0.85, 0.12), y + 0.44, y + 0.68, OURO, false)
-	# O dossel, e as duas brasas.
-	bloco(Rect2(X_DO_TRONO - 0.6, -1.5, 2.6, 3.0), y + 4.0, y + 4.25, PURPURA_DO_PANO, false)
-	for z: float in [-1.4, 1.3]:
-		cilindro(Vector3(X_DO_TRONO + 1.7, y, z), 0.09, 4.0, OURO, 0.09, 8, false)
-	bloco(Rect2(X_DO_TRONO + 1.8, -1.4, 0.06, 2.8), y, y + 4.0, PURPURA_DO_PANO.darkened(0.2), false)
-	for z: float in [-2.3]:
-		cilindro(Vector3(X_DO_TRONO - 0.6, y, z), 0.05, 1.0, BRONZE, 0.05, 8, false)
-		cilindro(Vector3(X_DO_TRONO - 0.6, y + 1.0, z), 0.16, 0.16, BRONZE, 0.28, 10, false)
-		cilindro(Vector3(X_DO_TRONO - 0.6, y + 1.14, z), 0.2, 0.04, Color(1.0, 0.5, 0.2), 0.2, 10, false)
+	peca("trono", Transform3D(Basis.IDENTITY, Vector3(X_DO_TRONO, y, 0)))
+	peca("braseiro", Transform3D(Basis.IDENTITY, Vector3(X_DO_TRONO - 0.75, y, -2.3)))
+	luz(Vector3(X_DO_TRONO - 0.75, y + 1.5, -2.3), 1.2, 4.0, Color(1.0, 0.5, 0.22), true)
 	luz(Vector3(X_DO_TRONO - 1.4, 3.6, 1.6), 1.1, 6.0, Color(1.0, 0.88, 0.7))
+
+
+## O que o teto tapa do sol: sobram faixas de luz, uma entre cada par de colunas, e quem entra passa por elas.
+func _sombra_do_teto() -> void:
+	var x := COMECO - 12.0
+	while x < FIM + 14.0:
+		var tampa := MeshInstance3D.new()
+		var forma := BoxMesh.new()
+		forma.size = Vector3(3.1, 0.2, 40)
+		tampa.mesh = forma
+		tampa.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		tampa.position = Vector3(x, ALTO + 1.5, 4)
+		add_child(tampa)
+		x += 5.0

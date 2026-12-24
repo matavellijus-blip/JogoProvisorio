@@ -28,21 +28,30 @@ func _ready() -> void:
 	terminar()
 
 
-## Só os pedestais ficaram.
+## Só os pedestais ficaram, e as lascas que ninguém varreu. A sala é a mesma galeria da cena S2B.
 func _casa_vazia() -> void:
 	chao(-6, X_DA_PORTA, 0, MARMORE.darkened(0.25))
-	bloco(Rect2(-6, -3.5, X_DA_PORTA + 6, 0.3), 0, 4.2, Color(0.42, 0.18, 0.15))
-	bloco(Rect2(-6, -3.5, X_DA_PORTA + 6, 0.36), 0, 0.8, MARMORE_ESCURO, false)
-	bloco(Rect2(-6, -3.5, X_DA_PORTA + 6, 5.2), 4.2, 4.45, MADEIRA.darkened(0.2), false)
-	bloco(Rect2(-6.4, -3.5, 0.4, 5.2), 0, 4.4, CORTE)
+	peca("casa_vazia", Transform3D.IDENTITY)
 	for x: float in [-2.5, 1.0, 4.5, 8.0]:
-		bloco(Rect2(x - 0.55, -2.6, 1.1, 1.0), 0, 0.2, MARMORE.darkened(0.1), false)
-		bloco(Rect2(x - 0.45, -2.5, 0.9, 0.8), 0.2, 1.1, MARMORE, false)
-		bloco(Rect2(x - 0.55, -2.6, 1.1, 1.0), 1.1, 1.25, MARMORE.darkened(0.1), false)
-	bloco(Rect2(X_DA_PORTA - 0.2, -3.5, 0.4, 2.4), 0, 4.4, REBOCO)
-	bloco(Rect2(X_DA_PORTA - 0.2, -1.1, 0.4, 2.8), 2.7, 4.4, REBOCO)
-	luz(Vector3(2.6, 2.6, 0.6), 1.6, 8.0)
-	luz(Vector3(7.4, 2.4, -0.8), 1.3, 6.0)
+		coisa("cenario/casa_do_prefeito/pedestal", Vector3(x, 0, -2.3))
+	var sorte := RandomNumberGenerator.new()
+	sorte.seed = 12
+	for i in 46:
+		var perto: float = [-2.5, 1.0, 4.5, 8.0][i % 4]
+		var onde := Vector3(perto + sorte.randfn(0.0, 0.5), 0.0, -1.75 + absf(sorte.randfn(0.0, 0.32)))
+		var lado := sorte.randf_range(0.02, 0.07)
+		caixa(onde + Vector3(0, lado * 0.3, 0), Vector3(lado * 1.5, lado * 0.7, lado), MARMORE, false, CAMADA_GERAL, Basis.from_euler(Vector3(sorte.randf() * 0.5, sorte.randf() * TAU, sorte.randf() * 0.5)))
+	# As paredes só de colisão: a sala modelada já as mostra.
+	for area: Rect2 in [Rect2(-6.4, -3.5, 0.4, 5.2), Rect2(X_DA_PORTA - 0.2, -3.5, 0.4, 2.4)]:
+		var forma := BoxShape3D.new()
+		forma.size = Vector3(area.size.x, 4.4, area.size.y)
+		colisao(forma, Transform3D(Basis.IDENTITY, Vector3(area.get_center().x, 2.2, area.get_center().y)))
+	for x: float in [-0.75, 6.25]:
+		coisa("cenario/casa_do_prefeito/candelabro", Vector3(x, 0, -2.75))
+		_vela(Vector3(x, 1.52, -2.62))
+	luz(Vector3(-0.75, 1.75, -2.2), 1.5, 7.0, Color(1.0, 0.76, 0.48), true)
+	luz(Vector3(6.25, 1.75, -2.2), 1.3, 6.5, Color(1.0, 0.76, 0.48), true)
+	luz(Vector3(2.6, 2.6, 1.0), 0.5, 7.0)
 
 
 func _ruas() -> void:
@@ -55,15 +64,16 @@ func _ruas() -> void:
 		fachada(trecho[0], trecho[1], 0, trecho[2], trecho[3], portas, 40 + i, false)
 	# Roupa nos varais e coisas de quem mora ali.
 	for i in 4:
-		var x := 19.0 + 8.5 * i
-		bloco(Rect2(x - 2.2, -0.9, 4.4, 0.03), 5.6, 5.63, CORTE.lightened(0.2), false)
-		for j in 3:
-			bloco(Rect2(x - 1.8 + 1.3 * j, -0.91, 0.8, 0.05), 4.7 - 0.1 * j, 5.6, [REBOCO.lightened(0.3), PORFIRO, MARMORE_VERDE][j], false)
+		varal(16.8 + 8.5 * i, 6.0, -0.75, 4.6, 11 + i)
 	for x: float in [21.6, 29.4, 44.6]:
 		anfora(x, 0, -1.0)
 		anfora(x + 0.42, 0, -1.02)
-	bloco(Rect2(35.2, -1.2, 1.3, 0.7), 0, 0.75, MADEIRA, false)
-	bloco(Rect2(52.6, -1.2, 0.8, 0.7), 0, 0.6, MADEIRA, false)
+	coisa("cenario/mercado/banco_de_pedra", Vector3(26.4, 0, -0.95))
+	coisa("props/wine_barrel_01/wine_barrel_01", Vector3(35.5, 0, -0.85))
+	coisa("props/wine_barrel_01/wine_barrel_01", Vector3(36.2, 0, -0.8), 1.1)
+	for i in 3:
+		coisa("cenario/mercado/caixote", Vector3(52.9 + 0.05 * i, 0.175 * i, -0.85), 0.12 * i)
+	coisa("props/wooden_bucket_02/wooden_bucket_02", Vector3(53.7, 0.06, -0.8))
 	tocha(Vector3(13.4, 2.4, PAREDE + 0.2), 1.5, 6.0)
 	tocha(Vector3(35.0, 2.6, PAREDE + 0.2), 1.3, 6.0)
 	tocha(Vector3(51.0, 2.5, PAREDE + 0.2), 1.4, 6.0)
@@ -75,7 +85,8 @@ func _telhados() -> void:
 	bloco(Rect2(X_DOS_TELHADOS, FRENTE, largura, 0.02), -6, 0, CORTE, false)
 	bloco(Rect2(X_DOS_TELHADOS, FRENTE, largura, 0.04), Y_DOS_TELHADOS - 0.25, Y_DOS_TELHADOS, TELHA, false)
 	for i in 11:
-		bloco(Rect2(X_DOS_TELHADOS + 1.4 + 3.05 * i, FRENTE, 0.8, 0.04), 2.0, 3.2, JANELA_ACESA if i in [2, 7] else VAO, false)
+		peca("janela_acesa" if i in [2, 7] else JANELAS[i % 4], Transform3D(Basis.IDENTITY, Vector3(X_DOS_TELHADOS + 1.8 + 3.05 * i, 2.0, FRENTE + 0.31)))
+	_beira(X_DOS_TELHADOS, X_DO_PATIO, Y_DOS_TELHADOS - 0.02, FRENTE + 0.3)
 	escada_de_mao(X_DA_ESCADA_DE_MAO, 0, Y_DOS_TELHADOS)
 	tablado(X_DA_ESCADA_DE_MAO - 0.75, X_DOS_TELHADOS, Y_DOS_TELHADOS)
 	# Parapeito do lado da rua e prédios mais altos atrás.
@@ -84,10 +95,8 @@ func _telhados() -> void:
 	telhado(78, 89, Y_DOS_TELHADOS + 0.3, -1.8)
 	for x in ANTEPAROS:
 		anteparo(x, Y_DOS_TELHADOS)
-	for i in 6:
-		var x := 52.0 + 8.0 * i
-		bloco(Rect2(x, -16 - 2 * (i % 2), 7.4, 6), 0, 9.0 + 2.3 * (i % 3), REBOCO_ESCURO.darkened(0.25 + 0.1 * (i % 2)), false)
-		bloco(Rect2(x + 2.0, -9.98 - 2 * (i % 2), 0.8, 0.03), 7.0, 8.0, JANELA_ACESA if i % 3 == 0 else VAO, false)
+	for i in 5:
+		predio([2, 5, 4, 8, 3][i], 49.0 + 9.4 * i, [-3.0, -4.6, -1.4, -5.0, -2.4][i], -10.0 - 2.5 * (i % 2))
 	luz(Vector3(66, Y_DOS_TELHADOS + 3.5, 2.0), 0.8, 9.0, Color(0.62, 0.74, 1))
 	luz(Vector3(80, Y_DOS_TELHADOS + 3.5, 2.0), 0.8, 9.0, Color(0.62, 0.74, 1))
 
@@ -99,15 +108,17 @@ func _patio() -> void:
 	tablado(X_DO_PATIO, X_DO_PATIO + 1.3, Y_DOS_TELHADOS)
 	bloco(Rect2(X_DO_PATIO, -5.2, X_DO_PALACIO - X_DO_PATIO, 0.6), 0, 9.5, TIJOLO.darkened(0.12), false)
 	for i in 10:
-		bloco(Rect2(X_DO_PATIO + 1.5 + 3.1 * i, -4.6, 0.9, 0.04), 5.8, 7.2, VAO, false)
+		peca(JANELAS[(i + 1) % 4], Transform3D(Basis.IDENTITY, Vector3(X_DO_PATIO + 1.95 + 3.1 * i, 5.8, -4.28)))
+	_beira(X_DO_PATIO, X_DO_PALACIO, 4.86, -0.2)
 	for x in PILARES:
 		pilar(x, 0, 4.0, TIJOLO)
 	bloco(Rect2(X_DO_PATIO, -1.2, X_DO_PALACIO - X_DO_PATIO, 0.7), 4.0, 4.6, TIJOLO.darkened(0.2), false)
 	# A fonte de serviço, com a bica alta.
 	bloco(Rect2(X_DA_FONTE - 2.2, -4.2, 4.4, 1.9), 0, 0.75, MARMORE.darkened(0.2), false)
-	bloco(Rect2(X_DA_FONTE - 2.0, -4.0, 4.0, 1.5), 0.75, 0.78, Color(0.3, 0.46, 0.55), false)
+	bloco(Rect2(X_DA_FONTE - 2.0, -4.0, 4.0, 1.5), 0.75, 0.78, AGUA, false)
 	bloco(Rect2(X_DA_FONTE - 0.45, -4.6, 0.9, 0.5), 0, 2.4, MARMORE, false)
-	bloco(Rect2(X_DA_FONTE - 0.1, -4.1, 0.2, 0.12), 0.78, 1.9, Color(0.62, 0.76, 0.84, 0.75), false)
+	_jorro(Vector3(X_DA_FONTE, 1.32, -4.02), 1.1)
+	caixa(Vector3(X_DA_FONTE, 1.87, -4.05), Vector3(0.09, 0.09, 0.14), BRONZE, false)
 	for x: float in [91.8, 119.6]:
 		anfora(x, 0, -1.6)
 		anfora(x + 0.4, 0, -1.7)

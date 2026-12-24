@@ -29,6 +29,8 @@ const CALCARIO := Color(0.7, 0.66, 0.57)
 ## A barra pintada embaixo das paredes da rua.
 const BARRA_PINTADA := Color(0.4, 0.17, 0.13)
 
+const AGUA := Color(0.3, 0.46, 0.55)
+
 const FRENTE := 1.7
 const PAREDE := -1.25
 const LARGURA_DO_VAO := 1.3
@@ -41,7 +43,7 @@ const FAMILIAS: Dictionary[Color, String] = {
 	MARMORE_ESCURO: "marmore_de_cor", MARMORE_AMARELO: "marmore_de_cor", MARMORE_VERDE: "marmore_de_cor",
 	PORFIRO: "marmore_de_cor", TELHA: "telha", MADEIRA: "madeira", BRONZE: "metal", VAO: "vao", JANELA_ACESA: "janela",
 	CALCARIO: "calcario", BARRA_PINTADA: "reboco_de_dentro",
-	GRAMA: "mato", FOLHA: "mato", CORTE: "terra",
+	GRAMA: "mato", FOLHA: "mato", CORTE: "terra", AGUA: "agua",
 }
 ## Estes têm juntas de laje; uma peça pequena demais para elas usa a versão lisa.
 const COM_JUNTAS: Dictionary[String, String] = {"pedra": "pedra_lisa", "marmore": "marmore_liso", "calcario": "calcario_liso", "molhada": "pedra_lisa"}
@@ -175,6 +177,10 @@ static func _obra(familia: String) -> Material:
 			return Mercado.material("vao_escuro")
 		"janela":
 			return Mercado.material("janela_acesa")
+		"agua":
+			return Mercado.material("agua_quieta")
+		"ceu":
+			return Mercado.material("ceu_na_janela")
 	return Mercado.material("obra_" + familia)
 
 
@@ -468,6 +474,37 @@ func tocha(onde: Vector3, energia := 2.2, alcance := 7.0, cor := Color(1.0, 0.66
 	return luz(onde + Vector3(0, 0.25, 0.25), energia, alcance, cor, true)
 
 
+## Chama pequena, de vela ou lamparina.
+func _vela(onde: Vector3, alta := 0.13) -> void:
+	var fogo := QuadMesh.new()
+	fogo.size = Vector2(alta * 0.46, alta)
+	fogo.center_offset = Vector3(0, alta * 0.27, 0)
+	fogo.material = Mercado.material("chama")
+	var chama := MeshInstance3D.new()
+	chama.mesh = fogo
+	chama.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	chama.position = onde
+	add_child(chama)
+
+
+## Fio de água que cai da bica; "onde" é o meio dele.
+func _jorro(onde: Vector3, alto: float) -> void:
+	var fio := CylinderMesh.new()
+	fio.top_radius = 0.028
+	fio.bottom_radius = 0.028
+	fio.height = alto
+	fio.radial_segments = 12
+	fio.rings = 24
+	fio.cap_top = false
+	fio.cap_bottom = false
+	fio.material = Mercado.material("jorro")
+	var no := MeshInstance3D.new()
+	no.mesh = fio
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	no.position = onde
+	add_child(no)
+
+
 ## Luz sem chama: o que volta das paredes, o luar que entra.
 func luz(onde: Vector3, energia: float, alcance: float, cor := Color(1.0, 0.7, 0.42), de_fogo := false) -> OmniLight3D:
 	var lume := LuzDeFogo.new() if de_fogo else OmniLight3D.new()
@@ -506,6 +543,34 @@ func tablado(de_x: float, ate_x: float, y: float) -> void:
 		bloco(Rect2(de_x + larga * i + 0.004, -1.3 + 0.03 * (i % 3), larga - 0.008, 2.58), y - 0.05, y, MADEIRA.lightened(0.06 * (i % 3)), false)
 	for z: float in [-1.0, 0.0, 1.0]:
 		bloco(Rect2(de_x, z - 0.05, ate_x - de_x, 0.1), y - 0.15, y - 0.05, MADEIRA, false)
+
+
+## Janela solta numa parede sem vão: o fundo dela fica na parede, em z, e os batentes saem para fora. "de_x" é o lado esquerdo.
+func janela(de_x: float, y: float, z: float, qual: int, acesa := false, tamanho := 1.0) -> void:
+	peca("janela_acesa" if acesa else JANELAS[posmod(qual, 4)], Transform3D(Basis.from_scale(Vector3(tamanho, tamanho, 0.6)), Vector3(de_x + 0.38 * tamanho, y, z + 0.19)))
+
+
+## Um dos nove prédios modelados da rua do mercado, com a frente em z e o lado esquerdo em x. Têm de 8 a 11 m de largura.
+func predio(qual: int, x: float, y: float, z: float, giro := 0.0) -> void:
+	const ESQUERDAS: Array[float] = [-16.2, -6.4, 2.8, 10.6, 19.2, 34.8, 44.4, 53.7, 61.6]
+	peca("res://arte/modelos/cenario/mercado/predio_%d.gltf" % qual,
+		Transform3D(Basis(Vector3.UP, giro), Vector3(x, y, z)) * Transform3D(Basis.IDENTITY, Vector3(-ESQUERDAS[qual - 1], 0, 5.0)))
+
+
+## Corda com roupa, atravessada na frente das janelas.
+func varal(x: float, y: float, z: float, largura: float, sorteio: int) -> void:
+	if not aparece:
+		return
+	var novo := Varal.new()
+	novo.largura = largura
+	novo.sorteio = sorteio
+	novo.position = Vector3(x, y, z)
+	add_child(novo)
+
+
+## Um objeto já modelado de outra cena, pelo caminho dentro de arte/modelos.
+func coisa(caminho: String, onde: Vector3, giro := 0.0, escala := 1.0, trocas := {}) -> void:
+	peca("res://arte/modelos/%s.gltf" % caminho, Transform3D(Basis(Vector3.UP, giro).scaled(Vector3.ONE * escala), onde), trocas)
 
 
 func vaso(x: float, y: float, z: float, planta := true) -> void:

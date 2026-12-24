@@ -46,8 +46,11 @@ func _beco() -> void:
 	bloco(Rect2(X_DO_BECO - 6.4, -3, 0.4, 4.7), 0, 13, TIJOLO.darkened(0.3))
 	fachada(X_DO_BECO - 6, 72, 0, 15, TIJOLO.darkened(0.12), [63.0], 51, false)
 	fachada(72, X_DO_PATIO, 0, 13.5, REBOCO_ESCURO, [80.0], 52, false)
+	varal(63.5, 6.2, -0.75, 4.4, 31)
+	varal(74.0, 6.4, -0.75, 3.8, 32)
 	for x: float in [66.0, 75.5]:
-		bloco(Rect2(x, -1.2, 1.2, 0.8), 0, 0.8, MADEIRA, false)
+		for i in 4:
+			coisa("cenario/mercado/caixote", Vector3(x + 0.35, 0.175 * i, -0.85), 0.1 * (i % 3))
 		anfora(x + 1.6, 0, -1.0)
 	# Arcos de tijolo entre os prédios, por cima do beco.
 	for x: float in [69.0, 78.0]:
@@ -62,8 +65,9 @@ func _patios() -> void:
 		var ate: float = lugar[1]
 		bloco(Rect2(de, -5.4, ate - de, 0.6), 0, 11, lugar[2], false)
 		for i in int((ate - de) / 3.0):
-			bloco(Rect2(de + 1.3 + 3.0 * i, -4.78, 0.8, 0.04), 5.4, 6.6, JANELA_ACESA if i == 2 else VAO, false)
-			bloco(Rect2(de + 1.0 + 3.0 * i, -4.78, 1.3, 0.04), 0, 2.2, MADEIRA.darkened(0.3), false)
+			janela(de + 1.3 + 3.0 * i, 5.4, -4.8, i, i == 2)
+			janela(de + 1.3 + 3.0 * i, 8.2, -4.8, i + 2)
+			peca("porta_de_predio", Transform3D(Basis.from_scale(Vector3(1, 1, 0.5)), Vector3(de + 1.65 + 3.0 * i, 0, -4.6)))
 		bloco(Rect2(de - 0.25, -5.4, 0.5, 4.2), 0, 6.0, TIJOLO, false)
 		bloco(Rect2(de - 0.25, -1.2, 0.5, 2.9), 3.2, 6.0, TIJOLO, false)
 	for x: float in [89.5, 96.0, 102.5]:
@@ -106,10 +110,8 @@ func _telhados() -> void:
 		telhado(trecho.x + 1.5, trecho.y - 2.0, trecho.z + 0.3, -2.0)
 		luz(Vector3((trecho.x + trecho.y) / 2.0, trecho.z + 3.6, 2.0), 0.9, 11.0, Color(0.62, 0.74, 1))
 		anteparo(ANTEPAROS[i], trecho.z)
-	for i in 9:
-		var x := 112.0 + 8.0 * i
-		bloco(Rect2(x, -17 - 2 * (i % 2), 7.4, 6), 0, 8.5 + 2.3 * (i % 3), REBOCO_ESCURO.darkened(0.25 + 0.1 * (i % 2)), false)
-		bloco(Rect2(x + 2.0, -10.98 - 2 * (i % 2), 0.8, 0.03), 6.5, 7.5, JANELA_ACESA if i % 3 == 0 else VAO, false)
+	for i in 7:
+		predio([4, 2, 8, 5, 3, 7, 9][i], 111.0 + 10.6 * i, [-4.0, -2.6, -1.0, -3.4, 0.6, -0.8, 1.2][i], -11.0 - 2.5 * (i % 2))
 	# A claraboia por onde as famílias descem para o esconderijo.
 	bloco(Rect2(X_DA_CLARABOIA - 0.9, -1.7, 1.8, 1.0), 9, 11.3, MADEIRA, false)
 	bloco(Rect2(X_DA_CLARABOIA - 0.65, -0.72, 1.3, 0.05), 9, 11.0, VAO, false)
@@ -127,9 +129,9 @@ func _escada_de_servico() -> void:
 		for x: float in [patamar.x + 1.0, patamar.y - 1.0]:
 			bloco(Rect2(x - 0.12, -2.12, 0.24, 0.2), patamar.z, patamar.z + 3.4, MADEIRA, false)
 		tocha(Vector3((patamar.x + patamar.y) / 2.0, patamar.z + 2.3, -1.9), 1.9, 8.0)
-		bloco(Rect2((patamar.x + patamar.y) / 2.0 + 2.2, -2.08, 1.2, 0.06), patamar.z, patamar.z + 2.2, VAO, false)
+		peca("porta_de_predio", Transform3D(Basis.from_scale(Vector3(1, 1, 0.5)), Vector3((patamar.x + patamar.y) / 2.0 + 2.8, patamar.z, -1.95)))
 	# A porta de cima, por onde o grupo sai do sótão.
-	bloco(Rect2(X_DO_POCO + 0.6, -2.08, 1.3, 0.06), 12, 14.3, VAO, false)
+	peca("porta_de_predio", Transform3D(Basis.from_scale(Vector3(1, 1, 0.5)), Vector3(X_DO_POCO + 1.25, 12, -1.95)))
 
 
 func _rua() -> void:
@@ -140,7 +142,7 @@ func _rua() -> void:
 	bloco(Rect2(X_DA_RUA, -10.4, X_DO_FIM - X_DA_RUA, 0.6), 0, 18, MARMORE.darkened(0.5), false)
 	for linha in 4:
 		for i in 6:
-			bloco(Rect2(X_DA_RUA + 1.6 + 2.9 * i, -9.78, 1.0, 0.04), 3.0 + 3.2 * linha, 4.7 + 3.2 * linha, VAO, false)
+			janela(X_DA_RUA + 1.6 + 2.9 * i, 3.0 + 3.2 * linha, -9.8, i + linha, false, 1.4)
 	bloco(Rect2(X_DO_FIM, -10.4, 0.4, 12.1), 0, 12, CORTE)
 	anfora(251.0, 0, -1.6)
 	tocha(Vector3(252.6, 2.6, -9.6), 1.4, 9.0)
