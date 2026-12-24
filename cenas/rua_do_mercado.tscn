@@ -1,0 +1,1215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mercado.gd" id="mercado"]
+[ext_resource type="Script" path="res://scripts/varal.gd" id="varal"]
+[ext_resource type="Script" path="res://scripts/monte.gd" id="monte"]
+[ext_resource type="Material" path="res://arte/materiais/mercado/entre_pedras.tres" id="terra"]
+[ext_resource type="Material" path="res://arte/materiais/mercado/jorro.tres" id="jorro"]
+[ext_resource type="Material" path="res://arte/materiais/mercado/agua.tres" id="agua"]
+[ext_resource type="Script" path="res://scripts/luz_de_fogo.gd" id="fogo"]
+[ext_resource type="Material" path="res://arte/materiais/quartel/chama.tres" id="chama"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/calcamento.gltf" id="calcamento"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/calcada.gltf" id="calcada"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_1.gltf" id="predio_1"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_2.gltf" id="predio_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_3.gltf" id="predio_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_4.gltf" id="predio_4"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_5.gltf" id="predio_5"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_6.gltf" id="predio_6"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_7.gltf" id="predio_7"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_8.gltf" id="predio_8"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_9.gltf" id="predio_9"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/ao_longe.gltf" id="ao_longe"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/toldo_da_verdura.gltf" id="toldo_da_verdura"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/bancada.gltf" id="bancada"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/caixote.gltf" id="caixote"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/repolho.gltf" id="repolho"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/food_apple_01/food_apple_01.gltf" id="food_apple_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/yellow_onion/yellow_onion.gltf" id="yellow_onion"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/food_pomegranate_01/food_pomegranate_01.gltf" id="food_pomegranate_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wicker_basket_02/wicker_basket_02.gltf" id="wicker_basket_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wicker_basket_01/wicker_basket_01.gltf" id="wicker_basket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bucket_02/wooden_bucket_02.gltf" id="wooden_bucket_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wine_barrel_01/wine_barrel_01.gltf" id="wine_barrel_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/prateleira.gltf" id="prateleira"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/toldo_da_padaria.gltf" id="toldo_da_padaria"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/balcao_da_padaria.gltf" id="balcao_da_padaria"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/pao.gltf" id="pao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/forno.gltf" id="forno"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/moinho.gltf" id="moinho"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/saco.gltf" id="saco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/galeria.gltf" id="galeria"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/escada_de_mao.gltf" id="escada_de_mao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bucket_01/wooden_bucket_01.gltf" id="wooden_bucket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/planter_pot_clay/planter_pot_clay.gltf" id="planter_pot_clay"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/weed_plant_02/weed_plant_02.gltf" id="weed_plant_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/anforas.gltf" id="anforas"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/carroca.gltf" id="carroca"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/obra.gltf" id="obra"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_ladder_02/wooden_ladder_02.gltf" id="wooden_ladder_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/fonte.gltf" id="fonte"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_a.gltf" id="vaso_a"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/banco_de_pedra.gltf" id="banco_de_pedra"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/toldo_do_oleiro.gltf" id="toldo_do_oleiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_c.gltf" id="vaso_c"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_b.gltf" id="vaso_b"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/tigelas.gltf" id="tigelas"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/jarro.gltf" id="jarro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/roda_do_oleiro.gltf" id="roda_do_oleiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_stool_01/wooden_stool_01.gltf" id="wooden_stool_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/grass_medium_01/grass_medium_01.gltf" id="grass_medium_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/banco.gltf" id="banco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/lenha.gltf" id="lenha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/cipreste.gltf" id="cipreste"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/pinheiro.gltf" id="pinheiro"]
+
+[sub_resource type="BoxShape3D" id="chao_firme"]
+size = Vector3(88, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="fundo_do_vao"]
+albedo_color = Color(0.09, 0.07, 0.05, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="vao"]
+material = SubResource("fundo_do_vao")
+size = Vector3(0.5, 14, 0.2)
+
+[sub_resource type="PlaneMesh" id="terra"]
+size = Vector2(120, 70)
+
+[sub_resource type="PlaneMesh" id="espelho"]
+size = Vector2(1.62, 1.14)
+
+[sub_resource type="CylinderMesh" id="jorro_da_bica"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.42
+radial_segments = 12
+rings = 24
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ParticleProcessMaterial" id="respingo"]
+emission_shape = 1
+emission_sphere_radius = 0.03
+direction = Vector3(0, 1, 0.1)
+spread = 38.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.5
+gravity = Vector3(0, -8, 0)
+scale_min = 0.5
+scale_max = 1.4
+
+[sub_resource type="StandardMaterial3D" id="agua_no_ar"]
+transparency = 1
+albedo_color = Color(0.85, 0.92, 0.95, 0.55)
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="gota"]
+material = SubResource("agua_no_ar")
+radius = 0.007
+height = 0.016
+radial_segments = 6
+rings = 3
+
+[sub_resource type="QuadMesh" id="labareda"]
+material = ExtResource("chama")
+size = Vector2(0.44, 0.42)
+center_offset = Vector3(0, 0.14, 0)
+
+[node name="Rua" type="Node3D"]
+script = ExtResource("mercado")
+
+[node name="Chao" type="StaticBody3D" parent="."]
+
+[node name="Forma" type="CollisionShape3D" parent="Chao"]
+position = Vector3(28, -0.5, -15)
+shape = SubResource("chao_firme")
+
+[node name="Terra" type="MeshInstance3D" parent="Chao"]
+position = Vector3(28, -0.022, -15)
+material_override = ExtResource("terra")
+cast_shadow = 0
+mesh = SubResource("terra")
+
+[node name="Chaos" type="Node3D" parent="."]
+
+[node name="Calcamento" parent="Chaos" instance=ExtResource("calcamento")]
+position = Vector3(0, 0, 0)
+
+[node name="Calcada" parent="Chaos" instance=ExtResource("calcada")]
+position = Vector3(0, 0, 0)
+
+[node name="Predios" type="Node3D" parent="."]
+
+[node name="Predio1" parent="Predios" instance=ExtResource("predio_1")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio2" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio3" parent="Predios" instance=ExtResource("predio_3")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio4" parent="Predios" instance=ExtResource("predio_4")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio5" parent="Predios" instance=ExtResource("predio_5")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio6" parent="Predios" instance=ExtResource("predio_6")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio7" parent="Predios" instance=ExtResource("predio_7")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio8" parent="Predios" instance=ExtResource("predio_8")]
+position = Vector3(0, 0, 0)
+
+[node name="Predio9" parent="Predios" instance=ExtResource("predio_9")]
+position = Vector3(0, 0, 0)
+
+[node name="FimEsquerdo" parent="Predios" instance=ExtResource("predio_2")]
+position = Vector3(-12, 0, 2.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="FimDireito" parent="Predios" instance=ExtResource("predio_9")]
+position = Vector3(68, 0, -65.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="AoLonge" parent="Predios" instance=ExtResource("ao_longe")]
+position = Vector3(0, 0, 0)
+
+[node name="Vao1" type="MeshInstance3D" parent="Predios"]
+position = Vector3(-6.3, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao2" type="MeshInstance3D" parent="Predios"]
+position = Vector3(2.9, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao3" type="MeshInstance3D" parent="Predios"]
+position = Vector3(10.7, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao4" type="MeshInstance3D" parent="Predios"]
+position = Vector3(19.3, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao5" type="MeshInstance3D" parent="Predios"]
+position = Vector3(44.5, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao6" type="MeshInstance3D" parent="Predios"]
+position = Vector3(53.8, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="Vao7" type="MeshInstance3D" parent="Predios"]
+position = Vector3(61.7, 7, -5.7)
+mesh = SubResource("vao")
+
+[node name="DoOutroLado" type="Node3D" parent="."]
+position = Vector3(56, 0, 2.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Predio1" parent="DoOutroLado" instance=ExtResource("predio_1")]
+
+[node name="Predio2" parent="DoOutroLado" instance=ExtResource("predio_2")]
+
+[node name="Predio3" parent="DoOutroLado" instance=ExtResource("predio_3")]
+
+[node name="Predio4" parent="DoOutroLado" instance=ExtResource("predio_4")]
+
+[node name="Predio5" parent="DoOutroLado" instance=ExtResource("predio_5")]
+
+[node name="Predio6" parent="DoOutroLado" instance=ExtResource("predio_6")]
+
+[node name="Predio7" parent="DoOutroLado" instance=ExtResource("predio_7")]
+
+[node name="Predio8" parent="DoOutroLado" instance=ExtResource("predio_8")]
+
+[node name="Predio9" parent="DoOutroLado" instance=ExtResource("predio_9")]
+
+[node name="Mercadorias" type="Node3D" parent="."]
+
+[node name="ToldoDaVerdura" parent="Mercadorias" instance=ExtResource("toldo_da_verdura")]
+position = Vector3(7.4, 0, -5)
+
+[node name="BancaDaVerdura" parent="Mercadorias" instance=ExtResource("bancada")]
+position = Vector3(7.55, 0, -3.12)
+
+[node name="Caixote1" parent="Mercadorias" instance=ExtResource("caixote")]
+position = Vector3(6.44, 0.88, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Produto1" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(6.44, 0.99, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+script = ExtResource("monte")
+peca = ExtResource("repolho")
+fileiras = Vector3i(3, 2, 2)
+passo = Vector3(0.17, 0.1, 0.17)
+escala = 1
+tombadas = 0.25
+vendidas = 0.25
+sorteio = 638
+
+[node name="Caixote2" parent="Mercadorias" instance=ExtResource("caixote")]
+position = Vector3(7.18, 0.88, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Produto2" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(7.18, 0.96, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+script = ExtResource("monte")
+peca = ExtResource("food_apple_01")
+fileiras = Vector3i(6, 2, 5)
+passo = Vector3(0.088, 0.065, 0.088)
+escala = 0.95
+tombadas = 1
+vendidas = 0.25
+sorteio = 262
+
+[node name="Caixote3" parent="Mercadorias" instance=ExtResource("caixote")]
+position = Vector3(7.92, 0.88, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Produto3" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(7.92, 0.96, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+script = ExtResource("monte")
+peca = ExtResource("yellow_onion")
+fileiras = Vector3i(7, 2, 6)
+passo = Vector3(0.075, 0.055, 0.075)
+escala = 1
+tombadas = 1
+vendidas = 0.25
+sorteio = 760
+
+[node name="Caixote4" parent="Mercadorias" instance=ExtResource("caixote")]
+position = Vector3(8.66, 0.88, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+
+[node name="Produto4" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(8.66, 0.96, -3.1)
+rotation_degrees = Vector3(12, 0, 0)
+script = ExtResource("monte")
+peca = ExtResource("food_pomegranate_01")
+fileiras = Vector3i(5, 2, 4)
+passo = Vector3(0.108, 0.085, 0.108)
+escala = 0.95
+tombadas = 0.8
+vendidas = 0.25
+sorteio = 368
+
+[node name="CestoDaVerdura1" parent="Mercadorias" instance=ExtResource("wicker_basket_02")]
+position = Vector3(5, 0, -3.75)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="NoCesto1" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(5, 0.2, -3.75)
+script = ExtResource("monte")
+peca = ExtResource("yellow_onion")
+fileiras = Vector3i(4, 2, 4)
+passo = Vector3(0.08, 0.06, 0.08)
+escala = 1
+tombadas = 1
+vendidas = 0.25
+sorteio = 815
+
+[node name="CestoDaVerdura2" parent="Mercadorias" instance=ExtResource("wicker_basket_01")]
+position = Vector3(5.25, 0, -3)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="BaldeDaVerdura" parent="Mercadorias" instance=ExtResource("wooden_bucket_02")]
+position = Vector3(9.3, 0, -4.3)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="CouvesNoChao" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(5.95, 0.02, -4.3)
+script = ExtResource("monte")
+peca = ExtResource("repolho")
+fileiras = Vector3i(3, 3, 3)
+passo = Vector3(0.18, 0.13, 0.18)
+escala = 1.05
+tombadas = 0.4
+vendidas = 0.25
+sorteio = 708
+
+[node name="BarrilDaVerdura" parent="Mercadorias" instance=ExtResource("wine_barrel_01")]
+position = Vector3(9.75, 0, -4.55)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Prateleira" parent="Mercadorias" instance=ExtResource("prateleira")]
+position = Vector3(7.4, 0, -8.38)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="ToldoDaPadaria" parent="Mercadorias" instance=ExtResource("toldo_da_padaria")]
+position = Vector3(15.6, 0, -5)
+
+[node name="BalcaoDaPadaria" parent="Mercadorias" instance=ExtResource("balcao_da_padaria")]
+position = Vector3(15.55, 0, -3.1)
+
+[node name="PaesNoBalcao1" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(14.55, 1.03, -3.1)
+script = ExtResource("monte")
+peca = ExtResource("pao")
+fileiras = Vector3i(4, 2, 2)
+passo = Vector3(0.25, 0.085, 0.26)
+escala = 1
+tombadas = 0.06
+vendidas = 0.35
+sorteio = 966
+
+[node name="PaesNoBalcao2" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(16.25, 1.03, -3.2)
+script = ExtResource("monte")
+peca = ExtResource("pao")
+fileiras = Vector3i(3, 3, 2)
+passo = Vector3(0.25, 0.085, 0.26)
+escala = 1
+tombadas = 0.06
+vendidas = 0.4
+sorteio = 862
+
+[node name="CestoDaPadaria" parent="Mercadorias" instance=ExtResource("wicker_basket_01")]
+position = Vector3(16.92, 1.03, -3.15)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Forno" parent="Mercadorias" instance=ExtResource("forno")]
+position = Vector3(14.62, 0, -5.95)
+
+[node name="Moinho" parent="Mercadorias" instance=ExtResource("moinho")]
+position = Vector3(18.55, 0, -3.95)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="PrateleiraDosPaes" parent="Mercadorias" instance=ExtResource("prateleira")]
+position = Vector3(16.75, 0, -8.38)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="PaesNaPrateleira1" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(16.75, 1.155, -8.2)
+script = ExtResource("monte")
+peca = ExtResource("pao")
+fileiras = Vector3i(6, 1, 1)
+passo = Vector3(0.25, 0.09, 0.25)
+escala = 1
+tombadas = 0
+vendidas = 0.2
+sorteio = 758
+
+[node name="PaesNaPrateleira2" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(16.75, 1.65, -8.2)
+script = ExtResource("monte")
+peca = ExtResource("pao")
+fileiras = Vector3i(6, 1, 1)
+passo = Vector3(0.25, 0.09, 0.25)
+escala = 1
+tombadas = 0
+vendidas = 0.2
+sorteio = 668
+
+[node name="PaesNaPrateleira3" type="MultiMeshInstance3D" parent="Mercadorias"]
+position = Vector3(16.75, 2.145, -8.2)
+script = ExtResource("monte")
+peca = ExtResource("pao")
+fileiras = Vector3i(6, 1, 1)
+passo = Vector3(0.25, 0.09, 0.25)
+escala = 1
+tombadas = 0
+vendidas = 0.2
+sorteio = 945
+
+[node name="SacoDaPadaria1" parent="Mercadorias" instance=ExtResource("saco")]
+position = Vector3(17.6, 0, -5.9)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="SacoDaPadaria2" parent="Mercadorias" instance=ExtResource("saco")]
+position = Vector3(17.35, 0, -6.3)
+rotation_degrees = Vector3(0, -60, 0)
+
+[node name="Galeria" type="Node3D" parent="."]
+
+[node name="Piso" parent="Galeria" instance=ExtResource("galeria")]
+position = Vector3(0, 0, 0)
+
+[node name="EscadaDeMao" parent="Galeria" instance=ExtResource("escada_de_mao")]
+position = Vector3(20.5, 0, 0)
+
+[node name="CestoDeRoupa" parent="Galeria" instance=ExtResource("wicker_basket_01")]
+position = Vector3(24.5, 3.3, -2.6)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="BaldeDaLavadeira" parent="Galeria" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(21.7, 3.3, -2)
+
+[node name="VasoDaGaleria" parent="Galeria" instance=ExtResource("planter_pot_clay")]
+position = Vector3(26.9, 3.3, -4.4)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="MatoDoVaso" parent="Galeria" instance=ExtResource("weed_plant_02")]
+position = Vector3(26.9, 3.55, -4.4)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="BarrilDoDeposito1" parent="Galeria" instance=ExtResource("wine_barrel_01")]
+position = Vector3(25.55, 0, -4.4)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="AnforasDoDeposito" parent="Galeria" instance=ExtResource("anforas")]
+position = Vector3(21.6, 0, -4.45)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Carroca" parent="Galeria" instance=ExtResource("carroca")]
+position = Vector3(30.2, 0, 0)
+
+[node name="Obra" parent="Galeria" instance=ExtResource("obra")]
+position = Vector3(0, 0, 0)
+
+[node name="EscadaDaObra" parent="Galeria" instance=ExtResource("wooden_ladder_02")]
+position = Vector3(33.6, 0, -3.72)
+rotation_degrees = Vector3(-10, 0, 0)
+
+[node name="BaldeDaObra" parent="Galeria" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(33.25, 0, -2.75)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="SacoVelho1" parent="Galeria" instance=ExtResource("saco")]
+position = Vector3(22.95, 0, -6.2)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="SacoVelho2" parent="Galeria" instance=ExtResource("saco")]
+position = Vector3(23.35, 0, -6.35)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="SacoVelho3" parent="Galeria" instance=ExtResource("saco")]
+position = Vector3(23.15, 0.2, -6.25)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Fonte" type="Node3D" parent="."]
+
+[node name="Tanque" parent="Fonte" instance=ExtResource("fonte")]
+position = Vector3(47.4, 0, -1.6)
+
+[node name="Agua" type="MeshInstance3D" parent="Fonte"]
+position = Vector3(47.4, 0.69, -1.6)
+material_override = ExtResource("agua")
+cast_shadow = 0
+mesh = SubResource("espelho")
+
+[node name="Jorro" type="MeshInstance3D" parent="Fonte"]
+position = Vector3(47.4, 0.9, -2.06)
+material_override = ExtResource("jorro")
+cast_shadow = 0
+mesh = SubResource("jorro_da_bica")
+
+[node name="Respingos" type="GPUParticles3D" parent="Fonte"]
+position = Vector3(47.4, 0.7, -1.95)
+cast_shadow = 0
+amount = 36
+lifetime = 0.42
+visibility_aabb = AABB(-0.5, -0.3, -0.5, 1, 1, 1)
+process_material = SubResource("respingo")
+draw_pass_1 = SubResource("gota")
+
+[node name="BaldeDaFonte" parent="Fonte" instance=ExtResource("wooden_bucket_02")]
+position = Vector3(48.75, 0, -1.35)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="AnforaDaFonte" parent="Fonte" instance=ExtResource("vaso_a")]
+position = Vector3(46.15, 0, -1.35)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="BancoDoVelho" parent="Fonte" instance=ExtResource("banco_de_pedra")]
+position = Vector3(26.4, 0, -1.72)
+
+[node name="BancoDaMulher" parent="Fonte" instance=ExtResource("banco_de_pedra")]
+position = Vector3(37, 0, -1.72)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ToldoDoOleiro" parent="Mercadorias" instance=ExtResource("toldo_do_oleiro")]
+position = Vector3(51.9, 0, -5)
+
+[node name="BancaDoOleiro" parent="Mercadorias" instance=ExtResource("bancada")]
+position = Vector3(51.9, 0, -3.05)
+scale = Vector3(0.86, 0.9, 1)
+
+[node name="NaBanca1" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(50.7812, 0.79, -3.18)
+rotation_degrees = Vector3(0, 238, 0)
+
+[node name="NaBanca2" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(51.041, 0.79, -2.88)
+rotation_degrees = Vector3(0, 127, 0)
+
+[node name="NaBanca3" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(51.286, 0.79, -3.18)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="NaBanca4" parent="Mercadorias" instance=ExtResource("tigelas")]
+position = Vector3(51.5145, 0.79, -2.88)
+rotation_degrees = Vector3(0, 240, 0)
+
+[node name="NaBanca5" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(51.7947, 0.79, -3.18)
+rotation_degrees = Vector3(0, 194, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="NaBanca6" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(52.0318, 0.79, -2.88)
+rotation_degrees = Vector3(0, 293, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="NaBanca7" parent="Mercadorias" instance=ExtResource("jarro")]
+position = Vector3(52.27, 0.79, -3.18)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="NaBanca8" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(52.5263, 0.79, -2.88)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="NaBanca9" parent="Mercadorias" instance=ExtResource("tigelas")]
+position = Vector3(52.7967, 0.79, -3.18)
+rotation_degrees = Vector3(0, 199, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="NaBanca10" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(53.0164, 0.79, -2.88)
+rotation_degrees = Vector3(0, 36, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="NoChao1" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(53.55, 0.01, -4.3)
+rotation_degrees = Vector3(0, 71, 0)
+scale = Vector3(2.1, 2.1, 2.1)
+
+[node name="NoChao2" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(54.05, 0.01, -4.05)
+rotation_degrees = Vector3(0, 316, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="NoChao3" parent="Mercadorias" instance=ExtResource("jarro")]
+position = Vector3(53.75, 0.01, -3.6)
+rotation_degrees = Vector3(0, 316, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="NoChao4" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(50.15, 0.01, -4.35)
+rotation_degrees = Vector3(0, 227, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="NoChao5" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(50.45, 0.01, -4.55)
+rotation_degrees = Vector3(0, 64, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="RodaDoOleiro" parent="Mercadorias" instance=ExtResource("roda_do_oleiro")]
+position = Vector3(52.6, 0, -6.3)
+
+[node name="BancoDoOleiro" parent="Mercadorias" instance=ExtResource("wooden_stool_01")]
+position = Vector3(52.05, 0, -6.6)
+
+[node name="PrateleiraDoOleiro" parent="Mercadorias" instance=ExtResource("prateleira")]
+position = Vector3(51.7, 0, -8.38)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="NaPrateleira1" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(50.98, 1.26, -8.2)
+scale = Vector3(0.99, 0.99, 0.99)
+
+[node name="NaPrateleira2" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(51.27, 1.26, -8.2)
+rotation_degrees = Vector3(0, 107, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="NaPrateleira3" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(51.56, 1.26, -8.2)
+rotation_degrees = Vector3(0, 85, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="NaPrateleira4" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(51.85, 1.26, -8.2)
+rotation_degrees = Vector3(0, 276, 0)
+scale = Vector3(0.98, 0.98, 0.98)
+
+[node name="NaPrateleira5" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(52.14, 1.26, -8.2)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(0.99, 0.99, 0.99)
+
+[node name="NaPrateleira6" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(52.43, 1.26, -8.2)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="NaPrateleira7" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(50.98, 1.8, -8.2)
+rotation_degrees = Vector3(0, 212, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="NaPrateleira8" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(51.27, 1.8, -8.2)
+rotation_degrees = Vector3(0, 135, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="NaPrateleira9" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(51.56, 1.8, -8.2)
+rotation_degrees = Vector3(0, 308, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="NaPrateleira10" parent="Mercadorias" instance=ExtResource("jarro")]
+position = Vector3(51.85, 1.8, -8.2)
+rotation_degrees = Vector3(0, 347, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="NaPrateleira11" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(52.14, 1.8, -8.2)
+rotation_degrees = Vector3(0, 158, 0)
+scale = Vector3(0.87, 0.87, 0.87)
+
+[node name="NaPrateleira12" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(52.43, 1.8, -8.2)
+rotation_degrees = Vector3(0, 246, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="NaPrateleira13" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(50.98, 2.34, -8.2)
+rotation_degrees = Vector3(0, 246, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="NaPrateleira14" parent="Mercadorias" instance=ExtResource("vaso_b")]
+position = Vector3(51.27, 2.34, -8.2)
+rotation_degrees = Vector3(0, 29, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="NaPrateleira15" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(51.56, 2.34, -8.2)
+rotation_degrees = Vector3(0, 183, 0)
+scale = Vector3(0.97, 0.97, 0.97)
+
+[node name="NaPrateleira16" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(51.85, 2.34, -8.2)
+rotation_degrees = Vector3(0, 281, 0)
+scale = Vector3(0.96, 0.96, 0.96)
+
+[node name="NaPrateleira17" parent="Mercadorias" instance=ExtResource("vaso_c")]
+position = Vector3(52.14, 2.34, -8.2)
+rotation_degrees = Vector3(0, 192, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="NaPrateleira18" parent="Mercadorias" instance=ExtResource("vaso_a")]
+position = Vector3(52.43, 2.34, -8.2)
+rotation_degrees = Vector3(0, 231, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="Enfeites" type="Node3D" parent="."]
+
+[node name="Vaso1" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(5, 4.72, -4.93)
+rotation_degrees = Vector3(0, 92, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta1" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(5, 4.89, -4.93)
+rotation_degrees = Vector3(0, 60, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Vaso2" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(8.9, 3.9, -4.25)
+rotation_degrees = Vector3(0, 236, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta2" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(8.9, 4.07, -4.25)
+rotation_degrees = Vector3(0, 262, 0)
+scale = Vector3(0.37, 0.37, 0.37)
+
+[node name="Vaso3" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(4.2, 3.9, -4.2)
+rotation_degrees = Vector3(0, 268, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta3" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(4.2, 4.07, -4.2)
+rotation_degrees = Vector3(0, 236, 0)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="Vaso4" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(17.1, 4.72, -4.93)
+rotation_degrees = Vector3(0, 188, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta4" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(17.1, 4.89, -4.93)
+rotation_degrees = Vector3(0, 18, 0)
+scale = Vector3(0.39, 0.39, 0.39)
+
+[node name="Vaso5" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(37.6, 3.9, -4.2)
+rotation_degrees = Vector3(0, 46, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta5" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(37.6, 4.07, -4.2)
+rotation_degrees = Vector3(0, 174, 0)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Vaso6" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(42.9, 3.9, -4.25)
+rotation_degrees = Vector3(0, 185, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta6" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(42.9, 4.07, -4.25)
+rotation_degrees = Vector3(0, 174, 0)
+scale = Vector3(0.36, 0.36, 0.36)
+
+[node name="Vaso7" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(47.2, 4.72, -4.93)
+rotation_degrees = Vector3(0, 359, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta7" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(47.2, 4.89, -4.93)
+rotation_degrees = Vector3(0, 159, 0)
+scale = Vector3(0.44, 0.44, 0.44)
+
+[node name="Vaso8" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(55.2, 3.9, -4.2)
+rotation_degrees = Vector3(0, 156, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta8" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(55.2, 4.07, -4.2)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.43, 0.43, 0.43)
+
+[node name="Vaso9" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(60.6, 3.9, -4.2)
+rotation_degrees = Vector3(0, 352, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta9" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(60.6, 4.07, -4.2)
+rotation_degrees = Vector3(0, 247, 0)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="Vaso10" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(-14.6, 3.9, -4.2)
+rotation_degrees = Vector3(0, 24, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta10" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(-14.6, 4.07, -4.2)
+rotation_degrees = Vector3(0, 307, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Vaso11" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(-8.4, 3.9, -4.25)
+rotation_degrees = Vector3(0, 207, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta11" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(-8.4, 4.07, -4.25)
+rotation_degrees = Vector3(0, 121, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Vaso12" parent="Enfeites" instance=ExtResource("planter_pot_clay")]
+position = Vector3(1.4, 4.72, -4.93)
+rotation_degrees = Vector3(0, 176, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Planta12" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(1.4, 4.89, -4.93)
+rotation_degrees = Vector3(0, 233, 0)
+scale = Vector3(0.43, 0.43, 0.43)
+
+[node name="Tufo1" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(-14.03, 0, -4.86)
+rotation_degrees = Vector3(0, 16, 0)
+scale = Vector3(0.38, 0.38, 0.38)
+
+[node name="Tufo2" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(-0.33, 0, -4.95)
+rotation_degrees = Vector3(0, 288, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo3" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(0.69, 0, -4.91)
+rotation_degrees = Vector3(0, 86, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="Tufo4" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(-13.97, 0, -4.91)
+rotation_degrees = Vector3(0, 72, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="Tufo5" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(-0.09, 0, -4.85)
+rotation_degrees = Vector3(0, 232, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo6" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(-2.23, 0, -4.91)
+rotation_degrees = Vector3(0, 149, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="Tufo7" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(-13.03, 0, -4.87)
+rotation_degrees = Vector3(0, 272, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo8" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(1.4, 0, -4.86)
+rotation_degrees = Vector3(0, 92, 0)
+scale = Vector3(0.22, 0.22, 0.22)
+
+[node name="Tufo9" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(-5.98, 0, -4.9)
+rotation_degrees = Vector3(0, 257, 0)
+scale = Vector3(0.28, 0.28, 0.28)
+
+[node name="Tufo10" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(11.25, 0, -4.85)
+rotation_degrees = Vector3(0, 156, 0)
+scale = Vector3(0.28, 0.28, 0.28)
+
+[node name="Tufo11" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(11.23, 0, -4.82)
+rotation_degrees = Vector3(0, 135, 0)
+scale = Vector3(0.37, 0.37, 0.37)
+
+[node name="Tufo12" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(19.83, 0, -4.85)
+rotation_degrees = Vector3(0, 174, 0)
+scale = Vector3(0.34, 0.34, 0.34)
+
+[node name="Tufo13" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(20.2, 0, -4.9)
+rotation_degrees = Vector3(0, 128, 0)
+scale = Vector3(0.27, 0.27, 0.27)
+
+[node name="Tufo14" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(19.15, 0, -4.87)
+rotation_degrees = Vector3(0, 331, 0)
+scale = Vector3(0.35, 0.35, 0.35)
+
+[node name="Tufo15" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(18.84, 0, -4.89)
+rotation_degrees = Vector3(0, 209, 0)
+scale = Vector3(0.28, 0.28, 0.28)
+
+[node name="Tufo16" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(27.22, 0, -4.85)
+rotation_degrees = Vector3(0, 186, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo17" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(26.2, 0, -4.8)
+rotation_degrees = Vector3(0, 101, 0)
+scale = Vector3(0.38, 0.38, 0.38)
+
+[node name="Tufo18" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(26.4, 0, -4.94)
+rotation_degrees = Vector3(0, 343, 0)
+scale = Vector3(0.36, 0.36, 0.36)
+
+[node name="Tufo19" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(33.44, 0, -5.01)
+rotation_degrees = Vector3(0, 264, 0)
+scale = Vector3(0.35, 0.35, 0.35)
+
+[node name="Tufo20" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(31.99, 0, -5.07)
+rotation_degrees = Vector3(0, 326, 0)
+scale = Vector3(0.26, 0.26, 0.26)
+
+[node name="Tufo21" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(31.5, 0, -5.06)
+rotation_degrees = Vector3(0, 319, 0)
+scale = Vector3(0.34, 0.34, 0.34)
+
+[node name="Tufo22" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(34.09, 0, -5.12)
+rotation_degrees = Vector3(0, 21, 0)
+scale = Vector3(0.42, 0.42, 0.42)
+
+[node name="Tufo23" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(31.36, 0, -5.02)
+rotation_degrees = Vector3(0, 56, 0)
+scale = Vector3(0.27, 0.27, 0.27)
+
+[node name="Tufo24" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(32.82, 0, -5.07)
+rotation_degrees = Vector3(0, 212, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="Tufo25" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(33.65, 0, -5.14)
+rotation_degrees = Vector3(0, 104, 0)
+scale = Vector3(0.25, 0.25, 0.25)
+
+[node name="Tufo26" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(39.4, 0, -4.89)
+rotation_degrees = Vector3(0, 142, 0)
+scale = Vector3(0.39, 0.39, 0.39)
+
+[node name="Tufo27" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(39.95, 0, -4.87)
+rotation_degrees = Vector3(0, 18, 0)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="Tufo28" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(43.84, 0, -4.87)
+rotation_degrees = Vector3(0, 173, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo29" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(45.14, 0, -4.83)
+rotation_degrees = Vector3(0, 214, 0)
+scale = Vector3(0.29, 0.29, 0.29)
+
+[node name="Tufo30" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(44.66, 0, -4.89)
+rotation_degrees = Vector3(0, 72, 0)
+scale = Vector3(0.23, 0.23, 0.23)
+
+[node name="Tufo31" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(64.89, 0, -4.81)
+rotation_degrees = Vector3(0, 68, 0)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="Tufo32" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(68.5, 0, -4.85)
+rotation_degrees = Vector3(0, 195, 0)
+scale = Vector3(0.22, 0.22, 0.22)
+
+[node name="Tufo33" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(69.83, 0, -4.87)
+rotation_degrees = Vector3(0, 166, 0)
+scale = Vector3(0.34, 0.34, 0.34)
+
+[node name="Tufo34" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(62.26, 0, -4.89)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(0.31, 0.31, 0.31)
+
+[node name="Tufo35" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(70.61, 0, -4.89)
+rotation_degrees = Vector3(0, 81, 0)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="Tufo36" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(67.37, 0, -4.9)
+rotation_degrees = Vector3(0, 128, 0)
+scale = Vector3(0.29, 0.29, 0.29)
+
+[node name="Tufo37" parent="Enfeites" instance=ExtResource("weed_plant_02")]
+position = Vector3(70.23, 0, -4.9)
+rotation_degrees = Vector3(0, 146, 0)
+scale = Vector3(0.23, 0.23, 0.23)
+
+[node name="Tufo38" parent="Enfeites" instance=ExtResource("grass_medium_01")]
+position = Vector3(58.71, 0, -4.86)
+rotation_degrees = Vector3(0, 227, 0)
+scale = Vector3(0.25, 0.25, 0.25)
+
+[node name="Barril1" parent="Enfeites" instance=ExtResource("wine_barrel_01")]
+position = Vector3(-1.6, 0, -4.45)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Barril2" parent="Enfeites" instance=ExtResource("wine_barrel_01")]
+position = Vector3(-0.85, 0, -4.5)
+rotation_degrees = Vector3(0, 100, 0)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="Anforas1" parent="Enfeites" instance=ExtResource("anforas")]
+position = Vector3(-7.2, 0, -4.5)
+
+[node name="Banco1" parent="Enfeites" instance=ExtResource("banco")]
+position = Vector3(-11.2, 0, -4.4)
+
+[node name="Barril3" parent="Enfeites" instance=ExtResource("wine_barrel_01")]
+position = Vector3(43.95, 0, -4.45)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Anforas2" parent="Enfeites" instance=ExtResource("anforas")]
+position = Vector3(61.9, 0, -4.5)
+
+[node name="Cesto1" parent="Enfeites" instance=ExtResource("wicker_basket_02")]
+position = Vector3(62.8, 0, -4.4)
+
+[node name="Lenha" parent="Enfeites" instance=ExtResource("lenha")]
+position = Vector3(13.35, 0, -4.62)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Banco2" parent="Enfeites" instance=ExtResource("banco")]
+position = Vector3(57.6, 0, -4.45)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Barril4" parent="Enfeites" instance=ExtResource("wine_barrel_01")]
+position = Vector3(66.9, 0, -4.4)
+
+[node name="Varais" type="Node3D" parent="."]
+
+[node name="Varal1" type="Node3D" parent="Varais"]
+position = Vector3(-3.5, 6.6, -3.2)
+script = ExtResource("varal")
+largura = 8
+sorteio = 3
+
+[node name="Varal2" type="Node3D" parent="Varais"]
+position = Vector3(5, 5.7, -3.2)
+script = ExtResource("varal")
+largura = 7
+sorteio = 10
+
+[node name="Varal3" type="Node3D" parent="Varais"]
+position = Vector3(11.5, 7.6, -3.2)
+script = ExtResource("varal")
+largura = 7
+sorteio = 17
+
+[node name="Varal4" type="Node3D" parent="Varais"]
+position = Vector3(28.5, 7.2, -3.2)
+script = ExtResource("varal")
+largura = 8
+sorteio = 24
+
+[node name="Varal5" type="Node3D" parent="Varais"]
+position = Vector3(38, 5.6, -3.2)
+script = ExtResource("varal")
+largura = 7
+sorteio = 31
+
+[node name="Varal6" type="Node3D" parent="Varais"]
+position = Vector3(45.5, 7.4, -3.2)
+script = ExtResource("varal")
+largura = 8
+sorteio = 38
+
+[node name="Varal7" type="Node3D" parent="Varais"]
+position = Vector3(54, 5.9, -3.2)
+script = ExtResource("varal")
+largura = 8
+sorteio = 45
+
+[node name="Luzes" type="Node3D" parent="."]
+
+[node name="Forno" type="OmniLight3D" parent="Luzes"]
+position = Vector3(14.62, 1.22, -5.65)
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 2.6
+omni_range = 4.2
+omni_attenuation = 1.4
+script = ExtResource("fogo")
+
+[node name="Chama" type="MeshInstance3D" parent="Luzes/Forno"]
+position = Vector3(0, -0.2, -0.24)
+cast_shadow = 0
+mesh = SubResource("labareda")
+
+[node name="Verdura" type="OmniLight3D" parent="Luzes"]
+position = Vector3(7.4, 2.3, -6.6)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 0.7
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
+omni_range = 4.5
+
+[node name="Padaria" type="OmniLight3D" parent="Luzes"]
+position = Vector3(16.4, 2.3, -6.8)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 0.7
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
+omni_range = 4.5
+
+[node name="Deposito" type="OmniLight3D" parent="Luzes"]
+position = Vector3(23.6, 2.3, -6.6)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 0.7
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
+omni_range = 4.5
+
+[node name="Oleiro" type="OmniLight3D" parent="Luzes"]
+position = Vector3(51.9, 2.3, -6.6)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 0.7
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
+omni_range = 4.5
+
+[node name="SombraDaGaleria" type="OmniLight3D" parent="Luzes"]
+position = Vector3(26.6, 1.5, 0.9)
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 1.5
+light_specular = 0.15
+light_volumetric_fog_energy = 0.0
+omni_range = 4.5
+
+[node name="SombraDoToldo" type="OmniLight3D" parent="Luzes"]
+position = Vector3(15.7, 1.9, -3)
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 0.9
+light_specular = 0.15
+light_volumetric_fog_energy = 0.0
+omni_range = 2.6
+
+[node name="BancaDoVerdureiro" type="OmniLight3D" parent="Luzes"]
+position = Vector3(7.6, 1.9, -3)
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 0.4
+light_specular = 0.15
+light_volumetric_fog_energy = 0.0
+omni_range = 2.4
+
+[node name="BancaDoOleiro" type="OmniLight3D" parent="Luzes"]
+position = Vector3(51.9, 1.9, -3)
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 0.4
+light_specular = 0.15
+light_volumetric_fog_energy = 0.0
+omni_range = 2.4
+
+[node name="LaDeFora" type="Node3D" parent="."]
+
+[node name="Arvore1" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(24, 5, -46)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Arvore2" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(27, 5, -48)
+rotation_degrees = Vector3(0, 69, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore3" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(34.5, 5, -44)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Arvore4" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(40, 5, -50)
+rotation_degrees = Vector3(0, 6, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Arvore5" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(44, 5, -47)
+rotation_degrees = Vector3(0, 245, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore6" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(12, 5, -50)
+rotation_degrees = Vector3(0, 272, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Arvore7" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(52, 5, -52)
+rotation_degrees = Vector3(0, 286, 0)
+scale = Vector3(1.2, 1.2, 1.2)

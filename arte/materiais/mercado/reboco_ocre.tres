@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/parede_gasta.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_plaster_broken_cor.jpg" id="rough_plaster_broken_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_plaster_broken_relevo.jpg" id="rough_plaster_broken_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_plaster_broken_arm.jpg" id="rough_plaster_broken_arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+[ext_resource type="Texture2D" path="res://arte/texturas/brick_wall_12_cor.jpg" id="brick_wall_12_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/brick_wall_12_relevo.jpg" id="brick_wall_12_relevo"]
+
+[resource]
+resource_name = "reboco_ocre"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("rough_plaster_broken_cor")
+shader_parameter/relevo = ExtResource("rough_plaster_broken_relevo")
+shader_parameter/arm = ExtResource("rough_plaster_broken_arm")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tijolo_cor = ExtResource("brick_wall_12_cor")
+shader_parameter/tijolo_relevo = ExtResource("brick_wall_12_relevo")
+shader_parameter/tinta = Color(0.86, 0.6, 0.33, 1)
+shader_parameter/pintar = 0.75
+shader_parameter/tijolo_escala = 2.0
+shader_parameter/tijolo_tinta = Color(0.58, 0.5, 0.45, 1)
+shader_parameter/falhas = 0.34
+shader_parameter/manchas = 0.42
+shader_parameter/terra = 0.5
+shader_parameter/escorrido = 0.45
+shader_parameter/forca_do_relevo = 0.55

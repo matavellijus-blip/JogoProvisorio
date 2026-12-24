@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/parede_gasta.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/clay_plaster_cor.jpg" id="clay_plaster_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/clay_plaster_relevo.jpg" id="clay_plaster_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/clay_plaster_arm.jpg" id="clay_plaster_arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "reboco_de_dentro"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("clay_plaster_cor")
+shader_parameter/relevo = ExtResource("clay_plaster_relevo")
+shader_parameter/arm = ExtResource("clay_plaster_arm")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tinta = Color(0.66, 0.54, 0.42, 1)
+shader_parameter/manchas = 0.5
+shader_parameter/terra = 0.5
+shader_parameter/escorrido = 0.2

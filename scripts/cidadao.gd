@@ -8,6 +8,11 @@ extends Combatente
 
 signal chegou
 
+## Os corpos modelados do povo (ferramentas/construir_povo.py).
+const MODELOS := "res://arte/modelos/personagens/povo/%s.glb"
+const HOMENS: Array[String] = ["homem_a", "homem_b", "homem_c"]
+const MULHERES: Array[String] = ["mulher_a", "mulher_b", "mulher_c"]
+const LINHO := Color(0.8, 0.75, 0.66)
 const APARENCIA_DE_RUA: Array[String] = ["comprida", "veu", "cor_veu", "avental", "cego", "listras", "soldado", "crianca"]
 const PANOS: Array[Color] = [
 	Color(0.78, 0.71, 0.58), Color(0.66, 0.54, 0.4), Color(0.55, 0.42, 0.3), Color(0.72, 0.6, 0.36),
@@ -25,6 +30,9 @@ const PANOS: Array[Color] = [
 ## Guarda de serviço: túnica de manga comprida, cinto, manto, gorro e espada na bainha.
 @export var soldado := false
 @export var crianca := false
+
+## Quanta poeira da rua a barra da roupa juntou. Só no corpo modelado.
+@export_range(0.0, 1.0) var poeira := 0.35
 
 ## Multiplica o passo: 0 espera parado, 2 anda depressa.
 var pressa := 1.0
@@ -56,6 +64,12 @@ static func dar_aparencia(quem: Cidadao, numero: int) -> void:
 	quem.veu = mulher and sorte.randf() < 0.7
 	quem.barba = not mulher and sorte.randf() < 0.5
 	quem.listras = sorte.randf() < 0.45
+	var idoso := quem.cor_cabelo == Color(0.6, 0.58, 0.55)
+	var corpo: String = (MULHERES if mulher else HOMENS)[sorte.randi() % 3]
+	if idoso:
+		corpo = "velha" if mulher else "velho"
+	quem.modelo = load(MODELOS % corpo)
+	quem.poeira = sorte.randf_range(0.2, 0.6)
 
 
 func aparencia() -> Array[String]:
@@ -105,6 +119,22 @@ func _seguir_rota(delta: float) -> void:
 func _virar_aos_poucos(rumo: Vector3, delta: float) -> void:
 	if Vector2(rumo.x, rumo.z).length() > 0.02:
 		rotation.y = lerp_angle(rotation.y, atan2(-rumo.x, -rumo.z), minf(8.0 * delta, 1.0))
+
+
+func _vestir_modelo() -> void:
+	super()
+	var corpo := _corpo_modelado
+	if not avental:
+		corpo.tirar("Avental")
+	if not manto:
+		corpo.tirar("Manto")
+	# O véu cobre o cabelo preso atrás da cabeça.
+	corpo.tirar("Coque" if veu else "Veu")
+	corpo.usar_na_roupa("Corpo", {"listras": 1.0 if listras else 0.0, "poeira": poeira})
+	corpo.usar_na_roupa("Avental", {"cor_do_pano": LINHO, "poeira": poeira * 1.3})
+	corpo.usar_na_roupa("Veu", {"cor_do_pano": cor_veu, "poeira": 0.0})
+	if cego:
+		corpo.trocar_material("olho", "olho_cego")
 
 
 func _montar() -> void:

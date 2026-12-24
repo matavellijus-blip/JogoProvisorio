@@ -123,18 +123,19 @@ class Base:
 
     def montar(self, ficha):
         v = self.v.copy()
-        idades = {"young": 1 - ficha["velho"], "old": ficha["velho"]}
+        sexo = ficha.get("sexo", "male")
+        idades = {"child": 1.0} if ficha.get("crianca") else {"young": 1 - ficha["velho"], "old": ficha["velho"]}
         m, g = ficha["musculo"], ficha["peso"]
         musculos = {"minmuscle": max(1 - 2 * m, 0), "averagemuscle": 1 - abs(2 * m - 1), "maxmuscle": max(2 * m - 1, 0)}
         gorduras = {"minweight": max(1 - 2 * g, 0), "averageweight": 1 - abs(2 * g - 1), "maxweight": max(2 * g - 1, 0)}
         for idade, a in idades.items():
             for etnia, b in ficha["etnia"].items():
                 if a * b:
-                    v += a * b * self.forma(f"macrodetails/{etnia}-male-{idade}")
+                    v += a * b * self.forma(f"macrodetails/{etnia}-{sexo}-{idade}")
             for musculo, b in musculos.items():
                 for gordura, c in gorduras.items():
                     if a * b * c:
-                        v += a * b * c * self.forma(f"macrodetails/universal-male-{idade}-{musculo}-{gordura}")
+                        v += a * b * c * self.forma(f"macrodetails/universal-{sexo}-{idade}-{musculo}-{gordura}")
         for nome, a in ficha["formas"].items():
             v += a * self.forma(nome)
         return v
@@ -832,8 +833,8 @@ class Arquivo:
         self.malhas.append(malha)
         return soma
 
-    def gravar(self, caminho):
-        nos = [{"name": "Soldado", "children": [1] + [len(OSSOS) + 1 + i for i in range(len(self.malhas))]}]
+    def gravar(self, caminho, nome="Soldado"):
+        nos = [{"name": nome, "children": [1] + [len(OSSOS) + 1 + i for i in range(len(self.malhas))]}]
         for i, (nome, pai, onde) in enumerate(OSSOS):
             de = (0, 0, 0) if pai is None else OSSOS[pai][2]
             no = {"name": nome, "translation": [float(a - b) for a, b in zip(onde, de)]}
@@ -901,7 +902,7 @@ def soldado(base, nome):
 
 # ---------------------------------------------------------------- mapa da pele
 
-def mapa_da_pele(corpo, rosto, lado=1024):
+def mapa_da_pele(corpo, rosto, lado=1024, arquivo="pele_mapa.png", com_barba=True):
     """Imagem que vale para todos: R = sangue (bochecha, nariz, orelha, lábio), G = pelos (sobrancelha e sombra da barba), B = manchas e sulcos."""
     f = corpo.base.faces["body"]
     lugar = np.full((lado, lado, 3), np.nan)
@@ -936,7 +937,7 @@ def mapa_da_pele(corpo, rosto, lado=1024):
     grosso = np.interp(x, [0.004, 0.008, 0.016, 0.028, 0.034], [0, 0.0027, 0.0031, 0.0018, 0])
     sobrancelha = suave(1.25, 0.55, np.abs(y - arco) / np.maximum(grosso, 1e-5) + 0.16 * fio) * (grosso > 1e-5) * frente
     na_cabeca = y > 0.83
-    sombra = np.where(na_cabeca, np.maximum(rosto.barba(p) * 0.5, rosto.cabelo(p) * 0.85), 0)
+    sombra = np.where(na_cabeca, np.maximum(rosto.barba(p) * 0.5 * com_barba, rosto.cabelo(p) * 0.85), 0)
     pelos = np.maximum(sobrancelha, sombra)
     k = np.stack([p @ r.normal(size=3) * 90 + r.uniform(0, 6) for _ in range(12)])
     manchas = 0.5 + 0.09 * np.sin(k).sum(0) * 0.6
@@ -944,7 +945,7 @@ def mapa_da_pele(corpo, rosto, lado=1024):
     manchas -= 0.12 * np.exp(-((y - b) / 0.0009) ** 2) * (x < 0.015) * frente * 3
     dados = np.stack([sangue, pelos, manchas], 1).reshape(lado, lado, 3)
     dados[~vale] = [0.35, 0, 0.5]
-    Image.fromarray((np.clip(dados, 0, 1) * 255).astype("u1")).save(os.path.join(SAIDA, "pele_mapa.png"))
+    Image.fromarray((np.clip(dados, 0, 1) * 255).astype("u1")).save(os.path.join(SAIDA, arquivo))
 
 
 def imagem_do_olho(lado=256):

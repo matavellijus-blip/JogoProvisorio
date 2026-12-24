@@ -8,6 +8,12 @@ extends Node3D
 		altura = valor
 		if is_node_ready():
 			_montar()
+## Desligado: os degraus de bloco somem, para um modelo pronto ficar no lugar.
+@export var aparece := true:
+	set(valor):
+		aparece = valor
+		if is_node_ready():
+			_montar()
 
 
 func _ready() -> void:
@@ -31,6 +37,8 @@ func alcanca(ponto: Vector3) -> bool:
 func _montar() -> void:
 	for filho in get_children():
 		filho.queue_free()
+	if not aparece:
+		return
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.5, 0.36, 0.22)
 	for lado: float in [-0.35, 0.35]:

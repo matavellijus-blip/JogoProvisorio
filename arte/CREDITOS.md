@@ -41,31 +41,40 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 ## Modelos (`arte/modelos/props/`)
 - [All Purpose Cleaner](https://polyhaven.com/a/all_purpose_cleaner), de Kuutti Siitonen
 - [Ceramic Vase 01](https://polyhaven.com/a/ceramic_vase_01), de James Ray Cock
+- [Clay Plaster](https://polyhaven.com/a/clay_plaster), de Amal Kumar
 - [Croissant](https://polyhaven.com/a/croissant), de Greg Zaal, Dario Barresi
 - [Electric Stove](https://polyhaven.com/a/electric_stove), de Kuutti Siitonen
 - [Fancy Picture Frame 01](https://polyhaven.com/a/fancy_picture_frame_01), de Rob Tuytel, Rico Cilliers
 - [Food Apple 01](https://polyhaven.com/a/food_apple_01), de Oliver Harries
+- [Food Pomegranate 01](https://polyhaven.com/a/food_pomegranate_01), de Oliver Harries
 - [Grass Medium 01](https://polyhaven.com/a/grass_medium_01), de Rob Tuytel, Rico Cilliers
 - [Hanging Picture Frame 03](https://polyhaven.com/a/hanging_picture_frame_03), de James Ray Cock
 - [Jug 01](https://polyhaven.com/a/jug_01), de Kuutti Siitonen
 - [Lemon](https://polyhaven.com/a/lemon), de Kuutti Siitonen
+- [Marble 01](https://polyhaven.com/a/marble_01), de Rob Tuytel
 - [Painted Wooden Cabinet](https://polyhaven.com/a/painted_wooden_cabinet), de Kirill Sannikov
 - [Painted Wooden Chair 01](https://polyhaven.com/a/painted_wooden_chair_01), de Kuutti Siitonen
 - [Painted Wooden Shelves](https://polyhaven.com/a/painted_wooden_shelves), de Kirill Sannikov
 - [Pears Asian 01](https://polyhaven.com/a/food_pears_asian_01), de Amal Kumar
+- [Planter Pot Clay](https://polyhaven.com/a/planter_pot_clay), de Amal Kumar
 - [Pot Enamel 01](https://polyhaven.com/a/pot_enamel_01), de Kuutti Siitonen
 - [Potted Plant 04](https://polyhaven.com/a/potted_plant_04), de James Ray Cock
+- [Rock Boulder Dry](https://polyhaven.com/a/rock_boulder_dry), de Dimitrios Savva, Rico Cilliers
 - [Tea Set 01](https://polyhaven.com/a/tea_set_01), de James Ray Cock, Rico Cilliers, Jurita Burger
 - [Vintage Electric Kettle](https://polyhaven.com/a/vintage_electric_kettle), de SV Garip
 - [Vintage Microwave](https://polyhaven.com/a/vintage_microwave), de Adam Nekola
 - [Wall Clock](https://polyhaven.com/a/wall_clock), de PierreB3D
 - [Weed Plant 02](https://polyhaven.com/a/weed_plant_02), de Rob Tuytel, Rico Cilliers
 - [Wicker Basket 01](https://polyhaven.com/a/wicker_basket_01), de Kuutti Siitonen
+- [Wicker Basket 02](https://polyhaven.com/a/wicker_basket_02), de Kuutti Siitonen
 - [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01), de James Ray Cock
 - [Wooden Bowl 01](https://polyhaven.com/a/wooden_bowl_01), de Oliver Harries
 - [Wooden Bucket 01](https://polyhaven.com/a/wooden_bucket_01), de James Ray Cock
+- [Wooden Bucket 02](https://polyhaven.com/a/wooden_bucket_02), de James Ray Cock
 - [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board), de Kuutti Siitonen
+- [Wooden Ladder 02](https://polyhaven.com/a/wooden_ladder_02), de JN_3DPRINTINGNERD
 - [Wooden Ladder](https://polyhaven.com/a/wooden_ladder), de Miroslav Turura
+- [Wooden Stool 01](https://polyhaven.com/a/wooden_stool_01), de Kuutti Siitonen
 - [Yellow Onion](https://polyhaven.com/a/yellow_onion), de Kuutti Siitonen
 
 ## Corpos dos soldados (`arte/modelos/personagens/soldados/`)
@@ -73,7 +82,11 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - Túnica, manto, calça, botas, gorro, barba, cabelo, ossos e a pintura da pele foram feitos por nós, em `ferramentas/construir_soldados.py`.
 - São Sebastião (`sebastiao_oficial.glb` e `arte/texturas/sebastiao/`): modelo 3D gerado por Rafael no [Artlist](https://artlist.io/ai/3d-model-generator), adaptado em `ferramentas/vestir_sebastiao.py`. Braços, olhos, dentes e a malha da cabeça vêm do MakeHuman (CC0).
 
+## Corpos do povo (`arte/modelos/personagens/povo/`)
+- Mesma origem dos soldados: formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Túnicas, véus, aventais, mantos e cabelos foram feitos por nós, em `ferramentas/construir_povo.py`.
+
 ## Feito no projeto
+- `arte/modelos/cenario/mercado/`: rua, prédios, lojas, fonte, altar e objetos da cena S1B, modelados por `ferramentas/construir_mercado.py`.
 - `arte/modelos/cenario/quartel/`: quartel da cena S1, modelado por `ferramentas/construir_quartel.py`.
 - `arte/modelos/armas/`: espada de treino, espata, escudo, arco, flecha e bainha, modelados por `ferramentas/construir_armas.py`.
 - `arte/texturas/ruido.png` e `arte/texturas/fios.png`: manchas e fios de cabelo, desenhados por código.

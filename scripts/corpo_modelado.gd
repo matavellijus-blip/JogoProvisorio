@@ -139,6 +139,21 @@ func pintar(pele: Color, cabelo: Color, roupa: Color, manto: Color) -> void:
 		_malhas["Gorro"].set_instance_shader_parameter("cor_do_pano", Color(0.34, 0.24, 0.17))
 
 
+## Valores de uma peça de roupa só desta pessoa, como a cor do avental ou as listras da túnica.
+func usar_na_roupa(nome: String, valores: Dictionary) -> void:
+	if _malhas.has(nome):
+		for valor: String in valores:
+			_malhas[nome].set_instance_shader_parameter(valor, valores[valor])
+
+
+func trocar_material(de: String, para: String) -> void:
+	for no: MeshInstance3D in _malhas.values():
+		for i in no.mesh.get_surface_count():
+			var dele := no.mesh.surface_get_material(i)
+			if dele != null and dele.resource_name == de:
+				no.set_surface_override_material(i, material(para))
+
+
 ## Onde está a parte de cima do manto, para prender coisas nele.
 func ponto_do_manto() -> Transform3D:
 	var osso := _ossos.get_bone_global_pose(_manto_de_cima)

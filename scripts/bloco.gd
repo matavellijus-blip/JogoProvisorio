@@ -16,6 +16,11 @@ extends StaticBody3D
 	set(valor):
 		solido = valor
 		_atualizar()
+## Desligado: só a colisão, para quando um modelo pronto fica no lugar do bloco.
+@export var aparece := true:
+	set(valor):
+		aparece = valor
+		_atualizar()
 
 var _malha: MeshInstance3D
 var _colisao: CollisionShape3D
@@ -39,6 +44,7 @@ func _atualizar() -> void:
 	(_malha.mesh as BoxMesh).size = tamanho
 	(_malha.material_override as StandardMaterial3D).albedo_color = cor
 	_malha.position = centro
+	_malha.visible = aparece
 	(_colisao.shape as BoxShape3D).size = tamanho
 	_colisao.position = centro
 	_colisao.disabled = not solido

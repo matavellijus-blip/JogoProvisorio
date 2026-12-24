@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/modelos/personagens/povo/olho_cego.png" id="cor"]
+
+[resource]
+resource_name = "olho_cego"
+albedo_texture = ExtResource("cor")
+uv1_scale = Vector3(1, 1, 1)
+roughness = 0.2
+metallic_specular = 0.6

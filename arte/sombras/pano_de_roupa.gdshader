@@ -13,7 +13,9 @@ uniform vec3 cor_do_enfeite : source_color = vec3(0.24, 0.1, 0.12);
 /// Para tingir uma peça de outra cor com a mesma cor da pessoa (a calça, por exemplo).
 uniform vec3 banho : source_color = vec3(1.0);
 instance uniform vec3 cor_do_pano : source_color, instance_index(3) = vec3(0.8, 0.77, 0.7);
-/// Poeira do pátio, que sobe da barra.
+/// As duas faixas verticais das túnicas romanas, na frente e nas costas (0 = sem elas).
+instance uniform float listras : hint_range(0.0, 1.0), instance_index(5) = 0.0;
+/// Poeira do chão, que sobe da barra.
 instance uniform float poeira : hint_range(0.0, 1.0), instance_index(4) = 0.4;
 
 varying vec3 feitio;
@@ -50,6 +52,11 @@ void fragment() {
 		// Pelo lugar no corpo, e não pela manga: assim a rodela passa inteira pela costura do ombro.
 		marca = max(marca, rodela(vec2(abs(UV2.x) - 0.115, UV2.y - 0.752) * 1.75, 0.042));
 		cor = mix(cor, cor_do_enfeite * (0.7 + 0.6 * t), clamp(marca, 0.0, 1.0) * 0.92);
+	}
+	if (listras > 0.0 && feitio.g < 0.5) {
+		float lado = abs(UV2.x) - 0.052 - 0.012 * smoothstep(0.53, 0.3, UV2.y);
+		float faixa = smoothstep(0.0095, 0.008, abs(lado)) * smoothstep(0.835, 0.825, UV2.y);
+		cor = mix(cor, cor_do_enfeite * (0.7 + 0.6 * t), faixa * listras * 0.9);
 	}
 	cor *= (0.86 + 0.28 * grande) * mix(0.5, 1.06, feitio.r);
 	AO = mix(0.35, 1.0, feitio.r);

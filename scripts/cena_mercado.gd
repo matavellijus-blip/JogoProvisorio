@@ -56,6 +56,16 @@ var _estilo: EstiloSanto
 # Preparação
 
 
+## Antes de o corpo ser montado: Sebastião com o rosto e o manto do treino.
+func _enter_tree() -> void:
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao_oficial")
+
+
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _preparar() -> void:
 	parte = comecar_em
 	comecar_em = Parte.ABERTURA
@@ -68,12 +78,13 @@ func _preparar() -> void:
 	santo.boneco.mostrar_escudo(false)
 	santo.boneco.vestir_manto(true)
 	_travar([])
-	_pano = _por_o_pano_no_manto()
+	_pano = _costurar_o_pano()
 	_mao_do_pao = santo.boneco.palma(true)
 	padeira.rotation.y = PI
 	veterano.palma(false).add_child(Adereco.bengala())
 	_por_os_sacos()
 	_ligar_a_bica()
+	_preparar_o_ar()
 	_criar_pontos()
 	_abrir_bancas()
 	match parte:
@@ -89,6 +100,35 @@ func _preparar() -> void:
 	_lado.call("centralizar")
 	_camera.enquadrar($Tomadas/Alto if parte == Parte.ABERTURA else _lado)
 	_camera.make_current()
+
+
+## O pano já vem costurado no manto modelado. Este é o volume que aparece nele com o pão dentro.
+func _costurar_o_pano() -> Node3D:
+	if not santo.boneco.costurar_remendo():
+		return _por_o_pano_no_manto()
+	var volume := MeshInstance3D.new()
+	var bojo := SphereMesh.new()
+	bojo.radius = 0.095
+	bojo.height = 0.19
+	bojo.radial_segments = 28
+	bojo.rings = 14
+	bojo.material = CorpoModelado.material("remendo")
+	volume.mesh = bojo
+	volume.position = Vector3(0.272, -0.55, -0.045)
+	volume.rotation = Vector3(0.05, -0.38, 0.05)
+	volume.scale = Vector3(0.02, 0.95, 0.8)
+	volume.visible = false
+	santo.boneco.manto_no().add_child(volume)
+	return volume
+
+
+## O ar da rua: pó na luz da manhã e a terra que os pés levantam.
+func _preparar_o_ar() -> void:
+	Impacto.detalhado = true
+	var po := ParticulasDeLuta.po_no_ar(Vector3(76, 4.5, 8), 640)
+	po.position = Vector3(28, 2.4, -0.5)
+	add_child(po)
+	santo.boneco.pisou.connect(func() -> void: Impacto.poeira(santo.boneco.global_position, 0.1))
 
 
 func _por_os_sacos() -> void:
@@ -115,25 +155,10 @@ func _ligar_a_bica() -> void:
 
 
 func _abrir_bancas() -> void:
-	povo.nova_banca($Altares/Verdureiro, Vector3(7.6, 0, -2.25), $Verdureiro, Adereco.pao).compra = _verdura
+	povo.nova_banca($Altares/Verdureiro, Vector3(7.6, 0, -2.25), $Verdureiro, Adereco.pao).compra = Adereco.verdura
 	povo.nova_banca($Altares/Padaria, Vector3(15.0, 0, -2.2), padeira, Adereco.pao)
 	povo.nova_banca($Altares/Oleiro, Vector3(51.6, 0, -2.25), $Oleiro, Adereco.jarro)
 	povo.comecar()
-
-
-func _verdura() -> Node3D:
-	var cesto := Node3D.new()
-	for i in 3:
-		var maco := MeshInstance3D.new()
-		var malha := BoxMesh.new()
-		malha.size = Vector3(0.1, 0.1, 0.22)
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color(0.35, 0.5, 0.25).lightened(0.08 * i)
-		malha.material = material
-		maco.mesh = malha
-		maco.position = Vector3(-0.1 + 0.1 * i, 0.02, 0)
-		cesto.add_child(maco)
-	return cesto
 
 
 func _criar_pontos() -> void:
@@ -636,16 +661,17 @@ func _guardar_o_pao() -> void:
 	await _esperar(1.3)
 	santo.boneco.posar_para({"segurando": 0.0}, 0.6)
 	for pao in _paes:
-		pao.reparent(_pano)
+		pao.reparent(santo.boneco.manto_no())
 		var andar := pao.create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-		andar.tween_property(pao, "position", Vector3(-0.02, 0.0, 0.0), 0.8)
+		andar.tween_property(pao, "position", _pano.position, 0.8)
 		andar.tween_property(pao, "rotation", Vector3(0, 0, PI / 2), 0.8)
 	santo.boneco.tocar(func() -> Vector3: return _pano.global_position, 0.7)
 	await _esperar(1.3)
 	for pao in _paes:
 		pao.visible = false
 	# O pano deixa de estar vazio.
-	create_tween().tween_property(_pano, "scale", Vector3(2.8, 0.95, 1.0), 0.4)
+	_pano.visible = true
+	create_tween().tween_property(_pano, "scale", Vector3(0.36, 0.95, 0.85) if santo.boneco.modelo else Vector3(2.8, 0.95, 1.0), 0.4)
 	marcou.emit("pao_guardado")
 	await _esperar(0.5)
 	await santo.boneco.soltar(0.6)
