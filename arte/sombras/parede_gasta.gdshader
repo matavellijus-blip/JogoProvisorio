@@ -19,6 +19,15 @@ uniform vec3 tijolo_tinta : source_color = vec3(1.0);
 /// Quanto do reboco caiu.
 uniform float falhas : hint_range(0.0, 1.0) = 0.0;
 
+group_uniforms pintura;
+/// Tinta com transparência, repetida de lado. Medida em metros; zero = sem pintura.
+uniform sampler2D pintura : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_transparent;
+uniform vec2 pintura_medida = vec2(0.0);
+/// Lugar no mundo do canto de baixo da pintura (ao longo da parede, altura).
+uniform vec2 pintura_zero = vec2(0.0);
+/// Quanto da tinta já se foi.
+uniform float desbotada : hint_range(0.0, 1.0) = 0.3;
+
 group_uniforms desgaste;
 uniform sampler2D ruido : filter_linear_mipmap, repeat_enable;
 uniform float manchas : hint_range(0.0, 1.0) = 0.35;
@@ -54,6 +63,12 @@ void fragment() {
 	vec3 normal = texture(relevo, UV).rgb;
 	float cinza = dot(base, vec3(0.3, 0.59, 0.11));
 	base = mix(base, vec3(cinza * 1.7), pintar) * tinta;
+	if (pintura_medida.x > 0.0) {
+		vec2 folha = (na_parede - pintura_zero) / pintura_medida;
+		vec4 tinta_da_mao = texture(pintura, vec2(folha.x, 1.0 - folha.y));
+		float gasta = smoothstep(1.05, 0.45, media * 0.65 + fina * 0.35 + desbotada * 0.5);
+		base = mix(base, tinta_da_mao.rgb * (0.55 + cinza * 0.62), tinta_da_mao.a * mix(1.0, gasta, 0.85) * step(0.0, folha.y) * step(folha.y, 1.0));
+	}
 	float buraco = 0.0;
 	if (falhas > 0.0) {
 		float campo = media * 0.6 + fina * 0.25 + grande * 0.15 + smoothstep(1.4, 0.0, lugar.y) * 0.07;

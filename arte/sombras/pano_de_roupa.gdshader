@@ -17,11 +17,24 @@ instance uniform vec3 cor_do_pano : source_color, instance_index(3) = vec3(0.8, 
 instance uniform float listras : hint_range(0.0, 1.0), instance_index(5) = 0.0;
 /// Poeira do chão, que sobe da barra.
 instance uniform float poeira : hint_range(0.0, 1.0), instance_index(4) = 0.4;
+/// Altura do banco, no corpo de altura 1: a parte de trás da saia para em cima dele (0 = de pé).
+instance uniform float assento : instance_index(6) = 0.0;
 
 varying vec3 feitio;
 
 void vertex() {
 	feitio = COLOR.rgb;
+	if (assento > 0.0 && COLOR.b > 0.0) {
+		// O pano do colo passa por cima das coxas, que vão do quadril ao joelho.
+		vec3 coxa = vec3(0.058 * sign(VERTEX.x), assento + 0.012, clamp(VERTEX.z, -0.245, 0.0));
+		vec3 fora = VERTEX - coxa;
+		float grossa = mix(0.07, 0.062, -coxa.z / 0.245);
+		float perto = length(fora);
+		if (perto < grossa && VERTEX.z < -0.03) {
+			VERTEX = coxa + normalize(fora + vec3(0.0, 0.004, 0.0)) * grossa;
+		}
+		VERTEX.y = mix(VERTEX.y, max(VERTEX.y, assento), smoothstep(-0.19, -0.16, VERTEX.z));
+	}
 }
 
 float rodela(vec2 p, float raio) {

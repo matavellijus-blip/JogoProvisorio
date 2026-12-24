@@ -120,3 +120,23 @@ func _por_o_pano_no_manto() -> Node3D:
 	pano.rotation = Vector3(0.12, 0, -0.06)
 	santo.boneco.manto_no().add_child(pano)
 	return pano
+
+
+## O pano já vem costurado no manto modelado. Este é o volume que aparece nele com o pão dentro.
+func _costurar_o_pano() -> Node3D:
+	if not santo.boneco.costurar_remendo():
+		return _por_o_pano_no_manto()
+	var volume := MeshInstance3D.new()
+	var bojo := SphereMesh.new()
+	bojo.radius = 0.095
+	bojo.height = 0.19
+	bojo.radial_segments = 28
+	bojo.rings = 14
+	bojo.material = CorpoModelado.material("remendo")
+	volume.mesh = bojo
+	volume.position = Vector3(0.272, -0.55, -0.045)
+	volume.rotation = Vector3(0.05, -0.38, 0.05)
+	volume.scale = Vector3(0.02, 0.95, 0.8)
+	volume.visible = false
+	santo.boneco.manto_no().add_child(volume)
+	return volume

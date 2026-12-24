@@ -10,6 +10,9 @@ const CAMADA_TELHADO := 2
 
 const DEGRAU := 0.2
 
+## Desligado, fica só a colisão: outra cena traz o cenário modelado.
+@export var aparece := true
+
 var _corpo: StaticBody3D
 var _malhas: Dictionary[String, SurfaceTool] = {}
 var _cores: Dictionary[String, Color] = {}
@@ -44,6 +47,8 @@ func terminar() -> void:
 
 
 func malha(forma: Mesh, onde: Transform3D, cor: Color, camada := CAMADA_GERAL) -> void:
+	if not aparece:
+		return
 	# Lajes não têm as mesmas informações das formas prontas do Godot, então vão em outra malha.
 	var chave := "%s|%d|%s" % [cor.to_html(), camada, "laje" if forma is ArrayMesh else "forma"]
 	if not _malhas.has(chave):

@@ -42,6 +42,8 @@ VARIANTES = {
         "formas": {"nose/nose-hump-incr": 0.5, "nose/nose-scale-vert-incr": 0.25, "cheek/l-cheek-bones-incr": 0.5, "cheek/r-cheek-bones-incr": 0.5}},
     "menino": {"crianca": True, "etnia": {"caucasian": 0.9, "african": 0.1}, "velho": 0.0, "musculo": 0.5, "peso": 0.42, "camadas": 7, "cabelo": 0.017, "calvo": 0.0,
         "formas": {}},
+    "menina": {"crianca": True, "sexo": "female", "etnia": {"caucasian": 1.0}, "velho": 0.0, "musculo": 0.5, "peso": 0.42, "camadas": 7, "cabelo": 0.009, "calvo": 0.0,
+        "formas": {"head/head-round": 0.4}},
 }
 
 

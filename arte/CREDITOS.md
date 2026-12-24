@@ -86,6 +86,8 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - Mesma origem dos soldados: formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Túnicas, véus, aventais, mantos e cabelos foram feitos por nós, em `ferramentas/construir_povo.py`.
 
 ## Feito no projeto
+- `arte/modelos/cenario/casa_romana/`: casa, rua, móveis, correntes, lança, dado e bebê da cena S2, modelados por `ferramentas/construir_casa_romana.py`.
+- `arte/texturas/afresco_*.png` e `arte/texturas/mosaico_*.jpg`: pinturas de parede e mosaico, desenhados por `ferramentas/pintar_casa_romana.py`. O estilo de linhas vermelhas e verdes segue as casas de [Óstia](https://ostia-antica.org/dict/topics/paintings/mols.htm); os desenhos são nossos.
 - `arte/modelos/cenario/mercado/`: rua, prédios, lojas, fonte, altar e objetos da cena S1B, modelados por `ferramentas/construir_mercado.py`.
 - `arte/modelos/cenario/quartel/`: quartel da cena S1, modelado por `ferramentas/construir_quartel.py`.
 - `arte/modelos/armas/`: espada de treino, espata, escudo, arco, flecha e bainha, modelados por `ferramentas/construir_armas.py`.

@@ -104,6 +104,43 @@ def _arredondar(cantos, quanto=0.16):
     return saida
 
 
+def assentar(cantos, sulco):
+    """Põe no chão uma pedra com este contorno, um pouco torta e com a borda arredondada."""
+    contorno = _arredondar(cantos)
+    cx = sum(p[0] for p in contorno) / len(contorno)
+    cz = sum(p[1] for p in contorno) / len(contorno)
+    alto = sorte.uniform(-0.013, 0.003) - sulco
+    inclina = (sorte.uniform(-0.012, 0.012), sorte.uniform(-0.012, 0.012))
+    tom = sorte.random()
+    bm = bmesh.new()
+    camada = bm.loops.layers.uv.verify()
+    aneis = []
+    for encolhe, y, borda in ((0.0, -0.045, 1.0), (0.014, -0.01, 0.8), (0.06, 0.002, 0.0)):
+        anel = []
+        for x, z in contorno:
+            d = math.hypot(x - cx, z - cz)
+            f = max(1 - encolhe / max(d, 1e-6), 0.2)
+            px, pz = cx + (x - cx) * f, cz + (z - cz) * f
+            anel.append((bm.verts.new(ponto(px, alto + y + inclina[0] * (px - cx) + inclina[1] * (pz - cz), pz)), borda))
+        aneis.append(anel)
+    n = len(contorno)
+    faces = []
+    for a, b in zip(aneis, aneis[1:]):
+        for k in range(n):
+            faces.append([a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]])
+    faces.append(aneis[-1])
+    for cantos_ in faces:
+        face = bm.faces.new([v for v, _ in cantos_])
+        face.smooth = True
+        valores = {v: b for v, b in cantos_}
+        for canto in face.loops:
+            canto[camada].uv = (tom, valores[canto.vert])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if sum(f.normal.z for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    base._grupo.juntar(bm, "basalto", uv_pronto=True)
+
+
 def calcamento():
     """Pedras de basalto de muitos lados. A imagem da pedra vem do lugar no mundo; a UV leva a sorte de cada pedra e a distância da borda."""
     g = Grupo("calcamento")
@@ -125,41 +162,10 @@ def calcamento():
         if max(z for _, z in cantos) < -3.7:
             continue
         g.usar("trecho_%d" % min(max(int((meio[0] - ESQUERDA) / 11), 0), 7))
-        contorno = _arredondar(cantos)
-        cx = sum(p[0] for p in contorno) / len(contorno)
-        cz = sum(p[1] for p in contorno) / len(contorno)
+        cz = sum(p[1] for p in cantos) / len(cantos)
         # Trilhas gastas pelas rodas, na frente e atrás de quem anda.
         sulco = 0.012 * max(math.exp(-((cz - 2.35) / 0.17) ** 2), math.exp(-((cz - 3.75) / 0.17) ** 2))
-        alto = sorte.uniform(-0.013, 0.003) - sulco
-        inclina = (sorte.uniform(-0.012, 0.012), sorte.uniform(-0.012, 0.012))
-        tom = sorte.random()
-        bm = bmesh.new()
-        camada = bm.loops.layers.uv.verify()
-        aneis = []
-        for encolhe, y, borda in ((0.0, -0.045, 1.0), (0.014, -0.01, 0.8), (0.06, 0.002, 0.0)):
-            anel = []
-            for x, z in contorno:
-                d = math.hypot(x - cx, z - cz)
-                f = max(1 - encolhe / max(d, 1e-6), 0.2)
-                px, pz = cx + (x - cx) * f, cz + (z - cz) * f
-                anel.append((bm.verts.new(ponto(px, alto + y + inclina[0] * (px - cx) + inclina[1] * (pz - cz), pz)), borda))
-            aneis.append(anel)
-        n = len(contorno)
-        faces = []
-        for a, b in zip(aneis, aneis[1:]):
-            for k in range(n):
-                faces.append([a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]])
-        faces.append(aneis[-1])
-        for cantos_ in faces:
-            face = bm.faces.new([v for v, _ in cantos_])
-            face.smooth = True
-            valores = {v: b for v, b in cantos_}
-            for canto in face.loops:
-                canto[camada].uv = (tom, valores[canto.vert])
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        if sum(f.normal.z for f in bm.faces) < 0:
-            bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        base._grupo.juntar(bm, "basalto", uv_pronto=True)
+        assentar(cantos, sulco)
     return g
 
 

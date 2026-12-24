@@ -1,10 +1,11 @@
 class_name Adereco
 extends RefCounted
-## Objetos de mão: jarro, saco, pão, bastão, tábua de cera (modelados) e lança, bebê, dados (em blocos).
-## Cada função devolve um nó novo. Os modelos saem de ferramentas/construir_mercado.py.
+## Objetos de mão: jarro, saco, pão, bastão, tábua de cera, lança, bebê, dados.
+## Cada função devolve um nó novo. Os modelos saem de ferramentas/construir_mercado.py e construir_casa_romana.py.
 
 const MADEIRA := Color(0.42, 0.31, 0.2)
 const MODELOS := "res://arte/modelos/cenario/mercado/%s.gltf"
+const MODELOS_DA_CASA := "res://arte/modelos/cenario/casa_romana/%s.gltf"
 
 
 ## O zero fica no fundo do jarro.
@@ -46,24 +47,23 @@ static func meio_pao(lado: float) -> Node3D:
 ## Bebê enrolado em faixas, para os braços da mãe.
 static func bebe() -> Node3D:
 	var no := Node3D.new()
-	_bloco(no, Vector3(0.36, 0.13, 0.14), Vector3(0.03, 0, 0), Color(0.88, 0.84, 0.76))
-	for i in 4:
-		_bloco(no, Vector3(0.012, 0.134, 0.144), Vector3(-0.09 + 0.08 * i, 0, 0), Color(0.74, 0.68, 0.58))
-	_bloco(no, Vector3(0.11, 0.11, 0.11), Vector3(-0.2, 0.015, 0), Color(0.76, 0.6, 0.5))
+	var modelo := _modelo("bebe", MODELOS_DA_CASA)
+	modelo.rotation.y = PI
+	no.add_child(modelo)
 	return no
 
 
 ## Lança de serviço. O zero é o ponto onde a mão segura.
 static func lanca() -> Node3D:
-	var no := Node3D.new()
-	_bloco(no, Vector3(0.03, 2.1, 0.03), Vector3(0, 0.1, 0), MADEIRA)
-	_bloco(no, Vector3(0.055, 0.2, 0.02), Vector3(0, 1.22, 0), Color(0.75, 0.78, 0.84))
-	return no
+	return _modelo("lanca", MODELOS_DA_CASA)
 
 
+## Um pouco maior do que um dado de verdade, para se ver de longe.
 static func dado() -> Node3D:
 	var no := Node3D.new()
-	_bloco(no, Vector3(0.035, 0.035, 0.035), Vector3(0, 0.018, 0), Color(0.92, 0.9, 0.84))
+	var modelo := _modelo("dado", MODELOS_DA_CASA)
+	modelo.scale = Vector3.ONE * 1.7
+	no.add_child(modelo)
 	return no
 
 
@@ -91,8 +91,8 @@ static func verdura() -> Node3D:
 	return no
 
 
-static func _modelo(nome: String) -> Node3D:
-	var no: Node3D = (load(MODELOS % nome) as PackedScene).instantiate()
+static func _modelo(nome: String, pasta := MODELOS) -> Node3D:
+	var no: Node3D = (load(pasta % nome) as PackedScene).instantiate()
 	Mercado.gastar(no)
 	return no
 

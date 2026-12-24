@@ -11,6 +11,8 @@ const MATERIAIS := "res://arte/materiais/soldado/%s.tres"
 ## Altura do tornozelo e tamanho da perna do modelo, com altura 1.
 const TORNOZELO := 0.046
 const PERNA := 0.24
+## Do quadril de quem está sentado até a tábua do banco.
+const FOLGA_DO_ASSENTO := 0.016
 
 static var _prontos: Dictionary[String, Material] = {}
 
@@ -35,6 +37,7 @@ var _malhas: Dictionary[String, MeshInstance3D] = {}
 var _na_tela := VisibleOnScreenNotifier3D.new()
 var _tempo := 0.0
 var _boca := 0.0
+var _assento := 0.0
 var _piscar_em := 0.0
 var _lugar := Vector3.ZERO
 var _tem_lugar := false
@@ -188,9 +191,19 @@ func acompanhar(delta: float, solto: float) -> void:
 			var perna := _quadril.basis * _coxas[lado].basis * _joelhos[lado].basis
 			pe = pe.slerp(perna.inverse().get_rotation_quaternion(), pes_no_chao)
 		_ossos.set_bone_pose_rotation(_pes[lado], pe)
+	_pousar_a_saia()
 	if delta > 0.0:
 		_animar_rosto(delta)
 		_balancar_manto(delta, solto)
+
+
+## Sentada em um banco, a pessoa tem as coxas deitadas e as canelas em pé: a saia de trás não atravessa a tábua.
+func _pousar_a_saia() -> void:
+	var sentada := _coxas[0].rotation.x > 1.35 and _joelhos[0].rotation.x < -1.35
+	var assento := _quadril.position.y / altura - FOLGA_DO_ASSENTO if sentada else 0.0
+	if not is_equal_approx(assento, _assento):
+		_assento = assento
+		usar_na_roupa("Corpo", {"assento": assento})
 
 
 func _animar_rosto(delta: float) -> void:
