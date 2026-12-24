@@ -1,8 +1,9 @@
 @tool
 class_name Estatua
 extends Node3D
-## Estátua de um deus, em blocos, sobre um pedestal. Balança como um peso de verdade: empurrada no ritmo,
-## passa do ponto e cai para o lado em que estava. No chão, quebra nos próprios blocos, e fica o pedestal.
+## Estátua de um deus, de mármore, sobre um pedestal. Balança como um peso de verdade: empurrada no ritmo,
+## passa do ponto e cai para o lado em que estava. No chão, se parte
+## nos pedaços que vêm com ela, e fica o pedestal. Os modelos são de ferramentas/esculpir_deuses.py.
 ## O zero é o chão embaixo do pedestal, e a frente dela é +Z. "lado" é sempre -1 (esquerda) ou 1 (direita).
 
 ## Passou do ponto: agora cai sozinha.
@@ -12,9 +13,8 @@ signal quebrou(lado: int)
 enum Deus { JUPITER, MARTE, APOLO, MERCURIO, BACO, CERES, HERCULES }
 enum Estado { PARADA, SOLTA, CAINDO, QUEBRADA }
 
-const MARMORE := Color(0.86, 0.84, 0.79)
-const PEDRA := Color(0.62, 0.59, 0.54)
-const BRONZE := Color(0.62, 0.46, 0.22)
+const MODELO := "res://arte/modelos/cenario/casa_do_prefeito/%s"
+const ARQUIVOS: Array[String] = ["jupiter", "marte", "apolo", "mercurio", "baco", "ceres", "hercules"]
 const ALTURA_DO_PEDESTAL := 0.95
 const ALTURA := 1.95
 ## Metade da base. É a quina em que ela se apoia ao balançar.
@@ -50,6 +50,8 @@ var escudo: Node3D
 
 var _giro := 0.0
 var _corpo: Node3D
+## A estátua sem rachadura. Some quando os pedaços aparecem.
+var _inteira: Node3D
 var _pedacos: Array[Node3D] = []
 var _no_caminho: Array[Node3D] = []
 var _avisos: Array[MeshInstance3D] = []
@@ -156,6 +158,7 @@ func ja_quebrada(lado := 1) -> void:
 func _quebrar(pronta := false) -> void:
 	estado = Estado.QUEBRADA
 	mostrar_queda(false)
+	_inteira.visible = false
 	var fecha := passagem != 0 and passagem == lado_da_queda and not pronta
 	var sorte := RandomNumberGenerator.new()
 	sorte.seed = 31 + deus
@@ -164,6 +167,7 @@ func _quebrar(pronta := false) -> void:
 		mexer = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	for i in _pedacos.size():
 		var pedaco := _pedacos[i]
+		pedaco.visible = true
 		var onde := pedaco.global_transform
 		pedaco.reparent(self)
 		pedaco.global_transform = onde
@@ -240,143 +244,31 @@ func tirar_entulho(duracao := 0.9) -> void:
 
 
 func _montar_pedestal() -> void:
-	_bloco(self, Vector3(0.86, 0.14, 0.78), Vector3(0, 0.07, 0), PEDRA)
-	_bloco(self, Vector3(0.7, 0.67, 0.62), Vector3(0, 0.475, 0), PEDRA.lightened(0.08))
-	_bloco(self, Vector3(0.5, 0.3, 0.02), Vector3(0, 0.48, 0.315), PEDRA.darkened(0.12))
-	_bloco(self, Vector3(0.84, 0.14, 0.76), Vector3(0, 0.88, 0), PEDRA.lightened(0.02))
+	add_child(_trazer("pedestal.gltf"))
 
 
-## Corpo comum a todos, já em pedaços do tamanho em que se partem, e o sinal de cada deus.
 func _montar_deus() -> void:
-	_pedaco(Vector3(0.54, 0.09, 0.42), Vector3(0, 0.045, 0))
-	var comprida := deus in [Deus.CERES, Deus.JUPITER]
-	if comprida:
-		_pedaco(Vector3(0.4, 0.4, 0.28), Vector3(0, 0.28, 0))
-		_pedaco(Vector3(0.38, 0.4, 0.27), Vector3(0, 0.66, 0))
-	else:
-		for lado: float in [-1.0, 1.0]:
-			_pedaco(Vector3(0.14, 0.38, 0.16), Vector3(0.1 * lado, 0.27, 0.02 * lado))
-			_pedaco(Vector3(0.16, 0.38, 0.18), Vector3(0.1 * lado, 0.64, 0.01 * lado))
-		# Tronco de árvore atrás da perna, que nas cópias de mármore segura o peso.
-		_pedaco(Vector3(0.13, 0.6, 0.12), Vector3(-0.2, 0.38, -0.08), MARMORE.darkened(0.16))
-	for lado: float in [-1.0, 1.0]:
-		_pedaco(Vector3(0.1, 0.07, 0.2), Vector3(0.09 * lado, 0.12, 0.16))
-	_pedaco(Vector3(0.38, 0.28, 0.25), Vector3(0, 0.98, 0))
-	_pedaco(Vector3(0.44, 0.34, 0.27), Vector3(0, 1.28, 0))
-	_pedaco(Vector3(0.12, 0.1, 0.12), Vector3(0, 1.49, 0))
-	_pedaco(Vector3(0.2, 0.26, 0.22), Vector3(0, 1.65, 0.01))
-	match deus:
-		Deus.JUPITER:
-			_barba_e_cabelo()
-			_pedaco(Vector3(0.16, 0.8, 0.31), Vector3(-0.18, 1.02, 0), MARMORE.darkened(0.08))
-			_braco(Vector3(-0.4, 1.35, 0.06), Vector3(0.36, 0.11, 0.12))
-			_pedaco(Vector3(0.035, 1.75, 0.035), Vector3(-0.56, 0.95, 0.08), BRONZE)
-			_braco(Vector3(0.29, 1.16, 0.03), Vector3(0.12, 0.52, 0.13))
-			_pedaco(Vector3(0.09, 0.09, 0.24), Vector3(0.29, 0.86, 0.12), BRONZE)
-		Deus.MARTE:
-			_pedaco(Vector3(0.24, 0.13, 0.27), Vector3(0, 1.79, 0), BRONZE)
-			_pedaco(Vector3(0.04, 0.15, 0.34), Vector3(0, 1.91, -0.02), BRONZE.darkened(0.25))
-			_pedaco(Vector3(0.46, 0.18, 0.29), Vector3(0, 0.84, 0), BRONZE.darkened(0.15))
-			_braco(Vector3(-0.32, 1.3, 0.06), Vector3(0.2, 0.12, 0.14))
-			_pedaco(Vector3(0.035, 1.95, 0.035), Vector3(-0.43, 1.0, 0.08), BRONZE)
-			_braco(Vector3(0.29, 1.14, 0.03), Vector3(0.12, 0.5, 0.13))
-			escudo = _criar_escudo()
-		Deus.APOLO:
-			_cachos()
-			_braco(Vector3(-0.28, 1.16, 0.05), Vector3(0.11, 0.52, 0.12))
-			_braco(Vector3(0.3, 1.24, 0.1), Vector3(0.12, 0.12, 0.34))
-			for lado: float in [-0.1, 0.1]:
-				_pedaco(Vector3(0.035, 0.4, 0.04), Vector3(0.32 + lado, 1.32, 0.26), BRONZE)
-			_pedaco(Vector3(0.25, 0.04, 0.05), Vector3(0.32, 1.53, 0.26), BRONZE)
-			_pedaco(Vector3(0.22, 0.13, 0.08), Vector3(0.32, 1.1, 0.26), BRONZE)
-		Deus.MERCURIO:
-			_pedaco(Vector3(0.3, 0.04, 0.32), Vector3(0, 1.79, 0), BRONZE)
-			_pedaco(Vector3(0.19, 0.08, 0.2), Vector3(0, 1.84, 0), BRONZE)
-			for lado: float in [-1.0, 1.0]:
-				_pedaco(Vector3(0.14, 0.09, 0.03), Vector3(0.2 * lado, 1.88, 0), BRONZE.lightened(0.15))
-			_braco(Vector3(-0.28, 1.14, 0.03), Vector3(0.11, 0.5, 0.12))
-			_pedaco(Vector3(0.14, 0.16, 0.1), Vector3(-0.29, 0.82, 0.08), BRONZE.darkened(0.2))
-			_braco(Vector3(0.29, 1.2, 0.12), Vector3(0.11, 0.12, 0.36))
-			_pedaco(Vector3(0.03, 0.66, 0.03), Vector3(0.29, 1.36, 0.3), BRONZE)
-		Deus.BACO:
-			_cachos()
-			for i in 5:
-				_pedaco(Vector3(0.07, 0.07, 0.07), Vector3(-0.12 + 0.06 * i, 1.79 + 0.02 * (i % 2), 0.09), Color(0.36, 0.26, 0.42))
-			_braco(Vector3(0.33, 1.42, 0.05), Vector3(0.24, 0.12, 0.13))
-			_pedaco(Vector3(0.13, 0.17, 0.13), Vector3(0.45, 1.56, 0.07), BRONZE)
-			_braco(Vector3(-0.29, 1.16, 0.04), Vector3(0.12, 0.5, 0.13))
-			_pedaco(Vector3(0.2, 0.6, 0.18), Vector3(-0.3, 0.5, -0.02), MARMORE.darkened(0.12))
-		Deus.CERES:
-			_pedaco(Vector3(0.25, 0.1, 0.27), Vector3(0, 1.8, -0.02), MARMORE.darkened(0.1))
-			_pedaco(Vector3(0.27, 0.4, 0.08), Vector3(0, 1.6, -0.13), MARMORE.darkened(0.1))
-			_braco(Vector3(-0.3, 1.34, 0.08), Vector3(0.18, 0.12, 0.15))
-			_pedaco(Vector3(0.05, 1.3, 0.05), Vector3(-0.42, 1.12, 0.1), BRONZE)
-			_braco(Vector3(0.26, 1.14, 0.1), Vector3(0.12, 0.4, 0.14))
-			for i in 3:
-				_pedaco(Vector3(0.03, 0.34, 0.03), Vector3(0.21 + 0.05 * i, 1.06, 0.2), Color(0.76, 0.6, 0.26))
-		Deus.HERCULES:
-			_barba_e_cabelo()
-			_pedaco(Vector3(0.52, 0.2, 0.3), Vector3(0, 1.39, 0))
-			_pedaco(Vector3(0.24, 0.12, 0.26), Vector3(0, 1.81, 0), Color(0.6, 0.5, 0.34))
-			_braco(Vector3(-0.33, 1.14, 0.04), Vector3(0.15, 0.54, 0.16))
-			_pedaco(Vector3(0.15, 0.75, 0.15), Vector3(-0.34, 0.52, 0.06), MARMORE.darkened(0.25))
-			_braco(Vector3(0.33, 1.14, 0.04), Vector3(0.15, 0.54, 0.16))
-			_pedaco(Vector3(0.12, 0.5, 0.26), Vector3(0.37, 0.72, 0), Color(0.6, 0.5, 0.34))
+	var modelo := _trazer("deus_%s.glb" % ARQUIVOS[deus])
+	for peca: MeshInstance3D in modelo.get_children():
+		modelo.remove_child(peca)
+		peca.owner = null
+		_corpo.add_child(peca)
+		if peca.name == "Inteira":
+			_inteira = peca
+		else:
+			peca.visible = false
+			_pedacos.append(peca)
+	modelo.free()
+	if deus == Deus.MARTE:
+		escudo = _trazer("escudo.gltf")
+		escudo.position = Vector3(0.42, 0.52, 0.1)
+		escudo.rotation.y = 0.5
+		_corpo.add_child(escudo)
 
 
-## Oval, do tamanho do escudo dos soldados, com a peça redonda no meio.
-func _criar_escudo() -> Node3D:
-	var no := Node3D.new()
-	no.position = Vector3(0.42, 0.52, 0.1)
-	no.rotation.y = 0.5
-	_corpo.add_child(no)
-	for medidas: Vector3 in [Vector3(0.36, 0.52, 0.02), Vector3(0.32, 0.48, 0.035), Vector3(0.1, 0.1, 0.1)]:
-		var disco := CylinderMesh.new()
-		disco.top_radius = 1.0
-		disco.bottom_radius = 1.0
-		disco.height = 1.0
-		disco.radial_segments = 20
-		disco.rings = 1
-		var material := StandardMaterial3D.new()
-		material.albedo_color = BRONZE.darkened(0.35) if medidas.x > 0.35 else BRONZE.lightened(0.12 if medidas.x < 0.2 else 0.0)
-		material.roughness = 0.4
-		disco.material = material
-		var peca := MeshInstance3D.new()
-		peca.mesh = disco
-		peca.basis = Basis(Vector3(medidas.x, 0, 0), Vector3(0, 0, medidas.z), Vector3(0, -medidas.y, 0))
-		no.add_child(peca)
-	return no
-
-
-func _barba_e_cabelo() -> void:
-	_pedaco(Vector3(0.17, 0.12, 0.08), Vector3(0, 1.55, 0.11), MARMORE.darkened(0.12))
-	_pedaco(Vector3(0.25, 0.1, 0.27), Vector3(0, 1.79, 0), MARMORE.darkened(0.12))
-
-
-func _cachos() -> void:
-	_pedaco(Vector3(0.25, 0.1, 0.27), Vector3(0, 1.78, 0), MARMORE.darkened(0.12))
-	_pedaco(Vector3(0.24, 0.24, 0.07), Vector3(0, 1.62, -0.11), MARMORE.darkened(0.12))
-
-
-func _braco(onde: Vector3, tamanho: Vector3) -> void:
-	_pedaco(tamanho, onde)
-
-
-func _pedaco(tamanho: Vector3, onde: Vector3, cor := MARMORE) -> void:
-	_pedacos.append(_bloco(_corpo, tamanho, onde, cor))
-
-
-func _bloco(pai: Node3D, tamanho: Vector3, onde: Vector3, cor: Color) -> MeshInstance3D:
-	var malha := BoxMesh.new()
-	malha.size = tamanho
-	var material := StandardMaterial3D.new()
-	material.albedo_color = cor
-	material.roughness = 0.6
-	malha.material = material
-	var no := MeshInstance3D.new()
-	no.mesh = malha
-	no.position = onde
-	pai.add_child(no)
+static func _trazer(arquivo: String) -> Node3D:
+	var no := (load(MODELO % arquivo) as PackedScene).instantiate() as Node3D
+	Mercado.gastar(no)
 	return no
 
 

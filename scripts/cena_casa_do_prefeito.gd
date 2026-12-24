@@ -65,10 +65,12 @@ var _saida: StaticBody3D
 
 ## Antes de os corpos serem montados: a cara e as armas de cada guarda da patrulha.
 func _enter_tree() -> void:
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao_oficial")
 	var numero := 70
 	for guarda: Inimigo in $Patrulha.get_children():
 		var corpo := guarda.get_node("Visual/Boneco") as Combatente
 		TurmaRecrutas.dar_rosto(corpo, numero)
+		TurmaRecrutas.dar_corpo(corpo, numero)
 		numero += 1
 		corpo.cor_roupa = Color(0.84, 0.81, 0.74)
 		corpo.manto = true
@@ -79,6 +81,11 @@ func _enter_tree() -> void:
 		var lanceiro := (guarda.estilo.golpes[0] as GolpeInimigo).lanca
 		corpo.arma = Combatente.Arma.LANCA if lanceiro else Combatente.Arma.ACO
 		corpo.escudo = not lanceiro
+
+
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
 
 
 func _preparar() -> void:
@@ -93,6 +100,8 @@ func _preparar() -> void:
 	santo.boneco.vestir_manto(true)
 	santo.morreu.connect(_ao_ser_derrotado)
 	_travar([])
+	_costurar_o_pano().visible = false
+	_preparar_o_ar()
 	_barras.visible = false
 	for estatua: Estatua in $Estatuas.get_children():
 		estatuas[String(estatua.name)] = estatua
@@ -112,6 +121,15 @@ func _preparar() -> void:
 	_lado.call("centralizar")
 	_camera.enquadrar($Tomadas/Deuses if parte == Parte.CONVERSA else _lado)
 	_camera.make_current()
+
+
+## Pó no luar do pátio e na luz das lamparinas.
+func _preparar_o_ar() -> void:
+	Impacto.detalhado = true
+	for lugar: Array in [[Vector3(14, 4, 4.5), Vector3(7.5, 2.0, -0.4), 150], [Vector3(9, 3.6, 4.4), Vector3(19.5, 1.9, -1.2), 110], [Vector3(18, 3.6, 4), Vector3(33.5, 1.9, -0.7), 200]]:
+		var po := ParticulasDeLuta.po_no_ar(lugar[0], lugar[2])
+		po.position = lugar[1]
+		add_child(po)
 
 
 func _criar_pontos() -> void:

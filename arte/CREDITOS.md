@@ -37,9 +37,13 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - [Wooden Floor 02](https://polyhaven.com/a/wooden_floor_02), de Charlotte Baglioni, Rico Cilliers
 - Céu nublado (`ceu_nublado.hdr`): [Kloofendal Overcast (Pure Sky)](https://polyhaven.com/a/kloofendal_overcast_puresky), de Greg Zaal
 - Céu da manhã (`ceu_da_manha.hdr`): [Kloppenheim 06 (Pure Sky)](https://polyhaven.com/a/kloppenheim_06_puresky), de Greg Zaal, Jarod Guest
+- Céu da noite (`ceu_da_noite.hdr`): [Qwantani Night (Pure Sky)](https://polyhaven.com/a/qwantani_night_puresky), de Greg Zaal, Jarod Guest
 
 ## Modelos (`arte/modelos/props/`)
 - [All Purpose Cleaner](https://polyhaven.com/a/all_purpose_cleaner), de Kuutti Siitonen
+- [Brass Pot 01](https://polyhaven.com/a/brass_pot_01), de Rico Cilliers
+- [Brass Vase 01](https://polyhaven.com/a/brass_vase_01), de Rico Cilliers
+- [Brass Vase 03](https://polyhaven.com/a/brass_vase_03), de Rico Cilliers
 - [Ceramic Vase 01](https://polyhaven.com/a/ceramic_vase_01), de James Ray Cock
 - [Clay Plaster](https://polyhaven.com/a/clay_plaster), de Amal Kumar
 - [Croissant](https://polyhaven.com/a/croissant), de Greg Zaal, Dario Barresi
@@ -85,7 +89,12 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 ## Corpos do povo (`arte/modelos/personagens/povo/`)
 - Mesma origem dos soldados: formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Túnicas, véus, aventais, mantos e cabelos foram feitos por nós, em `ferramentas/construir_povo.py`.
 
+## Estátuas dos deuses (`arte/modelos/cenario/casa_do_prefeito/deus_*.glb`)
+- Corpo e rosto partem das formas do [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2) (CC0). Panos, barbas, armas, coroas e a quebra em pedaços foram feitos por nós, em `ferramentas/esculpir_deuses.py`.
+
 ## Feito no projeto
+- `arte/modelos/cenario/casa_do_prefeito/`: casa, galeria, móveis, escudo e pedestais da cena S2B, modelados por `ferramentas/construir_casa_do_prefeito.py`.
+- `arte/texturas/afresco_da_galeria.png`, `afresco_da_sala.png`, `afresco_do_peristilo.png`, `piso_de_marmore_*` e `placas_de_marmore_*`: desenhados por `ferramentas/pintar_casa_do_prefeito.py`, com o veio da textura Marble 01.
 - `arte/modelos/cenario/casa_romana/`: casa, rua, móveis, correntes, lança, dado e bebê da cena S2, modelados por `ferramentas/construir_casa_romana.py`.
 - `arte/texturas/afresco_*.png` e `arte/texturas/mosaico_*.jpg`: pinturas de parede e mosaico, desenhados por `ferramentas/pintar_casa_romana.py`. O estilo de linhas vermelhas e verdes segue as casas de [Óstia](https://ostia-antica.org/dict/topics/paintings/mols.htm); os desenhos são nossos.
 - `arte/modelos/cenario/mercado/`: rua, prédios, lojas, fonte, altar e objetos da cena S1B, modelados por `ferramentas/construir_mercado.py`.

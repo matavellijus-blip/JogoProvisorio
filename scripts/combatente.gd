@@ -683,6 +683,13 @@ func _criar_espada(pai: Node3D) -> void:
 	if modelo != null and arma != Arma.LANCA:
 		_peca("espata" if arma == Arma.ACO else "espada_de_madeira", pai)
 		return
+	if modelo != null:
+		# Mais curta do que a de guarda, que vai de pé: esta é de arremesso.
+		var lanca := Adereco.lanca()
+		lanca.scale = Vector3(1, 0.72, 1)
+		lanca.rotation.x = -PI / 2.0
+		pai.add_child(lanca)
+		return
 	if arma == Arma.LANCA:
 		# Lança leve, de arremesso. A mão segura no meio.
 		_caixa(pai, Vector3(0.028, 0.028, 1.5), Vector3(0, 0, -0.05), MADEIRA)

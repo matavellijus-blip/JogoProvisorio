@@ -6,7 +6,7 @@ extends Node3D
 signal bateu
 
 const COMPRIDA := 0.86
-const MADEIRA := Color(0.36, 0.25, 0.16)
+const MODELO := "res://arte/modelos/cenario/casa_do_prefeito/bengala_nobre.gltf"
 
 var dono: Cidadao
 ## Na mão dele. Falso: caída ou com outra pessoa, e então ela não se mexe sozinha.
@@ -23,12 +23,9 @@ var _avanco := 1.0
 
 func _ready() -> void:
 	top_level = true
-	var haste := BoxMesh.new()
-	haste.size = Vector3(0.032, COMPRIDA, 0.032)
-	_peca(haste, Vector3(0, COMPRIDA / 2.0, 0), MADEIRA)
-	var punho := BoxMesh.new()
-	punho.size = Vector3(0.045, 0.045, 0.15)
-	_peca(punho, Vector3(0, COMPRIDA, 0), Color(0.86, 0.82, 0.72))
+	var modelo := (load(MODELO) as PackedScene).instantiate()
+	Mercado.gastar(modelo)
+	add_child(modelo)
 
 
 ## Onde a mão dele tem de estar.
@@ -93,13 +90,3 @@ func _acompanhar(delta: float) -> void:
 	mao = mao.lerp(no_alto, erguida)
 	var lado := cima.cross(dono.global_basis.z).normalized()
 	global_transform = Transform3D(Basis(lado, cima, lado.cross(cima)), mao - cima * COMPRIDA)
-
-
-func _peca(malha: BoxMesh, onde: Vector3, cor: Color) -> void:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = cor
-	malha.material = material
-	var no := MeshInstance3D.new()
-	no.mesh = malha
-	no.position = onde
-	add_child(no)

@@ -248,7 +248,11 @@ func _balancar_manto(delta: float, solto: float) -> void:
 	var vento := sin(_tempo * 1.7) * 0.02 + sin(_tempo * 3.1 + 1.0) * 0.012
 	# A perna que vai para trás empurra o pano.
 	var perna := minf(minf(_coxas[0].rotation.x, _coxas[1].rotation.x), 0.0)
-	var alvo := Vector2(clampf(-_quadril.rotation.x + dele.z * 0.07 + perna * 0.25 + vento - 0.03, -1.0, 0.12), clampf(-_quadril.rotation.z - dele.x * 0.1 + vento, -0.4, 0.4))
+	# Curvado para a frente, a saia de trás abre e empurra o pano, que não chega a cair na vertical.
+	var curvado := -_quadril.rotation.x
+	if curvado > 0.0:
+		curvado *= 0.15
+	var alvo := Vector2(clampf(curvado + dele.z * 0.07 + perna * 0.25 + vento - 0.03, -1.0, 0.06), clampf(-_quadril.rotation.z - dele.x * 0.1 + vento, -0.4, 0.4))
 	alvo *= 1.0 - solto
 	var passos := maxi(1, ceili(delta / 0.02))
 	var dt := minf(delta, 0.1) / passos

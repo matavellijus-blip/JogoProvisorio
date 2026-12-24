@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/marmore_de_estatua.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/marble_01_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/marble_01_relevo.jpg" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "bronze_de_estatua"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("cor")
+shader_parameter/relevo = ExtResource("relevo")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tinta = Color(0.62, 0.4, 0.17, 1)
+shader_parameter/sujeira = Color(0.16, 0.24, 0.18, 1)
+shader_parameter/lisura = 0.34
+shader_parameter/metal = 1.0

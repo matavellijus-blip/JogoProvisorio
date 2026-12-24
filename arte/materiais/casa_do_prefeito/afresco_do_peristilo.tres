@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/parede_gasta.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/white_stucco_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/white_stucco_relevo.jpg" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/white_stucco_arm.jpg" id="arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+[ext_resource type="Texture2D" path="res://arte/texturas/afresco_do_peristilo.png" id="pintura"]
+
+[resource]
+resource_name = "afresco_do_peristilo"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("cor")
+shader_parameter/relevo = ExtResource("relevo")
+shader_parameter/arm = ExtResource("arm")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tinta = Color(0.8, 0.74, 0.63, 1)
+shader_parameter/pintura = ExtResource("pintura")
+shader_parameter/pintura_medida = Vector2(4.92, 3.7)
+shader_parameter/pintura_zero = Vector2(0.24, 0)
+shader_parameter/desbotada = -0.2
+shader_parameter/manchas = 0.3
+shader_parameter/terra = 0.0
+shader_parameter/escorrido = 0.2

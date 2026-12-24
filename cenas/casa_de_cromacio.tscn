@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/casa_romana.gd" id="casa"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/pedras_da_rua.gltf" id="pedras_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/calcadas_da_rua.gltf" id="calcadas_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/muro_da_rua.gltf" id="muro_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/terra.gltf" id="terra"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_2.gltf" id="predio_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_4.gltf" id="predio_4"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_3.gltf" id="predio_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_5.gltf" id="predio_5"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_6.gltf" id="predio_6"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/ao_longe.gltf" id="ao_longe"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/pinheiro.gltf" id="pinheiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/cipreste.gltf" id="cipreste"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/fachada.gltf" id="fachada"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/patio.gltf" id="patio"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/sala.gltf" id="sala"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/galeria.gltf" id="galeria"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/por_tras.gltf" id="por_tras"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/vaso_nobre.gltf" id="vaso_nobre"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/degrau.gltf" id="degrau"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/estrado.gltf" id="estrado"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/cadeira.gltf" id="cadeira"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/mesa_do_cargo.gltf" id="mesa_do_cargo"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/banco_de_marmore.gltf" id="banco_de_marmore"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_do_prefeito/candelabro.gltf" id="candelabro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/brass_vase_01/brass_vase_01.gltf" id="brass_vase_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/brass_vase_03/brass_vase_03.gltf" id="brass_vase_03"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/bau.gltf" id="bau"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/brass_pot_01/brass_pot_01.gltf" id="brass_pot_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/talha.gltf" id="talha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/anforas.gltf" id="anforas"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/tabua_de_cera.gltf" id="tabua_de_cera"]
+
+[node name="CasaDeCromacio" type="Node3D"]
+script = ExtResource("casa")
+so_da_rua = PackedStringArray("Rua/Predio3", "Rua/Predio4", "Rua/Predio5", "Rua/Predio6", "Rua/Pinheiro0", "Rua/Cipreste1", "Rua/Cipreste2", "Rua/Pinheiro3", "Rua/Cipreste4", "Rua/Cipreste5", "Rua/Cipreste6")
+
+[node name="Rua" type="Node3D" parent="."]
+
+[node name="PedrasDaRua" parent="Rua" instance=ExtResource("pedras_da_rua")]
+
+[node name="CalcadasDaRua" parent="Rua" instance=ExtResource("calcadas_da_rua")]
+
+[node name="MuroDaRua" parent="Rua" instance=ExtResource("muro_da_rua")]
+
+[node name="Terra" parent="Rua" instance=ExtResource("terra")]
+
+[node name="Predio2" parent="Rua" instance=ExtResource("predio_2")]
+position = Vector3(5, 0, -14.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio4" parent="Rua" instance=ExtResource("predio_4")]
+position = Vector3(5, 0, -30.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio3" parent="Rua" instance=ExtResource("predio_3")]
+position = Vector3(5, 0, -41.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio5" parent="Rua" instance=ExtResource("predio_5")]
+position = Vector3(-36, 0, -38)
+
+[node name="Predio6" parent="Rua" instance=ExtResource("predio_6")]
+position = Vector3(-40.6, 0, -38)
+
+[node name="AoLonge" parent="Rua" instance=ExtResource("ao_longe")]
+position = Vector3(-45, -3, 20)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Pinheiro0" parent="Rua" instance=ExtResource("pinheiro")]
+position = Vector3(-19, 0, -4)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Cipreste1" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-21.5, 0, -10)
+rotation_degrees = Vector3(0, 47, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Cipreste2" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-18.2, 0, -13.5)
+rotation_degrees = Vector3(0, 94, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Pinheiro3" parent="Rua" instance=ExtResource("pinheiro")]
+position = Vector3(-23, 0, -20)
+rotation_degrees = Vector3(0, 141, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Cipreste4" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-19.4, 0, -25)
+rotation_degrees = Vector3(0, 188, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Cipreste5" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-22, 0, -31)
+rotation_degrees = Vector3(0, 235, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Cipreste6" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-20, 0, 2.5)
+rotation_degrees = Vector3(0, 282, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Casa" type="Node3D" parent="."]
+
+[node name="Fachada" parent="Casa" instance=ExtResource("fachada")]
+
+[node name="Patio" parent="Casa" instance=ExtResource("patio")]
+
+[node name="Sala" parent="Casa" instance=ExtResource("sala")]
+
+[node name="Galeria" parent="Casa" instance=ExtResource("galeria")]
+
+[node name="PorTras" parent="Casa" instance=ExtResource("por_tras")]
+
+[node name="Moveis" type="Node3D" parent="."]
+
+[node name="Louro1" parent="Moveis" instance=ExtResource("vaso_nobre")]
+position = Vector3(1.35, 0, -2.45)
+
+[node name="Louro2" parent="Moveis" instance=ExtResource("vaso_nobre")]
+position = Vector3(5.75, 0, -2.45)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="Louro3" parent="Moveis" instance=ExtResource("vaso_nobre")]
+position = Vector3(10.25, 0, -2.45)
+rotation_degrees = Vector3(0, 140, 0)
+
+[node name="Degrau" parent="Moveis" instance=ExtResource("degrau")]
+position = Vector3(14.05, 0, -2.29)
+
+[node name="Estrado" parent="Moveis" instance=ExtResource("estrado")]
+position = Vector3(20.6, 0, -2.1)
+
+[node name="Cadeira" parent="Moveis" instance=ExtResource("cadeira")]
+position = Vector3(20.6, 0, -2.05)
+
+[node name="MesaDoCargo" parent="Moveis" instance=ExtResource("mesa_do_cargo")]
+position = Vector3(22.95, 0, -2.4)
+
+[node name="Banco" parent="Moveis" instance=ExtResource("banco_de_marmore")]
+position = Vector3(33.2, 0, -2.5)
+
+[node name="Candelabro1" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(18.9, 0, -3.2)
+
+[node name="Candelabro2" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(22, 0, -3.6)
+
+[node name="Candelabro3" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(24.95, 0, -2.75)
+
+[node name="Candelabro4" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(28.6, 0, -2.75)
+
+[node name="Candelabro5" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(37.5, 0, -2.75)
+
+[node name="Candelabro6" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(41.6, 0, -2.75)
+
+[node name="Candelabro7" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(3.95, 0, -4.35)
+
+[node name="Candelabro8" parent="Moveis" instance=ExtResource("candelabro")]
+position = Vector3(11.6, 0, -4.35)
+
+[node name="Enfeites" type="Node3D" parent="."]
+
+[node name="VasoDaSala1" parent="Enfeites" instance=ExtResource("brass_vase_01")]
+position = Vector3(16, 0, -3.75)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="VasoDaSala2" parent="Enfeites" instance=ExtResource("brass_vase_03")]
+position = Vector3(23.35, 0, -3.7)
+rotation_degrees = Vector3(0, 80, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Bau" parent="Enfeites" instance=ExtResource("bau")]
+position = Vector3(17.05, 0, -3.95)
+
+[node name="PoteNoBau" parent="Enfeites" instance=ExtResource("brass_pot_01")]
+position = Vector3(16.9, 0.63, -3.75)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="TalhaDoPatio" parent="Enfeites" instance=ExtResource("talha")]
+position = Vector3(7.15, 0, -4.55)
+
+[node name="TalhaDoPatio2" parent="Enfeites" instance=ExtResource("talha")]
+position = Vector3(6.55, 0, -4.5)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Anforas" parent="Enfeites" instance=ExtResource("anforas")]
+position = Vector3(13, 0, -4.62)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="TabuaNaMesa" parent="Enfeites" instance=ExtResource("tabua_de_cera")]
+position = Vector3(23.42, 0.8, -2.35)
+rotation_degrees = Vector3(0, 60, 0)
+
+[node name="VasoDaGaleria1" parent="Enfeites" instance=ExtResource("brass_vase_01")]
+position = Vector3(42.45, 0, -2.75)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="VasoDaGaleria2" parent="Enfeites" instance=ExtResource("brass_vase_03")]
+position = Vector3(24.5, 0, -2.7)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(1.2, 1.2, 1.2)

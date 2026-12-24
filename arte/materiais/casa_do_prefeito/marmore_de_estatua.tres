@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/marmore_de_estatua.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/marble_01_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/marble_01_relevo.jpg" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "marmore_de_estatua"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("cor")
+shader_parameter/relevo = ExtResource("relevo")
+shader_parameter/ruido = ExtResource("ruido")
+
