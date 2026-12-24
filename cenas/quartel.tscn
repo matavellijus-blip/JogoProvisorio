@@ -1,0 +1,468 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quartel.gd" id="quartel"]
+[ext_resource type="Material" path="res://arte/materiais/quartel/chao.tres" id="chao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/muralha.gltf" id="muralha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/quartos_da_muralha.gltf" id="quartos_da_muralha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/torre.gltf" id="torre"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/portao.gltf" id="portao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/alojamento_perto.gltf" id="alojamento_perto"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/alojamento_fundo.gltf" id="alojamento_fundo"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/poste_de_treino.gltf" id="poste_de_treino"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/altar.gltf" id="altar"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/cavalete.gltf" id="cavalete"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/alvo_de_palha.gltf" id="alvo_de_palha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/banco.gltf" id="banco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/estandarte.gltf" id="estandarte"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/anforas.gltf" id="anforas"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/tanque.gltf" id="tanque"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/lenha.gltf" id="lenha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bucket_01/wooden_bucket_01.gltf" id="wooden_bucket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wine_barrel_01/wine_barrel_01.gltf" id="wine_barrel_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_ladder/wooden_ladder.gltf" id="wooden_ladder"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wicker_basket_01/wicker_basket_01.gltf" id="wicker_basket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/weed_plant_02/weed_plant_02.gltf" id="weed_plant_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/grass_medium_01/grass_medium_01.gltf" id="grass_medium_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/pinheiro.gltf" id="pinheiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/cipreste.gltf" id="cipreste"]
+
+[sub_resource type="BoxShape3D" id="chao_firme"]
+size = Vector3(80, 1, 30)
+
+[sub_resource type="PlaneMesh" id="terra"]
+size = Vector2(150, 90)
+
+[node name="Quartel" type="Node3D"]
+script = ExtResource("quartel")
+
+[node name="Chao" type="StaticBody3D" parent="."]
+
+[node name="Forma" type="CollisionShape3D" parent="Chao"]
+position = Vector3(26, -0.5, -7)
+shape = SubResource("chao_firme")
+
+[node name="Terra" type="MeshInstance3D" parent="Chao"]
+position = Vector3(26, 0, -2)
+material_override = ExtResource("chao")
+cast_shadow = 0
+mesh = SubResource("terra")
+
+[node name="Predios" type="Node3D" parent="."]
+
+[node name="Muralha" parent="Predios" instance=ExtResource("muralha")]
+position = Vector3(0, 0, 0)
+
+[node name="QuartosDaMuralha" parent="Predios" instance=ExtResource("quartos_da_muralha")]
+position = Vector3(0, 0, 0)
+
+[node name="TorreOeste" parent="Predios" instance=ExtResource("torre")]
+position = Vector3(6.5, 0, -17.2)
+
+[node name="TorreLeste" parent="Predios" instance=ExtResource("torre")]
+position = Vector3(41.5, 0, -17.2)
+
+[node name="Portao" parent="Predios" instance=ExtResource("portao")]
+position = Vector3(0, 0, 0)
+
+[node name="AlojamentoPerto" parent="Predios" instance=ExtResource("alojamento_perto")]
+position = Vector3(0, 0, 0)
+
+[node name="AlojamentoFundo" parent="Predios" instance=ExtResource("alojamento_fundo")]
+position = Vector3(0, 0, 0)
+
+[node name="Patio" type="Node3D" parent="."]
+
+[node name="PosteDeTreino" parent="Patio" instance=ExtResource("poste_de_treino")]
+position = Vector3(15, 0, 0)
+
+[node name="Altar" parent="Patio" instance=ExtResource("altar")]
+position = Vector3(45, 0, -7.6)
+
+[node name="Cavalete" parent="Patio" instance=ExtResource("cavalete")]
+position = Vector3(6.4, 0, -2.75)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Alvo1" parent="Patio" instance=ExtResource("alvo_de_palha")]
+position = Vector3(26.2, 0, -9.1)
+rotation_degrees = Vector3(0, 6, 0)
+
+[node name="Alvo2" parent="Patio" instance=ExtResource("alvo_de_palha")]
+position = Vector3(28.9, 0, -9.3)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="Alvo3" parent="Patio" instance=ExtResource("alvo_de_palha")]
+position = Vector3(31.6, 0, -9)
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="Banco" parent="Patio" instance=ExtResource("banco")]
+position = Vector3(36.6, 0, -1.75)
+rotation_degrees = Vector3(0, 3, 0)
+
+[node name="BancoDoAlojamento" parent="Patio" instance=ExtResource("banco")]
+position = Vector3(-1, 0, -3)
+rotation_degrees = Vector3(0, -2, 0)
+
+[node name="BancoDaMuralha" parent="Patio" instance=ExtResource("banco")]
+position = Vector3(47.2, 0, -14.1)
+rotation_degrees = Vector3(0, 1, 0)
+
+[node name="EstandarteOeste" parent="Patio" instance=ExtResource("estandarte")]
+position = Vector3(10.5, 0, -8.9)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="EstandarteLeste" parent="Patio" instance=ExtResource("estandarte")]
+position = Vector3(37.6, 0, -8.8)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="EstandarteDoPortao" parent="Patio" instance=ExtResource("estandarte")]
+position = Vector3(52.2, 0, -9.6)
+rotation_degrees = Vector3(0, -35, 0)
+
+[node name="AnforasDoAlojamento" parent="Patio" instance=ExtResource("anforas")]
+position = Vector3(4.05, 0, -3.06)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="AnforasDaMuralha" parent="Patio" instance=ExtResource("anforas")]
+position = Vector3(39.6, 0, -14.55)
+
+[node name="AnforasDoPortao" parent="Patio" instance=ExtResource("anforas")]
+position = Vector3(53.45, 0, -9.1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Tanque" parent="Patio" instance=ExtResource("tanque")]
+position = Vector3(50.2, 0, -13.4)
+rotation_degrees = Vector3(0, 2, 0)
+
+[node name="Lenha" parent="Patio" instance=ExtResource("lenha")]
+position = Vector3(43.4, 0, -14.1)
+rotation_degrees = Vector3(0, 88, 0)
+
+[node name="LenhaDoPortao" parent="Patio" instance=ExtResource("lenha")]
+position = Vector3(48.6, 0, -9.6)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Balde" parent="Patio" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(49, 0, -12.7)
+rotation_degrees = Vector3(0, 30, 0)
+
+[node name="Balde2" parent="Patio" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(37.6, 0, -1.3)
+rotation_degrees = Vector3(0, 80, 0)
+
+[node name="BaldeDoCavalete" parent="Patio" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(7.9, 0, -3.1)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="Barril1" parent="Patio" instance=ExtResource("wine_barrel_01")]
+position = Vector3(33.9, 0, -9.2)
+rotation_degrees = Vector3(0, 318, 0)
+
+[node name="Barril2" parent="Patio" instance=ExtResource("wine_barrel_01")]
+position = Vector3(34.75, 0, -9.55)
+rotation_degrees = Vector3(0, 130, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="Barril3" parent="Patio" instance=ExtResource("wine_barrel_01")]
+position = Vector3(52.9, 0, -5.4)
+rotation_degrees = Vector3(0, 183, 0)
+
+[node name="Barril4" parent="Patio" instance=ExtResource("wine_barrel_01")]
+position = Vector3(53, 0, -6.35)
+rotation_degrees = Vector3(0, 353, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Barril5" parent="Patio" instance=ExtResource("wine_barrel_01")]
+position = Vector3(8.1, 0, -9)
+rotation_degrees = Vector3(0, 333, 0)
+
+[node name="Escada" parent="Patio" instance=ExtResource("wooden_ladder")]
+position = Vector3(44.4, 0, -14.3)
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Cesto" parent="Patio" instance=ExtResource("wicker_basket_01")]
+position = Vector3(46.6, 0.54, -14.1)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="Mato" type="Node3D" parent="."]
+
+[node name="Tufo1" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(2.76, 0, -3.09)
+rotation_degrees = Vector3(0, 127, 0)
+scale = Vector3(0.71, 0.71, 0.71)
+
+[node name="Tufo2" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(-1.62, 0, -2.78)
+rotation_degrees = Vector3(0, 126, 0)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="Tufo3" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(-5.91, 0, -3.06)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo4" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(-5.47, 0, -3.04)
+rotation_degrees = Vector3(0, 36, 0)
+scale = Vector3(0.46, 0.46, 0.46)
+
+[node name="Tufo5" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(-9.78, 0, -2.88)
+rotation_degrees = Vector3(0, 2, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Tufo6" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(5.43, 0, -13.24)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="Tufo7" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(5.8, 0, -13.33)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Tufo8" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(7.99, 0, -10.67)
+rotation_degrees = Vector3(0, 184, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="Tufo9" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(6.15, 0, -9.35)
+rotation_degrees = Vector3(0, 154, 0)
+scale = Vector3(0.43, 0.43, 0.43)
+
+[node name="Tufo10" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(7.56, 0, -11.23)
+rotation_degrees = Vector3(0, 173, 0)
+scale = Vector3(0.67, 0.67, 0.67)
+
+[node name="Tufo11" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(4.93, 0, -12.48)
+rotation_degrees = Vector3(0, 161, 0)
+scale = Vector3(0.59, 0.59, 0.59)
+
+[node name="Tufo12" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(38.33, 0, -14.07)
+rotation_degrees = Vector3(0, 11, 0)
+scale = Vector3(0.42, 0.42, 0.42)
+
+[node name="Tufo13" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(52.09, 0, -14.18)
+rotation_degrees = Vector3(0, 214, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo14" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(41.59, 0, -13.98)
+rotation_degrees = Vector3(0, 92, 0)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Tufo15" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(46.23, 0, -13.64)
+rotation_degrees = Vector3(0, 236, 0)
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Tufo16" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(41.2, 0, -14.18)
+rotation_degrees = Vector3(0, 236, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Tufo17" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(36.94, 0, -13.83)
+rotation_degrees = Vector3(0, 18, 0)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="Tufo18" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(42.79, 0, -13.62)
+rotation_degrees = Vector3(0, 312, 0)
+scale = Vector3(0.54, 0.54, 0.54)
+
+[node name="Tufo19" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(41.53, 0, -14.37)
+rotation_degrees = Vector3(0, 279, 0)
+scale = Vector3(0.77, 0.77, 0.77)
+
+[node name="Tufo20" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(36.66, 0, -13.88)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.47, 0.47, 0.47)
+
+[node name="Tufo21" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(53.41, 0, -5.35)
+rotation_degrees = Vector3(0, 82, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Tufo22" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(53.46, 0, -12.59)
+rotation_degrees = Vector3(0, 207, 0)
+scale = Vector3(0.61, 0.61, 0.61)
+
+[node name="Tufo23" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(53.12, 0, -5.13)
+rotation_degrees = Vector3(0, 233, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="Tufo24" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(53.43, 0, -11.85)
+rotation_degrees = Vector3(0, 252, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="Tufo25" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(53.27, 0, -11.16)
+rotation_degrees = Vector3(0, 67, 0)
+scale = Vector3(0.63, 0.63, 0.63)
+
+[node name="Tufo26" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(53.42, 0, -4.6)
+rotation_degrees = Vector3(0, 190, 0)
+scale = Vector3(0.47, 0.47, 0.47)
+
+[node name="Tufo27" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(12.73, 0, -9.35)
+rotation_degrees = Vector3(0, 317, 0)
+scale = Vector3(0.46, 0.46, 0.46)
+
+[node name="Tufo28" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(30.31, 0, -9.31)
+rotation_degrees = Vector3(0, 352, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="Tufo29" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(27.24, 0, -9.46)
+rotation_degrees = Vector3(0, 75, 0)
+scale = Vector3(0.59, 0.59, 0.59)
+
+[node name="Tufo30" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(11.81, 0, -9.35)
+rotation_degrees = Vector3(0, 321, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="Tufo31" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(32.43, 0, -9.34)
+rotation_degrees = Vector3(0, 139, 0)
+scale = Vector3(0.44, 0.44, 0.44)
+
+[node name="Tufo32" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(21.88, 0, -9.44)
+rotation_degrees = Vector3(0, 182, 0)
+scale = Vector3(0.54, 0.54, 0.54)
+
+[node name="Tufo33" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(26.36, 0, -9.4)
+rotation_degrees = Vector3(0, 342, 0)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="Tufo34" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(16.02, 0, -9.45)
+rotation_degrees = Vector3(0, 174, 0)
+scale = Vector3(0.69, 0.69, 0.69)
+
+[node name="Tufo35" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(32.38, 0, 4.18)
+rotation_degrees = Vector3(0, 128, 0)
+scale = Vector3(0.59, 0.59, 0.59)
+
+[node name="Tufo36" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(14.25, 0, 3.87)
+rotation_degrees = Vector3(0, 331, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="Tufo37" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(33.72, 0, 3.96)
+rotation_degrees = Vector3(0, 209, 0)
+scale = Vector3(0.66, 0.66, 0.66)
+
+[node name="Tufo38" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(15.6, 0, 4.44)
+rotation_degrees = Vector3(0, 186, 0)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Tufo39" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(49.56, 0, 4.12)
+rotation_degrees = Vector3(0, 101, 0)
+scale = Vector3(0.79, 0.79, 0.79)
+
+[node name="Tufo40" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(42.85, 0, 4.54)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.51, 0.51, 0.51)
+
+[node name="Tufo41" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(36.3, 0, 4.33)
+rotation_degrees = Vector3(0, 297, 0)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Tufo42" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(24.92, 0, 4.54)
+rotation_degrees = Vector3(0, 326, 0)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Tufo43" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(11.16, 0, 4.6)
+rotation_degrees = Vector3(0, 225, 0)
+scale = Vector3(0.46, 0.46, 0.46)
+
+[node name="Tufo44" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(30.95, 0, 3.78)
+rotation_degrees = Vector3(0, 21, 0)
+scale = Vector3(0.47, 0.47, 0.47)
+
+[node name="Tufo45" parent="Mato" instance=ExtResource("grass_medium_01")]
+position = Vector3(51.24, 0, 4.58)
+rotation_degrees = Vector3(0, 68, 0)
+scale = Vector3(0.42, 0.42, 0.42)
+
+[node name="Tufo46" parent="Mato" instance=ExtResource("weed_plant_02")]
+position = Vector3(2.21, 0, 4.57)
+rotation_degrees = Vector3(0, 18, 0)
+scale = Vector3(0.48, 0.48, 0.48)
+
+[node name="LaDeFora" type="Node3D" parent="."]
+
+[node name="Pinheiro1" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(-9, 0, -33)
+rotation_degrees = Vector3(0, 212, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Pinheiro2" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(14, 0, -36)
+rotation_degrees = Vector3(0, 238, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Pinheiro3" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(19.5, 0, -31)
+rotation_degrees = Vector3(0, 179, 0)
+scale = Vector3(0.98, 0.98, 0.98)
+
+[node name="Pinheiro4" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(31, 0, -38)
+rotation_degrees = Vector3(0, 194, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Pinheiro5" parent="LaDeFora" instance=ExtResource("pinheiro")]
+position = Vector3(48, 0, -32)
+rotation_degrees = Vector3(0, 339, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Cipreste1" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(1, 0, -30)
+rotation_degrees = Vector3(0, 313, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Cipreste2" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(3.2, 0, -31)
+rotation_degrees = Vector3(0, 36, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Cipreste3" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(26, 0, -31)
+rotation_degrees = Vector3(0, 302, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Cipreste4" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(36, 0, -30)
+rotation_degrees = Vector3(0, 104, 0)
+
+[node name="Cipreste5" parent="LaDeFora" instance=ExtResource("cipreste")]
+position = Vector3(38.2, 0, -32)
+rotation_degrees = Vector3(0, 121, 0)
+scale = Vector3(1.15, 1.15, 1.15)

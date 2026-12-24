@@ -2,7 +2,8 @@
 class_name Boneco
 extends Node3D
 ## Personagem de blocos cinzas para cinemáticas: anda, senta, vira a cabeça e "fala".
-## A posição do nó fica entre os pés, e a frente dele é -Z. Será trocado pelo modelo 3D final.
+## A posição do nó fica entre os pés, e a frente dele é -Z. Com "modelo", um corpo modelado veste os pivôs
+## (ver CorpoModelado) e os blocos não aparecem.
 
 signal pisou
 
@@ -10,7 +11,7 @@ const PELE := Color(0.72, 0.62, 0.55)
 const ESCURO := Color(0.12, 0.11, 0.11)
 const ALTURA_DO_ASSENTO := 0.5
 ## O que define a aparência, para fazer a cópia que aparece na foto da faixa de diálogo.
-const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina"]
+const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo", "cabelo_longo", "mochila", "manga_curta", "batina", "pernas_nuas", "modelo"]
 
 @export var altura := 1.75
 @export var cor_pele := PELE
@@ -22,6 +23,10 @@ const APARENCIA: Array[String] = ["altura", "cor_pele", "cor_roupa", "cor_cabelo
 @export var manga_curta := false
 ## Batina preta comprida, com o colarinho branco.
 @export var batina := false
+## Só a túnica, sem calça.
+@export var pernas_nuas := false
+## Corpo modelado, no lugar dos blocos.
+@export var modelo: PackedScene
 
 ## 0 = neutro, 1 = triste, -1 = com raiva. Muda a inclinação das sobrancelhas.
 var humor := 0.0
@@ -51,13 +56,22 @@ var _encostar := 0.0
 var _alcance := 0.0
 var _ponto_da_mao: Callable
 var _pelos: Array[Node3D] = []
+var _corpo_modelado: CorpoModelado
+## Falso enquanto se montam peças que o corpo modelado já tem.
+var _com_blocos := true
 
 
 func _ready() -> void:
+	_com_blocos = modelo == null
 	_montar()
+	_com_blocos = true
+	if modelo != null:
+		_vestir_modelo()
 	sentado = 1.0 if comeca_sentado else 0.0
 	_posicao_anterior = quem_anda.position
 	_posar(0.0)
+	if _corpo_modelado != null:
+		_acompanhar_modelo(0.0)
 
 
 func _process(delta: float) -> void:
@@ -65,6 +79,8 @@ func _process(delta: float) -> void:
 		return
 	_tempo += delta
 	_posar(delta)
+	if _corpo_modelado != null:
+		_acompanhar_modelo(delta)
 
 
 ## Anda pelos pontos (no espaço do nó pai), virando o corpo em cada trecho.
@@ -263,6 +279,20 @@ func _posar_cabeca(delta: float) -> void:
 		_sobrancelhas[lado].rotation.z = (1.0 if lado == 0 else -1.0) * 0.4 * humor
 
 
+func _vestir_modelo() -> void:
+	_corpo_modelado = CorpoModelado.new()
+	_corpo_modelado.altura = altura
+	add_child(_corpo_modelado)
+	_corpo_modelado.montar(modelo, _quadril, _cabeca, _bracos, _cotovelos, _coxas, _joelhos)
+	_corpo_modelado.pintar(cor_pele, cor_cabelo, cor_roupa, cor_roupa)
+
+
+func _acompanhar_modelo(delta: float) -> void:
+	_corpo_modelado.falando = falando
+	_corpo_modelado.humor = humor
+	_corpo_modelado.acompanhar(delta, sentado)
+
+
 func _ponto_do_olhar() -> Vector3:
 	if _alvo_olhar is Boneco:
 		return (_alvo_olhar as Boneco).posicao_do_rosto()
@@ -297,7 +327,7 @@ func _montar() -> void:
 		var sobrancelha := _pivo(_cabeca, Vector3(x * 0.024, 0.102 * a, -0.056 * a))
 		_caixa(sobrancelha, Vector3(0.026, 0.005, 0.004) * a, Vector3.ZERO, cor_cabelo)
 		_sobrancelhas.append(sobrancelha)
-		var braco := _pivo(_quadril, Vector3(x * 0.13, 0.32 * a, 0))
+		var braco := _pivo(_quadril, Vector3(x * (0.13 if modelo == null else 0.112), 0.32 * a, 0))
 		_caixa(braco, Vector3(0.055, 0.17, 0.06) * a, Vector3(0, -0.08 * a, 0), cor_roupa)
 		var cotovelo := _pivo(braco, Vector3(0, -0.16 * a, 0))
 		_caixa(cotovelo, Vector3(0.045, 0.15, 0.05) * a, Vector3(0, -0.07 * a, 0), cor_pele if manga_curta else cor_roupa.darkened(0.1))
@@ -305,9 +335,9 @@ func _montar() -> void:
 		_bracos.append(braco)
 		_cotovelos.append(cotovelo)
 		var coxa := _pivo(_quadril, Vector3(x * 0.055, 0, 0))
-		_caixa(coxa, Vector3(0.085, 0.25, 0.09) * a, Vector3(0, -0.12 * a, 0), cor_roupa.darkened(0.45))
+		_caixa(coxa, Vector3(0.085, 0.25, 0.09) * a, Vector3(0, -0.12 * a, 0), cor_pele if pernas_nuas else cor_roupa.darkened(0.45))
 		var joelho := _pivo(coxa, Vector3(0, -0.24 * a, 0))
-		_caixa(joelho, Vector3(0.075, 0.22, 0.08) * a, Vector3(0, -0.11 * a, 0), cor_roupa.darkened(0.5))
+		_caixa(joelho, Vector3(0.075, 0.22, 0.08) * a, Vector3(0, -0.11 * a, 0), cor_pele if pernas_nuas else cor_roupa.darkened(0.5))
 		_caixa(joelho, Vector3(0.08, 0.035, 0.14) * a, Vector3(0, -0.2225 * a, -0.025 * a), ESCURO)
 		_coxas.append(coxa)
 		_joelhos.append(joelho)
@@ -333,6 +363,8 @@ func _pivo(pai: Node3D, posicao: Vector3) -> Node3D:
 
 
 func _caixa(pai: Node3D, tamanho: Vector3, posicao: Vector3, cor: Color) -> void:
+	if not _com_blocos:
+		return
 	var malha := BoxMesh.new()
 	malha.size = tamanho
 	var material := StandardMaterial3D.new()

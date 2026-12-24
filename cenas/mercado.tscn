@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cena_mercado.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/mercado.gd" id="mercado"]
+[ext_resource type="Script" path="res://scripts/povo.gd" id="povo"]
+[ext_resource type="Script" path="res://scripts/fila_da_fonte.gd" id="fila"]
+[ext_resource type="Script" path="res://scripts/altar_de_rua.gd" id="altar"]
+[ext_resource type="Script" path="res://scripts/interacoes.gd" id="interacoes"]
+[ext_resource type="PackedScene" path="res://cenas/cidadao.tscn" id="cidadao"]
+[ext_resource type="PackedScene" path="res://cenas/escada.tscn" id="escada"]
+[ext_resource type="PackedScene" path="res://cenas/plataforma.tscn" id="plataforma"]
+[ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/camera_lateral.gd" id="lateral"]
+[ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
+[ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
+[ext_resource type="PackedScene" path="res://cenas/sebastiao.tscn" id="sebastiao"]
+[ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
+[ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
+
+[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
+sky_top_color = Color(0.3, 0.48, 0.74, 1)
+sky_horizon_color = Color(0.82, 0.82, 0.8, 1)
+ground_bottom_color = Color(0.45, 0.38, 0.3, 1)
+ground_horizon_color = Color(0.8, 0.66, 0.5, 1)
+
+[sub_resource type="Sky" id="abobada"]
+sky_material = SubResource("material_do_ceu")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("abobada")
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.76, 0.86, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 1
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.8, 0.78, 0.74, 1)
+fog_density = 0.004
+
+[node name="Mercado" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("cena")
+proxima_cena = "res://cenas/sob_o_manto.tscn"
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, 32, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Rua" type="Node3D" parent="."]
+script = ExtResource("mercado")
+
+[node name="Galeria" parent="." instance=ExtResource("plataforma")]
+position = Vector3(23.5, 3.3, -2.2)
+tamanho = Vector3(8.2, 0.2, 5.6)
+cor = Color(0.5, 0.38, 0.25, 1)
+
+[node name="Escada" parent="." instance=ExtResource("escada")]
+position = Vector3(20.5, 0, 0)
+altura = 3.3
+
+[node name="Altares" type="Node3D" parent="."]
+
+[node name="Verdureiro" type="Node3D" parent="Altares"]
+position = Vector3(9.75, 0, -2.7)
+script = ExtResource("altar")
+
+[node name="DaRua" type="Node3D" parent="Altares"]
+position = Vector3(11.0, 0, -2.6)
+script = ExtResource("altar")
+
+[node name="Padaria" type="Node3D" parent="Altares"]
+position = Vector3(13.2, 0, -2.6)
+script = ExtResource("altar")
+
+[node name="Fonte" type="Node3D" parent="Altares"]
+position = Vector3(44.9, 0, -1.9)
+script = ExtResource("altar")
+
+[node name="Oleiro" type="Node3D" parent="Altares"]
+position = Vector3(50.1, 0, -2.7)
+script = ExtResource("altar")
+
+[node name="Padeira" parent="." instance=ExtResource("cidadao")]
+position = Vector3(15.6, 0, -4.1)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.62
+cor_pele = Color(0.72, 0.55, 0.44, 1)
+cor_roupa = Color(0.7, 0.55, 0.4, 1)
+cor_cabelo = Color(0.3, 0.2, 0.13, 1)
+comprida = true
+cabelo_longo = true
+veu = true
+cor_veu = Color(0.86, 0.8, 0.68, 1)
+avental = true
+
+[node name="Mulher" parent="." instance=ExtResource("cidadao")]
+position = Vector3(44.28, 0, -1.9)
+rotation_degrees = Vector3(0, -90, 0)
+altura = 1.57
+cor_pele = Color(0.62, 0.46, 0.36, 1)
+cor_roupa = Color(0.5, 0.52, 0.5, 1)
+cor_cabelo = Color(0.16, 0.12, 0.1, 1)
+comprida = true
+cabelo_longo = true
+veu = true
+cor_veu = Color(0.42, 0.34, 0.3, 1)
+
+[node name="Veterano" parent="." instance=ExtResource("cidadao")]
+position = Vector3(26.4, 0, -1.6)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.72
+comeca_sentado = true
+cor_pele = Color(0.64, 0.49, 0.4, 1)
+cor_roupa = Color(0.6, 0.56, 0.48, 1)
+cor_cabelo = Color(0.82, 0.81, 0.79, 1)
+barba = true
+cego = true
+manto = true
+cor_manto = Color(0.42, 0.32, 0.2, 1)
+
+[node name="Vigia" parent="." instance=ExtResource("cidadao")]
+position = Vector3(45.75, 0, -2.3)
+rotation_degrees = Vector3(0, 150, 0)
+altura = 1.74
+cor_pele = Color(0.74, 0.58, 0.48, 1)
+cor_roupa = Color(0.86, 0.84, 0.8, 1)
+cor_cabelo = Color(0.2, 0.15, 0.11, 1)
+listras = true
+manto = true
+cor_manto = Color(0.5, 0.2, 0.17, 1)
+
+[node name="Verdureiro" parent="." instance=ExtResource("cidadao")]
+position = Vector3(7.6, 0, -4.1)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.66
+cor_pele = Color(0.6, 0.44, 0.33, 1)
+cor_roupa = Color(0.62, 0.6, 0.42, 1)
+cor_cabelo = Color(0.3, 0.22, 0.15, 1)
+barba = true
+avental = true
+
+[node name="Velha" parent="." instance=ExtResource("cidadao")]
+position = Vector3(10.45, 0, -2.3)
+rotation_degrees = Vector3(0, -90, 0)
+altura = 1.48
+cor_pele = Color(0.7, 0.55, 0.46, 1)
+cor_roupa = Color(0.44, 0.38, 0.36, 1)
+cor_cabelo = Color(0.78, 0.77, 0.75, 1)
+comprida = true
+veu = true
+cor_veu = Color(0.34, 0.3, 0.3, 1)
+
+[node name="Lavadeira" parent="." instance=ExtResource("cidadao")]
+position = Vector3(23.85, 3.3, -1.9)
+rotation_degrees = Vector3(0, 90, 0)
+altura = 1.6
+cor_pele = Color(0.52, 0.37, 0.28, 1)
+cor_roupa = Color(0.55, 0.62, 0.66, 1)
+cor_cabelo = Color(0.12, 0.09, 0.08, 1)
+comprida = true
+cabelo_longo = true
+
+[node name="Pedreiro" parent="." instance=ExtResource("cidadao")]
+position = Vector3(33.4, 0, -2.0)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.75
+cor_pele = Color(0.56, 0.4, 0.3, 1)
+cor_roupa = Color(0.66, 0.5, 0.36, 1)
+cor_cabelo = Color(0.14, 0.1, 0.08, 1)
+barba = true
+
+[node name="HomemDaFila" parent="." instance=ExtResource("cidadao")]
+position = Vector3(41.4, 0, -0.95)
+rotation_degrees = Vector3(0, 200, 0)
+altura = 1.7
+cor_pele = Color(0.76, 0.6, 0.5, 1)
+cor_roupa = Color(0.78, 0.68, 0.46, 1)
+cor_cabelo = Color(0.4, 0.28, 0.16, 1)
+listras = true
+
+[node name="Oleiro" parent="." instance=ExtResource("cidadao")]
+position = Vector3(51.9, 0, -4.0)
+rotation_degrees = Vector3(0, 180, 0)
+altura = 1.68
+cor_pele = Color(0.66, 0.5, 0.4, 1)
+cor_roupa = Color(0.6, 0.38, 0.28, 1)
+cor_cabelo = Color(0.55, 0.53, 0.5, 1)
+barba = true
+avental = true
+
+[node name="Povo" type="Node3D" parent="."]
+script = ExtResource("povo")
+
+[node name="Fila" type="Node3D" parent="." node_paths=PackedStringArray("vigia", "mulher", "altar")]
+script = ExtResource("fila")
+vigia = NodePath("../Vigia")
+mulher = NodePath("../Mulher")
+altar = NodePath("../Altares/Fonte")
+
+[node name="Sebastiao" parent="." instance=ExtResource("sebastiao")]
+position = Vector3(1, 0.02, 0)
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+bainha = true
+
+[node name="Interacoes" type="Node" parent="." node_paths=PackedStringArray("santo")]
+script = ExtResource("interacoes")
+santo = NodePath("../Sebastiao")
+
+[node name="Tomadas" type="Node3D" parent="."]
+
+[node name="Alto" type="Camera3D" parent="Tomadas"]
+position = Vector3(2.0, 12.6, 9.0)
+rotation_degrees = Vector3(-31.34, -24.90, 0)
+fov = 48
+
+[node name="Padaria" type="Camera3D" parent="Tomadas"]
+position = Vector3(17.4, 1.75, 2.9)
+rotation_degrees = Vector3(-5.91, 27.10, 0)
+fov = 44
+
+[node name="Veterano" type="Camera3D" parent="Tomadas"]
+position = Vector3(27.05, 1.55, 2.75)
+rotation_degrees = Vector3(-7.53, 15.32, 0)
+fov = 44
+
+[node name="Mulher" type="Camera3D" parent="Tomadas"]
+position = Vector3(38.7, 1.55, 2.9)
+rotation_degrees = Vector3(-7.45, 25.35, 0)
+fov = 42
+
+[node name="Fonte" type="Camera3D" parent="Tomadas"]
+position = Vector3(56.9, 2.25, 1.35)
+rotation_degrees = Vector3(-6.67, 74.53, 0)
+fov = 30
+
+[node name="Manto" type="Camera3D" parent="Tomadas"]
+position = Vector3(55.35, 1.3, 2.7)
+rotation_degrees = Vector3(-2.92, 10.49, 0)
+fov = 38
+
+[node name="Fim" type="Camera3D" parent="Tomadas"]
+position = Vector3(55.5, 1.9, 7.6)
+rotation_degrees = Vector3(-1.10, -13.32, 0)
+fov = 40
+
+[node name="Lado" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+rotation_degrees = Vector3(-2.4, 0, 0)
+fov = 38.0
+far = 200.0
+script = ExtResource("lateral")
+alvo = NodePath("../Sebastiao")
+deslocamento = Vector3(0, 2.15, 10.2)
+fov_perto = 27.0
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+near = 0.08
+far = 200.0
+script = ExtResource("camera")
+
+[node name="Controles" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("controles")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Cortina" type="ColorRect" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Aviso" type="Label" parent="Tela"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1100.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "T: legenda em português     Segure Enter: pular esta parte     R: recomeçar"
+horizontal_alignment = 2
+
+[node name="Fim" type="Label" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 34
+text = "Fim da cena S1B: Um grão de incenso
+Aperte R para rever"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Painel" parent="." instance=ExtResource("painel")]
+
+[node name="Legenda" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 4
+script = ExtResource("legenda")
+
+[node name="Texto" type="RichTextLabel" parent="Legenda"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -215.0
+offset_right = -120.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FaixaDialogo" parent="." instance=ExtResource("faixa")]
+
+[editable path="Sebastiao"]

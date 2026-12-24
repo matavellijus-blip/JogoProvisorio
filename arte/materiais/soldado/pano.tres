@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_relevo.jpg" id="relevo"]
+
+[resource]
+resource_name = "pano"
+albedo_texture = ExtResource("cor")
+normal_enabled = true
+normal_texture = ExtResource("relevo")
+uv1_scale = Vector3(3, 3, 3)
+albedo_color = Color(0.8, 0.74, 0.62, 1)
+roughness = 0.95

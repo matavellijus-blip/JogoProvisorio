@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/pele.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/../modelos/personagens/soldados/pele_mapa.png" id="../modelos/personagens/soldados/pele_mapa"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "pele"
+shader = ExtResource("sombra")
+shader_parameter/mapa = ExtResource("../modelos/personagens/soldados/pele_mapa")
+shader_parameter/ruido = ExtResource("ruido")

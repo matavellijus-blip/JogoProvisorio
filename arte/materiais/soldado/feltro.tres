@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/pano_de_roupa.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/hessian_230_cor.jpg" id="hessian_230_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/hessian_230_relevo.jpg" id="hessian_230_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "feltro"
+shader = ExtResource("sombra")
+shader_parameter/trama_cor = ExtResource("hessian_230_cor")
+shader_parameter/trama_relevo = ExtResource("hessian_230_relevo")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/escala = 5.0
+shader_parameter/forca = 0.6

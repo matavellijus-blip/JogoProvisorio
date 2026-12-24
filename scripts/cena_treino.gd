@@ -1,12 +1,8 @@
 class_name CenaTreino
-extends Cinematica
+extends CenaDeFase
 ## Cena S1 da fase de São Sebastião: "O treino". Uma aula de luta no quartel dos pretorianos.
 ## Em cada lição, Sebastião mostra o golpe uma vez e o jogador repete, com trinta recrutas copiando.
 ## Segurar Enter pula para a parte seguinte.
-
-signal falou(id: String)
-## Avisa cada momento da cena, para o teste e para quem quiser continuar daqui.
-signal marcou(momento: String)
 
 enum Parte { ABERTURA, CORTE, DEFESA, ESQUIVA, ESCUDO, COSTAS, INCENSO }
 
@@ -23,18 +19,22 @@ const X_DA_SENTINELA := 46.0
 const X_DO_PORTAO_FECHADO := 52.0
 const X_DA_CONVERSA := 43.9
 const VELOCIDADE_DA_FLECHA := 13.0
+## Nas lições de perto, a câmera fecha no golpe. Com o arqueiro, tudo precisa caber.
+const ABERTURA_DA_CAMERA: Array[float] = [38.0, 32.0, 33.0, 38.0, 32.0, 36.0, 38.0]
 ## Quanto tempo o voluntário passa com o escudo alto e com ele baixo.
 const ESCUDO_ALTO := 1.7
 const ESCUDO_BAIXO := 1.35
-## Camada das paredes invisíveis: só o santo bate nelas.
-const CAMADA_DAS_CERCAS := 16
 
 ## Parte em que a cena começa. Volta a zero depois de usada, para o R recomeçar do início.
 static var comecar_em := Parte.ABERTURA
 static var _ultima_derrota := -1
 
+## Luta de verdade depois da lição do escudo, contra quem lê o corte repetido. Sem ela, a aula fica como era.
+@export var com_luta := true
+## Para ele só não ler os cortes, ponha zero em cortes_ate_ler neste estilo.
+@export var estilo_da_luta: EstiloInimigo = preload("res://estilos/inimigos/veterano.tres")
+
 var parte := Parte.ABERTURA
-var quem_fala: Boneco
 ## O jogador está repetindo a lição (e não olhando a demonstração).
 var praticando := false
 var certos := 0
@@ -44,6 +44,8 @@ var derrotas := 0
 var escudo_baixo := false
 
 var _meta := 0
+var _lutando := false
+var _lido_ate := 0.0
 var _combo := false
 var _parry := false
 var _sequencia := 0
@@ -55,20 +57,15 @@ var _valente_junto := false
 var _valente_parado := false
 var _conversando := false
 var _flecha: Virote
-var _cercas: Array[StaticBody3D] = []
 var _fila: Array[Combatente] = []
 var _estilo: EstiloSanto
+var _fumaca: CPUParticles3D
 
-@onready var santo: Santo = $Sebastiao
 @onready var valente: Combatente = $Valente
 @onready var turma: TurmaRecrutas = $Turma
 @onready var recruta: Inimigo = $Recruta
 @onready var sentinela: Inimigo = $Sentinela
 @onready var arqueiro: Combatente = $Arqueiro
-@onready var faixa: FaixaDialogo = $FaixaDialogo
-@onready var painel: PainelDeBotao = $Painel
-@onready var _camera: CameraCinematica = $Camera
-@onready var _lado: Camera3D = $Lado
 @onready var _poste: AlvoDeTreino = $Poste
 @onready var _voluntario: AlvoDeTreino = $Valente/Alvo
 @onready var _epoca: Label = $Tela/Epoca
@@ -77,6 +74,7 @@ var _estilo: EstiloSanto
 @onready var _folego: ColorRect = $Tela/Barras/Folego/Valor
 @onready var _fogo: OmniLight3D = $Fogo
 @onready var _chama: MeshInstance3D = $Fogo/Chama
+@onready var _madeiro: Node3D = $Quartel/Patio/PosteDeTreino
 
 
 # Preparação
@@ -87,14 +85,44 @@ func _enter_tree() -> void:
 	var numero := TurmaRecrutas.QUANTOS
 	for quem: Combatente in [$Recruta/Visual/Boneco, $Sentinela/Visual/Boneco, $Arqueiro]:
 		TurmaRecrutas.dar_rosto(quem, numero)
+		TurmaRecrutas.dar_corpo(quem, numero)
 		quem.tamanho_escudo = 1.0
 		quem.cor_escudo = Color(0.5, 0.2, 0.17)
 		numero += 1
 	($Arqueiro as Combatente).arma = Combatente.Arma.NENHUMA
 	($Arqueiro as Combatente).escudo = false
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao")
+	($Valente as Combatente).modelo = load(TurmaRecrutas.MODELOS % "valente")
+	($Sebastiao/Visual/Boneco as Combatente).com_rastro = true
+	($Recruta/Visual/Boneco as Combatente).com_rastro = true
+
+
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+	Impacto.de_madeira = false
+
+
+## O ar do quartel: pó na luz da manhã, a fumaça do altar e a terra que os pés levantam.
+func _preparar_o_ar() -> void:
+	Impacto.detalhado = true
+	Impacto.de_madeira = true
+	var po := ParticulasDeLuta.po_no_ar(Vector3(56, 3.6, 9), 520)
+	po.position = Vector3(26, 1.9, -1.5)
+	add_child(po)
+	_fumaca = ParticulasDeLuta.fio_de_fumaca()
+	_fumaca.position = _fogo.position + Vector3(0, 0.25, 0)
+	add_child(_fumaca)
+	for quem: Combatente in [santo.boneco, valente, recruta.boneco, sentinela.boneco]:
+		quem.pisou.connect(_levantar_poeira.bind(quem))
+
+
+func _levantar_poeira(quem: Node3D) -> void:
+	Impacto.poeira(quem.global_position, 0.16)
 
 
 func _preparar() -> void:
+	_preparar_o_ar()
 	parte = comecar_em
 	comecar_em = Parte.ABERTURA
 	_estilo = santo.estilo.duplicate()
@@ -107,6 +135,7 @@ func _preparar() -> void:
 	santo.recebeu.connect(_ao_receber)
 	santo.morreu.connect(_ao_ser_derrotado)
 	santo.agarrou.connect(_ao_agarrar)
+	recruta.leu_o_corte.connect(func() -> void: _lido_ate = _tempo + 2.2)
 	sentinela.percebeu.connect(_ao_ser_percebido)
 	_voluntario.atingido.connect(_ao_atingir_valente)
 	_poste.atingido.connect(_ao_atingir_poste)
@@ -154,6 +183,7 @@ func _montar_fila() -> void:
 	for i in 8:
 		var soldado: Combatente = (load("res://cenas/combatente.tscn") as PackedScene).instantiate()
 		TurmaRecrutas.dar_rosto(soldado, 50 + i)
+		TurmaRecrutas.dar_corpo(soldado, 50 + i)
 		soldado.cor_roupa = Color(0.86, 0.83, 0.77)
 		soldado.manto = true
 		soldado.gorro = i % 2 == 0
@@ -173,27 +203,22 @@ func _process(delta: float) -> void:
 		_folego.anchor_right = santo.folego / santo.estilo.folego
 		_folego.color = Color(0.5, 0.5, 0.5) if santo.exausto else Color(0.35, 0.7, 0.4)
 	_chama.scale = Vector3(1.0, 1.0 + 0.22 * sin(_tempo * 11.0) + 0.1 * sin(_tempo * 23.0), 1.0) * (0.6 + _fogo.light_energy * 0.35)
-	if praticando and parte == Parte.CORTE and _combo:
+	if _lutando:
+		_mostrar_dica_da_luta()
+	elif praticando and parte == Parte.CORTE and _combo:
 		_vigiar_combo()
 	elif praticando and parte == Parte.COSTAS and certos == 0:
 		var perto := sentinela.global_position.x - santo.global_position.x < 1.3
 		painel.mostrar("sua_vez", "golpe_escudo" if perto else "baixo", FalasTreino.DICAS["agarrar" if perto else "furtivo"])
 
 
-func _exit_tree() -> void:
-	Impacto.tempo_normal()
-	AudioServer.set_bus_mute(0, false)
+func _texto_da_fala(id: String) -> Dictionary:
+	return FalasTreino.FALAS[id]
 
 
 func _trocar_idioma() -> void:
 	super()
-	faixa.atualizar_idioma()
-	painel.atualizar()
 	_epoca.text = _na_lingua(FalasTreino.EPOCA)
-
-
-func _na_lingua(texto: Dictionary) -> String:
-	return texto["pt" if Legenda.em_portugues else "en"]
 
 
 ## Vai para a parte seguinte; na última, termina a cena.
@@ -227,6 +252,8 @@ func _tocar_cenas() -> void:
 		await _licao_da_esquiva()
 	if inicio <= Parte.ESCUDO:
 		await _licao_do_escudo()
+		if com_luta:
+			await _luta()
 		await _homem_cansado()
 	if inicio <= Parte.COSTAS:
 		await _licao_das_costas()
@@ -387,7 +414,11 @@ func _ao_atingir_poste(_golpe: GolpeSanto) -> void:
 	Impacto.som("madeira", -1.0)
 	Impacto.espirrar(Vector3(Quartel.X_DO_POSTE - 0.2, 1.1, 0.3), Impacto.FAISCA, 5, -1.0)
 	Impacto.congelar(0.04)
-	Impacto.tremer(0.1)
+	Impacto.tremer(0.16)
+	# O poste cravado no chão balança e para.
+	var balancar := create_tween().set_trans(Tween.TRANS_SINE)
+	for graus: float in [-1.5, 0.9, -0.45, 0.0]:
+		balancar.tween_property(_madeiro, "rotation_degrees:z", graus, 0.055)
 
 
 func _ao_golpear(_golpe: GolpeSanto, indice: int, acertou: bool) -> void:
@@ -466,7 +497,7 @@ func _aparar_sozinho() -> void:
 
 
 func _ao_receber(resultado: Santo.Resultado) -> void:
-	if not praticando:
+	if not praticando or _lutando:
 		return
 	if parte == Parte.ESCUDO:
 		if resultado == Santo.Resultado.BLOQUEADO:
@@ -613,13 +644,16 @@ func _ao_atingir_valente(golpe: GolpeSanto) -> void:
 		return
 	if not escudo_baixo:
 		Impacto.som("escudo", -5.0)
+		Impacto.espirrar(valente.global_position + Vector3(-0.5, 1.2, 0.2), Impacto.FAISCA, 6, -1.0)
+		valente.levar_pancada(0.6)
 		Impacto.congelar(0.05)
 		_errou()
 		return
 	Impacto.som("escudo", 3.0)
 	Impacto.camera_lenta(0.2, 0.4)
 	Impacto.aproximar_camera(0.7)
-	Impacto.tremer(0.5)
+	Impacto.tremer(0.6)
+	valente.levar_pancada(2.0)
 	_derrubar_valente()
 	_acertou()
 
@@ -630,6 +664,7 @@ func _derrubar_valente() -> void:
 	empurrar.tween_property(valente, "position:x", valente.position.x + 0.95, 0.4)
 	await empurrar.finished
 	Impacto.som("queda")
+	Impacto.poeira(valente.global_position, 1.0)
 	valente.largar_arma()
 	marcou.emit("valente_no_chao")
 
@@ -657,19 +692,77 @@ func _conversa_depois_da_queda() -> void:
 	turma.olhar(santo.boneco)
 
 
-## O recruta da segunda lição ataca de novo. Ninguém precisa derrubá-lo: ele mesmo desiste.
-func _homem_cansado() -> void:
-	marcou.emit("homem_cansado")
+## Tudo o que foi ensinado, junto: o recruta da segunda lição luta a sério e aprende com quem se repete.
+func _luta() -> void:
+	marcou.emit("luta")
+	await _chamar_o_recruta()
+	var de_antes := recruta.estilo
+	recruta.estilo = estilo_da_luta
+	recruta.descansar()
+	_acordar(recruta)
+	_preparar_pratica("atacar", "luta", [], 0)
+	_lutando = true
+	while recruta.vivo():
+		await get_tree().process_frame
+	_lutando = false
+	_terminar_pratica()
+	painel.esconder()
+	marcou.emit("venceu_a_luta")
+	await _esperar(1.6)
+	recruta.estilo = de_antes
+	await _levantar_o_recruta()
+
+
+func _mostrar_dica_da_luta() -> void:
+	if not santo.no_controle or not recruta.vivo():
+		return
+	if recruta.tonto():
+		painel.mostrar("sua_vez", "golpe_escudo", FalasTreino.DICAS["tonto_agora"])
+	elif _tempo < _lido_ate:
+		painel.mostrar("sua_vez", "defender", FalasTreino.DICAS["leu"])
+	else:
+		painel.mostrar("sua_vez", "atacar", FalasTreino.DICAS["luta"])
+
+
+## Ele se levanta onde caiu e recua um passo, do mesmo lado do santo.
+func _levantar_o_recruta() -> void:
+	var onde := recruta.global_position
+	recruta.set_physics_process(false)
+	recruta.reviver()
+	recruta.global_position = Vector3(onde.x, 0.02, 0)
+	recruta.reset_physics_interpolation()
+	recruta.boneco.posar_para({"deitado": 0.0, "inclinacao": 0.0}, 0.8)
+	await _esperar(0.9)
+	var lado := recruta_do_lado_do_santo()
+	if santo.global_position.x + 3.3 * lado < 17.6 or santo.global_position.x + 3.3 * lado > 26.4:
+		await santo.ir_ate(clampf(santo.global_position.x, 20.9, 23.1), 1.6)
+	recruta.direcao = -lado
+	santo.direcao = lado
+	await _ao_plano(recruta, santo.global_position.x + 3.3 * lado)
+
+
+func recruta_do_lado_do_santo() -> float:
+	return 1.0 if recruta.global_position.x > santo.global_position.x else -1.0
+
+
+func _chamar_o_recruta() -> void:
 	valente.olhar(santo.boneco)
 	valente.andar_por([Vector3(X_DO_VOLUNTARIO + 1.8, 0, -1.5)] as Array[Vector3], 1.8)
 	_camera.mover(_lado, 1.6)
 	santo.boneco.olhar(null)
 	await recruta.boneco.virar_para(Vector3(X_DO_ESCUDO, 0, 0), 0.2)
 	recruta.boneco.rotation_degrees.y = -90
-	recruta.vida = 60
 	_cercar(17.0, 27.0)
 	await _ao_plano(recruta, 20.9)
 	recruta.direcao = 1.0
+
+
+## O recruta da segunda lição ataca de novo. Ninguém precisa derrubá-lo: ele mesmo desiste.
+func _homem_cansado() -> void:
+	marcou.emit("homem_cansado")
+	if not com_luta:
+		await _chamar_o_recruta()
+	recruta.vida = 60
 	_acordar(recruta)
 	_preparar_pratica("defender", "cansar", ["golpe_escudo", "atacar", "pular"], 0)
 	while recruta.vivo():
@@ -776,7 +869,7 @@ func _incenso() -> void:
 	santo.boneco.vestir_manto(true)
 	valente.mostrar_arma(false)
 	valente.mostrar_escudo(false)
-	_por_o_pano_no_manto()
+	_costurar(_por_o_pano_no_manto() as MeshInstance3D)
 	# A sentinela já se levantou e voltou para perto do portão.
 	sentinela.reviver()
 	sentinela.global_position = Vector3(51.6, 0.02, -2.9)
@@ -823,6 +916,29 @@ func _incenso() -> void:
 	await _escurecer(1.6)
 
 
+## O pano fica rente ao manto modelado, na lateral que a câmera vê.
+func _costurar(pano: MeshInstance3D) -> void:
+	var retalho := QuadMesh.new()
+	retalho.size = Vector2(0.17, 0.2)
+	retalho.subdivide_width = 12
+	retalho.subdivide_depth = 4
+	pano.mesh = retalho
+	pano.material_override = CorpoModelado.material("remendo")
+	pano.position = Vector3(0.287, -0.55, -0.045)
+	# O retalho nasce virado para +Z; o quarto de volta o encosta no lado do manto.
+	pano.basis = Basis.from_euler(Vector3(0.05, -0.38, 0.05)) * Basis(Vector3.UP, PI / 2)
+
+
+## O grão queima e a fumaça engrossa por um momento.
+func _soltar_baforada() -> void:
+	var baforada := ParticulasDeLuta.poeira(0.35, Color(0.85, 0.83, 0.8))
+	baforada.gravity = Vector3(0.1, 0.9, 0)
+	baforada.lifetime = 2.6
+	baforada.position = _fumaca.position
+	add_child(baforada)
+	baforada.emitting = true
+
+
 func _entrar_na_fila(i: int) -> void:
 	await _esperar(0.15 * i)
 	await _fila[i].andar_por([_lugar_na_fila(i)] as Array[Vector3], 3.0)
@@ -842,6 +958,7 @@ func _queimar_incenso() -> void:
 		await soldado.tocar(func() -> Vector3: return fogo + Vector3(0.12, 0.1, 0), 0.5)
 		_som("quartel_incenso", -17.0)
 		create_tween().tween_property(_fogo, "light_energy", 1.2, 0.8).from(4.0)
+		_soltar_baforada()
 		soldado.soltar(0.4)
 		soldado.olhar(null)
 		await _esperar(0.4)
@@ -850,26 +967,13 @@ func _queimar_incenso() -> void:
 			_fila[i].andar_por([_lugar_na_fila(i - vez - 1)] as Array[Vector3], 1.1)
 
 
-## Na dobra do manto há um pano vazio, do tamanho de um pão.
-func _por_o_pano_no_manto() -> void:
-	var pano := MeshInstance3D.new()
-	var caixa := BoxMesh.new()
-	caixa.size = Vector3(0.025, 0.2, 0.17)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.78, 0.7, 0.55)
-	caixa.material = material
-	pano.mesh = caixa
-	pano.position = Vector3(0.262, -0.52, 0.0)
-	pano.rotation = Vector3(0.12, 0, -0.06)
-	santo.boneco.manto_no().add_child(pano)
-
-
 # Prática: acertos, erros e derrota
 
 
 func _comecar_parte(nova: Parte) -> void:
 	parte = nova
 	marcou.emit(Parte.keys()[nova].to_lower())
+	_lado.call("abrir", ABERTURA_DA_CAMERA[nova])
 	santo.tirar_controle()
 	_retorno = Vector3(santo.global_position.x, 0.02, 0)
 	turma.copiando = nova in [Parte.CORTE, Parte.DEFESA, Parte.ESQUIVA, Parte.ESCUDO]
@@ -1029,72 +1133,3 @@ func _valente_acompanha(delta: float) -> void:
 	if passo.length() > 0.5 * delta:
 		rumo = atan2(-passo.x, -passo.y)
 	valente.rotation.y = lerp_angle(valente.rotation.y, rumo, minf(6.0 * delta, 1.0))
-
-
-# Falas e miudezas
-
-
-## Na conversa durante o jogo, a fala vai na faixa com foto; na cinemática, só na legenda.
-## Sem ninguém em "quem", é uma voz: Raphael e o anjo só são ouvidos.
-func _falar(quem: Boneco, id: String, pausa: float, na_faixa := false) -> void:
-	_comecar_fala(quem, id, na_faixa)
-	await _esperar(legenda.duracao(FalasTreino.FALAS[id]))
-	_terminar_fala()
-	if pausa > 0.0:
-		await _esperar(pausa)
-
-
-func _comecar_fala(quem: Boneco, id: String, na_faixa: bool) -> void:
-	quem_fala = quem
-	if quem != null:
-		quem.falando = true
-	if na_faixa:
-		faixa.mostrar(quem, FalasTreino.FALAS[id])
-	else:
-		legenda.mostrar(FalasTreino.FALAS[id])
-	falou.emit(id)
-
-
-func _terminar_fala() -> void:
-	if quem_fala != null:
-		quem_fala.falando = false
-	quem_fala = null
-	legenda.esconder()
-	faixa.esconder()
-
-
-func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> void:
-	var balao := Label3D.new()
-	balao.text = _na_lingua(texto)
-	balao.font_size = 72
-	balao.pixel_size = 0.006
-	balao.outline_size = 20
-	balao.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	balao.no_depth_test = true
-	balao.position = onde
-	dono.add_child(balao)
-	await _esperar(duracao)
-	balao.queue_free()
-
-
-## Paredes invisíveis à esquerda e à direita, enquanto a lição não termina.
-func _cercar(esquerda: float, direita: float) -> void:
-	_cercar_nada()
-	for x: float in [esquerda - 0.85, direita + 0.85]:
-		var forma := BoxShape3D.new()
-		forma.size = Vector3(1, 8, 4)
-		var colisor := CollisionShape3D.new()
-		colisor.shape = forma
-		var cerca := StaticBody3D.new()
-		cerca.collision_layer = CAMADA_DAS_CERCAS
-		cerca.collision_mask = 0
-		cerca.position = Vector3(x, 3, 0)
-		cerca.add_child(colisor)
-		add_child(cerca)
-		_cercas.append(cerca)
-
-
-func _cercar_nada() -> void:
-	for cerca in _cercas:
-		cerca.queue_free()
-	_cercas.clear()

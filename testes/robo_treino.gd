@@ -2,14 +2,14 @@ extends Node
 ## Robô da cena S1 (o treino): confere as regras de vencer sem matar e joga a aula inteira
 ## com os botões do jogador, errando de propósito uma vez em cada lição.
 ## Rodar: godot --headless --fixed-fps 60 res://testes/robo_treino.tscn
-## Para rodar só um pedaço, depois de "--": regras, aula ou partes.
+## Para rodar só um pedaço, depois de "--": regras, leitura, aula ou partes.
 
 const LIMITE := 420.0
 ## Se nada acontece por este tempo, a cena travou.
 const SEM_AVANCO := 60.0
 const MOMENTOS: Array[String] = [
 	"rosto", "espada", "de_lado", "controle", "corte", "defesa", "tonto", "esquiva", "escudo", "valente_no_chao",
-	"homem_cansado", "rendido", "costas", "agarrou", "incenso", "trombeta", "mao_no_ombro"]
+	"luta", "venceu_a_luta", "homem_cansado", "rendido", "costas", "agarrou", "incenso", "trombeta", "mao_no_ombro"]
 
 var _falhas := 0
 var _cena: CenaTreino
@@ -27,6 +27,9 @@ func _ready() -> void:
 	var pedacos := OS.get_cmdline_user_args()
 	if pedacos.is_empty() or "regras" in pedacos:
 		await _regras_de_vencer_sem_matar()
+	if pedacos.is_empty() or "leitura" in pedacos:
+		await _regras_da_leitura()
+		await _lutar_livre()
 	if pedacos.is_empty() or "aula" in pedacos:
 		await _jogar_a_aula()
 	if pedacos.is_empty() or "partes" in pedacos:
@@ -107,6 +110,98 @@ func _regras_de_vencer_sem_matar() -> void:
 	guarda.queue_free()
 	chao.queue_free()
 	await get_tree().process_frame
+
+
+## Quem repete o corte é lido; variar confunde o adversário. Quem não aprende segue como antes.
+func _regras_da_leitura() -> void:
+	var santo: EstiloSanto = load("res://estilos/santos/sebastiao.tres")
+	var chao: StaticBody3D = (load("res://cenas/bloco.tscn") as PackedScene).instantiate()
+	chao.set("tamanho", Vector3(40, 1, 4))
+	add_child(chao)
+	var veterano: Inimigo = (load("res://cenas/guarda.tscn") as PackedScene).instantiate()
+	veterano.estilo = load("res://estilos/inimigos/veterano.tres")
+	add_child(veterano)
+	await _esperar(0.2)
+	var saidas := _cortar_seguido(veterano, santo, 4)
+	_conferir("três cortes entram e o quarto é lido", saidas == [false, false, false, true], str(saidas))
+	veterano.receber_golpe(santo.golpe_escudo, 1.0, santo)
+	saidas = _cortar_seguido(veterano, santo, 1)
+	_conferir("depois do escudo o corte volta a entrar", saidas == [false], str(saidas))
+	veterano.reviver()
+	_cortar_seguido(veterano, santo, 3)
+	var pelas_costas := veterano.receber_golpe(santo.golpes[0], veterano.direcao, santo)
+	_conferir("pelas costas ele não defende", pelas_costas != Inimigo.Resultado.BLOQUEADO, Inimigo.Resultado.keys()[pelas_costas])
+	veterano.estilo = load("res://estilos/inimigos/recruta.tres")
+	veterano.reviver()
+	saidas = _cortar_seguido(veterano, santo, 3)
+	_conferir("os outros inimigos não mudaram", true not in saidas, str(saidas))
+	veterano.queue_free()
+	chao.queue_free()
+	await get_tree().process_frame
+
+
+func _cortar_seguido(quem: Inimigo, santo: EstiloSanto, vezes: int) -> Array[bool]:
+	var saidas: Array[bool] = []
+	for i in vezes:
+		saidas.append(quem.receber_golpe(santo.golpes[0], -quem.direcao, santo) == Inimigo.Resultado.BLOQUEADO)
+	return saidas
+
+
+## Um minuto e meio de jogo de cada jeito: só cortar tem de render bem menos do que variar.
+func _lutar_livre() -> void:
+	var so_corta := await _jogar_livre(false)
+	var varia := await _jogar_livre(true)
+	_conferir("só cortar é lido", so_corta["leituras"] > 0, "%d leituras" % so_corta["leituras"])
+	var saldo_repetindo: int = so_corta["vitorias"] - so_corta["derrotas"]
+	var saldo_variando: int = varia["vitorias"] - varia["derrotas"]
+	_conferir("variar rende mais do que repetir", varia["vitorias"] >= 2 and saldo_variando > saldo_repetindo,
+		"variando %d vitórias, %d derrotas e %d feridas; só cortando %d, %d e %d" % [varia["vitorias"], varia["derrotas"], varia["feridas"], so_corta["vitorias"], so_corta["derrotas"], so_corta["feridas"]])
+
+
+func _jogar_livre(variar: bool) -> Dictionary:
+	var livre: TreinoLivre = (load("res://cenas/treino_livre.tscn") as PackedScene).instantiate()
+	livre.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(livre)
+	_proximo_toque = 0.0
+	var ferido := [0]
+	livre.santo.recebeu.connect(func(resultado: Santo.Resultado) -> void:
+		ferido[0] += int(resultado == Santo.Resultado.ACERTO))
+	var tempo := 0.0
+	while tempo < 90.0:
+		await get_tree().physics_frame
+		tempo += get_physics_process_delta_time()
+		_tempo = tempo
+		if not livre.santo.no_controle or get_tree().paused or not livre.recruta.vivo():
+			_soltar_tudo()
+			continue
+		_lutar(livre.santo, livre.recruta, variar)
+	_soltar_tudo()
+	var placar := {"vitorias": livre.vitorias, "derrotas": livre.derrotas, "leituras": livre.leituras, "feridas": ferido[0]}
+	get_tree().paused = false
+	livre.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_tempo = 0.0
+	_proximo_toque = 0.0
+	return placar
+
+
+func _lutar(santo: Santo, rival: Inimigo, variar: bool) -> void:
+	var distancia := rival.global_position.x - santo.global_position.x
+	var defender := variar and (rival.tempo_ate_golpe() < 0.12 or rival.estado == Inimigo.Estado.GOLPE)
+	_botao("defender", defender)
+	var perto := absf(distancia) < 1.5
+	_botao("direita", not defender and not perto and distancia > 0.0)
+	_botao("esquerda", not defender and not perto and distancia < 0.0)
+	if defender or not perto:
+		return
+	if variar and rival.tonto():
+		if _pode_tocar(0.7):
+			_tocar("golpe_escudo")
+	elif variar and (rival.lendo() or rival.estado == Inimigo.Estado.AVISO):
+		return
+	elif _pode_tocar(0.2):
+		_tocar("atacar")
 
 
 # A aula
@@ -193,7 +288,10 @@ func _jogar() -> void:
 		CenaTreino.Parte.ESQUIVA:
 			_esquivar(santo)
 		CenaTreino.Parte.ESCUDO:
-			_bater_com_o_escudo()
+			if _cena.get("_lutando"):
+				_lutar(santo, _cena.recruta, true)
+			else:
+				_bater_com_o_escudo()
 		CenaTreino.Parte.COSTAS:
 			_chegar_por_tras(santo)
 
