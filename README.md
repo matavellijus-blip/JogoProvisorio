@@ -32,6 +32,22 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 
 `godot --headless --fixed-fps 120 res://testes/robo_estilos.tscn` põe cada santo contra cada tipo de inimigo, bem e mal jogado, para conferir o equilíbrio.
 
+## Batalha de Joana d'Arc
+Abra `cenas/batalha_joana.tscn` e aperte F6. Joana cavalga entre os dois exércitos e não luta: ergue o estandarte para ajudar as companhias francesas. A França vence quando a barra de equilíbrio fica toda azul.
+
+| Ação | Teclado e mouse | Controle |
+|---|---|---|
+| Galopar | A e D ou setas | Analógico esquerdo |
+| Estandarte: dano (sinal da espada laranja) | J ou clique esquerdo | X |
+| Estandarte: defesa (sinal do escudo azul) | L ou clique direito | LB |
+| Estandarte: vida (sinal da cruz verde) | I | Y |
+| Chamar a cavalaria | Espaço | RB |
+| Desviar | K ou Shift | B |
+| Começar | Enter | A |
+| Recomeçar | R | Back |
+
+Todos os números ficam em `estilos/batalhas/campo_aberto.tres` (abra no Godot e mude no Inspetor). O teste `godot --headless --fixed-fps 120 res://testes/robo_batalha.tscn` confere as regras e joga de três jeitos: parada, afobada e atenta. Leva alguns minutos; as opções para dividir estão no começo de `testes/robo_batalha.gd`.
+
 ## São Sebastião
 - `cenas/treino.tscn`: cena S1, "O treino", com cenário e soldados modelados. Abra a cena no Godot e aperte F6. Segurar Enter pula para a lição seguinte, T troca o idioma e R recomeça.
 - Depois da lição do escudo há uma luta de verdade contra um recruta que lê o corte repetido: depois de três cortes seguidos ele defende e revida, até o jogador variar. Para tirar a luta da aula, desligue `com_luta` no nó raiz da cena. Para tirar só a leitura, ponha zero em `cortes_ate_ler`, em `estilos/inimigos/veterano.tres`.

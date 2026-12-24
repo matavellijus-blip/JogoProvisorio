@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/batalha_joana.gd" id="batalha"]
+[ext_resource type="Script" path="res://scripts/joana_montada.gd" id="joana"]
+[ext_resource type="Script" path="res://scripts/montaria.gd" id="montaria"]
+[ext_resource type="Script" path="res://scripts/perigos_batalha.gd" id="perigos"]
+[ext_resource type="Script" path="res://scripts/desenho_tropas.gd" id="tropas"]
+[ext_resource type="Script" path="res://scripts/painel_batalha.gd" id="painel"]
+[ext_resource type="Script" path="res://scripts/camera_batalha.gd" id="camera"]
+[ext_resource type="Resource" path="res://estilos/batalhas/campo_aberto.tres" id="regras"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.62, 0.68, 0.74, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.78, 0.9, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.62, 0.68, 0.74, 1)
+fog_density = 0.009
+
+[sub_resource type="StandardMaterial3D" id="relva"]
+albedo_color = Color(0.26, 0.3, 0.19, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="terra"]
+albedo_color = Color(0.34, 0.28, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mata"]
+albedo_color = Color(0.15, 0.2, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="chao"]
+material = SubResource("relva")
+size = Vector3(260, 1, 120)
+
+[sub_resource type="BoxMesh" id="corredor"]
+material = SubResource("terra")
+size = Vector3(260, 0.02, 3.6)
+
+[sub_resource type="BoxMesh" id="arvore"]
+material = SubResource("mata")
+size = Vector3(5, 3, 4)
+
+[node name="BatalhaJoana" type="Node3D"]
+script = ExtResource("batalha")
+regras = ExtResource("regras")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.321, 0.383, 0, 0.766, 0.643, -0.5, -0.557, 0.663, 0, 20, 10)
+light_color = Color(1, 0.95, 0.85, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Campo" type="Node3D" parent="."]
+
+[node name="Chao" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -35)
+mesh = SubResource("chao")
+
+[node name="Corredor" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+mesh = SubResource("corredor")
+
+[node name="Mata1" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1, 0, 0, 0, 1.04, 0, 0, 0, 1, -116, 1.56, -41.6)
+mesh = SubResource("arvore")
+
+[node name="Mata2" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.71, 0, 0, 0, 0.81, 0, 0, 0, 0.71, -107.5, 1.22, -34.9)
+mesh = SubResource("arvore")
+
+[node name="Mata3" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.5, 0, 0, 0, 1.48, 0, 0, 0, 1.5, -102, 2.22, -37.3)
+mesh = SubResource("arvore")
+
+[node name="Mata4" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.21, 0, 0, 0, 1.04, 0, 0, 0, 1.21, -92.7, 1.56, -40.7)
+mesh = SubResource("arvore")
+
+[node name="Mata5" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.12, 0, 0, 0, 1.23, 0, 0, 0, 1.12, -86.5, 1.84, -46.2)
+mesh = SubResource("arvore")
+
+[node name="Mata6" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.31, 0, 0, 0, 1.35, 0, 0, 0, 1.31, -79.3, 2.03, -34.9)
+mesh = SubResource("arvore")
+
+[node name="Mata7" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.39, 0, 0, 0, 1.38, 0, 0, 0, 1.39, -73.8, 2.07, -34.4)
+mesh = SubResource("arvore")
+
+[node name="Mata8" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.27, 0, 0, 0, 1.49, 0, 0, 0, 1.27, -65.1, 2.23, -46.3)
+mesh = SubResource("arvore")
+
+[node name="Mata9" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.06, 0, 0, 0, 1.24, 0, 0, 0, 1.06, -59.4, 1.86, -45.2)
+mesh = SubResource("arvore")
+
+[node name="Mata10" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.81, 0, 0, 0, 0.72, 0, 0, 0, 0.81, -50.5, 1.08, -35.4)
+mesh = SubResource("arvore")
+
+[node name="Mata11" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.2, 0, 0, 0, 1.11, 0, 0, 0, 1.2, -43.1, 1.67, -40.1)
+mesh = SubResource("arvore")
+
+[node name="Mata12" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.98, 0, 0, 0, 1.01, 0, 0, 0, 0.98, -38, 1.52, -39.4)
+mesh = SubResource("arvore")
+
+[node name="Mata13" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.25, 0, 0, 0, 1.46, 0, 0, 0, 1.25, -30.7, 2.19, -46.7)
+mesh = SubResource("arvore")
+
+[node name="Mata14" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.24, 0, 0, 0, 1.07, 0, 0, 0, 1.24, -22.6, 1.6, -47.9)
+mesh = SubResource("arvore")
+
+[node name="Mata15" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.42, 0, 0, 0, 1.46, 0, 0, 0, 1.42, -15.6, 2.19, -47.5)
+mesh = SubResource("arvore")
+
+[node name="Mata16" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.37, 0, 0, 0, 1.41, 0, 0, 0, 1.37, -9.1, 2.11, -37)
+mesh = SubResource("arvore")
+
+[node name="Mata17" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.38, 0, 0, 0, 1.65, 0, 0, 0, 1.38, -3.9, 2.47, -34.9)
+mesh = SubResource("arvore")
+
+[node name="Mata18" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.03, 0, 0, 0, 0.88, 0, 0, 0, 1.03, 2.4, 1.32, -45.2)
+mesh = SubResource("arvore")
+
+[node name="Mata19" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.4, 0, 0, 0, 1.14, 0, 0, 0, 1.4, 10.2, 1.71, -44.8)
+mesh = SubResource("arvore")
+
+[node name="Mata20" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.27, 0, 0, 0, 1.19, 0, 0, 0, 1.27, 18.5, 1.78, -34.6)
+mesh = SubResource("arvore")
+
+[node name="Mata21" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.1, 0, 0, 0, 1.32, 0, 0, 0, 1.1, 26.5, 1.98, -47.7)
+mesh = SubResource("arvore")
+
+[node name="Mata22" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.18, 0, 0, 0, 0.96, 0, 0, 0, 1.18, 31.2, 1.44, -35.1)
+mesh = SubResource("arvore")
+
+[node name="Mata23" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.19, 0, 0, 0, 1.02, 0, 0, 0, 1.19, 37.8, 1.53, -39.7)
+mesh = SubResource("arvore")
+
+[node name="Mata24" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.95, 0, 0, 0, 1.13, 0, 0, 0, 0.95, 44.2, 1.69, -46.1)
+mesh = SubResource("arvore")
+
+[node name="Mata25" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.07, 0, 0, 0, 1.08, 0, 0, 0, 1.07, 54.6, 1.62, -39.3)
+mesh = SubResource("arvore")
+
+[node name="Mata26" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.15, 0, 0, 0, 1.2, 0, 0, 0, 1.15, 60.6, 1.8, -42.3)
+mesh = SubResource("arvore")
+
+[node name="Mata27" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.04, 0, 0, 0, 1.14, 0, 0, 0, 1.04, 68.8, 1.71, -41.1)
+mesh = SubResource("arvore")
+
+[node name="Mata28" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.48, 0, 0, 0, 1.49, 0, 0, 0, 1.48, 73, 2.23, -38.2)
+mesh = SubResource("arvore")
+
+[node name="Mata29" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.03, 0, 0, 0, 1.07, 0, 0, 0, 1.03, 81.2, 1.6, -34.2)
+mesh = SubResource("arvore")
+
+[node name="Mata30" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.21, 0, 0, 0, 0.99, 0, 0, 0, 1.21, 86.1, 1.48, -42.6)
+mesh = SubResource("arvore")
+
+[node name="Mata31" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(1.24, 0, 0, 0, 1.17, 0, 0, 0, 1.24, 95.5, 1.75, -40.5)
+mesh = SubResource("arvore")
+
+[node name="Mata32" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.72, 0, 0, 0, 0.59, 0, 0, 0, 0.72, 102.8, 0.89, -44.3)
+mesh = SubResource("arvore")
+
+[node name="Mata33" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.9, 0, 0, 0, 0.89, 0, 0, 0, 0.9, 109.7, 1.33, -47.5)
+mesh = SubResource("arvore")
+
+[node name="Mata34" type="MeshInstance3D" parent="Campo"]
+transform = Transform3D(0.99, 0, 0, 0, 0.92, 0, 0, 0, 0.99, 116.4, 1.38, -38.5)
+mesh = SubResource("arvore")
+
+[node name="Tropas" type="Node3D" parent="."]
+script = ExtResource("tropas")
+
+[node name="Sinais" type="Node3D" parent="."]
+
+[node name="Joana" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+script = ExtResource("joana")
+
+[node name="Montaria" type="Node3D" parent="Joana"]
+script = ExtResource("montaria")
+cor_cavalo = Color(0.6, 0.57, 0.53, 1)
+carga = 0
+
+[node name="Perigos" type="Node3D" parent="."]
+script = ExtResource("perigos")
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+transform = Transform3D(1, 0, 0, 0, 0.945, 0.326, 0, -0.326, 0.945, -6, 7.2, 17.5)
+fov = 40.0
+script = ExtResource("camera")
+alvo = NodePath("../Joana")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+
+[node name="Painel" type="Control" parent="Tela"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("painel")
