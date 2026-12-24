@@ -16,6 +16,9 @@ extends Resource
 @export var intervalo := 0.22
 @export var angulo_arma := 0.0
 @export var dispara_virote := false
+## Nome em MovimentosDeLuta, e o da repetição, se houver. Vazio: a arma só sobe e desce.
+@export var movimento := ""
+@export var movimento_da_repeticao := ""
 
 
 func cor() -> Color:

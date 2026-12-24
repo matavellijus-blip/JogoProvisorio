@@ -48,11 +48,12 @@ func aproximar_camera(duracao: float) -> void:
 	aproximacao_pedida.emit(duracao)
 
 
-func som(nome: String, volume := 0.0) -> void:
+## "tom" abaixo de 1 deixa o som mais grave e pesado.
+func som(nome: String, volume := 0.0, tom := 1.0) -> void:
 	var tocador := AudioStreamPlayer.new()
 	tocador.stream = _sons[nome]
 	tocador.volume_db = volume
-	tocador.pitch_scale = randf_range(0.92, 1.08)
+	tocador.pitch_scale = tom * randf_range(0.92, 1.08)
 	add_child(tocador)
 	tocador.finished.connect(tocador.queue_free)
 	tocador.play()

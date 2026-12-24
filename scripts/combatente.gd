@@ -65,6 +65,10 @@ var sinal := 0.0
 var investida := 0.0
 ## A espada deixa um vulto no ar quando corta. Só no corpo modelado, e antes de ele entrar na cena.
 var com_rastro := false
+## Golpe ou reação de corpo inteiro (ver MovimentosDeLuta). Vazio: valem as poses simples acima.
+var movimento := ""
+## Em que ponto do movimento ele está: 0 a 1 prepara, 1 a 2 corta, 2 a 3 volta.
+var momento := 0.0
 ## Cor que avisa o golpe. Transparente: a arma fica com a cor dela.
 var aviso := Color.TRANSPARENT
 
@@ -86,6 +90,13 @@ var _giro_do_tronco := 0.0
 ## Tranco de uma pancada: quanto o tronco cedeu e com que velocidade.
 var _tranco := Vector2.ZERO
 var _tranco_velocidade := Vector2.ZERO
+var _movimento_atual := ""
+var _peso_do_movimento := 0.0
+var _pose := PackedFloat32Array()
+## Pose de onde saiu, para um golpe emendar no outro sem pulo.
+var _pose_de_antes := PackedFloat32Array()
+var _emenda := 1.0
+var _cabeca_sem_movimento := Vector3.ZERO
 
 
 func aparencia() -> Array[String]:
@@ -210,6 +221,7 @@ func posar_para(poses: Dictionary, duracao := 0.4) -> void:
 
 
 func _posar(delta: float) -> void:
+	_desfazer_movimento()
 	_cabeca.rotation.y += _giro_do_tronco
 	_giro_do_tronco = 0.0
 	super(delta)
@@ -233,6 +245,7 @@ func _posar(delta: float) -> void:
 	_material_arma.emission = aviso
 	if modelo != null:
 		_assentar(delta)
+	_mover_no_golpe(delta)
 
 
 ## Só no corpo modelado: posição de luta, tronco que gira com o golpe e os pés no chão.
@@ -272,6 +285,127 @@ func _assentar(delta: float) -> void:
 	var peso := de_pe
 	if peso > 0.0:
 		_quadril.position.y = lerpf(_quadril.position.y, _corpo_modelado.altura_do_quadril(), peso)
+
+
+## Devolve o que o movimento mexeu e a pose comum não refaz sozinha a cada quadro.
+func _desfazer_movimento() -> void:
+	if _peso_do_movimento <= 0.0 or _espada == null:
+		return
+	_cabeca.rotation = _cabeca_sem_movimento
+	_quadril.position.x = 0.0
+	_quadril.position.z = 0.0
+	_quadril.rotation = Vector3.ZERO
+	_espada.rotation = Vector3.ZERO
+	for lado in 2:
+		_coxas[lado].rotation = Vector3.ZERO
+
+
+## O golpe desenhado entra por cima da pose comum: primeiro o quadril, depois os pés no chão,
+## os braços e, por fim, a lâmina, que aponta para onde o quadro manda.
+func _mover_no_golpe(delta: float) -> void:
+	var ligado := movimento != ""
+	if ligado and movimento != _movimento_atual:
+		if _peso_do_movimento > 0.0:
+			_pose_de_antes = _pose
+			_emenda = 0.0
+		_movimento_atual = movimento
+	_peso_do_movimento = move_toward(_peso_do_movimento, 1.0 if ligado else 0.0, delta / (0.07 if ligado else 0.22))
+	if _peso_do_movimento <= 0.0:
+		_emenda = 1.0
+		if _corpo_modelado != null:
+			_corpo_modelado.pes_no_chao = 0.0
+		return
+	if ligado:
+		_pose = MovimentosDeLuta.pose(movimento, momento)
+	_emenda = minf(_emenda + delta / 0.09, 1.0)
+	var pose := _pose
+	if _emenda < 1.0:
+		pose = _pose.duplicate()
+		for i in pose.size():
+			pose[i] = lerpf(_pose_de_antes[i], _pose[i], smoothstep(0.0, 1.0, _emenda))
+		_pose = pose
+	var peso := smoothstep(0.0, 1.0, _peso_do_movimento) * (1.0 - maxf(no_chao, maxf(deitado, sentado)))
+	_cabeca_sem_movimento = _cabeca.rotation
+	_mover_quadril(pose, peso)
+	_mover_braco(1, _lugar(pose, "mao"), Vector3(0.6, -0.7, 0.45), peso)
+	if escudo and _escudo.visible:
+		var face := _lugar_cru(pose, "face")
+		_escudo.position = _escudo.position.lerp(_lugar(pose, "escudo"), peso)
+		var virado := Basis.from_euler(Vector3(deg_to_rad(face.y), deg_to_rad(-face.x), deg_to_rad(-face.z)))
+		_escudo.quaternion = _escudo.quaternion.slerp((_quadril.basis.inverse() * virado).get_rotation_quaternion(), peso)
+		_mover_braco(0, _escudo.transform * Vector3(0, 0, 0.03 * altura), Vector3(-0.6, -0.7, 0.45), peso)
+	else:
+		# Sem escudo, o braço esquerdo só faz o contrapeso.
+		_mover_braco(0, _lugar(pose, "escudo"), Vector3(-0.6, -0.7, 0.45), peso)
+	var lamina := _lugar_cru(pose, "lamina")
+	var apontar := Basis(Vector3.UP, deg_to_rad(-lamina.x)) * Basis(Vector3.RIGHT, deg_to_rad(lamina.y)) * Basis(Vector3.BACK, deg_to_rad(lamina.z))
+	var mao := _quadril.basis * _bracos[1].basis * _cotovelos[1].basis
+	_espada.quaternion = _espada.quaternion.slerp((mao.inverse() * apontar).get_rotation_quaternion(), peso)
+
+
+func _mover_quadril(pose: PackedFloat32Array, peso: float) -> void:
+	var tronco := _lugar_cru(pose, "tronco")
+	var corpo: int = MovimentosDeLuta.CAMPOS["corpo"]
+	var giro := Basis(Vector3.UP, deg_to_rad(tronco.y) + _tranco.y * 0.6)
+	giro = Basis(Vector3.RIGHT, deg_to_rad(-tronco.x) + _tranco.x) * Basis(Vector3.BACK, deg_to_rad(-tronco.z)) * giro
+	_quadril.quaternion = _quadril.quaternion.slerp(giro.get_rotation_quaternion(), peso)
+	var pes: Array[Vector3] = [_lugar(pose, "pe_e"), _lugar(pose, "pe_d")]
+	var tornozelo := Vector3(0, CorpoModelado.TORNOZELO * altura, 0)
+	var cima := CorpoModelado.PERNA * altura
+	var baixo := (CorpoModelado.PERNA - CorpoModelado.TORNOZELO) * altura
+	var alto := (0.48 - pose[corpo + 1]) * altura
+	var frente := -pose[corpo] * altura
+	for lado in 2:
+		# Pernas abertas não chegam ao chão com o quadril alto.
+		pes[lado] += tornozelo
+		var raiz := _quadril.basis * _coxas[lado].position
+		var longe := Vector2(pes[lado].x - raiz.x, pes[lado].z - raiz.z - frente).length()
+		var perna := (cima + baixo) * 0.995
+		alto = minf(alto, pes[lado].y - raiz.y + sqrt(maxf(perna * perna - longe * longe, 0.01)))
+	_quadril.position = _quadril.position.lerp(Vector3(0, alto, frente), peso)
+	var para_ele := _quadril.transform.affine_inverse()
+	for lado in 2:
+		var joelho := para_ele.basis * Vector3(-0.12 if lado == 0 else 0.12, 0, -1)
+		_dobrar(_coxas[lado], _joelhos[lado], para_ele * pes[lado], cima, baixo, joelho, -1.0, peso)
+	if _corpo_modelado != null:
+		_corpo_modelado.pes_no_chao = peso
+	# O rosto continua no adversário, com um pouco do balanço do corpo.
+	var olhando := Basis.from_euler(_cabeca_sem_movimento * Vector3(1, 0, 1))
+	var firme := (_quadril.basis.inverse() * olhando).get_rotation_quaternion()
+	_cabeca.quaternion = _cabeca.quaternion.slerp(Quaternion.IDENTITY.slerp(firme, 0.85), peso)
+
+
+func _mover_braco(lado: int, ponto: Vector3, cotovelo: Vector3, peso: float) -> void:
+	_dobrar(_bracos[lado], _cotovelos[lado], ponto, 0.16 * altura, 0.17 * altura, cotovelo, 1.0, peso)
+
+
+## Dobra braço ou perna até a ponta cair no alvo, com a junta virada para "para_onde". Tudo no espaço do quadril.
+## "sentido" é o lado para onde a junta fecha: 1 no cotovelo, -1 no joelho.
+func _dobrar(raiz: Node3D, junta: Node3D, alvo: Vector3, cima: float, baixo: float, para_onde: Vector3, sentido: float, peso: float) -> void:
+	var trecho := alvo - raiz.position
+	var distancia := clampf(trecho.length(), absf(cima - baixo) + 0.12 * cima, (cima + baixo) * 0.998)
+	var reto := trecho.normalized()
+	var fora := (para_onde - reto * para_onde.dot(reto)).normalized()
+	var angulo := acos(clampf((cima * cima + distancia * distancia - baixo * baixo) / (2.0 * cima * distancia), -1.0, 1.0))
+	var osso := reto * cos(angulo) + fora * sin(angulo)
+	var resto := (reto * distancia - osso * cima).normalized()
+	var dobra := acos(clampf(osso.dot(resto), -1.0, 1.0))
+	# Com a junta fechando no sentido certo, a ponta vai para -Z (cotovelo) ou +Z (joelho) do osso de cima.
+	var z := -sentido * (resto - osso * resto.dot(osso)).normalized()
+	var y := -osso
+	var giro := Basis(y.cross(z), y, z).orthonormalized().get_rotation_quaternion()
+	raiz.quaternion = raiz.quaternion.slerp(giro, peso)
+	junta.rotation.x = lerpf(junta.rotation.x, sentido * dobra, peso)
+
+
+func _lugar_cru(pose: PackedFloat32Array, campo: String) -> Vector3:
+	var i: int = MovimentosDeLuta.CAMPOS[campo]
+	return Vector3(pose[i], pose[i + 1], pose[i + 2])
+
+
+## De [direita, cima, frente], em partes da altura, para metros.
+func _lugar(pose: PackedFloat32Array, campo: String) -> Vector3:
+	return _lugar_cru(pose, campo) * Vector3(1, 1, -1) * altura
 
 
 func _ceder(delta: float) -> void:

@@ -6,6 +6,17 @@ extends Resource
 @export var cor := Color(0.3, 0.5, 0.85)
 @export var vida := 100
 @export var golpes: Array[GolpeSanto] = []
+## Golpes de situação, todos no botão de atacar. Vazio: aquele santo não tem.
+@export_group("Golpes de situação")
+## Com "baixo" apertado.
+@export var golpe_baixo: GolpeSanto
+## Segurando o botão.
+@export var golpe_carregado: GolpeSanto
+## Com a guarda erguida.
+@export var golpe_da_guarda: GolpeSanto
+## Logo depois de uma esquiva.
+@export var golpe_da_esquiva: GolpeSanto
+@export_group("")
 @export var alcance := Vector3(1.9, 1.6, 2.0)
 ## Comprimento da arma no protótipo, em relação à espada padrão.
 @export var tamanho_arma := 1.0
@@ -39,6 +50,8 @@ extends Resource
 @export_group("Vencer sem matar")
 ## Golpe que derruba o inimigo tonto. Quem tem este golpe nunca executa ninguém.
 @export var golpe_escudo: GolpeSanto
+## No lugar do escudo, quando o inimigo tonto está colado nele.
+@export var golpe_pomo: GolpeSanto
 ## Com esta parte da vida, o inimigo já fica tonto só pelo dano.
 @export var vida_para_tontear := 0.35
 ## Com esta parte da vida, ele larga a arma e se rende.

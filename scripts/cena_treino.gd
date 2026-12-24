@@ -24,6 +24,9 @@ const ABERTURA_DA_CAMERA: Array[float] = [38.0, 32.0, 33.0, 38.0, 32.0, 36.0, 38
 ## Quanto tempo o voluntário passa com o escudo alto e com ele baixo.
 const ESCUDO_ALTO := 1.7
 const ESCUDO_BAIXO := 1.35
+## Na luta, o painel ensina um golpe novo de cada vez.
+const DICAS_DA_LUTA: Array[String] = ["luta", "carregado", "pernas", "da_guarda", "da_esquiva"]
+const TEMPO_DA_DICA := 4.5
 
 ## Parte em que a cena começa. Volta a zero depois de usada, para o R recomeçar do início.
 static var comecar_em := Parte.ABERTURA
@@ -130,6 +133,7 @@ func _preparar() -> void:
 	santo.trocar_estilo(_estilo)
 	santo.collision_mask |= CAMADA_DAS_CERCAS
 	santo.travadas = ["golpe_escudo"]
+	santo.golpes_de_situacao = false
 	santo.tirar_controle()
 	santo.golpeou.connect(_ao_golpear)
 	santo.recebeu.connect(_ao_receber)
@@ -700,6 +704,7 @@ func _luta() -> void:
 	recruta.estilo = estilo_da_luta
 	recruta.descansar()
 	_acordar(recruta)
+	santo.golpes_de_situacao = true
 	_preparar_pratica("atacar", "luta", [], 0)
 	_lutando = true
 	while recruta.vivo():
@@ -719,9 +724,10 @@ func _mostrar_dica_da_luta() -> void:
 	if recruta.tonto():
 		painel.mostrar("sua_vez", "golpe_escudo", FalasTreino.DICAS["tonto_agora"])
 	elif _tempo < _lido_ate:
-		painel.mostrar("sua_vez", "defender", FalasTreino.DICAS["leu"])
+		painel.mostrar("sua_vez", "atacar", FalasTreino.DICAS["leu"])
 	else:
-		painel.mostrar("sua_vez", "atacar", FalasTreino.DICAS["luta"])
+		var qual := DICAS_DA_LUTA[int(_tempo / TEMPO_DA_DICA) % DICAS_DA_LUTA.size()]
+		painel.mostrar("sua_vez", "atacar", FalasTreino.DICAS[qual])
 
 
 ## Ele se levanta onde caiu e recua um passo, do mesmo lado do santo.

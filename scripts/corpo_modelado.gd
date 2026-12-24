@@ -18,6 +18,8 @@ var altura := 1.75
 var falando := false
 var sorriso := 0.0
 var humor := 0.0
+## Num golpe de corpo inteiro (1), a sola fica plana e virada para a frente, esteja a perna como estiver.
+var pes_no_chao := 0.0
 
 var _ossos: Skeleton3D
 var _pares: Array = []
@@ -166,7 +168,11 @@ func acompanhar(delta: float, solto: float) -> void:
 	for lado in 2:
 		var canela := _quadril.rotation.x + _coxas[lado].rotation.x + _joelhos[lado].rotation.x
 		var plano := clampf(-canela, -0.6, 0.85)
-		_ossos.set_bone_pose_rotation(_pes[lado], Quaternion(Vector3.RIGHT, lerpf(plano, -0.35, solto)))
+		var pe := Quaternion(Vector3.RIGHT, lerpf(plano, -0.35, solto))
+		if pes_no_chao > 0.0:
+			var perna := _quadril.basis * _coxas[lado].basis * _joelhos[lado].basis
+			pe = pe.slerp(perna.inverse().get_rotation_quaternion(), pes_no_chao)
+		_ossos.set_bone_pose_rotation(_pes[lado], pe)
 	if delta > 0.0:
 		_animar_rosto(delta)
 		_balancar_manto(delta, solto)

@@ -21,6 +21,14 @@ const ANGULO_DESCANSO := -35.0
 const ANGULO_DEFESA := 78.0
 ## Índice que o golpe de escudo usa no lugar da posição no combo.
 const GOLPE_DE_ESCUDO := -1
+## Os golpes de situação ficam fora do combo, a partir daqui.
+enum Situacao { BAIXO = 10, CARREGADO, DA_GUARDA, DA_ESQUIVA, POMO }
+## Quanto ele consegue ficar com o golpe armado, e o tempo depois da esquiva em que o contra-ataque vale.
+const CARGA_MAXIMA := 0.9
+const TEMPO_DO_CONTRAGOLPE := 0.3
+## Dali para dentro não há espaço para o escudo: vai o pomo.
+const DISTANCIA_DO_POMO := 1.6
+const DISTANCIA_DO_CORTE := 1.25
 const TEMPO_AGARRANDO := 2.0
 
 ## Estilo de luta do santo. Trocar o estilo durante a fase usa trocar_estilo().
@@ -61,6 +69,8 @@ var direcao := 1.0
 var no_controle := true
 ## Ações que a cena ainda não liberou, como "golpe_escudo" antes da lição.
 var travadas: Array[String] = []
+## Desligado, o botão de atacar só faz o combo (as primeiras lições).
+var golpes_de_situacao := true
 ## Menor que 1, os golpes saem em câmera lenta (para demonstrar).
 var ritmo := 1.0
 
@@ -86,6 +96,11 @@ var _desde_defesa := 9.0
 var _golpe := 0
 var _som_do_golpe := false
 var _avisou_golpe := false
+var _bateu_a_borda := false
+var _carga := 0.0
+## O botão não foi solto desde o começo do golpe. Quem aperta várias vezes quer o combo, e não a carga.
+var _sem_soltar := false
+var _desde_esquiva := 9.0
 var _atingidos: Array[Node] = []
 var _lado_esquiva := 1.0
 var _estava_no_chao := true
@@ -186,9 +201,31 @@ func barulho() -> float:
 	return 5.0 if absf(velocity.x) > velocidade_furtiva + 0.3 else 0.0
 
 
-## Posição no combo (0, 1, 2), GOLPE_DE_ESCUDO, ou -2 se ele não está golpeando.
+## Posição no combo (0, 1, 2), GOLPE_DE_ESCUDO, uma Situacao, ou -2 se ele não está golpeando.
 func golpe_em_curso() -> int:
 	return _golpe if estado == Estado.ATAQUE else -2
+
+
+## O movimento de corpo inteiro que ele está fazendo, ou "" se não há um.
+func movimento() -> String:
+	return _golpe_atual().movimento if estado == Estado.ATAQUE else ""
+
+
+## 0 a 1 no preparo, 1 a 2 no corte, 2 a 3 na volta.
+func momento_do_golpe() -> float:
+	if estado != Estado.ATAQUE:
+		return 3.0
+	var golpe := _golpe_atual()
+	if _tempo_estado < golpe.preparo:
+		return _tempo_estado / golpe.preparo
+	if _tempo_estado < golpe.preparo + golpe.ativo:
+		return 1.0 + (_tempo_estado - golpe.preparo) / golpe.ativo
+	return minf(2.0 + (_tempo_estado - golpe.preparo - golpe.ativo) / golpe.fim, 3.0)
+
+
+## Com o golpe armado, à espera de soltar o botão.
+func carregando() -> bool:
+	return estado == Estado.ATAQUE and _golpe == Situacao.CARREGADO and _carga > 0.0
 
 
 ## Ângulo da espada em graus: 0 para a frente, 90 para cima.
@@ -308,7 +345,20 @@ func golpe_perigoso() -> bool:
 
 
 func _golpe_atual() -> GolpeSanto:
-	return estilo.golpe_escudo if _golpe == GOLPE_DE_ESCUDO else estilo.golpes[_golpe]
+	match _golpe:
+		GOLPE_DE_ESCUDO:
+			return estilo.golpe_escudo
+		Situacao.BAIXO:
+			return estilo.golpe_baixo
+		Situacao.CARREGADO:
+			return estilo.golpe_carregado
+		Situacao.DA_GUARDA:
+			return estilo.golpe_da_guarda
+		Situacao.DA_ESQUIVA:
+			return estilo.golpe_da_esquiva
+		Situacao.POMO:
+			return estilo.golpe_pomo
+	return estilo.golpes[_golpe]
 
 
 func trocar_estilo(novo: EstiloSanto) -> void:
@@ -381,6 +431,7 @@ func _abalar(forca: float) -> void:
 func _contar_tempos(delta: float) -> void:
 	_tempo_estado += delta * ritmo
 	_desde_defesa += delta
+	_desde_esquiva += delta
 	_memoria_pulo -= delta
 	_memoria_ataque -= delta
 	_memoria_escudo -= delta
@@ -527,7 +578,7 @@ func _tentar_acoes() -> void:
 	if _tentar_escudo():
 		return
 	if _memoria_ataque > 0.0 and not exausto:
-		_iniciar_golpe(0)
+		_iniciar_golpe(_golpe_da_situacao())
 	elif _segurando("defender"):
 		_mudar_estado(Estado.DEFESA)
 	else:
@@ -701,7 +752,20 @@ func _processar_defesa(delta: float) -> void:
 	elif _tentar_escudo():
 		return
 	elif _memoria_ataque > 0.0 and not exausto:
-		_iniciar_golpe(0)
+		_iniciar_golpe(_golpe_da_situacao())
+
+
+## Um botão só: o que o santo está fazendo decide o golpe.
+func _golpe_da_situacao() -> int:
+	if not golpes_de_situacao or not no_controle:
+		return 0
+	if estado == Estado.DEFESA and estilo.golpe_da_guarda != null:
+		return Situacao.DA_GUARDA
+	if _desde_esquiva < TEMPO_DO_CONTRAGOLPE and estilo.golpe_da_esquiva != null:
+		return Situacao.DA_ESQUIVA
+	if _segurando("baixo") and estilo.golpe_baixo != null:
+		return Situacao.BAIXO
+	return 0
 
 
 ## O mesmo botão agarra um guarda distraído pelas costas ou golpeia com o escudo.
@@ -713,8 +777,18 @@ func _tentar_escudo() -> bool:
 	if distraido != null:
 		_agarrar(distraido)
 	else:
-		_iniciar_golpe(GOLPE_DE_ESCUDO)
+		_iniciar_golpe(Situacao.POMO if _tonto_colado() else GOLPE_DE_ESCUDO)
 	return true
+
+
+func _tonto_colado() -> bool:
+	if estilo.golpe_pomo == null:
+		return false
+	for inimigo: Inimigo in get_tree().get_nodes_in_group("inimigos"):
+		var distancia := inimigo.global_position - global_position
+		if inimigo.tonto() and absf(distancia.y) < 1.0 and distancia.x * direcao > 0.0 and absf(distancia.x) < DISTANCIA_DO_POMO:
+			return true
+	return false
 
 
 func _guarda_de_costas() -> Inimigo:
@@ -768,6 +842,7 @@ func _processar_esquiva(delta: float) -> void:
 	if avanco < 0.65:
 		_invencivel = maxf(_invencivel, delta * 1.5)
 	if avanco >= 1.0:
+		_desde_esquiva = 0.0
 		_mudar_estado(Estado.NORMAL)
 
 
@@ -776,13 +851,37 @@ func _iniciar_golpe(indice: int) -> void:
 	_memoria_ataque = 0.0
 	_som_do_golpe = false
 	_avisou_golpe = false
+	_bateu_a_borda = false
+	_carga = 0.0
+	_sem_soltar = true
 	_atingidos.clear()
-	_gastar(estilo.custo_golpe)
+	var custo := _golpe_atual().custo
+	_gastar(custo if custo > 0.0 else estilo.custo_golpe)
 	_mudar_estado(Estado.ATAQUE)
 
 
+## O primeiro corte vira o golpe carregado se o botão continua apertado; armado, ele espera soltar.
+func _carregar(delta: float) -> void:
+	_sem_soltar = _sem_soltar and _segurando("atacar")
+	if _golpe == 0 and _sem_soltar and golpes_de_situacao and estilo.golpe_carregado != null and _tempo_estado >= estilo.golpes[0].preparo * 0.85 and _tempo_estado < estilo.golpes[0].preparo:
+		_golpe = Situacao.CARREGADO
+		_gastar(maxf(estilo.golpe_carregado.custo - estilo.custo_golpe, 0.0))
+		_tempo_estado = estilo.golpe_carregado.preparo * 0.35
+	if _golpe != Situacao.CARREGADO:
+		return
+	var armado := estilo.golpe_carregado.preparo
+	if _tempo_estado >= armado and not _som_do_golpe and _sem_soltar and _carga < CARGA_MAXIMA:
+		_carga += delta
+		_espera_folego = espera_folego
+		_tempo_estado = armado - 0.0001
+
+
 func _processar_ataque(delta: float) -> void:
+	_carregar(delta)
 	var golpe := _golpe_atual()
+	if golpe.abre_com_escudo and not _bateu_a_borda and _tempo_estado >= golpe.preparo * 0.55:
+		_bateu_a_borda = true
+		_bater_a_borda()
 	var inicio := golpe.preparo
 	var fim_ativo := inicio + golpe.ativo
 	var fim := fim_ativo + golpe.fim
@@ -790,11 +889,16 @@ func _processar_ataque(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, 26.0 * delta)
 	if _tempo_estado >= inicio and not _som_do_golpe:
 		_som_do_golpe = true
-		Impacto.som("golpe", -4.0)
+		var pesado := golpe.quebra_guarda and golpe.movimento != ""
+		Impacto.som("golpe", 1.0 if pesado else -4.0, 0.72 if pesado else 1.0)
 		velocity.x = direcao * golpe.avanco
+		if golpe.movimento != "" and golpe.avanco > 4.5:
+			Impacto.poeira(global_position, 0.4)
+	if golpe.movimento != "" and not golpe.escudo:
+		_guardar_distancia()
 	var ativo := _tempo_estado >= inicio and _tempo_estado < fim_ativo
 	_rastro.visible = ativo
-	if ativo:
+	if ativo and _tempo_estado >= inicio + golpe.ativo * golpe.contato:
 		_acertar_inimigos(golpe)
 	if estado != Estado.ATAQUE:
 		return
@@ -802,10 +906,39 @@ func _processar_ataque(delta: float) -> void:
 		_avisou_golpe = true
 		golpeou.emit(golpe, _golpe, not _atingidos.is_empty())
 	# Sem cancelamento: depois de começar, o golpe vai até o fim.
-	if _tempo_estado >= fim_ativo + minf(0.1, golpe.fim * 0.5) and _memoria_ataque > 0.0 and not exausto and _golpe >= 0 and _golpe + 1 < estilo.golpes.size():
-		_iniciar_golpe(_golpe + 1)
+	if _tempo_estado >= fim_ativo + minf(0.1, golpe.fim * 0.5) and _memoria_ataque > 0.0 and not exausto and _proximo_do_combo() > 0:
+		_iniciar_golpe(_proximo_do_combo())
 	elif _tempo_estado >= fim:
 		_mudar_estado(Estado.NORMAL)
+
+
+## O passo do corte para onde a lâmina alcança, sem grudar no adversário.
+func _guardar_distancia() -> void:
+	for inimigo: Inimigo in get_tree().get_nodes_in_group("inimigos"):
+		var distancia := inimigo.global_position - global_position
+		if inimigo.vivo() and absf(distancia.y) < 1.5 and absf(distancia.x) < DISTANCIA_DO_CORTE and distancia.x * velocity.x > 0.0:
+			velocity.x = 0.0
+
+
+## O golpe de situação vale como o primeiro do combo: dele se emenda no segundo. -1 se não há para onde ir.
+func _proximo_do_combo() -> int:
+	if _golpe == GOLPE_DE_ESCUDO or _golpe == Situacao.POMO or _golpe == Situacao.CARREGADO:
+		return -1
+	var proximo := 1 if _golpe >= Situacao.BAIXO else _golpe + 1
+	return proximo if proximo < estilo.golpes.size() else -1
+
+
+## A borda do escudo sobe na arma de quem está na frente e tira a guarda dele do caminho.
+func _bater_a_borda() -> void:
+	for inimigo: Inimigo in get_tree().get_nodes_in_group("inimigos"):
+		var distancia := inimigo.global_position - global_position
+		if inimigo.vivo() and absf(distancia.y) < 1.0 and distancia.x * direcao > 0.0 and absf(distancia.x) < estilo.alcance.x + 0.1:
+			Impacto.som("escudo", -3.0, 1.25)
+			Impacto.espirrar(inimigo.global_position + Vector3(-direcao * 0.45, 1.45, 0.3), Impacto.FAISCA, 9, -direcao)
+			Impacto.congelar(0.04)
+			Impacto.tremer(0.2)
+			inimigo.abrir_a_guarda()
+			return
 
 
 func _acertar_inimigos(golpe: GolpeSanto) -> void:
@@ -860,11 +993,15 @@ func _resolver_golpe(alvo: Inimigo, golpe: GolpeSanto) -> void:
 			Impacto.tremer(0.3)
 		Inimigo.Resultado.ACERTO:
 			# O peso sentido acompanha o dano do golpe.
-			var peso := clampf(golpe.dano / 60.0, 0.25, 2.0)
+			var peso := clampf(golpe.dano / 60.0, 0.25, 2.0) * (1.5 if golpe.movimento != "" else 1.0)
 			Impacto.som("madeira" if estilo.arma_de_treino else "acerto", linear_to_db(clampf(peso, 0.5, 1.3)))
 			_marcar_golpe(ponto, int(30 * peso))
 			Impacto.congelar(0.05 + 0.07 * peso)
 			Impacto.tremer(0.1 + 0.2 * peso)
+			if golpe.quebra_guarda and golpe.movimento != "":
+				Impacto.som("escudo", -2.0, 0.8)
+				Impacto.poeira(alvo.global_position, 0.7)
+				Impacto.aproximar_camera(0.25)
 		Inimigo.Resultado.ARMADURA:
 			Impacto.som("bloqueio", -5.0)
 			Impacto.espirrar(ponto, Impacto.FAISCA, 6, -direcao)
@@ -931,6 +1068,12 @@ func _animar_boneco(delta: float) -> void:
 	var em_luta := boneco.tem_arma_na_mao() and estado != Estado.AGARRANDO
 	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_luta else 0.0, 5.0 * delta)
 	boneco.angulo_arma = _espada.rotation_degrees.z
+	boneco.movimento = movimento()
+	if boneco.movimento != "":
+		boneco.momento = momento_do_golpe()
+		if carregando():
+			# Os músculos tremem com o golpe armado.
+			boneco.momento -= 0.05 * absf(sin(_carga * 34.0)) * _carga
 	boneco.guarda = lerpf(boneco.guarda, guarda_do_escudo(), minf((26.0 if estado == Estado.ATAQUE else 14.0) * delta, 1.0))
 	var furtivo := estado == Estado.NORMAL and is_on_floor() and _segurando("baixo")
 	boneco.agarrando = move_toward(boneco.agarrando, 1.0 if estado == Estado.AGARRANDO else 0.0, 5.0 * delta)

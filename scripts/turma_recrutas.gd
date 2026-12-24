@@ -150,20 +150,31 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	_reagindo -= delta
 	if santo == null or not copiando:
+		if not _poses.is_empty():
+			_soltar_movimentos()
 		_poses.clear()
 		return
-	_poses.append({"tempo": _tempo, "angulo": santo.angulo_da_arma(), "guarda": santo.guarda_do_escudo(), "corpo": _inclinacao_do_santo()})
+	_poses.append({"tempo": _tempo, "angulo": santo.angulo_da_arma(), "guarda": santo.guarda_do_escudo(), "corpo": _inclinacao_do_santo(),
+		"movimento": santo.movimento(), "momento": santo.momento_do_golpe()})
 	while _poses[0]["tempo"] < _tempo - MEMORIA:
 		_poses.pop_front()
 	if _reagindo > 0.0:
+		_soltar_movimentos()
 		return
 	var peso := minf(16.0 * delta, 1.0)
 	for i in QUANTOS:
 		var pose := _pose_de(_tempo - _atrasos[i])
 		var recruta := recrutas[i]
+		recruta.movimento = pose["movimento"]
+		recruta.momento = pose["momento"]
 		recruta.angulo_arma = lerpf(recruta.angulo_arma, pose["angulo"], peso)
 		recruta.guarda = lerpf(recruta.guarda, pose["guarda"], peso)
 		recruta.inclinacao = lerpf(recruta.inclinacao, pose["corpo"], peso)
+
+
+func _soltar_movimentos() -> void:
+	for recruta in recrutas:
+		recruta.movimento = ""
 
 
 func _inclinacao_do_santo() -> float:
