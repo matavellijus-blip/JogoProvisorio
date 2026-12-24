@@ -54,16 +54,17 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_sob_o_manto.tscn` joga a cena em passo de oficial, depois correndo e parando, e depois a partir de cada parte.
 
 ## Cinemáticas
-- `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
-- `cenas/viagem.tscn`: cena 3 do roteiro, a viagem de ônibus e a chegada à catedral, até Raphael descer por último. Também pode ser aberta sozinha com F6.
+- `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa, o quintal e o ônibus já com texturas (personagens ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
+- `cenas/viagem.tscn`: cena 3 do roteiro, a viagem de ônibus e a chegada à catedral, até Raphael descer por último. O ônibus e as ruas já têm texturas; a catedral e os personagens ainda são blocos. Também pode ser aberta sozinha com F6.
 - `cenas/padre.tscn`: cenas 4 a 10 do roteiro, do jardim à acolhida no altar. O jogador anda no jardim e na nave, e no fim explora a catedral livremente. Começa no último quadro da viagem. Aqui, segurar Enter pula só para a parte seguinte (nave, bênção, exploração).
 - A casa é montada com peças separadas dentro do nó `Casa`: dá para mover, trocar ou apagar cada móvel no editor. Paredes, armários, porta, louça e quintal vêm de `ferramentas/construir_casa.py`. Ao mudar paredes ou janela, rode com `--luz` para refazer a luz da cozinha.
+- O ônibus (`cenas/onibus.tscn`) vem de `ferramentas/construir_onibus.py`. As ruas (`cenas/cidade.tscn`) vêm de `ferramentas/construir_cidade.py`: cada casa, árvore, carro e poste é uma peça solta. Rodar esse programa de novo refaz a cena inteira e apaga o que foi mudado nela à mão.
 - Teclas: T (legenda em português ou inglês), segurar Enter (pular), R (recomeçar). No controle: Y, Start (segurar) e o botão de recomeçar.
 - Os enquadramentos são as câmeras dentro do nó `Tomadas`, e o texto fica em `scripts/falas_casa.gd` e `scripts/falas_padre.gd`.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_casa.tscn` confere as falas, o corte único e se Raphael e os pais nunca dividem o quadro.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_viagem.tscn` confere se não há corte, o celular, a sombra da torre, a ordem de descida e os 5 + 3 segundos de porta vazia.
 - Teste: `godot --headless --fixed-fps 60 res://testes/robo_padre.tscn` joga a cena do padre inteira e confere falas, cortes, quem aparece no quadro, a mão no ombro, o passo do padre e o segundo de luz na testa.
-- Peças comuns: `scripts/cinematica.gd` (cortina, sons, pular, próxima cena), `cenas/onibus.tscn` (o mesmo ônibus nas duas cenas), `scripts/cidade.gd` (as ruas), `scripts/camera_cinematica.gd` (câmera única para cenas que misturam cinemática e jogo) e `cenas/faixa_dialogo.tscn` (conversa com foto durante o jogo).
+- Peças comuns: `scripts/cinematica.gd` (cortina, sons, pular, próxima cena), `cenas/onibus.tscn` (o mesmo ônibus nas duas cenas), `cenas/cidade.tscn` (as ruas), `scripts/camera_cinematica.gd` (câmera única para cenas que misturam cinemática e jogo) e `cenas/faixa_dialogo.tscn` (conversa com foto durante o jogo).
 
 ## Catedral
 Abra `cenas/catedral.tscn` e aperte F6 para andar pela catedral em blocos cinzas, por fora e por dentro. Tudo está aberto, para avaliar tamanhos e caminhos.

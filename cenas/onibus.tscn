@@ -1,411 +1,118 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/onibus.gd" id="onibus"]
-[ext_resource type="PackedScene" path="res://cenas/bloco.tscn" id="bloco"]
 [ext_resource type="PackedScene" path="res://cenas/boneco.tscn" id="boneco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/onibus.gltf" id="onibus_3d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/banco.gltf" id="banco_3d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/folha_porta.gltf" id="folha_porta_3d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/degrau.gltf" id="degrau_3d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/roda_frente.gltf" id="roda_frente_3d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/onibus/roda_tras.gltf" id="roda_tras_3d"]
 
 [node name="Onibus" type="Node3D"]
 script = ExtResource("onibus")
 
-[node name="Assoalho" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 0.8, 0)
-tamanho = Vector3(2.4, 0.25, 10.6)
-cor = Color(0.35, 0.35, 0.36, 1)
-solido = false
+[node name="Carroceria" parent="." instance=ExtResource("onibus_3d")]
 
-[node name="Teto" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 3.1, 0)
-tamanho = Vector3(2.44, 0.15, 10.64)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
+[node name="Rodas" type="Node3D" parent="."]
 
-[node name="FaixaDoTeto" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 3.15, 0)
-tamanho = Vector3(1.2, 0.05, 9.8)
-cor = Color(0.8, 0.7, 0.36, 1)
-solido = false
+[node name="FrenteDireita" type="Node3D" parent="Rodas"]
+position = Vector3(-1.02, 0.48, 5.6)
 
-[node name="LateralDireita" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 1.6, -0.7)
-tamanho = Vector3(0.06, 1.05, 9.2)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
+[node name="Roda" parent="Rodas/FrenteDireita" instance=ExtResource("roda_frente_3d")]
+rotation_degrees = Vector3(0, 180, 0)
 
-[node name="LateralAltaDireita" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.95, 0)
-tamanho = Vector3(0.06, 0.3, 10.6)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
+[node name="FrenteEsquerda" type="Node3D" parent="Rodas"]
+position = Vector3(1.02, 0.48, 5.6)
 
-[node name="ColunaDireita1" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, -5.26)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
+[node name="Roda" parent="Rodas/FrenteEsquerda" instance=ExtResource("roda_frente_3d")]
 
-[node name="ColunaDireita2" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, -3.44)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
+[node name="TrasDireita" type="Node3D" parent="Rodas"]
+position = Vector3(-1.02, 0.48, -1.7)
 
-[node name="ColunaDireita3" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, -1.62)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
+[node name="Roda" parent="Rodas/TrasDireita" instance=ExtResource("roda_tras_3d")]
+rotation_degrees = Vector3(0, 180, 0)
 
-[node name="ColunaDireita4" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, 0.2)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
+[node name="TrasEsquerda" type="Node3D" parent="Rodas"]
+position = Vector3(1.02, 0.48, -1.7)
 
-[node name="ColunaDireita5" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, 2.02)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaDireita6" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.17, 2.65, 3.84)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="LateralEsquerda" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 1.6, 0)
-tamanho = Vector3(0.06, 1.05, 10.6)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
-
-[node name="LateralAltaEsquerda" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.95, 0)
-tamanho = Vector3(0.06, 0.3, 10.6)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
-
-[node name="ColunaEsquerda1" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, -5.26)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaEsquerda2" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, -3.44)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaEsquerda3" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, -1.62)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaEsquerda4" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, 0.2)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaEsquerda5" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, 2.02)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="ColunaEsquerda6" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.17, 2.65, 3.84)
-tamanho = Vector3(0.06, 1.05, 0.08)
-cor = Color(0.16, 0.16, 0.17, 1)
-solido = false
-
-[node name="Traseira" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 2.95, -5.33)
-tamanho = Vector3(2.4, 2.4, 0.06)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
-
-[node name="FrenteBaixa" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 1.6, 5.33)
-tamanho = Vector3(2.4, 1.05, 0.06)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
-
-[node name="Capo" parent="." instance=ExtResource("bloco")]
-position = Vector3(0, 1.45, 5.88)
-tamanho = Vector3(1.8, 0.9, 1.04)
-cor = Color(0.72, 0.6, 0.26, 1)
-solido = false
-
-[node name="Roda1" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.15, 0.75, 3.1)
-tamanho = Vector3(0.2, 0.75, 0.8)
-cor = Color(0.08, 0.08, 0.08, 1)
-solido = false
-
-[node name="Roda2" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.15, 0.75, 3.1)
-tamanho = Vector3(0.2, 0.75, 0.8)
-cor = Color(0.08, 0.08, 0.08, 1)
-solido = false
-
-[node name="Roda3" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.15, 0.75, -3.3)
-tamanho = Vector3(0.2, 0.75, 0.8)
-cor = Color(0.08, 0.08, 0.08, 1)
-solido = false
-
-[node name="Roda4" parent="." instance=ExtResource("bloco")]
-position = Vector3(1.15, 0.75, -3.3)
-tamanho = Vector3(0.2, 0.75, 0.8)
-cor = Color(0.08, 0.08, 0.08, 1)
-solido = false
+[node name="Roda" parent="Rodas/TrasEsquerda" instance=ExtResource("roda_tras_3d")]
 
 [node name="Porta" type="Node3D" parent="."]
-position = Vector3(0, 0, -0.9)
 
-[node name="Folha" parent="Porta" instance=ExtResource("bloco")]
-position = Vector3(-1.22, 2.65, 4.35)
-tamanho = Vector3(0.04, 2.1, 0.86)
-cor = Color(0.3, 0.32, 0.34, 1)
-solido = false
+[node name="FolhaDeTras" parent="Porta" instance=ExtResource("folha_porta_3d")]
+position = Vector3(-1.18, 0, 3.92)
 
-[node name="Degrau" parent="." instance=ExtResource("bloco")]
-position = Vector3(-1.35, 0.4, 4.35)
-tamanho = Vector3(0.3, 0.1, 0.8)
-cor = Color(0.35, 0.35, 0.36, 1)
-solido = false
+[node name="FolhaDaFrente" parent="Porta" instance=ExtResource("folha_porta_3d")]
+position = Vector3(-1.18, 0, 4.78)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Degrau" parent="Porta" instance=ExtResource("degrau_3d")]
 
 [node name="LuzInterna" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.7, -0.3)
-light_energy = 1.4
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.8
+shadow_enabled = true
 omni_range = 8.0
 
-[node name="Banco1A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, 3.1)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Bancos" type="Node3D" parent="."]
 
-[node name="Encosto1A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, 2.865)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco1A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, 3.1)
 
-[node name="Banco1B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, 3.1)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco1B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, 3.1)
 
-[node name="Encosto1B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, 2.865)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco2A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, 2.15)
 
-[node name="Banco2A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, 2.15)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco2B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, 2.15)
 
-[node name="Encosto2A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, 1.915)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco3A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, 1.2)
 
-[node name="Banco2B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, 2.15)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco3B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, 1.2)
 
-[node name="Encosto2B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, 1.915)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco4A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, 0.25)
 
-[node name="Banco3A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, 1.2)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco4B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, 0.25)
 
-[node name="Encosto3A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, 0.965)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco5A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, -0.7)
 
-[node name="Banco3B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, 1.2)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco5B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, -0.7)
 
-[node name="Encosto3B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, 0.965)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco6A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, -1.65)
 
-[node name="Banco4A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, 0.25)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco6B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, -1.65)
 
-[node name="Encosto4A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, 0.015)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco7A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, -2.6)
 
-[node name="Banco4B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, 0.25)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco7B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, -2.6)
 
-[node name="Encosto4B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, 0.015)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco8A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, -3.55)
 
-[node name="Banco5A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, -0.7)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco8B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, -3.55)
 
-[node name="Encosto5A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, -0.935)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco9A" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(-0.7, 0.8, -4.5)
 
-[node name="Banco5B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, -0.7)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto5B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, -0.935)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco6A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, -1.65)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto6A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, -1.885)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco6B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, -1.65)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto6B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, -1.885)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco7A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, -2.6)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto7A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, -2.835)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco7B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, -2.6)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto7B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, -2.835)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco8A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, -3.55)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto8A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, -3.785)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco8B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, -3.55)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto8B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, -3.785)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco9A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.25, -4.5)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto9A" parent="." instance=ExtResource("bloco")]
-position = Vector3(-0.7, 1.8, -4.735)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Banco9B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.25, -4.5)
-tamanho = Vector3(0.8, 0.45, 0.44)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
-
-[node name="Encosto9B" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.7, 1.8, -4.735)
-tamanho = Vector3(0.8, 0.55, 0.07)
-cor = Color(0.34, 0.32, 0.31, 1)
-solido = false
+[node name="Banco9B" parent="Bancos" instance=ExtResource("banco_3d")]
+position = Vector3(0.7, 0.8, -4.5)
 
 [node name="Colegas" type="Node3D" parent="."]
-
-[node name="BancoDoMotorista" parent="." instance=ExtResource("bloco")]
-position = Vector3(0.6, 1.25, 4.4)
-tamanho = Vector3(0.5, 0.45, 0.44)
-cor = Color(0.2, 0.2, 0.22, 1)
-solido = false
 
 [node name="Colega1" parent="Colegas" instance=ExtResource("boneco")]
 position = Vector3(-0.7, 0.8, 3.12)

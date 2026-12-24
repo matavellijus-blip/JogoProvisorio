@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/viagem.gd" id="cena"]
 [ext_resource type="Script" path="res://scripts/catedral.gd" id="catedral"]
-[ext_resource type="Script" path="res://scripts/cidade.gd" id="cidade"]
+[ext_resource type="PackedScene" path="res://cenas/cidade.tscn" id="cidade"]
 [ext_resource type="Script" path="res://scripts/celular.gd" id="celular"]
 [ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
 [ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
@@ -32,6 +32,8 @@ ambient_light_color = Color(0.8, 0.84, 0.9, 1)
 ambient_light_energy = 0.6
 reflected_light_source = 1
 tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.6
 
 [sub_resource type="StandardMaterial3D" id="branco"]
 shading_mode = 0
@@ -44,16 +46,6 @@ height = 2.0
 radial_segments = 16
 rings = 8
 
-[sub_resource type="StandardMaterial3D" id="vidro"]
-transparency = 1
-albedo_color = Color(0.7, 0.8, 0.9, 0.1)
-metallic_specular = 0.8
-roughness = 0.1
-
-[sub_resource type="BoxMesh" id="vidraca"]
-material = SubResource("vidro")
-size = Vector3(0.01, 1.05, 1.74)
-
 [node name="Viagem" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
@@ -63,8 +55,7 @@ proxima_cena = "res://cenas/padre.tscn"
 script = ExtResource("catedral")
 referencias = false
 
-[node name="Cidade" type="Node3D" parent="."]
-script = ExtResource("cidade")
+[node name="Cidade" parent="." instance=ExtResource("cidade")]
 
 [node name="Nuvens" type="Node3D" parent="."]
 
@@ -195,11 +186,6 @@ curve = SubResource("percurso")
 
 [node name="LuzInterna" parent="Onibus"]
 light_energy = 0.4
-
-[node name="Vidraca" type="MeshInstance3D" parent="Onibus"]
-position = Vector3(-1.19, 2.125, -4.35)
-cast_shadow = 0
-mesh = SubResource("vidraca")
 
 [node name="Raphael" parent="Onibus" instance=ExtResource("boneco")]
 position = Vector3(-0.84, 0.8, -4.4)

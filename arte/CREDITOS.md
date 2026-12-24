@@ -4,6 +4,7 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 
 ## Texturas (`arte/texturas/`)
 - [Bark Brown 02](https://polyhaven.com/a/bark_brown_02), de Rob Tuytel
+- [Brick Wall 006](https://polyhaven.com/a/brick_wall_006), de Jan Burghardt
 - [Brick Wall 07](https://polyhaven.com/a/brick_wall_07), de Dimitrios Savva
 - [Brick Wall 12](https://polyhaven.com/a/brick_wall_12), de Dimitrios Savva
 - [Brown Leather](https://polyhaven.com/a/brown_leather), de Rob Tuytel
@@ -13,21 +14,27 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008), de Dario Barresi, Charlotte Baglioni
 - [Dirt Floor](https://polyhaven.com/a/dirt_floor), de eye-candy.xyz
 - [Dry Ground Rocks](https://polyhaven.com/a/dry_ground_rocks), de Rob Tuytel
+- [Factory Brick](https://polyhaven.com/a/factory_brick), de Rob Tuytel
 - [Gingham Check](https://polyhaven.com/a/gingham_check), de colormass, Rico Cilliers
 - [Grass Ground](https://polyhaven.com/a/grass_ground), de Charlotte Baglioni
+- [Grey Roof 01](https://polyhaven.com/a/grey_roof_01), de Rob Tuytel
 - [Grey Roof Tiles 02](https://polyhaven.com/a/grey_roof_tiles_02), de Rob Tuytel
 - [Hessian 230](https://polyhaven.com/a/hessian_230), de colormass, Rico Cilliers
 - [Leafy Grass](https://polyhaven.com/a/leafy_grass), de Charlotte Baglioni
+- [Leather White](https://polyhaven.com/a/leather_white), de Rob Tuytel
 - [Long White Tiles](https://polyhaven.com/a/long_white_tiles), de Jenelle van Heerden, Sergej Majboroda
 - [Old Wooden Floor 01](https://polyhaven.com/a/old_wooden_floor_01), de Charlotte Baglioni, Dario Barresi
 - [Red Brick 03](https://polyhaven.com/a/red_brick_03), de Rob Tuytel
 - [Red Plaster Weathered](https://polyhaven.com/a/red_plaster_weathered), de Amal Kumar
 - [Roof Slates 02](https://polyhaven.com/a/roof_slates_02), de Rob Tuytel
+- [Roof Slates 03](https://polyhaven.com/a/roof_slates_03), de Rob Tuytel
 - [Rough Linen](https://polyhaven.com/a/rough_linen), de colormass, Rico Cilliers
 - [Rough Plaster Broken](https://polyhaven.com/a/rough_plaster_broken), de Rob Tuytel
 - [Rough Wood](https://polyhaven.com/a/rough_wood), de Rob Tuytel
+- [Rubber Tiles](https://polyhaven.com/a/rubber_tiles), de Amal Kumar
 - [Stair Planks](https://polyhaven.com/a/stair_planks), de Rob Tuytel
 - [Stony Dirt Path](https://polyhaven.com/a/stony_dirt_path), de eye-candy.xyz
+- [Tarred Gravel](https://polyhaven.com/a/tarred_gravel), de Dimitrios Savva
 - [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled), de Rob Tuytel, Dimitrios Savva
 - [Walnut Veneer](https://polyhaven.com/a/walnut_veneer), de Jenelle van Heerden
 - [Weathered Planks](https://polyhaven.com/a/weathered_planks), de Dario Barresi, Dimitrios Savva
@@ -77,5 +84,8 @@ As texturas e os modelos das duas primeiras listas vieram do Poly Haven, com lic
 - `arte/modelos/armas/`: espada de treino, espata, escudo, arco, flecha e bainha, modelados por `ferramentas/construir_armas.py`.
 - `arte/texturas/ruido.png` e `arte/texturas/fios.png`: manchas e fios de cabelo, desenhados por código.
 - `arte/modelos/cenario/casa/`: casa, porta, mesa posta, quintal e vizinhança, modelados por `ferramentas/construir_casa.py`.
+- `arte/modelos/cenario/onibus/`: ônibus, bancos, porta e rodas, modelados por `ferramentas/construir_onibus.py`.
+- `arte/modelos/cenario/cidade/`: casas, prédios, árvores, carros, postes e ruas, modelados por `ferramentas/construir_cidade.py`. Os carros e o ônibus não copiam nenhuma marca.
+- `arte/texturas/lataria_*.jpg`: tinta do ônibus, desenhada por código.
 - `arte/texturas/folhas_cor.png`: raminhos das árvores e da cerca viva, desenhados por código.
 - Mudança nossa: as cores da textura White Planks Clean foram neutralizadas, para o lambri ficar branco.
