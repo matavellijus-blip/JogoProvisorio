@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/cena_da_fase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/cena_lucina.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/subterraneo.gd" id="subterraneo"]
+[ext_resource type="Script" path="res://scripts/casa_de_irene.gd" id="casa_de_irene"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.03, 0.04, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.44, 0.62, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 2
+
+[node name="LucinaCena" instance=ExtResource("base")]
+script = ExtResource("cena")
+
+[node name="Ambiente" parent="." index="0"]
+environment = SubResource("ambiente")
+
+[node name="Sol" parent="." index="1"]
+rotation_degrees = Vector3(-50, 30, 0)
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 0.0
+visible = false
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+cor_manto = Color(0.46, 0.35, 0.2, 1)
+
+[node name="Subterraneo" type="Node3D" parent="."]
+script = ExtResource("subterraneo")
+
+[node name="CasaDeIrene" type="Node3D" parent="."]
+position = Vector3(-60, 0, 0)
+script = ExtResource("casa_de_irene")
+
+[editable path="Sebastiao"]

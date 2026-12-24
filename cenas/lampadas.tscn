@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/cena_da_fase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/cena_lampadas.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/sotao.gd" id="sotao"]
+[ext_resource type="Script" path="res://scripts/becos.gd" id="becos"]
+
+[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
+sky_top_color = Color(0.03, 0.045, 0.1, 1)
+sky_horizon_color = Color(0.1, 0.14, 0.25, 1)
+ground_bottom_color = Color(0.04, 0.05, 0.08, 1)
+ground_horizon_color = Color(0.08, 0.11, 0.18, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="abobada"]
+sky_material = SubResource("material_do_ceu")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("abobada")
+ambient_light_source = 2
+ambient_light_color = Color(0.52, 0.56, 0.78, 1)
+ambient_light_energy = 0.42
+reflected_light_source = 1
+tonemap_mode = 2
+
+[node name="Lampadas" instance=ExtResource("base")]
+script = ExtResource("cena")
+proxima_cena = "res://cenas/denuncia.tscn"
+
+[node name="Ambiente" parent="." index="0"]
+environment = SubResource("ambiente")
+
+[node name="Sol" parent="." index="1"]
+light_color = Color(0.62, 0.74, 1, 1)
+light_energy = 0.6
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+cor_manto = Color(0.46, 0.35, 0.2, 1)
+
+[node name="Sotao" type="Node3D" parent="."]
+script = ExtResource("sotao")
+
+[node name="Becos" type="Node3D" parent="."]
+script = ExtResource("becos")
+
+[editable path="Sebastiao"]

@@ -42,6 +42,8 @@ var derrubado := false
 ## De ronda: quem escolhe o passo e o olhar é a Ronda, até entrar_na_luta().
 var conduzido := false
 var passo_da_ronda := 0.0
+## Vem correndo para a briga: não é pego de surpresa.
+var chegando := false
 ## Distância da linha do santo. Só quem está de ronda anda fora dela.
 var linha := 0.0
 
@@ -152,11 +154,22 @@ func distraido(x_do_santo: float) -> bool:
 	return estado == Estado.PATRULHA and signf(x_do_santo - global_position.x) == -direcao
 
 
+## Anda sem olhar para o santo, até entrar_na_luta(). É assim que os reforços chegam ao lugar da briga.
+func conduzir(passo: float) -> void:
+	if estado != Estado.PATRULHA:
+		_mudar_estado(Estado.PATRULHA)
+	conduzido = true
+	chegando = true
+	passo_da_ronda = passo
+	direcao = signf(passo)
+
+
 ## A ronda acabou: ele viu o santo ou ouviu o alarme.
 func entrar_na_luta() -> void:
 	if not vivo():
 		return
 	conduzido = false
+	chegando = false
 	_mudar_estado(Estado.PERSEGUIR)
 	percebeu.emit()
 
@@ -216,7 +229,7 @@ func tempo_ate_golpe() -> float:
 func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Resultado:
 	if not vivo():
 		return Resultado.NADA
-	if conduzido:
+	if conduzido and not chegando:
 		# Pego de surpresa, antes de gritar.
 		velocity = Vector3(lado * 4.5, 1.2, 0)
 		_sair_da_luta(false)
@@ -666,8 +679,8 @@ func _terminar_golpe(alvo: Santo) -> void:
 
 
 func _tem_chao(lado: float) -> bool:
-	var inicio := global_position + Vector3(lado * (raio() + 0.2), 0.3, 0)
-	var consulta := PhysicsRayQueryParameters3D.create(inicio, inicio + Vector3.DOWN * 1.2, MASCARA_CHAO)
+	var inicio := global_position + Vector3(lado * (raio() + 0.2), 0.9, 0)
+	var consulta := PhysicsRayQueryParameters3D.create(inicio, inicio + Vector3.DOWN * 1.8, MASCARA_CHAO)
 	return not get_world_3d().direct_space_state.intersect_ray(consulta).is_empty()
 
 

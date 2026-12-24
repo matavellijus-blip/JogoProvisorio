@@ -21,9 +21,11 @@ const DO_ANJO: Array[Dictionary] = [
 static var _ultima_do_anjo := -1
 
 var quem_fala: Boneco
-var narrador := Narrador.new()
+var narrador: Narrador
 
 var _cercas: Array[StaticBody3D] = []
+## Os dois x entre os quais o jogador está preso.
+var _cercado := Vector2(-INF, INF)
 
 @onready var santo: Santo = $Sebastiao
 @onready var faixa: FaixaDialogo = $FaixaDialogo
@@ -34,6 +36,7 @@ var _cercas: Array[StaticBody3D] = []
 
 ## Quem começa a cena pelo início ouve a abertura no escuro, antes da primeira imagem.
 func _antes_de_comecar() -> void:
+	narrador = Narrador.new()
 	narrador.painel = painel
 	add_child(narrador)
 	if get("parte") == 0 and _tem_narracao("abertura"):
@@ -112,6 +115,9 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 	balao.font_size = 72
 	balao.pixel_size = 0.006
 	balao.outline_size = 20
+	balao.width = 760
+	balao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	balao.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	balao.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	balao.no_depth_test = true
 	balao.position = onde
@@ -123,7 +129,8 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 
 ## Derrota: a imagem congela, o som some, e o anjo fala, sem repetir a última frase.
 ## Quem chama põe o santo de volta no ponto anterior.
-func _ouvir_o_anjo() -> void:
+## Com "so_daqui", ele diz a frase que só vale para esta cena.
+func _ouvir_o_anjo(so_daqui := {}) -> void:
 	await get_tree().create_timer(0.5, true, false, true).timeout
 	Impacto.tempo_normal()
 	AudioServer.set_bus_mute(0, true)
@@ -132,7 +139,7 @@ func _ouvir_o_anjo() -> void:
 	if sorteio == _ultima_do_anjo:
 		sorteio = (sorteio + 1) % DO_ANJO.size()
 	_ultima_do_anjo = sorteio
-	var fala := DO_ANJO[sorteio]
+	var fala: Dictionary = DO_ANJO[sorteio] if so_daqui.is_empty() else so_daqui
 	faixa.esconder()
 	legenda.mostrar(fala)
 	await get_tree().create_timer(legenda.duracao(fala), true).timeout
@@ -144,6 +151,7 @@ func _ouvir_o_anjo() -> void:
 ## Paredes invisíveis à esquerda e à direita, até a cena liberar a passagem.
 func _cercar(esquerda: float, direita: float) -> void:
 	_cercar_nada()
+	_cercado = Vector2(esquerda, direita)
 	for x: float in [esquerda - 0.85, direita + 0.85]:
 		var forma := BoxShape3D.new()
 		forma.size = Vector3(1, 24, 4)
@@ -159,6 +167,7 @@ func _cercar(esquerda: float, direita: float) -> void:
 
 
 func _cercar_nada() -> void:
+	_cercado = Vector2(-INF, INF)
 	for cerca in _cercas:
 		cerca.queue_free()
 	_cercas.clear()

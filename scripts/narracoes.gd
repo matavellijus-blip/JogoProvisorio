@@ -120,8 +120,102 @@ const TEXTOS: Dictionary[String, Dictionary] = {
 				"pt": "Na escada não havia onde se esconder. As famílias vinham logo atrás, e os guardas estavam no caminho. Ele ia abrir passagem sem matar ninguém."},
 		],
 		"valente": [
-			{"en": "Sebastian knew that voice. Valens had been his friend for twenty years, and he had learned every blow from him. He did not recognize the man with the covered face.",
-				"pt": "Sebastião conhecia aquela voz. Valente era seu amigo havia vinte anos e tinha aprendido com ele todos os golpes. Ele não reconheceu o homem de rosto coberto."},
+			{"en": "At the top of the last stairs, an officer was standing guard alone. It was Valens, his friend of twenty years. Every blow he knew, he had learned from Sebastian.",
+				"pt": "No alto da última escada, um oficial montava guarda sozinho. Era Valente, seu amigo havia vinte anos. Todos os golpes que ele sabia, tinha aprendido com Sebastião."},
+		],
+	},
+	"lampadas": {
+		"abertura": [
+			{"en": "They lived under the palace roof for weeks. They prayed together and, at night, went out to help those who were still in prison. Each of them kept a small lamp burning.",
+				"pt": "Eles viveram semanas sob o telhado do palácio. Rezavam juntos e, à noite, saíam para ajudar quem ainda estava preso. Cada um mantinha acesa uma lâmpada pequena."},
+			{"en": "Fabian had them hunted all over the city. One by one, Sebastian’s friends went out and did not come back.",
+				"pt": "Fabiano mandou caçá-los pela cidade inteira. Um por um, os amigos de Sebastião saíram e não voltaram."},
+		],
+		"andar": [],
+		"seguir": [
+			{"en": "Tiburtius had gone out to pray with others, and Torquatus said that the soldiers had taken him. The young man could have left the city with his father, but he chose to stay. Sebastian went at once.",
+				"pt": "Tibúrcio tinha saído para rezar com outros, e Torquato disse que os soldados o levaram. O rapaz podia ter saído da cidade com o pai, mas quis ficar. Sebastião foi na mesma hora."},
+		],
+		"familias": [
+			{"en": "Torquatus had been leading Christians to the soldiers. Sebastian could no longer reach Tiburtius, but three families had fallen into the same trap. His friend had asked him to get them out.",
+				"pt": "Torquato vinha entregando cristãos aos soldados. Sebastião não podia mais alcançar Tibúrcio, mas três famílias tinham caído na mesma armadilha. O amigo pediu que ele as tirasse dali."},
+			{"en": "The soldiers held the streets. The only way back to the hiding place was over the rooftops.",
+				"pt": "Os soldados cercavam as ruas. O único caminho de volta para o esconderijo era pelos telhados."},
+		],
+		"descer": [
+			{"en": "Castulus stayed to open the door slowly, and every minute he gained was for the others. Sebastian took his wife, Irene, and the children down the service stairs.",
+				"pt": "Cástulo ficou para abrir a porta devagar, e cada minuto que ele ganhasse era para os outros. Sebastião desceu pela escada de serviço com Irene, a mulher dele, e as crianças."},
+		],
+	},
+	"denuncia": {
+		"abertura": [
+			{"en": "Fabian, the prefect of Rome, had been hunting Christians for months. At last he learned who was protecting them: an officer of the emperor’s own guard.",
+				"pt": "Fabiano, o prefeito de Roma, caçava cristãos havia meses. Enfim descobriu quem os protegia: um oficial da guarda do próprio imperador."},
+			{"en": "Diocletian sent for Sebastian. All those years he had kept his faith hidden so that he could reach the prisoners. Now there was no one left to hide it for. He put on his full uniform and went.",
+				"pt": "Diocleciano mandou chamar Sebastião. Todos aqueles anos ele tinha escondido a fé para poder chegar aos presos. Agora não havia mais por quem esconder. Ele vestiu o uniforme completo e foi."},
+		],
+		"trono": [],
+		"entrega": [
+			{"en": "The sword, the shield and the soldier’s belt: everything he wore had come from the emperor. Sebastian’s answer was to give it all back.",
+				"pt": "A espada, o escudo e o cinto de soldado: tudo o que ele vestia tinha vindo do imperador. A resposta de Sebastião foi devolver."},
+		],
+	},
+	"flechas": {
+		"abertura": [
+			{"en": "Diocletian handed Sebastian over to the archers he had commanded himself. They took him to an open field, outside the palace, with nothing around it to hide behind.",
+				"pt": "Diocleciano entregou Sebastião aos arqueiros que ele mesmo tinha comandado. Levaram-no a um campo aberto, longe do palácio, sem nada em volta."},
+			{"en": "To tie him to the stake, they chose his friend.",
+				"pt": "Para amarrá-lo à estaca, escolheram o amigo dele."},
+		],
+		"firme": [
+			{"en": "One word was still enough to save his life. Sebastian had already given his answer. Now he only had to hold on to it.",
+				"pt": "Uma palavra ainda bastava para salvar a vida dele. Sebastião já tinha dado a resposta. Agora só faltava ficar firme nela."},
+		],
+	},
+	"casa_de_irene": {
+		"abertura": [
+			{"en": "The archers left, sure that Sebastian was dead. That night, Irene, the widow of Castulus, went out to the field to bring back his body and bury it.",
+				"pt": "Os arqueiros foram embora certos de que Sebastião estava morto. Naquela noite, Irene, a viúva de Cástulo, foi ao campo buscar o corpo para enterrar."},
+		],
+		"acordar": [
+			{"en": "Irene hid him in her house, by the high stairs of the palace, and took out the arrows. His body no longer obeyed him. Every movement had to be remembered.",
+				"pt": "Irene o escondeu na casa dela, junto à escada alta do palácio, e tirou as flechas. O corpo dele não obedecia mais. Cada movimento precisava ser lembrado."},
+		],
+		"sair": [
+			{"en": "Sebastian was free. He could leave by the Appian Way, and no one would ever look for him. But there were still Christians in prison, and the emperor had never heard, face to face, what they were accused of.",
+				"pt": "Sebastião estava livre. Podia ir embora pela Via Ápia, e ninguém jamais o procuraria. Mas ainda havia cristãos presos, e ninguém tinha dito ao imperador, frente a frente, que eles eram inocentes."},
+		],
+	},
+	"degraus": {
+		"abertura": [
+			{"en": "His friends begged Sebastian to leave Rome. He prayed, and then went the other way: to the steps of the temple of Heliogabalus, where the emperors were going to pass.",
+				"pt": "Os amigos pediam que Sebastião saísse de Roma. Ele rezou, e foi para o outro lado: os degraus do templo de Heliogábalo, por onde os imperadores iam passar."},
+		],
+		"subir": [
+			{"en": "His wounds had barely closed, and he carried no weapon, only his friend’s cane. He had not come to defeat the soldiers. He wanted to reach the emperor and speak for those who had no voice.",
+				"pt": "As feridas mal tinham fechado, e ele não levava arma, só a bengala do amigo. Não tinha vindo vencer os soldados. Queria chegar até o imperador e falar por quem não tinha voz."},
+		],
+	},
+	"o_fim": {
+		"andar": [
+			{"en": "Diocletian ordered that Sebastian be taken to the palace hippodrome, a long garden closed in by porticoes, and beaten until he died.",
+				"pt": "Diocleciano mandou levar Sebastião ao hipódromo do palácio, um jardim comprido cercado de pórticos, e bater nele até a morte."},
+			{"en": "He had already said what he had come to say. No one had to drag him there.",
+				"pt": "Ele já tinha dito o que tinha ido dizer. Ninguém precisou arrastá-lo."},
+		],
+	},
+	"lucina": {
+		"abertura": [
+			{"en": "They threw Sebastian’s body into the Cloaca Maxima, the great sewer of Rome, so that the Christians would never find it.",
+				"pt": "Jogaram o corpo de Sebastião na Cloaca Máxima, o grande esgoto de Roma, para que os cristãos nunca o encontrassem."},
+		],
+		"busca": [
+			{"en": "Lucina did not wait for morning. In the middle of the night she took her servants and went to the place the dream had shown her.",
+				"pt": "Lucina não esperou amanhecer. No meio da noite, chamou os servos e foi até o lugar que o sonho tinha mostrado."},
+		],
+		"catacumba": [
+			{"en": "She took him where he had asked to go: the catacombs of the Appian Way, close to the Apostles.",
+				"pt": "Ela o levou para onde ele tinha pedido: as catacumbas da Via Ápia, junto dos Apóstolos."},
 		],
 	},
 }

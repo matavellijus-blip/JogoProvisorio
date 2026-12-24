@@ -384,6 +384,10 @@ func curar_tudo() -> void:
 
 
 func reaparecer(ponto: Vector3) -> void:
+	# Quem ia a pé para outro lugar não continua a caminhada depois de mudar de cena.
+	if _destino != INF:
+		_destino = INF
+		chegou.emit()
 	global_position = ponto
 	velocity = Vector3.ZERO
 	vida = estilo.vida

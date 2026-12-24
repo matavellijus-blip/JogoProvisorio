@@ -25,11 +25,13 @@ var na_luta: Array[Inimigo] = []
 var pessoas: Dictionary[String, Cidadao] = {}
 
 var _estilo: EstiloSanto
+var _icones: IconesDeLuta
 var _derrotado := false
 var _abrigos: Array[Interacao] = []
 var _tomadas_prontas: Dictionary[String, Camera3D] = {}
 var _tontos: Array[Inimigo] = []
 var _avisou_tonto := 0
+var _dica_do_tonto := false
 var _avisou_no_chao := false
 ## Velocidade fora do abrigo, para devolver ao sair dele.
 var _velocidade := 3.0
@@ -78,6 +80,8 @@ func _preparar() -> void:
 	_interacoes.pausado = true
 	_travar([])
 	_barras.visible = false
+	_icones = IconesDeLuta.new()
+	_barras.add_child(_icones)
 	var tomadas := _tomadas()
 	for nome: String in tomadas:
 		_criar_tomada(nome, tomadas[nome][0], tomadas[nome][1], tomadas[nome][2])
@@ -220,7 +224,25 @@ func _inimigo(tipo: String, onde: Vector3, numero: int, para_a_direita := false)
 	return guarda
 
 
+## Quem entrou no espaço da luta não sai mais dele, e quem perdeu o santo de vista volta a procurá-lo.
+func _segurar_na_luta() -> void:
+	for guarda in na_luta:
+		if not guarda.vivo():
+			continue
+		var x := guarda.global_position.x
+		if x > _cercado.x + 0.2 and x < _cercado.y - 0.2:
+			guarda.collision_mask |= CAMADA_DAS_CERCAS
+			if guarda.conduzido:
+				guarda.entrar_na_luta()
+		elif guarda.collision_mask & CAMADA_DAS_CERCAS == 0:
+			guarda.conduzir(4.2 if x < _cercado.x + 1.0 else -4.2)
+			continue
+		if guarda.estado == Inimigo.Estado.PATRULHA and not guarda.conduzido and not _derrotado and guarda.is_physics_processing():
+			guarda.entrar_na_luta()
+
+
 func _voltar_ao_posto(guarda: Inimigo) -> void:
+	guarda.collision_mask &= ~CAMADA_DAS_CERCAS
 	guarda.set_physics_process(false)
 	guarda.reviver()
 	guarda.global_position = guarda.get_meta("posto")
@@ -233,6 +255,16 @@ func _esconder(quais: Array[Inimigo], sim := true) -> void:
 	for guarda in quais:
 		guarda.visible = not sim
 		guarda.set_physics_process(false)
+
+
+## Quem está fora de cena não aparece nem barra o caminho.
+func _tirar_de_cena(quais: Array[Inimigo], sim: bool) -> void:
+	for guarda in quais:
+		guarda.visible = not sim
+		if sim:
+			guarda.remove_from_group("inimigos")
+		else:
+			guarda.add_to_group("inimigos")
 
 
 ## Arma na mão, barras na tela e todos os golpes liberados.
@@ -316,6 +348,8 @@ func _ao_cair_guarda(guarda: Inimigo) -> void:
 
 
 func _vigiar_tontos() -> void:
+	if na_luta.is_empty():
+		_tontos.clear()
 	for guarda in na_luta:
 		if guarda.tonto() and guarda not in _tontos:
 			_tontos.append(guarda)
@@ -323,16 +357,14 @@ func _vigiar_tontos() -> void:
 			_avisou_tonto += 1
 			if _avisou_tonto <= 2:
 				painel.mostrar("", "golpe_escudo", _dica("tonto"))
-				_esconder_dica_do_tonto(guarda)
+				_dica_do_tonto = true
 		elif not guarda.tonto():
 			_tontos.erase(guarda)
-
-
-func _esconder_dica_do_tonto(guarda: Inimigo) -> void:
-	while guarda.tonto():
-		await get_tree().process_frame
-	if painel.mostra(_dica("tonto")):
-		painel.esconder()
+	# Sem esperar por um guarda só: ele pode sair da cena enquanto está tonto.
+	if _dica_do_tonto and _tontos.is_empty():
+		_dica_do_tonto = false
+		if painel.mostra(_dica("tonto")):
+			painel.esconder()
 
 
 # Abrigos
@@ -383,5 +415,8 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not _abrigos.is_empty():
 		_abrigar(delta)
+	if narrador != null:
+		narrador.em_luta = not na_luta.is_empty()
+	_vigiar_tontos()
 	if not na_luta.is_empty():
-		_vigiar_tontos()
+		_segurar_na_luta()

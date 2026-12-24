@@ -8,11 +8,13 @@ signal bateu
 const COMPRIDA := 0.86
 const MODELO := "res://arte/modelos/cenario/casa_do_prefeito/bengala_nobre.gltf"
 
-var dono: Cidadao
+var dono: Combatente
 ## Na mão dele. Falso: caída ou com outra pessoa, e então ela não se mexe sozinha.
 var na_mao := true
 ## 0 = apoiada, 1 = erguida para bater.
 var erguida := 0.0
+## Maior que 0: a rasteira. A ponta corre rente ao chão, de um lado ao outro, até 1.
+var varrida := 0.0
 ## Quem a leva pelo meio, sem se apoiar nela.
 var carregada_por: Combatente
 
@@ -77,9 +79,9 @@ func _acompanhar(delta: float) -> void:
 		_avanco = minf(_avanco + delta / 0.32, 1.0)
 		if _avanco == 1.0:
 			bateu.emit()
-	elif _ponta.distance_to(alvo) > (0.34 if dono.andando() else 0.12):
+	elif _ponta.distance_to(alvo) > (0.34 if _dono_anda() else 0.12):
 		_de = _ponta
-		_ponta = dono.global_transform * Vector3(0.24, 0, -0.52 if dono.andando() else -0.3)
+		_ponta = dono.global_transform * Vector3(0.24, 0, -0.52 if _dono_anda() else -0.3)
 		_avanco = 0.0
 	var onde := _de.lerp(_ponta, _avanco) if _avanco < 1.0 else _ponta
 	onde.y = dono.global_position.y + 0.1 * sin(PI * _avanco)
@@ -88,5 +90,18 @@ func _acompanhar(delta: float) -> void:
 	var no_alto := dono.global_transform * Vector3(0.28, 1.78, -0.12)
 	var cima := (mao - onde).normalized().slerp((dono.global_transform.basis * Vector3(0, -0.55, -0.6)).normalized(), erguida * 0.999)
 	mao = mao.lerp(no_alto, erguida)
+	if varrida > 0.0:
+		# A mão desce, e a ponta gira em volta dela, da direita para a esquerda de quem varre.
+		var volta := lerpf(-1.3, 1.1, varrida)
+		mao = dono.global_transform * Vector3(0.12, 0.62, -0.4)
+		cima = -(dono.global_basis.orthonormalized() * Vector3(-sin(volta) * 0.75, -0.62, -cos(volta) * 0.75)).normalized()
 	var lado := cima.cross(dono.global_basis.z).normalized()
 	global_transform = Transform3D(Basis(lado, cima, lado.cross(cima)), mao - cima * COMPRIDA)
+
+
+## Um Cidadao sabe se está andando; no santo, é o corpo dele que conta.
+func _dono_anda() -> bool:
+	if dono is Cidadao:
+		return (dono as Cidadao).andando()
+	var corpo := dono.owner as Santo
+	return corpo != null and absf(corpo.velocity.x) > 0.1

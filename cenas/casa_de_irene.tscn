@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/cena_da_fase.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/cena_casa_de_irene.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/casa_de_irene.gd" id="casa_de_irene"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.045, 0.06, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.52, 0.8, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+
+[node name="CasaDeIreneCena" instance=ExtResource("base")]
+script = ExtResource("cena")
+proxima_cena = "res://cenas/degraus.tscn"
+
+[node name="Ambiente" parent="." index="0"]
+environment = SubResource("ambiente")
+
+[node name="Sol" parent="." index="1"]
+rotation_degrees = Vector3(-48, 150, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 0.4
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+bainha = false
+cor_manto = Color(0.46, 0.35, 0.2, 1)
+
+[node name="CasaDeIrene" type="Node3D" parent="."]
+script = ExtResource("casa_de_irene")
+
+[editable path="Sebastiao"]

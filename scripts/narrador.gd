@@ -16,6 +16,8 @@ const CONTINUAR := {"en": "[ %s ]  Continue", "pt": "[ %s ]  Continuar"}
 
 ## Enquanto alguém fala, ou há um aviso de botão no painel, a narração espera.
 var ocupado := false
+## No meio de uma luta ninguém consegue ler: o resto fica para depois dela.
+var em_luta := false
 var painel: PainelDeBotao
 
 var _paginas: Array[Dictionary] = []
@@ -118,7 +120,7 @@ func _escrever() -> void:
 
 
 func _process(delta: float) -> void:
-	_calado = DEPOIS_DA_CONVERSA if not _no_escuro and (ocupado or painel.aberto()) else maxf(_calado - delta, 0.0)
+	_calado = DEPOIS_DA_CONVERSA if not _no_escuro and (ocupado or em_luta or painel.aberto()) else maxf(_calado - delta, 0.0)
 	var aparece := contando() and _calado <= 0.0 and _tempo > SUMIR
 	_caixa.modulate.a = move_toward(_caixa.modulate.a, 1.0 if aparece else 0.0, delta / SUMIR)
 	if not contando() or _calado > 0.0:
