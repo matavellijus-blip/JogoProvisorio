@@ -21,9 +21,11 @@ const DO_ANJO: Array[Dictionary] = [
 static var _ultima_do_anjo := -1
 
 var quem_fala: Boneco
-var narrador := Narrador.new()
+var narrador: Narrador
 
 var _cercas: Array[StaticBody3D] = []
+## Os dois x entre os quais o jogador está preso.
+var _cercado := Vector2(-INF, INF)
 
 @onready var santo: Santo = $Sebastiao
 @onready var faixa: FaixaDialogo = $FaixaDialogo
@@ -34,6 +36,7 @@ var _cercas: Array[StaticBody3D] = []
 
 ## Quem começa a cena pelo início ouve a abertura no escuro, antes da primeira imagem.
 func _antes_de_comecar() -> void:
+	narrador = Narrador.new()
 	narrador.painel = painel
 	add_child(narrador)
 	if get("parte") == 0 and _tem_narracao("abertura"):
@@ -144,6 +147,7 @@ func _ouvir_o_anjo() -> void:
 ## Paredes invisíveis à esquerda e à direita, até a cena liberar a passagem.
 func _cercar(esquerda: float, direita: float) -> void:
 	_cercar_nada()
+	_cercado = Vector2(esquerda, direita)
 	for x: float in [esquerda - 0.85, direita + 0.85]:
 		var forma := BoxShape3D.new()
 		forma.size = Vector3(1, 24, 4)
@@ -159,6 +163,7 @@ func _cercar(esquerda: float, direita: float) -> void:
 
 
 func _cercar_nada() -> void:
+	_cercado = Vector2(-INF, INF)
 	for cerca in _cercas:
 		cerca.queue_free()
 	_cercas.clear()

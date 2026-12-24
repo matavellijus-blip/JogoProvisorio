@@ -124,6 +124,29 @@ const TEXTOS: Dictionary[String, Dictionary] = {
 				"pt": "Sebastião conhecia aquela voz. Valente era seu amigo havia vinte anos e tinha aprendido com ele todos os golpes. Ele não reconheceu o homem de rosto coberto."},
 		],
 	},
+	"lampadas": {
+		"abertura": [
+			{"en": "They lived under the palace roof for weeks. They prayed together and, at night, went out to help those who were still in prison. Each of them kept a small lamp burning.",
+				"pt": "Eles viveram semanas sob o telhado do palácio. Rezavam juntos e, à noite, saíam para ajudar quem ainda estava preso. Cada um mantinha acesa uma lâmpada pequena."},
+			{"en": "Fabian had them hunted all over the city. One by one, Sebastian’s friends went out and did not come back.",
+				"pt": "Fabiano mandou caçá-los pela cidade inteira. Um por um, os amigos de Sebastião saíram e não voltaram."},
+		],
+		"andar": [],
+		"seguir": [
+			{"en": "Tiburtius had gone out to pray with others, and Torquatus said that the soldiers had taken him. The young man could have left the city with his father, but he chose to stay. Sebastian went at once.",
+				"pt": "Tibúrcio tinha saído para rezar com outros, e Torquato disse que os soldados o levaram. O rapaz podia ter saído da cidade com o pai, mas quis ficar. Sebastião foi na mesma hora."},
+		],
+		"familias": [
+			{"en": "Torquatus had been leading Christians to the soldiers. Sebastian could no longer reach Tiburtius, but three families had fallen into the same trap. His friend had asked him to get them out.",
+				"pt": "Torquato vinha entregando cristãos aos soldados. Sebastião não podia mais alcançar Tibúrcio, mas três famílias tinham caído na mesma armadilha. O amigo pediu que ele as tirasse dali."},
+			{"en": "The soldiers held the streets. The only way back to the hiding place was over the rooftops.",
+				"pt": "Os soldados cercavam as ruas. O único caminho de volta para o esconderijo era pelos telhados."},
+		],
+		"descer": [
+			{"en": "Castulus stayed to open the door slowly, and every minute he gained was for the others. Sebastian took his wife, Irene, and the children down the service stairs.",
+				"pt": "Cástulo ficou para abrir a porta devagar, e cada minuto que ele ganhasse era para os outros. Sebastião desceu pela escada de serviço com Irene, a mulher dele, e as crianças."},
+		],
+	},
 }
 
 

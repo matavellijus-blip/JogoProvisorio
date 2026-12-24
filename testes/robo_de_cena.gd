@@ -147,6 +147,16 @@ func _usar(nome: String) -> void:
 	_segurar([])
 
 
+var _proximo_rastro := 0.0
+
+
+## Com "rastro", escreve de três em três segundos onde o santo está.
+func _rastro() -> void:
+	if _tempo > _proximo_rastro and "rastro" in OS.get_cmdline_user_args():
+		_proximo_rastro = _tempo + 3.0
+		print("  %.0f s, x %.1f y %.2f z %.2f, estado %d, controle %s, vel %s" % [_tempo, _x(), _cena.santo.global_position.y, _cena.santo.global_position.z, _cena.santo.estado, _cena.santo.no_controle, _cena.santo.velocity], _apertados, _cena.santo.travadas)
+
+
 ## Luta até o momento marcado: apara, golpeia quem descansa e usa o escudo em quem está tonto.
 func _lutar_ate(momento: String, prazo := 260.0) -> bool:
 	var fim := minf(_tempo + prazo, LIMITE)

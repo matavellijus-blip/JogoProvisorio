@@ -220,7 +220,25 @@ func _inimigo(tipo: String, onde: Vector3, numero: int, para_a_direita := false)
 	return guarda
 
 
+## Quem entrou no espaço da luta não sai mais dele, e quem perdeu o santo de vista volta a procurá-lo.
+func _segurar_na_luta() -> void:
+	for guarda in na_luta:
+		if not guarda.vivo():
+			continue
+		var x := guarda.global_position.x
+		if x > _cercado.x + 0.2 and x < _cercado.y - 0.2:
+			guarda.collision_mask |= CAMADA_DAS_CERCAS
+			if guarda.conduzido:
+				guarda.entrar_na_luta()
+		elif guarda.collision_mask & CAMADA_DAS_CERCAS == 0:
+			guarda.conduzir(4.2 if x < _cercado.x + 1.0 else -4.2)
+			continue
+		if guarda.estado == Inimigo.Estado.PATRULHA and not guarda.conduzido and not _derrotado and guarda.is_physics_processing():
+			guarda.entrar_na_luta()
+
+
 func _voltar_ao_posto(guarda: Inimigo) -> void:
+	guarda.collision_mask &= ~CAMADA_DAS_CERCAS
 	guarda.set_physics_process(false)
 	guarda.reviver()
 	guarda.global_position = guarda.get_meta("posto")
@@ -233,6 +251,16 @@ func _esconder(quais: Array[Inimigo], sim := true) -> void:
 	for guarda in quais:
 		guarda.visible = not sim
 		guarda.set_physics_process(false)
+
+
+## Quem está fora de cena não aparece nem barra o caminho.
+func _tirar_de_cena(quais: Array[Inimigo], sim: bool) -> void:
+	for guarda in quais:
+		guarda.visible = not sim
+		if sim:
+			guarda.remove_from_group("inimigos")
+		else:
+			guarda.add_to_group("inimigos")
 
 
 ## Arma na mão, barras na tela e todos os golpes liberados.
@@ -385,3 +413,4 @@ func _physics_process(delta: float) -> void:
 		_abrigar(delta)
 	if not na_luta.is_empty():
 		_vigiar_tontos()
+		_segurar_na_luta()
