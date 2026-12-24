@@ -8,6 +8,8 @@ var pontos: Dictionary[String, Interacao] = {}
 
 var _ocupado := false
 var _objetivo := ""
+## Objetivos que o narrador já contou nesta cena.
+var _narrados: Array[String] = []
 var _sem_novidade := 0.0
 
 @onready var _interacoes: Interacoes = $Interacoes
@@ -22,6 +24,14 @@ func _dica(_id: String) -> Dictionary:
 func _travar(outras: Array[String]) -> void:
 	santo.travadas = ["atacar", "defender", "esquivar", "pular", "golpe_escudo"]
 	santo.travadas.append_array(outras)
+
+
+func _unhandled_input(evento: InputEvent) -> void:
+	var tecla := evento as InputEventKey
+	var botao := evento as InputEventJoypadButton
+	var pediu := tecla != null and tecla.physical_keycode == KEY_TAB and not tecla.echo or botao != null and botao.button_index == JOY_BUTTON_BACK
+	if pediu and evento.is_pressed() and _objetivo != "" and santo.no_controle and not narrador.contando():
+		_mostrar_objetivo(_objetivo)
 
 
 func _ponto(nome: String, onde: Node3D, dica: String, ao_usar: Callable, ativa := true) -> Interacao:
@@ -42,11 +52,18 @@ func _marca(x: float) -> Node3D:
 	return marca
 
 
-## Mostra o objetivo por alguns segundos. "lembrar" guarda este para mostrar de novo a quem se perder.
+## O que Sebastião vai fazer agora. Na primeira vez o narrador conta o que aconteceu e o motivo; depois, só uma frase
+## curta no painel. "lembrar" guarda este para mostrar de novo a quem se perder ou apertar o botão de lembrar.
 func _mostrar_objetivo(dica: String, acao := "", segundos := 7.0, lembrar := true) -> void:
 	if lembrar:
 		_objetivo = dica
 	_sem_novidade = 0.0
+	if _tem_narracao(dica) and dica not in _narrados:
+		_narrados.append(dica)
+		painel.esconder()
+		await _narrar(dica)
+		return
+	narrador.calar()
 	var este := _dica(dica)
 	painel.mostrar("objetivo", acao, este)
 	await _esperar(segundos)

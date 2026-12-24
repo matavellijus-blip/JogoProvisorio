@@ -5,7 +5,7 @@ extends CanvasLayer
 const FASES := {
 	"observe": {"en": "WATCH", "pt": "OBSERVE"},
 	"sua_vez": {"en": "YOUR TURN", "pt": "SUA VEZ"},
-	"objetivo": {"en": "OBJECTIVE", "pt": "OBJETIVO"},
+	"objetivo": {"en": "", "pt": ""},
 	"": {"en": "", "pt": ""},
 }
 const CONTROLE := {

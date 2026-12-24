@@ -609,7 +609,10 @@ func _voltar_ao_banco() -> void:
 
 
 func _contar_estatuas() -> void:
-	painel.mostrar("objetivo", "", _dica("derrubar"), "%d / %d" % [derrubadas, DO_JOGADOR.size()])
+	if "derrubar" not in _narrados:
+		await _mostrar_objetivo("derrubar", "", 0.0, false)
+	if not narrador.contando() and derrubadas < DO_JOGADOR.size():
+		painel.mostrar("objetivo", "", _dica("derrubar"), "%d / %d" % [derrubadas, DO_JOGADOR.size()])
 
 
 ## Tibúrcio anda atrás do jogador, do lado da parede.

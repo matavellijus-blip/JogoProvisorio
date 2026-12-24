@@ -1,0 +1,138 @@
+class_name Narracoes
+## O que o narrador conta em cada cena, no lugar dos avisos de objetivo: primeiro o que estava acontecendo e por que
+## Sebastião se importava, depois o que ele decidiu fazer. Cada texto é uma lista de páginas, com "en" e "pt".
+##
+## A chave é o nome do arquivo da cena. "abertura" é contada no escuro, antes da primeira imagem; as outras usam o
+## nome do aviso que substituem. Lista vazia: a abertura já contou, e o aviso só volta curto, para quem se perder.
+##
+## Da Paixão de São Sebastião (https://la.wikisource.org/wiki/Acta_S._Sebastiani): o posto, a fé escondida sob o manto
+## de oficial, os gêmeos com trinta dias de prazo na casa de Nicóstrato, o incenso exigido para comprar e tirar água,
+## a cura de Tranquilino e a de Cromácio, os ídolos quebrados, Fabiano no lugar de Cromácio e os cristãos escondidos
+## por Cástulo no alto do palácio. São criação: o pão, o jarro, os sacos, a patrulha e o caminho até o esconderijo.
+const TEXTOS: Dictionary[String, Dictionary] = {
+	"treino": {
+		"abertura": [
+			{"en": "Sebastian was an officer of the emperor’s guard. He commanded one of its first cohorts, and the palace trusted him.",
+				"pt": "Sebastião era oficial da guarda do imperador. Comandava uma das primeiras coortes, e o palácio confiava nele."},
+			{"en": "No one there knew that he was a Christian. That morning, as on every other, he was going to teach the new recruits how to win without killing.",
+				"pt": "Ninguém ali sabia que ele era cristão. Naquela manhã, como nas outras, ele ia ensinar os recrutas a vencer sem matar."},
+		],
+	},
+	"mercado": {
+		"abertura": [
+			{"en": "In the city, two brothers, Mark and Marcellian, were being held because they were Christians. Their jailer gave them water. No one dared to bring them food.",
+				"pt": "Na cidade, dois irmãos, Marcos e Marceliano, estavam presos por serem cristãos. O carcereiro lhes dava água. Comida, ninguém tinha coragem de levar."},
+			{"en": "Sebastian heard about it. He knew that he could have been in their place. So he decided to feed them himself, and went to the market to look for bread.",
+				"pt": "Sebastião ficou sabendo. Ele sabia que podia estar no lugar dos dois. Por isso decidiu alimentá-los ele mesmo, e foi ao mercado procurar pão."},
+		],
+		"buscar": [],
+		"sem_queimar": [
+			{"en": "To buy anything, people first had to burn incense to the gods. It was only a grain, but to Sebastian it meant denying God.",
+				"pt": "Para comprar qualquer coisa, era preciso antes queimar incenso aos deuses. Era só um grão, mas para Sebastião aquilo queria dizer negar a Deus."},
+			{"en": "He would not burn it, and he would not go back without the bread. In that street there were people who needed help, and he went to them.",
+				"pt": "Ele não ia queimar, e também não ia voltar sem o pão. Naquela rua havia gente precisando de ajuda, e foi a essa gente que ele foi."},
+		],
+		"jarro_vazio": [
+			{"en": "The woman had been sent away from the fountain because she would not burn the incense. The guard there would not listen to her, but he would obey an officer.",
+				"pt": "A mulher tinha sido mandada embora da fonte porque não queimou o incenso. O vigia não ouvia uma mulher com sede, mas obedeceria a um oficial."},
+		],
+		"jarro_cheio": [
+			{"en": "The jar was full. She was still waiting on the bench, not quite believing it.",
+				"pt": "O jarro estava cheio. Ela continuava no banco, esperando, sem acreditar muito."},
+		],
+		"sacos": [
+			{"en": "The baker could not sell without the incense. But bread given for work was not a sale. There were sacks to carry, and Sebastian carried them to the storeroom.",
+				"pt": "A padeira não podia vender sem o incenso. Mas pão dado em troca de trabalho não era venda. Havia sacos para descarregar, e Sebastião os levou para o depósito."},
+		],
+		"levar": [
+			{"en": "The bread fit inside the fold of his cloak. The brothers were being held at the end of that street, and they had not eaten yet.",
+				"pt": "O pão coube na dobra do manto. Os irmãos estavam presos para lá do fim daquela rua, e ainda não tinham comido."},
+		],
+	},
+	"sob_o_manto": {
+		"abertura": [
+			{"en": "Mark and Marcellian were twins, from a well-known family. They had been sentenced to death for refusing the incense, and the prefect gave their parents thirty days to change their minds.",
+				"pt": "Marcos e Marceliano eram gêmeos, de família conhecida. Foram condenados à morte por recusar o incenso, e o prefeito deu aos pais trinta dias para fazê-los mudar de ideia."},
+			{"en": "Until then, they were chained in the house of Nicostratus. Sebastian could go in because he was an officer. Under his cloak, that afternoon, he was carrying bread.",
+				"pt": "Até lá, ficavam acorrentados na casa de Nicóstrato. Sebastião podia entrar porque era oficial. Debaixo do manto, naquela tarde, ele levava pão."},
+		],
+		"levar": [],
+		"passo": [
+			{"en": "If the guards suspected him, no one would visit the brothers again. So he walked like a man on inspection: he did not run, and he did not linger near them.",
+				"pt": "Se os guardas desconfiassem, ninguém mais visitaria os irmãos. Por isso ele andava como quem faz inspeção: sem correr e sem ficar parado perto deles."},
+		],
+		"escolha": [
+			{"en": "The brothers were about to give in. No one in that room knew who Sebastian was, and the door was open. He could leave without a word. If he stayed and spoke, he could never hide again.",
+				"pt": "Os irmãos estavam a ponto de ceder. Ninguém naquele quarto sabia quem Sebastião era, e a porta estava aberta. Ele podia sair sem dizer nada. Se ficasse e falasse, nunca mais poderia se esconder."},
+		],
+	},
+	"casa_do_prefeito": {
+		"abertura": [
+			{"en": "The twins did not give in. Their father, Tranquillinus, became a Christian too, and the legs that had failed him for eleven years began to walk again.",
+				"pt": "Os gêmeos não cederam. O pai deles, Tranquilino, também se tornou cristão, e as pernas que falhavam havia onze anos voltaram a andar."},
+			{"en": "When the thirty days ended, Chromatius, the prefect of Rome, called him to answer for his sons. Sebastian did not let him go alone.",
+				"pt": "Quando os trinta dias acabaram, Cromácio, o prefeito de Roma, mandou chamá-lo para responder pelos filhos. Sebastião não deixou que ele fosse sozinho."},
+		],
+		"acompanhar": [
+			{"en": "Chromatius suffered from the same illness, and he wanted to know how Tranquillinus had been healed. He asked them to walk with him through the gallery, where he kept the gods of his family.",
+				"pt": "Cromácio sofria da mesma doença e queria saber como Tranquilino tinha sido curado. Pediu que andassem com ele pela galeria, onde guardava os deuses da família."},
+		],
+		"derrubar": [
+			{"en": "Chromatius had pushed down his father’s god with his own hands. The others were still standing. Sebastian and his son Tiburtius went to bring them down, one by one.",
+				"pt": "Cromácio derrubou com as próprias mãos o deus do pai dele. Os outros continuavam de pé. Sebastião e Tibúrcio, o filho, foram derrubá-los, um por um."},
+		],
+		"escudo": [
+			{"en": "The noise had reached the street. Fabian, who wanted the prefect’s office, had sent a patrol to the gate. Among the broken gods there was a bronze shield.",
+				"pt": "O barulho tinha chegado à rua. Fabiano, que queria o cargo de prefeito, mandou uma patrulha ao portão. No meio dos deuses quebrados havia um escudo de bronze."},
+		],
+		"ao_patio": [
+			{"en": "If the patrol came in, everyone in that house would be arrested. Sebastian covered his face and went to the courtyard to meet them.",
+				"pt": "Se a patrulha entrasse, todos naquela casa seriam presos. Sebastião cobriu o rosto e foi ao pátio esperar por ela."},
+		],
+		"vencer": [
+			{"en": "They were soldiers like the ones he trained. He would wear them out and put them on the ground, but he would not kill any of them.",
+				"pt": "Eram soldados como os que ele treinava. Ele ia cansá-los e pô-los no chão, mas não ia matar nenhum."},
+		],
+	},
+	"esconderijo": {
+		"abertura": [
+			{"en": "Chromatius freed the prisoners and gave up his office. Fabian took his place, and the arrests began again. Those who had just been set free had nowhere to go.",
+				"pt": "Cromácio soltou os presos e entregou o cargo. Fabiano ficou no lugar dele, e as prisões recomeçaram. Quem tinha acabado de ser solto não tinha para onde ir."},
+			{"en": "That night, they met in the prefect’s empty house, among pedestals without statues, to ask Sebastian what to do.",
+				"pt": "Naquela noite, eles se reuniram na casa vazia do prefeito, entre pedestais sem estátuas, para perguntar a Sebastião o que fazer."},
+		],
+		"ao_palacio": [
+			{"en": "Castulus served in the palace, and he was a Christian. On the top floor, right above the emperor’s rooms, he had a place where no one ever went.",
+				"pt": "Cástulo servia no palácio e era cristão. No andar mais alto, bem em cima dos quartos do imperador, ele tinha um lugar aonde ninguém ia."},
+			{"en": "Sebastian had to take them all there before dawn. The guards were searching the streets with lanterns, so he went ahead and called the others when the way was clear.",
+				"pt": "Sebastião precisava levar todos até lá antes do amanhecer. Os guardas revistavam as ruas com lanternas, e por isso ele ia na frente e chamava os outros quando o caminho estava livre."},
+		],
+		"arqueiros": [
+			{"en": "From the rooftops, two archers watched the street. If they saw the group, none of them would reach the palace. Sebastian went up to get to them first, from behind.",
+				"pt": "Do alto dos telhados, dois arqueiros vigiavam a rua. Se vissem o grupo, ninguém chegaria ao palácio. Sebastião subiu para chegar a eles primeiro, por trás."},
+		],
+		"fonte": [
+			{"en": "Only the service courtyard was left, and three guards walked its rounds. The fountain ran all night, and near the water no one could hear footsteps.",
+				"pt": "Só faltava o pátio de serviço, e três guardas faziam a ronda ali. A fonte corria a noite inteira, e perto da água ninguém ouvia passos."},
+		],
+		"vencer": [
+			{"en": "On the stairs there was nowhere to hide. The families were right behind him, and the guards were in the way. He would open the way without killing anyone.",
+				"pt": "Na escada não havia onde se esconder. As famílias vinham logo atrás, e os guardas estavam no caminho. Ele ia abrir passagem sem matar ninguém."},
+		],
+		"valente": [
+			{"en": "Sebastian knew that voice. Valens had been his friend for twenty years, and he had learned every blow from him. He did not recognize the man with the covered face.",
+				"pt": "Sebastião conhecia aquela voz. Valente era seu amigo havia vinte anos e tinha aprendido com ele todos os golpes. Ele não reconheceu o homem de rosto coberto."},
+		],
+	},
+}
+
+
+## As páginas de uma narração. Vazio se não houver.
+static func paginas(cena: String, id: String) -> Array[Dictionary]:
+	var lista: Array[Dictionary] = []
+	lista.assign(TEXTOS.get(cena, {}).get(id, []))
+	return lista
+
+
+static func existe(cena: String, id: String) -> bool:
+	return TEXTOS.get(cena, {}).has(id)

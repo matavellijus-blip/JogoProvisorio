@@ -46,7 +46,7 @@ func _tomadas() -> Dictionary:
 		"Resposta": [Vector3(6.3, 1.6, -0.5), Vector3(4.6, 1.52, 0.0), 34.0],
 		"Sinal": [Vector3(9.0, 1.65, 1.5), Vector3(5.0, 1.25, -0.6), 50.0],
 		"Torquato": [Vector3(7.1, 1.6, 0.7), Vector3(8.7, 1.5, -0.6), 34.0],
-		"Castulo": [Vector3(157.0, 7.6, 1.2), Vector3(159.3, 7.3, -1.2), 40.0],
+		"Castulo": [Vector3(160.9, 7.6, 1.2), Vector3(159.1, 7.35, -0.9), 42.0],
 		"Topo": [Vector3(166.8, 10.7, 1.5), Vector3(174.0, 10.2, -0.3), 46.0],
 		"RostoDele": [Vector3(172.0, 10.6, 0.6), Vector3(174.0, 10.55, 0.0), 34.0],
 		"Caido": [Vector3(171.6, 10.3, 1.5), Vector3(173.9, 9.6, -0.1), 44.0],
@@ -114,7 +114,7 @@ func _criar_a_ronda() -> void:
 	_dos_trechos[2] = [
 		_ronda.por(_inimigo("guarda", Vector3(97.0, 0.02, 0), 84, true), 95.5, 101.5, 1.8),
 		_ronda.por(_inimigo("guarda", Vector3(108.0, 0.02, 0), 85), 104.0, 112.5, 1.6),
-		_ronda.por(_inimigo("guarda", Vector3(118.2, 0.02, 0), 86), 118.2, 118.2, 3.2)]
+		_ronda.por(_inimigo("guarda", Vector3(118.2, 0.02, 0), 86), 118.2, 118.2, 4.4)]
 
 
 func _criar_pontos() -> void:
@@ -287,7 +287,7 @@ func _dizer_objetivos(quais: Array[String]) -> void:
 	for qual in quais:
 		if parte != Parte.RUAS or not na_luta.is_empty():
 			return
-		await _mostrar_objetivo(qual, "baixo" if qual == "espere_a_lanterna" else "golpe_escudo" if qual == "por_tras" else "", 6.5)
+		await _mostrar_objetivo(qual, "baixo" if qual == "espere_a_lanterna" else "golpe_escudo" if qual == "por_tras" else "", 6.5, qual == "ao_palacio")
 
 
 ## Um pedaço furtivo. O grupo só anda quando o jogador chama, em cada um dos pontos de "chamadas".
@@ -430,18 +430,11 @@ func _lutar_no_patamar(qual: int, grupo: Array[Inimigo], dica: String) -> void:
 	_comitiva.parar()
 	_cercar(patamar.x + 0.3, patamar.y - 0.4)
 	_balao(grupo[0], Vector3(0, 2.4, 0), FalasEsconderijo.BALOES["na_escada"] if qual == 0 else AO_VER, 1.6)
-	painel.mostrar("objetivo", "", _dica(dica))
-	_sumir_com_a_dica(dica, 6.0)
+	_mostrar_objetivo(dica, "", 6.0, false)
 	await _vencer(grupo, volta, dica)
 	_preparar_para_lutar(false)
 	_curar(60)
 	_cercar_nada()
-
-
-func _sumir_com_a_dica(dica: String, segundos: float) -> void:
-	await _esperar(segundos)
-	if painel.mostra(_dica(dica)):
-		painel.esconder()
 
 
 func _falar_com_castulo() -> void:
@@ -502,8 +495,7 @@ func _com_valente() -> void:
 	_camera.mover(_lado, 1.0)
 	await _esperar(0.7)
 	_cercar(CaminhoDoPalacio.PATAMARES[2].x + 0.3, CaminhoDoPalacio.PATAMARES[2].y - 1.0)
-	painel.mostrar("objetivo", "", _dica("valente"))
-	_sumir_com_a_dica("valente", 6.0)
+	_mostrar_objetivo("valente", "", 6.0, false)
 	await _vencer([valente] as Array[Inimigo], Vector3(168.4, 9.02, 0), "valente")
 	await _so_um_homem()
 

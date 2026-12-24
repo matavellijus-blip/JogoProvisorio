@@ -4,6 +4,7 @@ extends Cinematica
 ## na legenda), os balões, o painel de botão e as cercas que seguram o jogador.
 
 signal falou(id: String)
+signal narrou(id: String)
 ## Avisa cada momento da cena, para o teste e para quem quiser continuar daqui.
 signal marcou(momento: String)
 
@@ -20,6 +21,7 @@ const DO_ANJO: Array[Dictionary] = [
 static var _ultima_do_anjo := -1
 
 var quem_fala: Boneco
+var narrador := Narrador.new()
 
 var _cercas: Array[StaticBody3D] = []
 
@@ -28,6 +30,28 @@ var _cercas: Array[StaticBody3D] = []
 @onready var painel: PainelDeBotao = $Painel
 @onready var _camera: CameraCinematica = $Camera
 @onready var _lado: Camera3D = $Lado
+
+
+## Quem começa a cena pelo início ouve a abertura no escuro, antes da primeira imagem.
+func _antes_de_comecar() -> void:
+	narrador.painel = painel
+	add_child(narrador)
+	if get("parte") == 0 and _tem_narracao("abertura"):
+		await _narrar("abertura", true)
+
+
+func _tem_narracao(id: String) -> bool:
+	return Narracoes.existe(_nome_da_cena(), id)
+
+
+func _nome_da_cena() -> String:
+	return scene_file_path.get_file().get_basename()
+
+
+## Conta um pedaço da história. Quem não espera segue com o jogo enquanto o texto aparece.
+func _narrar(id: String, no_escuro := false) -> void:
+	narrou.emit(id)
+	await narrador.contar(Narracoes.paginas(_nome_da_cena(), id), no_escuro)
 
 
 func _exit_tree() -> void:
@@ -44,6 +68,7 @@ func _trocar_idioma() -> void:
 	super()
 	faixa.atualizar_idioma()
 	painel.atualizar()
+	narrador.atualizar_idioma()
 
 
 func _na_lingua(texto: Dictionary) -> String:
@@ -62,6 +87,7 @@ func _falar(quem: Boneco, id: String, pausa: float, na_faixa := false) -> void:
 
 func _comecar_fala(quem: Boneco, id: String, na_faixa: bool) -> void:
 	quem_fala = quem
+	narrador.ocupado = true
 	if quem != null:
 		quem.falando = true
 	if na_faixa:
@@ -72,6 +98,7 @@ func _comecar_fala(quem: Boneco, id: String, na_faixa: bool) -> void:
 
 
 func _terminar_fala() -> void:
+	narrador.ocupado = false
 	if quem_fala != null:
 		quem_fala.falando = false
 	quem_fala = null
