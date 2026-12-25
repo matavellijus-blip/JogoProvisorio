@@ -140,6 +140,8 @@ func _ready() -> void:
 	_rastro.visible = false
 	_pico_da_queda = global_position.y
 	_espada.rotation_degrees.z = ANGULO_DESCANSO
+	if boneco != null:
+		boneco.pisou.connect(_soar_passo)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -615,12 +617,17 @@ func _verificar_chao() -> void:
 			_aterrissar()
 		_pico_da_queda = global_position.y
 		_distancia_passo += absf(velocity.x) * get_physics_process_delta_time()
-		if _distancia_passo > 1.7:
+		if _distancia_passo > 1.7 and boneco == null:
 			_distancia_passo = 0.0
-			Impacto.som("passo", -14.0 if absf(velocity.x) > velocidade_furtiva + 0.3 else -26.0)
+			_soar_passo()
 	else:
 		_pico_da_queda = maxf(_pico_da_queda, global_position.y)
 	_estava_no_chao = no_chao
+
+
+func _soar_passo() -> void:
+	if is_on_floor() and absf(velocity.x) > 0.3:
+		Impacto.som("passo", -14.0 if absf(velocity.x) > velocidade_furtiva + 0.3 else -26.0)
 
 
 func _aterrissar() -> void:

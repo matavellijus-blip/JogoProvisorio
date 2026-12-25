@@ -95,7 +95,19 @@ func _ready() -> void:
 	colisao.position.y = forma.height / 2.0
 	($Visual/Escudo as Node3D).visible = estilo.tem_escudo
 	ataque = estilo.golpes[0]
+	if boneco != null:
+		boneco.pisou.connect(_soar_passo)
 	reviver()
+
+
+## Os passos de quem ronda se ouvem de longe, mais graves que os de Sebastião, e crescem conforme ele chega.
+func _soar_passo() -> void:
+	var santo := get_tree().get_first_node_in_group("jogador") as Node3D
+	if santo == null or not is_visible_in_tree() or not is_on_floor():
+		return
+	var longe := santo.global_position.distance_to(global_position)
+	if longe < 14.0:
+		Impacto.som("passo", -17.0 - longe, 0.82)
 
 
 func reviver() -> void:
