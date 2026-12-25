@@ -201,7 +201,7 @@ func acompanhar(delta: float, solto: float) -> void:
 
 ## Sentada em um banco, a pessoa tem as coxas deitadas e as canelas em pé: a saia de trás não atravessa a tábua.
 func _pousar_a_saia() -> void:
-	var sentada := _coxas[0].rotation.x > 1.35 and _joelhos[0].rotation.x < -1.35
+	var sentada := _coxas[0].rotation.x > 1.35 and _joelhos[0].rotation.x < -1.35 and absf(_quadril.rotation.x) < 0.8
 	var assento := _quadril.position.y / altura - FOLGA_DO_ASSENTO if sentada else 0.0
 	if not is_equal_approx(assento, _assento):
 		_assento = assento

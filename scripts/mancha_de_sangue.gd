@@ -32,17 +32,27 @@ static func _pintar() -> ImageTexture:
 		return _pintura
 	var borda := FastNoiseLite.new()
 	borda.seed = 4
-	borda.frequency = 0.022
-	borda.fractal_octaves = 3
+	borda.frequency = 0.03
+	borda.fractal_octaves = 4
+	var sorte := RandomNumberGenerator.new()
+	sorte.seed = 11
+	# Respingos em volta: [lugar, raio].
+	var respingos: Array[Vector3] = []
+	for i in 16:
+		var longe := sorte.randf_range(0.55, 0.9)
+		var angulo := sorte.randf() * TAU
+		respingos.append(Vector3(cos(angulo) * longe, sin(angulo) * longe, sorte.randf_range(0.02, 0.07)))
 	var imagem := Image.create_empty(LADO, LADO, true, Image.FORMAT_RGBA8)
 	for y in LADO:
 		for x in LADO:
 			var do_meio := Vector2(x + 0.5, y + 0.5) / LADO * 2.0 - Vector2.ONE
-			var longe := do_meio.length() + 0.42 * borda.get_noise_2d(x, y)
-			# A orla seca primeiro e fica mais escura.
-			var orla := smoothstep(0.35, 0.62, longe)
-			var tom := lerpf(1.0, 0.72, orla)
-			imagem.set_pixel(x, y, Color(tom, tom, tom, 0.93 * (1.0 - smoothstep(0.6, 0.78, longe)) * (1.0 - smoothstep(0.86, 0.99, do_meio.length()))))
+			var longe := do_meio.length() + 0.75 * borda.get_noise_2d(x, y)
+			var tinta := 1.0 - smoothstep(0.3, 0.6, longe)
+			for gota in respingos:
+				tinta = maxf(tinta, 1.0 - smoothstep(gota.z * 0.6, gota.z, do_meio.distance_to(Vector2(gota.x, gota.y))))
+			# No meio há mais sangue; na orla, o pano ou a grama só puxou a umidade.
+			var tom := lerpf(1.0, 0.62, 1.0 - tinta)
+			imagem.set_pixel(x, y, Color(tom, tom, tom, 0.94 * smoothstep(0.0, 0.55, tinta) * (1.0 - smoothstep(0.88, 0.99, do_meio.length()))))
 	imagem.generate_mipmaps()
 	_pintura = ImageTexture.create_from_image(imagem)
 	return _pintura
