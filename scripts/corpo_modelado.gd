@@ -11,6 +11,8 @@ const MATERIAIS := "res://arte/materiais/soldado/%s.tres"
 ## Altura do tornozelo e tamanho da perna do modelo, com altura 1.
 const TORNOZELO := 0.046
 const PERNA := 0.24
+## Do quadril de quem está sentado até a tábua do banco.
+const FOLGA_DO_ASSENTO := 0.016
 
 static var _prontos: Dictionary[String, Material] = {}
 
@@ -35,6 +37,9 @@ var _malhas: Dictionary[String, MeshInstance3D] = {}
 var _na_tela := VisibleOnScreenNotifier3D.new()
 var _tempo := 0.0
 var _boca := 0.0
+var _assento := 0.0
+## Sorteio só do visual, para piscar os olhos não mudar o que os inimigos sorteiam.
+var _sorte := RandomNumberGenerator.new()
 var _piscar_em := 0.0
 var _lugar := Vector3.ZERO
 var _tem_lugar := false
@@ -89,8 +94,8 @@ func montar(modelo: PackedScene, quadril: Node3D, cabeca: Node3D, bracos: Array[
 	_manto_de_baixo = _ossos.find_bone("Manto2")
 	_na_tela.aabb = AABB(Vector3(-1.5, 0, -1.5), Vector3(3, 1.5, 3))
 	add_child(_na_tela)
-	_tempo = randf() * 10.0
-	_piscar_em = _tempo + randf_range(0.5, 4.0)
+	_tempo = _sorte.randf() * 10.0
+	_piscar_em = _tempo + _sorte.randf_range(0.5, 4.0)
 
 
 ## Distância do meio do corpo até o ombro, com altura 1. Quem usa couraça tem os braços mais afastados.
@@ -139,6 +144,21 @@ func pintar(pele: Color, cabelo: Color, roupa: Color, manto: Color) -> void:
 		_malhas["Gorro"].set_instance_shader_parameter("cor_do_pano", Color(0.34, 0.24, 0.17))
 
 
+## Valores de uma peça de roupa só desta pessoa, como a cor do avental ou as listras da túnica.
+func usar_na_roupa(nome: String, valores: Dictionary) -> void:
+	if _malhas.has(nome):
+		for valor: String in valores:
+			_malhas[nome].set_instance_shader_parameter(valor, valores[valor])
+
+
+func trocar_material(de: String, para: String) -> void:
+	for no: MeshInstance3D in _malhas.values():
+		for i in no.mesh.get_surface_count():
+			var dele := no.mesh.surface_get_material(i)
+			if dele != null and dele.resource_name == de:
+				no.set_surface_override_material(i, material(para))
+
+
 ## Onde está a parte de cima do manto, para prender coisas nele.
 func ponto_do_manto() -> Transform3D:
 	var osso := _ossos.get_bone_global_pose(_manto_de_cima)
@@ -173,9 +193,19 @@ func acompanhar(delta: float, solto: float) -> void:
 			var perna := _quadril.basis * _coxas[lado].basis * _joelhos[lado].basis
 			pe = pe.slerp(perna.inverse().get_rotation_quaternion(), pes_no_chao)
 		_ossos.set_bone_pose_rotation(_pes[lado], pe)
+	_pousar_a_saia()
 	if delta > 0.0:
 		_animar_rosto(delta)
 		_balancar_manto(delta, solto)
+
+
+## Sentada em um banco, a pessoa tem as coxas deitadas e as canelas em pé: a saia de trás não atravessa a tábua.
+func _pousar_a_saia() -> void:
+	var sentada := _coxas[0].rotation.x > 1.35 and _joelhos[0].rotation.x < -1.35 and absf(_quadril.rotation.x) < 0.8
+	var assento := _quadril.position.y / altura - FOLGA_DO_ASSENTO if sentada else 0.0
+	if not is_equal_approx(assento, _assento):
+		_assento = assento
+		usar_na_roupa("Corpo", {"assento": assento})
 
 
 func _animar_rosto(delta: float) -> void:
@@ -184,13 +214,15 @@ func _animar_rosto(delta: float) -> void:
 		# Sílabas de tamanhos diferentes, com pausas curtas.
 		var silaba := absf(sin(_tempo * 9.0 + 1.3 * sin(_tempo * 2.7)))
 		abrir = clampf(silaba * (0.55 + 0.45 * sin(_tempo * 3.9)) + 0.12, 0.0, 1.0)
+		if Vozes.soando():
+			abrir = Vozes.boca()
 	_boca = lerpf(_boca, abrir, minf(22.0 * delta, 1.0))
 	var fechado := 0.0
 	if _tempo > _piscar_em:
 		var t := (_tempo - _piscar_em) / 0.16
 		fechado = sin(clampf(t, 0.0, 1.0) * PI)
 		if t > 1.0:
-			_piscar_em = _tempo + randf_range(1.6, 5.0)
+			_piscar_em = _tempo + _sorte.randf_range(1.6, 5.0)
 	for no in _rosto:
 		_mudar(no, "fala", _boca * 0.85)
 		_mudar(no, "sorriso", sorriso)
@@ -220,7 +252,11 @@ func _balancar_manto(delta: float, solto: float) -> void:
 	var vento := sin(_tempo * 1.7) * 0.02 + sin(_tempo * 3.1 + 1.0) * 0.012
 	# A perna que vai para trás empurra o pano.
 	var perna := minf(minf(_coxas[0].rotation.x, _coxas[1].rotation.x), 0.0)
-	var alvo := Vector2(clampf(-_quadril.rotation.x + dele.z * 0.07 + perna * 0.25 + vento - 0.03, -1.0, 0.12), clampf(-_quadril.rotation.z - dele.x * 0.1 + vento, -0.4, 0.4))
+	# Curvado para a frente, a saia de trás abre e empurra o pano, que não chega a cair na vertical.
+	var curvado := -_quadril.rotation.x
+	if curvado > 0.0:
+		curvado *= 0.15
+	var alvo := Vector2(clampf(curvado + dele.z * 0.07 + perna * 0.25 + vento - 0.03, -1.0, 0.06), clampf(-_quadril.rotation.z - dele.x * 0.1 + vento, -0.4, 0.4))
 	alvo *= 1.0 - solto
 	var passos := maxi(1, ceili(delta / 0.02))
 	var dt := minf(delta, 0.1) / passos

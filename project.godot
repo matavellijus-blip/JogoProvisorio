@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8")
 [autoload]
 
 Impacto="*res://scripts/impacto.gd"
+Vozes="*res://scripts/vozes.gd"
 
 [display]
 

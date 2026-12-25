@@ -26,11 +26,17 @@ func _ready() -> void:
 	$Controles.pulou.connect(pular)
 	$Controles.trocou_idioma.connect(_trocar_idioma)
 	_preparar()
+	await _antes_de_comecar()
 	_tocar_cenas()
 
 
 ## Posições e câmera do primeiro quadro.
 func _preparar() -> void:
+	pass
+
+
+## Com a tela ainda escura.
+func _antes_de_comecar() -> void:
 	pass
 
 
@@ -74,7 +80,7 @@ func _escurecer(duracao: float) -> void:
 
 
 func _esperar(segundos: float) -> void:
-	await get_tree().create_timer(segundos, false).timeout
+	await get_tree().create_timer(maxf(segundos, 0.0), false).timeout
 
 
 func _som(nome: String, volume: float) -> void:

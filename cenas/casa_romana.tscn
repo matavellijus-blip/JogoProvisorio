@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/casa_romana.gd" id="casa"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/pedras_da_rua.gltf" id="pedras_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/calcadas_da_rua.gltf" id="calcadas_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/muro_da_rua.gltf" id="muro_da_rua"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/terra.gltf" id="terra"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_2.gltf" id="predio_2"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_4.gltf" id="predio_4"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_3.gltf" id="predio_3"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_5.gltf" id="predio_5"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/predio_6.gltf" id="predio_6"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/ao_longe.gltf" id="ao_longe"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/pinheiro.gltf" id="pinheiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/cipreste.gltf" id="cipreste"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/fachada.gltf" id="fachada"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/vestibulo.gltf" id="vestibulo"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/patio.gltf" id="patio"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/corredor.gltf" id="corredor"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/quarto.gltf" id="quarto"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/poco.gltf" id="poco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bucket_01/wooden_bucket_01.gltf" id="wooden_bucket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/altar_da_casa.gltf" id="altar_da_casa"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/estatueta.gltf" id="estatueta"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/mesa_de_trabalho.gltf" id="mesa_de_trabalho"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/tabua_de_cera.gltf" id="tabua_de_cera"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/banqueta.gltf" id="banqueta"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/vaso_com_louro.gltf" id="vaso_com_louro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/banco_do_quarto.gltf" id="banco_do_quarto"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/bau.gltf" id="bau"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/talha.gltf" id="talha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/candeeiro.gltf" id="candeeiro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/palha_do_chao.gltf" id="palha_do_chao"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/anforas.gltf" id="anforas"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wicker_basket_02/wicker_basket_02.gltf" id="wicker_basket_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/quartel/lenha.gltf" id="lenha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wine_barrel_01/wine_barrel_01.gltf" id="wine_barrel_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/jarro.gltf" id="jarro"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bucket_02/wooden_bucket_02.gltf" id="wooden_bucket_02"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wicker_basket_01/wicker_basket_01.gltf" id="wicker_basket_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_c.gltf" id="vaso_c"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_a.gltf" id="vaso_a"]
+[ext_resource type="PackedScene" path="res://arte/modelos/props/wooden_bowl_01/wooden_bowl_01.gltf" id="wooden_bowl_01"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/saco.gltf" id="saco"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/vaso_b.gltf" id="vaso_b"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/mercado/tigelas.gltf" id="tigelas"]
+[ext_resource type="Script" path="res://scripts/luz_de_fogo.gd" id="luz_de_fogo"]
+[ext_resource type="Material" path="res://arte/materiais/quartel/chama.tres" id="chama"]
+
+[sub_resource type="QuadMesh" id="labareda"]
+material = ExtResource("chama")
+size = Vector2(0.05, 0.1)
+center_offset = Vector3(0, 0.03, 0)
+
+[node name="CasaRomana" type="Node3D"]
+script = ExtResource("casa")
+
+[node name="Rua" type="Node3D" parent="."]
+
+[node name="PedrasDaRua" parent="Rua" instance=ExtResource("pedras_da_rua")]
+
+[node name="CalcadasDaRua" parent="Rua" instance=ExtResource("calcadas_da_rua")]
+
+[node name="MuroDaRua" parent="Rua" instance=ExtResource("muro_da_rua")]
+
+[node name="Terra" parent="Rua" instance=ExtResource("terra")]
+
+[node name="Predio2" parent="Rua" instance=ExtResource("predio_2")]
+position = Vector3(5, 0, -13.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio4" parent="Rua" instance=ExtResource("predio_4")]
+position = Vector3(5, 0, -29.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio3" parent="Rua" instance=ExtResource("predio_3")]
+position = Vector3(5, 0, -40.6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Predio5" parent="Rua" instance=ExtResource("predio_5")]
+position = Vector3(-36, 0, -38)
+
+[node name="Predio6" parent="Rua" instance=ExtResource("predio_6")]
+position = Vector3(-40.6, 0, -38)
+
+[node name="AoLonge" parent="Rua" instance=ExtResource("ao_longe")]
+position = Vector3(-45, -3, 20)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Pinheiro0" parent="Rua" instance=ExtResource("pinheiro")]
+position = Vector3(-19, 0, -4)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Cipreste1" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-21.5, 0, -10)
+rotation_degrees = Vector3(0, 47, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Cipreste2" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-18.2, 0, -13.5)
+rotation_degrees = Vector3(0, 94, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Pinheiro3" parent="Rua" instance=ExtResource("pinheiro")]
+position = Vector3(-23, 0, -20)
+rotation_degrees = Vector3(0, 141, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Cipreste4" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-19.4, 0, -25)
+rotation_degrees = Vector3(0, 188, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="Cipreste5" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-22, 0, -31)
+rotation_degrees = Vector3(0, 235, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="Cipreste6" parent="Rua" instance=ExtResource("cipreste")]
+position = Vector3(-20, 0, 2.5)
+rotation_degrees = Vector3(0, 282, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Casa" type="Node3D" parent="."]
+
+[node name="Fachada" parent="Casa" instance=ExtResource("fachada")]
+
+[node name="Vestibulo" parent="Casa" instance=ExtResource("vestibulo")]
+
+[node name="Patio" parent="Casa" instance=ExtResource("patio")]
+
+[node name="Corredor" parent="Casa" instance=ExtResource("corredor")]
+
+[node name="Quarto" parent="Casa" instance=ExtResource("quarto")]
+
+[node name="Moveis" type="Node3D" parent="."]
+
+[node name="Poco" parent="Moveis" instance=ExtResource("poco")]
+position = Vector3(11.4, 0, -1.75)
+
+[node name="BaldeDoPoco" parent="Moveis" instance=ExtResource("wooden_bucket_01")]
+position = Vector3(11.47, 0.72, -1.45)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="AltarDaCasa" parent="Moveis" instance=ExtResource("altar_da_casa")]
+position = Vector3(8.6, 0, -4.6)
+
+[node name="Deus1" parent="Moveis" instance=ExtResource("estatueta")]
+position = Vector3(8.43, 1.1, -4.47)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Deus2" parent="Moveis" instance=ExtResource("estatueta")]
+position = Vector3(8.77, 1.1, -4.47)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="MesaDeTrabalho" parent="Moveis" instance=ExtResource("mesa_de_trabalho")]
+position = Vector3(14, 0, -2.65)
+
+[node name="TabuaDeCera" parent="Moveis" instance=ExtResource("tabua_de_cera")]
+position = Vector3(13.62, 0.772, -2.6)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Banqueta" parent="Moveis" instance=ExtResource("banqueta")]
+position = Vector3(14, 0, -3.375)
+
+[node name="Louro1" parent="Moveis" instance=ExtResource("vaso_com_louro")]
+position = Vector3(5.75, 0, -1.45)
+
+[node name="Louro2" parent="Moveis" instance=ExtResource("vaso_com_louro")]
+position = Vector3(15.35, 0, -1.45)
+rotation_degrees = Vector3(0, 100, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="BancoDoQuarto" parent="Moveis" instance=ExtResource("banco_do_quarto")]
+position = Vector3(28.5, 0, -3.3)
+
+[node name="Bau" parent="Moveis" instance=ExtResource("bau")]
+position = Vector3(22.75, 0, -3.3)
+
+[node name="Talha1" parent="Moveis" instance=ExtResource("talha")]
+position = Vector3(25.55, 0, -2.95)
+
+[node name="Talha2" parent="Moveis" instance=ExtResource("talha")]
+position = Vector3(26.05, 0, -2.95)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="Candeeiro" parent="Moveis" instance=ExtResource("candeeiro")]
+position = Vector3(30.45, 0, -2.7)
+
+[node name="Palha" parent="Moveis" instance=ExtResource("palha_do_chao")]
+
+[node name="Enfeites" type="Node3D" parent="."]
+
+[node name="Anforas" parent="Enfeites" instance=ExtResource("anforas")]
+position = Vector3(0.8, 0, -2.32)
+
+[node name="CestoDoVestibulo" parent="Enfeites" instance=ExtResource("wicker_basket_02")]
+position = Vector3(4.35, 0, -2.3)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Lenha" parent="Enfeites" instance=ExtResource("lenha")]
+position = Vector3(13.1, 0, -4.1)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Barril" parent="Enfeites" instance=ExtResource("wine_barrel_01")]
+position = Vector3(11.45, 0, -4.15)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="JarroDoPoco" parent="Enfeites" instance=ExtResource("jarro")]
+position = Vector3(10.72, 0, -1.15)
+rotation_degrees = Vector3(0, 50, 0)
+
+[node name="Balde" parent="Enfeites" instance=ExtResource("wooden_bucket_02")]
+position = Vector3(12.25, 0, -1.2)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="TalhaDoPatio1" parent="Enfeites" instance=ExtResource("talha")]
+position = Vector3(9.45, 0, -4.25)
+
+[node name="TalhaDoPatio2" parent="Enfeites" instance=ExtResource("talha")]
+position = Vector3(7.75, 0, -4.25)
+rotation_degrees = Vector3(0, 60, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Cesto" parent="Enfeites" instance=ExtResource("wicker_basket_01")]
+position = Vector3(15.2, 0, -3.9)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="VasoNaMesa" parent="Enfeites" instance=ExtResource("vaso_c")]
+position = Vector3(14.62, 0.76, -2.86)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="LamparinaDaMesa" parent="Enfeites" instance=ExtResource("vaso_a")]
+position = Vector3(13.36, 0.76, -2.85)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="BaldeDosPresos" parent="Enfeites" instance=ExtResource("wooden_bucket_02")]
+position = Vector3(30.35, 0, -1.95)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="JarroDosPresos" parent="Enfeites" instance=ExtResource("jarro")]
+position = Vector3(27, 0, -2.45)
+rotation_degrees = Vector3(0, 120, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Tigela" parent="Enfeites" instance=ExtResource("wooden_bowl_01")]
+position = Vector3(26.75, 0, -2.15)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="CestoDoQuarto" parent="Enfeites" instance=ExtResource("wicker_basket_02")]
+position = Vector3(21.75, 0, -2.95)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="SacoDoQuarto" parent="Enfeites" instance=ExtResource("saco")]
+position = Vector3(24.55, 0, -2.95)
+rotation_degrees = Vector3(0, 80, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="VasoNoBau" parent="Enfeites" instance=ExtResource("vaso_b")]
+position = Vector3(22.5, 0.63, -2.98)
+
+[node name="TigelasNoBau" parent="Enfeites" instance=ExtResource("tigelas")]
+position = Vector3(22.95, 0.63, -3)
+
+[node name="Luzes" type="Node3D" parent="."]
+
+[node name="Vestibulo" type="OmniLight3D" parent="Luzes"]
+position = Vector3(2.4, 2.2, 0.6)
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.55
+light_specular = 0.3
+omni_range = 5
+light_volumetric_fog_energy = 0.0
+
+[node name="Gemeos" type="OmniLight3D" parent="Luzes"]
+position = Vector3(28.2, 2, -0.5)
+light_color = Color(1, 0.8, 0.62, 1)
+light_energy = 0.9
+light_specular = 0.3
+omni_range = 4.2
+light_volumetric_fog_energy = 0.0
+
+[node name="PortaDoQuarto" type="OmniLight3D" parent="Luzes"]
+position = Vector3(21.4, 2.3, 0.9)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.8
+light_specular = 0.3
+omni_range = 4
+light_volumetric_fog_energy = 0.0
+
+[node name="Portico" type="OmniLight3D" parent="Luzes"]
+position = Vector3(10.5, 2.3, -3.2)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 0.5
+light_specular = 0.3
+omni_range = 6
+light_volumetric_fog_energy = 0.0
+
+[node name="FogoDoCorredor" type="OmniLight3D" parent="Luzes"]
+position = Vector3(16.8, 1.9, -1.1)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 1.5
+light_specular = 0.3
+omni_range = 4.5
+light_volumetric_fog_energy = 0.0
+script = ExtResource("luz_de_fogo")
+
+[node name="Chama" type="MeshInstance3D" parent="Luzes/FogoDoCorredor"]
+position = Vector3(0, -0.075, -0.05)
+cast_shadow = 0
+mesh = SubResource("labareda")

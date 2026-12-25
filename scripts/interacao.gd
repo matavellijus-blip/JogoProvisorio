@@ -16,6 +16,8 @@ const COR := Color(1.0, 0.84, 0.42)
 ## Outra ação só mostra a tecla dela, como "cima" ao pé de uma escada.
 @export var acao := "interagir"
 
+## Quando dois pontos se encostam, o de maior vantagem é o que aparece.
+var vantagem := 0.0
 var ativa := true
 var dica: Dictionary = {}
 ## De 0 a 1, enquanto o jogador segura o botão.
@@ -57,7 +59,7 @@ func alcanca(ponto: Vector3) -> bool:
 
 
 func distancia(ponto: Vector3) -> float:
-	return absf(ponto.x - global_position.x) + 4.0 * absf(ponto.y - global_position.y)
+	return absf(ponto.x - global_position.x) + 4.0 * absf(ponto.y - global_position.y) - vantagem
 
 
 ## A tecla e o texto, quando o santo está ao alcance.

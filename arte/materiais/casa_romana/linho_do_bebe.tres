@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_linen_relevo.jpg" id="relevo"]
+
+[resource]
+resource_name = "linho_do_bebe"
+cull_mode = 2
+albedo_color = Color(1.75, 1.14, 0.7, 1)
+albedo_texture = ExtResource("cor")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("relevo")

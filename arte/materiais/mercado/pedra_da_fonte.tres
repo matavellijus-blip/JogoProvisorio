@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/parede_gasta.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rock_boulder_dry_cor.jpg" id="rock_boulder_dry_cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rock_boulder_dry_relevo.jpg" id="rock_boulder_dry_relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rock_boulder_dry_arm.jpg" id="rock_boulder_dry_arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "pedra_da_fonte"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("rock_boulder_dry_cor")
+shader_parameter/relevo = ExtResource("rock_boulder_dry_relevo")
+shader_parameter/arm = ExtResource("rock_boulder_dry_arm")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/tinta = Color(0.8, 0.75, 0.66, 1)
+shader_parameter/pintar = 0.55
+shader_parameter/manchas = 0.45
+shader_parameter/terra = 0.5
+shader_parameter/altura_da_terra = 0.4
+shader_parameter/escorrido = 0.55

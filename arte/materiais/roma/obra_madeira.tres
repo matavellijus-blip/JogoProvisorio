@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arte/sombras/obra_de_roma.gdshader" id="sombra"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_relevo.jpg" id="relevo"]
+[ext_resource type="Texture2D" path="res://arte/texturas/rough_wood_arm.jpg" id="arm"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ruido.png" id="ruido"]
+
+[resource]
+resource_name = "obra_madeira"
+shader = ExtResource("sombra")
+shader_parameter/cor = ExtResource("cor")
+shader_parameter/relevo = ExtResource("relevo")
+shader_parameter/arm = ExtResource("arm")
+shader_parameter/ruido = ExtResource("ruido")
+shader_parameter/cor_media = Vector3(0.150, 0.126, 0.099)
+shader_parameter/metros = 1.3
+shader_parameter/cor_da_textura = 0.55
+shader_parameter/forca_do_relevo = 1.0
+shader_parameter/manchas = 0.3
+shader_parameter/escorrido = 0.0

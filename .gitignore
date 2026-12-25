@@ -12,3 +12,4 @@ export_credentials.cfg
 Thumbs.db
 desktop.ini
 .DS_Store
+__pycache__/

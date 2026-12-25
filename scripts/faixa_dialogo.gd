@@ -4,10 +4,13 @@ extends CanvasLayer
 ## A foto é o próprio modelo 3D, filmado em um estúdio à parte, então mexe a boca e muda de humor.
 
 const LETRAS_POR_SEGUNDO := 34.0
+## Com voz, o texto termina de aparecer neste ponto da fala: um pouco à frente, para dar tempo de ler a tradução.
+const PONTO_FINAL := 0.7
 
 var _fala: Dictionary = {}
 var _retratos: Dictionary[Boneco, Boneco] = {}
 var _original: Boneco
+var _ritmo := LETRAS_POR_SEGUNDO
 
 @onready var _faixa: Control = $Faixa
 @onready var _nome: Label = $Faixa/Nome
@@ -26,7 +29,7 @@ func _process(delta: float) -> void:
 	_retratos[_original].humor = _original.humor
 	if _texto.visible_characters >= 0:
 		var total := _texto.get_total_character_count()
-		_texto.visible_ratio = minf(_texto.visible_ratio + LETRAS_POR_SEGUNDO * delta / maxf(total, 1.0), 1.0)
+		_texto.visible_ratio = minf(_texto.visible_ratio + _ritmo * delta / maxf(total, 1.0), 1.0)
 
 
 ## Cada fala tem "quem", "en" e "pt", como na Legenda.
@@ -38,12 +41,18 @@ func mostrar(quem: Boneco, fala: Dictionary) -> void:
 	for pessoa in _retratos:
 		_retratos[pessoa].visible = pessoa == quem
 	_escrever()
+	var cena := owner.scene_file_path.get_file().get_basename()
+	var voz := Vozes.duracao(fala, cena)
+	_ritmo = LETRAS_POR_SEGUNDO if voz <= 0.0 else minf(LETRAS_POR_SEGUNDO, _texto.get_total_character_count() / (voz * PONTO_FINAL))
+	Vozes.dizer(fala, cena)
 	_texto.visible_ratio = 0.0
 	_faixa.visible = true
 	_estudio.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 
 func esconder() -> void:
+	if not _fala.is_empty():
+		Vozes.calar()
 	_original = null
 	_fala = {}
 	_faixa.visible = false

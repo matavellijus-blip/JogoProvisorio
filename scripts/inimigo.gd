@@ -39,6 +39,13 @@ var ataque: GolpeInimigo
 var rendido := false
 ## Vencido pelo golpe de escudo ou agarrado por trás: no chão, respirando.
 var derrubado := false
+## De ronda: quem escolhe o passo e o olhar é a Ronda, até entrar_na_luta().
+var conduzido := false
+var passo_da_ronda := 0.0
+## Vem correndo para a briga: não é pego de surpresa.
+var chegando := false
+## Distância da linha do santo. Só quem está de ronda anda fora dela.
+var linha := 0.0
 
 var _tempo_estado := 0.0
 var _duracao_aviso := 0.5
@@ -88,7 +95,19 @@ func _ready() -> void:
 	colisao.position.y = forma.height / 2.0
 	($Visual/Escudo as Node3D).visible = estilo.tem_escudo
 	ataque = estilo.golpes[0]
+	if boneco != null:
+		boneco.pisou.connect(_soar_passo)
 	reviver()
+
+
+## Os passos de quem ronda se ouvem de longe, mais graves que os de Sebastião, e crescem conforme ele chega.
+func _soar_passo() -> void:
+	var santo := get_tree().get_first_node_in_group("jogador") as Node3D
+	if santo == null or not is_visible_in_tree() or not is_on_floor():
+		return
+	var longe := santo.global_position.distance_to(global_position)
+	if longe < 14.0:
+		Impacto.som("passo", -17.0 - longe, 0.82)
 
 
 func reviver() -> void:
@@ -147,6 +166,26 @@ func distraido(x_do_santo: float) -> bool:
 	return estado == Estado.PATRULHA and signf(x_do_santo - global_position.x) == -direcao
 
 
+## Anda sem olhar para o santo, até entrar_na_luta(). É assim que os reforços chegam ao lugar da briga.
+func conduzir(passo: float) -> void:
+	if estado != Estado.PATRULHA:
+		_mudar_estado(Estado.PATRULHA)
+	conduzido = true
+	chegando = true
+	passo_da_ronda = passo
+	direcao = signf(passo)
+
+
+## A ronda acabou: ele viu o santo ou ouviu o alarme.
+func entrar_na_luta() -> void:
+	if not vivo():
+		return
+	conduzido = false
+	chegando = false
+	_mudar_estado(Estado.PERSEGUIR)
+	percebeu.emit()
+
+
 func ser_agarrado() -> void:
 	velocity = Vector3.ZERO
 	_mudar_estado(Estado.AGARRADO)
@@ -164,7 +203,7 @@ func cansar(valor: float, santo: EstiloSanto) -> void:
 
 ## O resultado do bloqueio ou do parry do santo pesa na cabeça de quem atacou.
 func tontear(valor: float, santo: EstiloSanto) -> void:
-	_tontura_extra += valor
+	_tontura_extra += valor * estilo.peso_da_defesa
 	_conferir_tontura(santo)
 
 
@@ -202,6 +241,11 @@ func tempo_ate_golpe() -> float:
 func receber_golpe(golpe: GolpeSanto, lado: float, santo: EstiloSanto) -> Resultado:
 	if not vivo():
 		return Resultado.NADA
+	if conduzido and not chegando:
+		# Pego de surpresa, antes de gritar.
+		velocity = Vector3(lado * 4.5, 1.2, 0)
+		_sair_da_luta(false)
+		return Resultado.DERRUBADO
 	if golpe.surpreende:
 		_cortes_seguidos = 0
 	if golpe.escudo:
@@ -346,7 +390,7 @@ func _physics_process(delta: float) -> void:
 	match estado:
 		Estado.PATRULHA:
 			_patrulhar()
-			if _ve(alvo):
+			if not conduzido and _ve(alvo):
 				# Ao notar o santo, já se vira para ele.
 				direcao = signf(alvo.global_position.x - global_position.x + 0.001)
 				_mudar_estado(Estado.PERSEGUIR)
@@ -393,7 +437,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 	velocity.z = 0.0
 	move_and_slide()
-	position.z = 0.0
+	if not conduzido or estado == Estado.AGARRADO:
+		linha = move_toward(linha, 0.0, 2.5 * delta)
+	position.z = linha
 	_animar(delta)
 
 
@@ -427,6 +473,9 @@ func _ve(alvo: Santo) -> bool:
 
 
 func _patrulhar() -> void:
+	if conduzido:
+		velocity.x = passo_da_ronda
+		return
 	if sentinela:
 		velocity.x = 0.0
 		return
@@ -483,7 +532,7 @@ func _rondar(alvo: Santo, delta: float) -> void:
 	var alcanca := distancia <= estilo.distancia_ataque and is_on_floor()
 	if _tempo_estado >= _espera_ronda and virado and alcanca and _tem_vez():
 		_emendar = randf() < estilo.chance_emendar
-		_avisar(_sortear_golpe(), 1.0)
+		_avisar(_sortear_golpe(distancia), 1.0)
 
 
 ## Golpe lento dá para ler: quem sabe lutar salta para trás e revida no vazio.
@@ -518,12 +567,13 @@ func _esperar_brecha(alvo: Santo, delta: float) -> void:
 	_bote = 1.6
 
 
-func _sortear_golpe() -> GolpeInimigo:
+func _sortear_golpe(distancia: float) -> GolpeInimigo:
+	var possiveis := estilo.golpes.filter(func(golpe: GolpeInimigo) -> bool: return distancia >= golpe.de and distancia <= golpe.ate)
 	var total := 0.0
-	for golpe in estilo.golpes:
+	for golpe: GolpeInimigo in possiveis:
 		total += golpe.frequencia
 	var sorteio := randf() * total
-	for golpe in estilo.golpes:
+	for golpe: GolpeInimigo in possiveis:
 		sorteio -= golpe.frequencia
 		if sorteio <= 0.0:
 			return golpe
@@ -573,6 +623,8 @@ func _soltar_golpe(alvo: Santo) -> void:
 		var virote := Virote.new()
 		virote.direcao = direcao
 		virote.dano = ataque.dano
+		virote.lanca = ataque.lanca
+		virote.modelado = boneco != null and boneco.modelo != null
 		get_parent().add_child(virote)
 		virote.global_position = global_position + Vector3(direcao * 0.9, 1.1, 0)
 
@@ -640,8 +692,8 @@ func _terminar_golpe(alvo: Santo) -> void:
 
 
 func _tem_chao(lado: float) -> bool:
-	var inicio := global_position + Vector3(lado * (raio() + 0.2), 0.3, 0)
-	var consulta := PhysicsRayQueryParameters3D.create(inicio, inicio + Vector3.DOWN * 1.2, MASCARA_CHAO)
+	var inicio := global_position + Vector3(lado * (raio() + 0.2), 0.9, 0)
+	var consulta := PhysicsRayQueryParameters3D.create(inicio, inicio + Vector3.DOWN * 1.8, MASCARA_CHAO)
 	return not get_world_3d().direct_space_state.intersect_ray(consulta).is_empty()
 
 
@@ -702,6 +754,8 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 			angulo = 125.0
 			inclinado = 8.0
 			boneco.aviso = cor
+			if ataque.lanca:
+				angulo = 100.0
 		Estado.GOLPE:
 			angulo = -40.0
 			inclinado = -14.0
@@ -724,6 +778,11 @@ func _animar_boneco(cor: Color, delta: float) -> void:
 		guarda = 1.0
 	_mover_boneco()
 	var em_pe := vivo()
+	if boneco.arco:
+		boneco.puxando = move_toward(boneco.puxando, 1.0 if estado == Estado.AVISO else 0.0, (2.2 if estado == Estado.AVISO else 9.0) * delta)
+	if em_pe and boneco.arma == Combatente.Arma.LANCA:
+		# Depois de atirar, a mão fica vazia até ele pegar outra.
+		boneco.mostrar_arma(not (ataque.lanca and estado in [Estado.GOLPE, Estado.DESCANSO]))
 	boneco.empunhando = move_toward(boneco.empunhando, 1.0 if em_pe else 0.0, 6.0 * delta)
 	boneco.angulo_arma = lerpf(boneco.angulo_arma, angulo, minf((30.0 if estado == Estado.GOLPE else 12.0) * delta, 1.0))
 	boneco.guarda = lerpf(boneco.guarda, guarda, minf(12.0 * delta, 1.0))

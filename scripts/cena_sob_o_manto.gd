@@ -54,6 +54,15 @@ var _corrente_do_meio: Corrente
 # Preparação
 
 
+func _enter_tree() -> void:
+	($Sebastiao/Visual/Boneco as Combatente).modelo = load(TurmaRecrutas.MODELOS % "sebastiao_oficial")
+
+
+func _exit_tree() -> void:
+	super()
+	Impacto.detalhado = false
+
+
 func _preparar() -> void:
 	parte = comecar_em
 	comecar_em = Parte.CHEGADA
@@ -66,8 +75,10 @@ func _preparar() -> void:
 	santo.boneco.mostrar_escudo(false)
 	santo.boneco.vestir_manto(true)
 	_travar([])
-	_pano = _por_o_pano_no_manto()
-	_pano.scale = Vector3(2.8, 0.95, 1.0) if parte <= Parte.QUARTO else Vector3.ONE
+	_pano = _costurar_o_pano()
+	_encher_o_pano(parte <= Parte.QUARTO)
+	_preparar_o_ar()
+	Mercado.gastar($ParedeDaFrente)
 	_por_as_correntes()
 	_por_os_guardas()
 	for esposa in esposas:
@@ -86,6 +97,29 @@ func _preparar() -> void:
 	_camera.make_current()
 
 
+## No corpo modelado, o volume some quando o pão sai; no de blocos, o pano só fica fino.
+func _encher_o_pano(cheio: bool, duracao := 0.0) -> void:
+	var tamanho := Vector3(2.8, 0.95, 1.0) if cheio else Vector3.ONE
+	if santo.boneco.modelo != null:
+		tamanho = Vector3(0.36, 0.95, 0.85) if cheio else Vector3(0.02, 0.95, 0.8)
+		_pano.visible = true
+	if duracao == 0.0:
+		_pano.scale = tamanho
+	else:
+		await create_tween().tween_property(_pano, "scale", tamanho, duracao).finished
+	_pano.visible = cheio or santo.boneco.modelo == null
+
+
+## Pó na luz da tarde e a poeira que os pés levantam.
+func _preparar_o_ar() -> void:
+	Impacto.detalhado = true
+	for lugar: Array in [[Vector3(17, 4, 6), Vector3(6.5, 2.0, -0.6), 170], [Vector3(11, 3, 4.6), Vector3(25.3, 1.6, -0.8), 260]]:
+		var po := ParticulasDeLuta.po_no_ar(lugar[0], lugar[2])
+		po.position = lugar[1]
+		add_child(po)
+	santo.boneco.pisou.connect(func() -> void: Impacto.poeira(santo.boneco.global_position, 0.05))
+
+
 func _criar_pontos() -> void:
 	_ponto("nicostrato", nicostrato, "falar", _falar_com_nicostrato)
 	_ponto("zoe", zoe, "falar", _falar_com_zoe)
@@ -97,13 +131,7 @@ func _criar_pontos() -> void:
 func _por_as_correntes() -> void:
 	var pulsos: Array[Node3D] = [marcos.palma(false), marcos.palma(true), marceliano.palma(false), marceliano.palma(true)]
 	for pulso in pulsos:
-		var algema := MeshInstance3D.new()
-		var malha := BoxMesh.new()
-		malha.size = Vector3(0.1, 0.045, 0.105)
-		var ferro := StandardMaterial3D.new()
-		ferro.albedo_color = Corrente.FERRO
-		malha.material = ferro
-		algema.mesh = malha
+		var algema := Corrente.algema()
 		algema.position.y = 0.055
 		pulso.add_child(algema)
 	var anel := func(lado: float) -> Vector3:
@@ -393,7 +421,7 @@ func _partir_o_pao() -> void:
 	var pao := Adereco.pao()
 	santo.boneco.palma(false).add_child(pao)
 	pao.position.y = -0.03
-	create_tween().tween_property(_pano, "scale", Vector3.ONE, 0.4)
+	_encher_o_pano(false, 0.4)
 	santo.boneco.posar_para({"segurando": 1.0}, 0.6)
 	await santo.boneco.soltar(0.6)
 	await _passar(pao, santo.boneco.nas_maos(), 0.3)
@@ -606,10 +634,10 @@ func _suplica() -> void:
 	tranquilino.estender_braco(1.0, 0.4)
 	await _esperar(0.4)
 	_comecar_fala(tranquilino, "me_explica", false)
-	await _esperar(2.6)
+	await _esperar(legenda.momento(_texto_da_fala("me_explica"), 2.6))
 	tranquilino.estender_braco(0.0, 0.8)
 	tranquilino.mudar_humor(1.0, 1.0)
-	await _esperar(legenda.duracao(_texto_da_fala("me_explica")) - 2.6)
+	await _esperar(legenda.duracao(_texto_da_fala("me_explica")) - legenda.momento(_texto_da_fala("me_explica"), 2.6))
 	_terminar_fala()
 	await _esperar(0.9)
 

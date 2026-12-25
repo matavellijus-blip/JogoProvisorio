@@ -5,15 +5,15 @@ extends CanvasLayer
 const FASES := {
 	"observe": {"en": "WATCH", "pt": "OBSERVE"},
 	"sua_vez": {"en": "YOUR TURN", "pt": "SUA VEZ"},
-	"objetivo": {"en": "OBJECTIVE", "pt": "OBJETIVO"},
+	"objetivo": {"en": "", "pt": ""},
 	"": {"en": "", "pt": ""},
 }
 const CONTROLE := {
-	"atacar": "X", "defender": "LB", "esquivar": "B", "golpe_escudo": "RT", "baixo": "LS", "direita": "LS",
-	"interagir": "X", "cima": "LS"}
+	"atacar": "X", "defender": "LB", "esquivar": "B", "golpe_escudo": "RT", "baixo": "LS", "direita": "LS", "esquerda": "LS",
+	"interagir": "X", "cima": "LS", "balancar": "LS"}
 const TECLADO := {
-	"atacar": "J", "defender": "L", "esquivar": "K", "golpe_escudo": "I", "baixo": "S+D", "direita": "D",
-	"interagir": "E", "cima": "W"}
+	"atacar": "J", "defender": "L", "esquivar": "K", "golpe_escudo": "I", "baixo": "S+D", "direita": "D", "esquerda": "A",
+	"interagir": "E", "cima": "W", "balancar": "A D"}
 const MOUSE := {
 	"atacar": {"en": "or left click", "pt": "ou clique esquerdo"},
 	"defender": {"en": "or right click", "pt": "ou clique direito"},

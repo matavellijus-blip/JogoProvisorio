@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cena_de_luta.gd" id="cena"]
+[ext_resource type="Script" path="res://scripts/interacoes.gd" id="interacoes"]
+[ext_resource type="Script" path="res://scripts/camera_cinematica.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/camera_lateral.gd" id="lateral"]
+[ext_resource type="Script" path="res://scripts/legenda.gd" id="legenda"]
+[ext_resource type="Script" path="res://scripts/controles_cinematica.gd" id="controles"]
+[ext_resource type="PackedScene" path="res://cenas/sebastiao.tscn" id="sebastiao"]
+[ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
+[ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/sebastiao_oficial.glb" id="corpo"]
+
+[node name="CenaDaFase" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("cena")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, 28, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Sebastiao" parent="." instance=ExtResource("sebastiao")]
+position = Vector3(0, 0.02, 0)
+
+[node name="Boneco" parent="Sebastiao/Visual" index="4"]
+modelo = ExtResource("corpo")
+bainha = true
+arma = 2
+cor_escudo = Color(0.62, 0.46, 0.22, 1)
+
+[node name="Interacoes" type="Node" parent="." node_paths=PackedStringArray("santo")]
+script = ExtResource("interacoes")
+santo = NodePath("../Sebastiao")
+
+[node name="Lado" type="Camera3D" parent="." node_paths=PackedStringArray("alvo")]
+rotation_degrees = Vector3(-2.4, 0, 0)
+fov = 38.0
+far = 200.0
+script = ExtResource("lateral")
+alvo = NodePath("../Sebastiao")
+deslocamento = Vector3(0, 2.1, 10.0)
+fov_perto = 27.0
+enquadrar_a_luta = true
+tremor_suave = true
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+near = 0.08
+far = 200.0
+script = ExtResource("camera")
+
+[node name="Controles" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("controles")
+
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Cortina" type="ColorRect" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Barras" type="Control" parent="Tela"]
+mouse_filter = 2
+
+[node name="Vida" type="ColorRect" parent="Tela/Barras"]
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 412.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Barras/Vida"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.65, 0.08, 0.08, 1)
+
+[node name="Folego" type="ColorRect" parent="Tela/Barras"]
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 332.0
+offset_bottom = 62.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.1, 0.8)
+
+[node name="Valor" type="ColorRect" parent="Tela/Barras/Folego"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.35, 0.7, 0.4, 1)
+
+[node name="Aviso" type="Label" parent="Tela"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1100.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "T: legenda em português     Segure Enter: pular esta parte     R: recomeçar"
+horizontal_alignment = 2
+
+[node name="Fim" type="Label" parent="Tela"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 34
+text = "Fim da cena
+Aperte R para rever"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Painel" parent="." instance=ExtResource("painel")]
+
+[node name="Legenda" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 4
+script = ExtResource("legenda")
+
+[node name="Texto" type="RichTextLabel" parent="Legenda"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -215.0
+offset_right = -120.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+scroll_active = false
+
+[node name="FaixaDialogo" parent="." instance=ExtResource("faixa")]
+
+[editable path="Sebastiao"]

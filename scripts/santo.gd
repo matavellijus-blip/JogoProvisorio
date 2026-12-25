@@ -73,10 +73,14 @@ var travadas: Array[String] = []
 var golpes_de_situacao := true
 ## Menor que 1, os golpes saem em câmera lenta (para demonstrar).
 var ritmo := 1.0
+## Encolhido atrás de um pedestal: o que é atirado de longe não o acerta. Quem decide é a cena.
+var abrigado := false
 
 var _destino := INF
 var _passo_do_roteiro := 0.0
 var _prazo := 0.0
+## Derrubado na luta: ao voltar, ele se levanta sozinho.
+var _caiu := false
 var _defesa_do_roteiro := false
 ## Só no roteiro: anda agachado, sem barulho.
 var furtivo_do_roteiro := false
@@ -105,6 +109,11 @@ var _atingidos: Array[Node] = []
 var _lado_esquiva := 1.0
 var _estava_no_chao := true
 var _pico_da_queda := 0.0
+## Quanto os joelhos ainda dobram depois de cair de um lugar alto.
+var _pouso := 0.0
+## Quanto o corpo pende ao arrancar (positivo) ou frear, em graus.
+var _embalo := 0.0
+var _velocidade_antes := 0.0
 var _escada: Escada
 var _alvo_subida := Vector3.ZERO
 var _inicio_subida := Vector3.ZERO
@@ -131,6 +140,8 @@ func _ready() -> void:
 	_rastro.visible = false
 	_pico_da_queda = global_position.y
 	_espada.rotation_degrees.z = ANGULO_DESCANSO
+	if boneco != null:
+		boneco.pisou.connect(_soar_passo)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -382,6 +393,10 @@ func curar_tudo() -> void:
 
 
 func reaparecer(ponto: Vector3) -> void:
+	# Quem ia a pé para outro lugar não continua a caminhada depois de mudar de cena.
+	if _destino != INF:
+		_destino = INF
+		chegou.emit()
 	global_position = ponto
 	velocity = Vector3.ZERO
 	vida = estilo.vida
@@ -602,17 +617,26 @@ func _verificar_chao() -> void:
 			_aterrissar()
 		_pico_da_queda = global_position.y
 		_distancia_passo += absf(velocity.x) * get_physics_process_delta_time()
-		if _distancia_passo > 1.7:
+		if _distancia_passo > 1.7 and boneco == null:
 			_distancia_passo = 0.0
-			Impacto.som("passo", -14.0 if absf(velocity.x) > velocidade_furtiva + 0.3 else -26.0)
+			_soar_passo()
 	else:
 		_pico_da_queda = maxf(_pico_da_queda, global_position.y)
 	_estava_no_chao = no_chao
 
 
+func _soar_passo() -> void:
+	if is_on_floor() and absf(velocity.x) > 0.3:
+		Impacto.som("passo", -14.0 if absf(velocity.x) > velocidade_furtiva + 0.3 else -26.0)
+
+
 func _aterrissar() -> void:
 	var queda := _pico_da_queda - global_position.y
-	_visual.scale = Vector3(1.12, 0.86, 1.12)
+	if boneco != null and boneco.modelo != null:
+		# O corpo modelado amortece com os joelhos; só o de blocos se achata.
+		_pouso = clampf(0.45 + queda * 0.22, 0.5, 1.0)
+	else:
+		_visual.scale = Vector3(1.12, 0.86, 1.12)
 	Impacto.som("passo", -6.0)
 	Impacto.poeira(global_position, clampf(queda * 0.3, 0.2, 1.0))
 	if queda > queda_segura and estado != Estado.MORTO:
@@ -1049,8 +1073,16 @@ func _animar(delta: float) -> void:
 			angulo = -90.0
 	if boneco != null and boneco.modelo != null:
 		# O corpo modelado dobra a cintura e as pernas, em vez de tombar inteiro como um poste.
-		boneco.inclinacao = lerpf(boneco.inclinacao, _inclinacao_do_modelo(inclinacao), minf(13.0 * delta, 1.0))
-		boneco.deitado = move_toward(boneco.deitado, 1.0 if estado == Estado.MORTO else 0.0, 2.4 * delta)
+		# Vai à parte da pose que a cena pedir, para não a desfazer.
+		if no_controle and estado == Estado.NORMAL:
+			inclinacao = _inclinacao_do_embalo(delta)
+		boneco.balanco = lerpf(boneco.balanco, _inclinacao_do_modelo(inclinacao), minf(13.0 * delta, 1.0))
+		if estado == Estado.MORTO:
+			_caiu = true
+			boneco.deitado = move_toward(boneco.deitado, 1.0, 2.4 * delta)
+		elif _caiu:
+			boneco.deitado = move_toward(boneco.deitado, 0.0, 2.4 * delta)
+			_caiu = boneco.deitado > 0.0
 		inclinacao = 0.0
 	_visual.rotation_degrees.z = move_toward(_visual.rotation_degrees.z, inclinacao, 320.0 * delta)
 	_corpo.visible = _invencivel <= 0.0 or estado != Estado.NORMAL or fmod(_invencivel, 0.16) < 0.09
@@ -1077,7 +1109,7 @@ func _animar_boneco(delta: float) -> void:
 	boneco.guarda = lerpf(boneco.guarda, guarda_do_escudo(), minf((26.0 if estado == Estado.ATAQUE else 14.0) * delta, 1.0))
 	var furtivo := estado == Estado.NORMAL and is_on_floor() and _segurando("baixo")
 	boneco.agarrando = move_toward(boneco.agarrando, 1.0 if estado == Estado.AGARRANDO else 0.0, 5.0 * delta)
-	var abaixado := 1.0 if furtivo else 0.0
+	var abaixado := 1.0 if furtivo or abrigado else 0.0
 	if boneco.modelo != null:
 		if estado == Estado.ESQUIVA:
 			abaixado = 0.75
@@ -1085,7 +1117,18 @@ func _animar_boneco(delta: float) -> void:
 			abaixado = 0.18
 		var investindo := estado == Estado.ATAQUE and _tempo_estado > _golpe_atual().preparo * 0.7 and _tempo_estado < _golpe_atual().preparo + _golpe_atual().ativo + _golpe_atual().fim * 0.45
 		boneco.investida = lerpf(boneco.investida, 1.0 if investindo else 0.0, minf((20.0 if investindo else 7.0) * delta, 1.0))
-	boneco.agachado = move_toward(boneco.agachado, abaixado, 6.0 * delta)
+	abaixado = maxf(abaixado, _pouso)
+	_pouso = move_toward(_pouso, 0.0, 3.2 * delta)
+	boneco.agachado = move_toward(boneco.agachado, abaixado, (11.0 if _pouso > 0.0 else 6.0) * delta)
+
+
+## Quem arranca joga o peso para a frente; quem freia, para trás; quem corre vai um pouco curvado.
+func _inclinacao_do_embalo(delta: float) -> float:
+	var para_frente := velocity.x * direcao
+	var arranque := (para_frente - _velocidade_antes) / maxf(delta, 0.001)
+	_velocidade_antes = para_frente
+	_embalo = lerpf(_embalo, clampf(arranque * 0.35, -9.0, 9.0), minf(9.0 * delta, 1.0))
+	return -_embalo - 4.0 * clampf(para_frente / 4.6, -0.6, 1.0)
 
 
 ## Graus do tronco no corpo modelado: arma o golpe para trás e joga o peso para a frente quando ele sai.

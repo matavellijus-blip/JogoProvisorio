@@ -139,6 +139,9 @@ func _preparar() -> void:
 	santo.recebeu.connect(_ao_receber)
 	santo.morreu.connect(_ao_ser_derrotado)
 	santo.agarrou.connect(_ao_agarrar)
+	var molduras := MoldurasDeLuta.new()
+	molduras.santo = santo
+	_barras.add_child(molduras)
 	recruta.leu_o_corte.connect(func() -> void: _lido_ate = _tempo + 2.2)
 	sentinela.percebeu.connect(_ao_ser_percebido)
 	_voluntario.atingido.connect(_ao_atingir_valente)
@@ -553,6 +556,7 @@ func _atirar() -> void:
 	_flecha.dano = 9
 	_flecha.velocidade = VELOCIDADE_DA_FLECHA
 	_flecha.ponta_de_pano = true
+	_flecha.modelado = true
 	_flecha.chegou_ao_santo.connect(_ao_chegar_flecha)
 	add_child(_flecha)
 	_flecha.global_position = Vector3(X_DO_ARQUEIRO - 0.8, 1.15, 0)
@@ -595,17 +599,17 @@ func _licao_do_escudo() -> void:
 	await valente.posar_para({"guarda": 1.0}, 0.4)
 	painel.mostrar("observe", "golpe_escudo", FalasTreino.DICAS["escudo_mostra"])
 	_comecar_fala(santo.boneco, "esperem", true)
-	await _esperar(1.4)
+	await _esperar(legenda.momento(FalasTreino.FALAS["esperem"], 1.4))
 	valente.posar_para({"guarda": 0.0}, 0.25)
-	await _esperar(legenda.duracao(FalasTreino.FALAS["esperem"]) - 1.4)
+	await _esperar(legenda.duracao(FalasTreino.FALAS["esperem"]) - legenda.momento(FalasTreino.FALAS["esperem"], 1.4))
 	_terminar_fala()
 	# Mostra devagar, a um passo de distância, sem encostar nele.
 	santo.ritmo = 0.4
 	_comecar_fala(santo.boneco, "no_peito", true)
-	await _esperar(0.5)
+	await _esperar(legenda.momento(FalasTreino.FALAS["no_peito"], 0.5))
 	santo.direcao = 1.0
 	santo.comandar("golpe_escudo")
-	await _esperar(legenda.duracao(FalasTreino.FALAS["no_peito"]) - 0.5)
+	await _esperar(legenda.duracao(FalasTreino.FALAS["no_peito"]) - legenda.momento(FalasTreino.FALAS["no_peito"], 0.5))
 	_terminar_fala()
 	santo.ritmo = 1.0
 	await santo.ir_ate(X_DO_ESCUDO, 1.5)
@@ -905,9 +909,9 @@ func _incenso() -> void:
 	valente.mudar_humor(0.5, 1.0)
 	valente.olhar(Quartel.ALTAR + Vector3.UP * 1.2)
 	_comecar_fala(valente, "imperador", false)
-	await _esperar(2.6)
+	await _esperar(legenda.momento(FalasTreino.FALAS["imperador"], 2.6))
 	valente.olhar(santo.boneco)
-	await _esperar(legenda.duracao(FalasTreino.FALAS["imperador"]) - 2.6)
+	await _esperar(legenda.duracao(FalasTreino.FALAS["imperador"]) - legenda.momento(FalasTreino.FALAS["imperador"], 2.6))
 	_terminar_fala()
 	await _esperar(0.9)
 	await santo.ir_ate(X_DA_CONVERSA + 1.3, 1.1)
@@ -1060,7 +1064,7 @@ func _ao_ser_derrotado() -> void:
 	marcou.emit("derrota")
 	await get_tree().create_timer(0.5, true, false, true).timeout
 	Impacto.tempo_normal()
-	AudioServer.set_bus_mute(0, true)
+	Vozes.silenciar_o_jogo(true)
 	get_tree().paused = true
 	var sorteio := randi() % FalasTreino.DERROTA.size()
 	if sorteio == _ultima_derrota:
@@ -1072,7 +1076,7 @@ func _ao_ser_derrotado() -> void:
 	await get_tree().create_timer(legenda.duracao(fala), true).timeout
 	legenda.esconder()
 	get_tree().paused = false
-	AudioServer.set_bus_mute(0, false)
+	Vozes.silenciar_o_jogo(false)
 	santo.reaparecer(_retorno)
 	if recruta.is_physics_processing():
 		var vida := recruta.vida

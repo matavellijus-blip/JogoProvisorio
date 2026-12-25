@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/texturas/stony_dirt_path_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://arte/texturas/stony_dirt_path_relevo.jpg" id="relevo"]
+
+[resource]
+resource_name = "entre_pedras"
+albedo_texture = ExtResource("cor")
+albedo_color = Color(0.52, 0.47, 0.42, 1)
+normal_enabled = true
+normal_texture = ExtResource("relevo")
+roughness = 0.95
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)

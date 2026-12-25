@@ -14,79 +14,154 @@
 [ext_resource type="PackedScene" path="res://cenas/faixa_dialogo.tscn" id="faixa"]
 [ext_resource type="PackedScene" path="res://cenas/painel_de_botao.tscn" id="painel"]
 
-[sub_resource type="ProceduralSkyMaterial" id="material_do_ceu"]
-sky_top_color = Color(0.3, 0.4, 0.62, 1)
-sky_horizon_color = Color(0.98, 0.74, 0.5, 1)
-ground_bottom_color = Color(0.45, 0.38, 0.3, 1)
-ground_horizon_color = Color(0.8, 0.66, 0.5, 1)
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/recruta_a.glb" id="c_recruta_a"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/recruta_b.glb" id="c_recruta_b"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/recruta_c.glb" id="c_recruta_c"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/recruta_d.glb" id="c_recruta_d"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/soldados/valente.glb" id="c_valente"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/homem_a.glb" id="c_homem_a"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/homem_c.glb" id="c_homem_c"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/mulher_a.glb" id="c_mulher_a"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/velho.glb" id="c_velho"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/velha.glb" id="c_velha"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/mulher_b.glb" id="c_mulher_b"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/mulher_c.glb" id="c_mulher_c"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/menino.glb" id="c_menino"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/menina.glb" id="c_menina"]
+[ext_resource type="PackedScene" path="res://arte/modelos/personagens/povo/homem_b.glb" id="c_homem_b"]
+[ext_resource type="PackedScene" path="res://arte/modelos/cenario/casa_romana/resto_da_parede.gltf" id="resto_da_parede"]
+[ext_resource type="PackedScene" path="res://cenas/casa_romana.tscn" id="casa_romana"]
+[ext_resource type="Texture2D" path="res://arte/texturas/ceu_da_manha.hdr" id="ceu"]
+[ext_resource type="Script" path="res://scripts/luz_de_fogo.gd" id="fogo"]
+[ext_resource type="Material" path="res://arte/materiais/quartel/chama.tres" id="chama_viva"]
+
+[sub_resource type="PanoramaSkyMaterial" id="material_do_ceu"]
+panorama = ExtResource("ceu")
 
 [sub_resource type="Sky" id="abobada"]
 sky_material = SubResource("material_do_ceu")
 
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 2
+background_energy_multiplier = 0.6
 sky = SubResource("abobada")
-ambient_light_source = 2
-ambient_light_color = Color(0.7, 0.7, 0.86, 1)
-ambient_light_energy = 0.34
-reflected_light_source = 1
-tonemap_mode = 2
+sky_rotation = Vector3(0, 0.3, 0)
+ambient_light_source = 3
+ambient_light_color = Color(0.86, 0.8, 0.86, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.95
+tonemap_mode = 3
+tonemap_exposure = 1.0
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 2.4
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.9
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
 fog_enabled = true
-fog_light_color = Color(0.9, 0.7, 0.52, 1)
-fog_density = 0.004
+fog_light_color = Color(0.9, 0.74, 0.58, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.007
+volumetric_fog_albedo = Color(1, 0.93, 0.84, 1)
+volumetric_fog_anisotropy = 0.5
+volumetric_fog_length = 40.0
+volumetric_fog_ambient_inject = 0.1
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.95
 
-[sub_resource type="StandardMaterial3D" id="brasa"]
-shading_mode = 0
-albedo_color = Color(1, 0.72, 0.32, 1)
+[sub_resource type="CameraAttributesPractical" id="foco_conversa"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 6.0
+dof_blur_far_transition = 7
+dof_blur_amount = 0.05
 
-[sub_resource type="CylinderMesh" id="chama"]
-material = SubResource("brasa")
-top_radius = 0.0
-bottom_radius = 0.025
-height = 0.1
-radial_segments = 7
-rings = 1
+[sub_resource type="CameraAttributesPractical" id="foco_rosto"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 4.0
+dof_blur_far_transition = 4
+dof_blur_amount = 0.06
 
-[sub_resource type="StandardMaterial3D" id="ar"]
-transparency = 1
-blend_mode = 1
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(1, 0.72, 0.42, 0.055)
+[sub_resource type="CameraAttributesPractical" id="foco_lado"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 18
+dof_blur_far_transition = 20
+dof_blur_amount = 0.02
 
-[sub_resource type="BoxMesh" id="feixe"]
-material = SubResource("ar")
-size = Vector3(0.85, 0.62, 4.3)
+[sub_resource type="QuadMesh" id="chama"]
+material = ExtResource("chama_viva")
+size = Vector2(0.055, 0.12)
+center_offset = Vector3(0, 0.03, 0)
 
-[sub_resource type="StandardMaterial3D" id="parede"]
-albedo_color = Color(0.72, 0.62, 0.5, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="resto_da_parede"]
-material = SubResource("parede")
-size = Vector3(0.3, 3.3, 1.6)
+[sub_resource type="FogMaterial" id="poeira_do_quarto"]
+density = 0.03
+albedo = Color(1, 0.94, 0.86, 1)
+edge_fade = 0.3
 
 [node name="SobOManto" type="Node3D"]
 physics_interpolation_mode = 2
 script = ExtResource("cena")
+proxima_cena = "res://cenas/casa_do_prefeito.tscn"
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-31, -105, 0)
-light_color = Color(1, 0.76, 0.48, 1)
-light_energy = 1.7
+light_color = Color(1, 0.74, 0.46, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 0.45
+light_angular_distance = 0.6
 shadow_enabled = true
-directional_shadow_max_distance = 60.0
+shadow_blur = 1.2
+directional_shadow_mode = 1
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 42.0
 
 [node name="Casa" type="Node3D" parent="."]
 script = ExtResource("casa")
+aparece = false
 
-[node name="ParedeDaFrente" type="MeshInstance3D" parent="."]
+[node name="CasaRomana" parent="." instance=ExtResource("casa_romana")]
+
+[node name="PenumbraDoVestibulo" type="ReflectionProbe" parent="."]
+position = Vector3(2.5, 1.65, -0.45)
+size = Vector3(5.2, 3.6, 4.5)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.62, 0.52, 0.44, 1)
+ambient_color_energy = 0.5
+
+[node name="PenumbraDoCorredor" type="ReflectionProbe" parent="."]
+position = Vector3(17.75, 1.65, 0.1)
+size = Vector3(3.6, 3.6, 3.4)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.6, 0.48, 0.38, 1)
+ambient_color_energy = 0.35
+
+[node name="PenumbraDoQuarto" type="ReflectionProbe" parent="."]
+position = Vector3(25.3, 1.65, -0.8)
+size = Vector3(11.6, 3.6, 5.1)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.5, 0.53, 0.66, 1)
+ambient_color_energy = 0.55
+
+[node name="PoeiraDoQuarto" type="FogVolume" parent="."]
+position = Vector3(25.3, 1.65, -0.8)
+size = Vector3(11.4, 3.3, 5)
+material = SubResource("poeira_do_quarto")
+
+[node name="ParedeDaFrente" parent="." instance=ExtResource("resto_da_parede")]
 visible = false
-position = Vector3(19.5, 1.65, 1.3)
-mesh = SubResource("resto_da_parede")
 
 [node name="PortaDaRua" type="Node3D" parent="."]
 position = Vector3(0.28, 0, -0.8)
@@ -103,39 +178,44 @@ giro = 172.0
 position = Vector3(23.800, 3.437, -4.770)
 rotation_degrees = Vector3(-33.68, -162.51, 0)
 light_color = Color(1, 0.74, 0.44, 1)
-light_energy = 6.0
-spot_range = 8.5
-spot_angle = 15.0
-spot_angle_attenuation = 0.6
-
-[node name="Feixe" type="MeshInstance3D" parent="."]
-position = Vector3(24.775, 1.275, -1.675)
-rotation_degrees = Vector3(-33.68, -162.51, 0)
-cast_shadow = 0
-mesh = SubResource("feixe")
+light_energy = 16.0
+light_volumetric_fog_energy = 1.8
+shadow_enabled = true
+shadow_blur = 0.6
+spot_range = 9.0
+spot_angle = 17.0
+spot_angle_attenuation = 0.4
 
 [node name="Rebatida" type="OmniLight3D" parent="."]
 position = Vector3(26.0, 1.5, 0.5)
 light_color = Color(1, 0.74, 0.5, 1)
 light_energy = 0.7
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
 omni_range = 5.0
 
 [node name="Lamparina" type="OmniLight3D" parent="."]
-position = Vector3(30.45, 1.5, -2.7)
+position = Vector3(30.45, 1.42, -2.58)
 light_color = Color(1, 0.64, 0.3, 1)
-light_energy = 1.5
-omni_range = 5.5
+light_energy = 2.0
+light_volumetric_fog_energy = 0.4
+omni_range = 6.0
+omni_shadow_mode = 0
 shadow_enabled = true
+script = ExtResource("fogo")
+tremor = 0.1
 
 [node name="Chama" type="MeshInstance3D" parent="Lamparina"]
-position = Vector3(0, -0.22, 0)
+position = Vector3(0, -0.2, -0.045)
 cast_shadow = 0
 mesh = SubResource("chama")
 
 [node name="LuzDoCorredor" type="OmniLight3D" parent="."]
 position = Vector3(16.8, 1.8, 0.4)
 light_color = Color(1, 0.76, 0.52, 1)
-light_energy = 0.6
+light_energy = 0.35
+light_specular = 0.2
+light_volumetric_fog_energy = 0.0
 omni_range = 4.0
 
 [node name="Dados" type="Node3D" parent="."]
@@ -144,6 +224,7 @@ position = Vector3(8.35, 0, 0.1)
 [node name="Guardas" type="Node3D" parent="."]
 
 [node name="DaRua" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_recruta_a")
 position = Vector3(-0.95, 0, 0)
 rotation_degrees = Vector3(0, 90, 0)
 altura = 1.78
@@ -158,6 +239,7 @@ bainha = true
 barba = true
 
 [node name="DoLado" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_recruta_b")
 position = Vector3(0.75, 0, -1.5)
 rotation_degrees = Vector3(0, 180, 0)
 altura = 1.74
@@ -171,6 +253,7 @@ cor_manto = Color(0.5, 0.39, 0.2, 1)
 bainha = true
 
 [node name="DosDados" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_recruta_c")
 position = Vector3(7.75, 0, 0.05)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.72
@@ -184,6 +267,7 @@ cor_manto = Color(0.5, 0.39, 0.2, 1)
 bainha = true
 
 [node name="DosDadosTambem" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_recruta_d")
 position = Vector3(8.95, 0, 0.05)
 rotation_degrees = Vector3(0, 90, 0)
 altura = 1.76
@@ -198,6 +282,7 @@ bainha = true
 barba = true
 
 [node name="DoQuarto" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_valente")
 position = Vector3(18.6, 0, -1.05)
 rotation_degrees = Vector3(0, 180, 0)
 altura = 1.8
@@ -212,6 +297,7 @@ bainha = true
 barba = true
 
 [node name="Escolta" parent="Guardas" instance=ExtResource("cidadao")]
+modelo = ExtResource("c_recruta_b")
 position = Vector3(9.2, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.75
@@ -225,6 +311,7 @@ cor_manto = Color(0.5, 0.39, 0.2, 1)
 bainha = true
 
 [node name="Marcos" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_homem_a")
 position = Vector3(28.0, 0, -2.96)
 rotation_degrees = Vector3(0, 180, 0)
 altura = 1.74
@@ -236,6 +323,7 @@ barba = true
 listras = true
 
 [node name="Marceliano" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_homem_a")
 position = Vector3(29.0, 0, -2.96)
 rotation_degrees = Vector3(0, 180, 0)
 altura = 1.74
@@ -247,6 +335,7 @@ barba = true
 listras = true
 
 [node name="Nicostrato" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_homem_c")
 position = Vector3(14.0, 0, -3.38)
 rotation_degrees = Vector3(0, 180, 0)
 altura = 1.7
@@ -260,6 +349,7 @@ cor_manto = Color(0.4, 0.3, 0.34, 1)
 comeca_sentado = true
 
 [node name="Zoe" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_mulher_a")
 position = Vector3(10.55, 0, -1.55)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.6
@@ -272,6 +362,7 @@ veu = true
 cor_veu = Color(0.8, 0.72, 0.56, 1)
 
 [node name="Tranquilino" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_velho")
 position = Vector3(13.6, 0, -0.1)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.68
@@ -285,6 +376,7 @@ manto = true
 cor_manto = Color(0.36, 0.2, 0.22, 1)
 
 [node name="Marcia" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_velha")
 position = Vector3(15.6, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.58
@@ -295,6 +387,7 @@ comprida = true
 cabelo_longo = true
 
 [node name="EsposaDeMarcos" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_mulher_b")
 position = Vector3(12.2, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.6
@@ -307,6 +400,7 @@ veu = true
 cor_veu = Color(0.66, 0.5, 0.36, 1)
 
 [node name="EsposaDeMarceliano" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_mulher_c")
 position = Vector3(10.8, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.56
@@ -319,6 +413,7 @@ veu = true
 cor_veu = Color(0.5, 0.52, 0.56, 1)
 
 [node name="Menino" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_menino")
 position = Vector3(11.7, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.05
@@ -328,6 +423,7 @@ cor_cabelo = Color(0.24, 0.16, 0.1, 1)
 crianca = true
 
 [node name="Menina" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_menina")
 position = Vector3(10.4, 0, 0)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 0.94
@@ -339,6 +435,7 @@ comprida = true
 cabelo_longo = true
 
 [node name="ServoDaFrente" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_homem_b")
 position = Vector3(13.6, 0, 0.42)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.72
@@ -347,6 +444,7 @@ cor_roupa = Color(0.58, 0.46, 0.34, 1)
 cor_cabelo = Color(0.1, 0.08, 0.07, 1)
 
 [node name="ServoDeTras" parent="." instance=ExtResource("cidadao")]
+modelo = ExtResource("c_homem_c")
 position = Vector3(13.6, 0, -0.62)
 rotation_degrees = Vector3(0, -90, 0)
 altura = 1.76
@@ -372,86 +470,103 @@ santo = NodePath("../Sebastiao")
 [node name="Tomadas" type="Node3D" parent="."]
 
 [node name="Chegada" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(3.4, 1.8, 0.75)
 rotation_degrees = Vector3(-3.64, 84.53, 0)
 fov = 44
 
 [node name="Zoe" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(12.3, 1.6, 1.9)
 rotation_degrees = Vector3(-5.76, 33.23, 0)
 fov = 44
 
 [node name="Nicostrato" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(15.0, 1.6, 1.5)
 rotation_degrees = Vector3(-5.68, 22.99, 0)
 fov = 44
 
 [node name="Pao" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(30.6, 1.5, 0.9)
 rotation_degrees = Vector3(-8.13, 48.01, 0)
 fov = 46
 
 [node name="ZoeNaPorta" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(24.2, 1.5, 0.75)
 rotation_degrees = Vector3(-2.27, 76.24, 0)
 fov = 30
 
 [node name="Sombra" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(24.9, 1.6, 1.5)
 rotation_degrees = Vector3(-5.18, 57.03, 0)
 fov = 50
 
 [node name="Marcia" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(28.55, 1.3, -0.55)
 rotation_degrees = Vector3(-7.70, 22.52, 0)
 fov = 40
 
 [node name="Pai" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(28.7, 1.45, 0.1)
 rotation_degrees = Vector3(-3.13, 51.67, 0)
 fov = 38
 
 [node name="Gemeos" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(28.45, 1.2, -0.05)
 rotation_degrees = Vector3(-5.01, -1.01, 0)
 fov = 40
 
 [node name="Crianca" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(28.1, 1.05, -0.7)
 rotation_degrees = Vector3(-5.49, -24.10, 0)
 fov = 40
 
 [node name="Luz" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(27.5, 1.55, 2.5)
 rotation_degrees = Vector3(-3.30, 42.66, 0)
 fov = 38
 
 [node name="Ouvintes" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(24.6, 1.8, 1.65)
 rotation_degrees = Vector3(-7.85, -38.66, 0)
 fov = 40
 
 [node name="MarciaDeFrente" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(27.1, 1.5, -0.1)
 rotation_degrees = Vector3(-5.32, -10.44, 0)
 fov = 36
 
 [node name="Rosto" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_rosto")
 position = Vector3(26.75, 1.62, 0.95)
 rotation_degrees = Vector3(-1.75, 57.04, 0)
 fov = 32
 
 [node name="Fico" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(28.35, 1.15, 1.35)
 rotation_degrees = Vector3(-6.90, -1.61, 0)
 fov = 42
 
 [node name="Guardas" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(23.5, 1.55, 0.75)
 rotation_degrees = Vector3(-3.32, 60.46, 0)
 fov = 44
 
 [node name="Fechar" type="Camera3D" parent="Tomadas"]
+attributes = SubResource("foco_conversa")
 position = Vector3(16.9, 1.6, 0.05)
 rotation_degrees = Vector3(-3.22, -86.78, 0)
 fov = 44
@@ -461,6 +576,7 @@ rotation_degrees = Vector3(-2.4, 0, 0)
 fov = 38.0
 far = 200.0
 script = ExtResource("lateral")
+attributes = SubResource("foco_lado")
 alvo = NodePath("../Sebastiao")
 deslocamento = Vector3(0, 2.0, 9.4)
 fov_perto = 27.0

@@ -4,7 +4,8 @@ extends Node3D
 ## Ela pende mais quando as pontas se aproximam. "meio" é um ponto por onde alguém a segura.
 
 const ELO := 0.05
-const FERRO := Color(0.23, 0.22, 0.22)
+const MODELO := preload("res://arte/modelos/cenario/casa_romana/elo.gltf")
+const ALGEMA := preload("res://arte/modelos/cenario/casa_romana/algema.gltf")
 
 ## Cada um devolve um ponto do mundo (Vector3).
 var de: Callable
@@ -14,7 +15,7 @@ var comprimento := 0.8
 ## 0 = ninguém segura, 1 = passa por "meio".
 var puxada := 0.0
 
-var _elos: Array[MeshInstance3D] = []
+var _elos: MultiMesh
 
 
 static func entre(ponta: Callable, outra: Callable, tamanho: float) -> Corrente:
@@ -28,31 +29,29 @@ static func entre(ponta: Callable, outra: Callable, tamanho: float) -> Corrente:
 func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
-	var malha := BoxMesh.new()
-	malha.size = Vector3(0.03, 0.012, ELO * 1.15)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = FERRO
-	material.metallic = 0.6
-	material.roughness = 0.5
-	malha.material = material
-	for i in roundi(comprimento / ELO):
-		var elo := MeshInstance3D.new()
-		elo.mesh = malha
-		add_child(elo)
-		_elos.append(elo)
+	var modelo := MODELO.instantiate()
+	var malha := (modelo.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	modelo.free()
+	# Uma malha repetida, para a corrente inteira ser desenhada de uma vez.
+	_elos = MultiMesh.new()
+	_elos.transform_format = MultiMesh.TRANSFORM_3D
+	_elos.mesh = malha
+	_elos.instance_count = roundi(comprimento / ELO)
+	var no := MultiMeshInstance3D.new()
+	no.multimesh = _elos
+	no.custom_aabb = AABB(Vector3.ONE * -1000.0, Vector3.ONE * 2000.0)
+	add_child(no)
 
 
 func _process(_delta: float) -> void:
 	var anterior := _lugar(0.0)
-	for i in _elos.size():
-		var proximo := _lugar(float(i + 1) / _elos.size())
+	for i in _elos.instance_count:
+		var proximo := _lugar(float(i + 1) / _elos.instance_count)
 		var rumo := proximo - anterior
-		var elo := _elos[i]
-		elo.position = (anterior + proximo) / 2.0
 		if rumo.length() > 0.001:
-			elo.basis = Basis.looking_at(rumo, Vector3.UP if absf(rumo.normalized().y) < 0.95 else Vector3.RIGHT)
-			elo.rotate_object_local(Vector3.BACK, PI / 2.0 * (i % 2))
-			elo.scale.z = clampf(rumo.length() / ELO, 0.3, 1.4)
+			var giro := Basis.looking_at(rumo, Vector3.UP if absf(rumo.normalized().y) < 0.95 else Vector3.RIGHT)
+			giro = giro * Basis(Vector3.BACK, PI / 2.0 * (i % 2)) * Basis.from_scale(Vector3(1, 1, clampf(rumo.length() / ELO, 0.3, 1.4)))
+			_elos.set_instance_transform(i, Transform3D(giro, (anterior + proximo) / 2.0))
 		anterior = proximo
 
 
@@ -75,3 +74,8 @@ func _pendida(a: Vector3, b: Vector3, tamanho: float, t: float) -> Vector3:
 	var ponto := a.lerp(b, t) + Vector3.DOWN * queda * 4.0 * t * (1.0 - t)
 	ponto.y = maxf(ponto.y, 0.02)
 	return ponto
+
+
+## Argola de ferro para o pulso. O braço passa pelo eixo Y dela.
+static func algema() -> Node3D:
+	return ALGEMA.instantiate()
