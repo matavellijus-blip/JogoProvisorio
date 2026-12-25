@@ -10,6 +10,8 @@ extends Camera3D
 const BALANCO := 0.004
 
 var tomada: Camera3D
+## Quanto os golpes sacodem a imagem. Zero: ela não os sente.
+var sacode := 0.0
 
 var _ancora: Node3D
 var _progresso := 1.0
@@ -29,6 +31,11 @@ var _foco := CameraAttributesPractical.new()
 ## Distância em que o desfoque começa, tamanho da passagem e força.
 var _foco_inicial := Vector3.ZERO
 var _tem_foco := false
+var _tremor := 0.0
+
+
+func _ready() -> void:
+	Impacto.tremor_pedido.connect(func(forca: float) -> void: _tremor = maxf(_tremor, forca * sacode))
 
 
 ## Corte. Usado só no primeiro quadro da cena.
@@ -71,6 +78,7 @@ func _process(delta: float) -> void:
 	_progresso = minf(_progresso + delta / _duracao, 1.0)
 	# Na mão do jogador, a câmera não balança sozinha.
 	_peso_do_balanco = move_toward(_peso_do_balanco, 0.0 if tomada.get_parent() is SpringArm3D else 1.0, delta)
+	_tremor = move_toward(_tremor, 0.0, 6.0 * delta * maxf(_tremor, 0.02))
 	_atualizar()
 
 
@@ -94,6 +102,8 @@ func _atualizar() -> void:
 		fov = lerpf(_abertura, tomada.fov, suave)
 	_focar()
 	var balanco := Vector3(sin(_tempo * 0.7), sin(_tempo * 0.9 + 1.0), 0) * BALANCO * _peso_do_balanco
+	if _tremor > 0.0:
+		balanco += Vector3(sin(_tempo * 71.0), sin(_tempo * 57.0 + 2.0), 0.7 * sin(_tempo * 63.0 + 4.0)) * 0.09 * _tremor
 	global_position = _posicao
 	global_rotation = _giro + balanco
 

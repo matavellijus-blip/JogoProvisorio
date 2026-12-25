@@ -49,6 +49,20 @@ var recostado := 1.0
 var ajoelhado := 0.0
 ## 0 = de pé, 1 = deitado de costas.
 var deitado := 0.0
+## 0 = de pé, 1 = de quatro, com os joelhos e as mãos no chão. Só no corpo modelado, com "ajoelhado" em 1.
+var de_quatro := 0.0
+## De quatro: 1 = os cotovelos cedem, e o peito vai quase ao chão.
+var cotovelos_cedem := 0.0
+## De quatro: -1 = a cabeça pende, 1 = ela se ergue e olha para a frente.
+var cabeca_erguida := 0.0
+## 1 = caído de bruços, com o rosto de lado.
+var de_brucos := 0.0
+## De bruços: 1 = os braços esticados além da cabeça, um pouco acima do chão, puxados por alguém.
+var arrastado := 0.0
+## Quem bate com bastão segura com as duas mãos durante o golpe.
+var duas_maos := false
+## Ponto do mundo em que o golpe acerta, ou null. No fim do corte, a arma aponta para ele.
+var mira: Variant = null
 var agachado := 0.0
 ## Arco: 0 = solto, 1 = corda puxada.
 var puxando := 0.0
@@ -102,6 +116,8 @@ var _giro_do_tronco := 0.0
 ## Tranco de uma pancada: quanto o tronco cedeu e com que velocidade.
 var _tranco := Vector2.ZERO
 var _tranco_velocidade := Vector2.ZERO
+## O quadril saiu do lugar para apoiar as mãos ou o peito no chão.
+var _apoiado := false
 var _pano_do_rosto: Node3D
 var _cinto: Node3D
 var _movimento_atual := ""
@@ -130,6 +146,12 @@ func cobrir_rosto(sim: bool) -> void:
 func enfaixar(sim := true) -> void:
 	if _corpo_modelado != null:
 		_corpo_modelado.usar_na_roupa("Corpo", {"enfaixado": 1.0 if sim else 0.0})
+
+
+## Terra na roupa: 0 = limpa, 1 = imunda. Só no corpo modelado.
+func sujar(quanto: float) -> void:
+	if _corpo_modelado != null:
+		_corpo_modelado.usar_na_roupa("Corpo", {"poeira": quanto})
 
 
 ## O cinto com a fivela, que era a marca do soldado.
@@ -262,6 +284,11 @@ func posicao_da_cintura() -> Vector3:
 	return _quadril.global_transform * Vector3(0, 0.03 * altura, -0.08 * altura)
 
 
+## Ponto na superfície das costas: "lado" e "alto" em partes da altura, a partir do quadril.
+func ponto_das_costas(lado: float, alto: float) -> Vector3:
+	return _quadril.global_transform * (Vector3(lado, alto, 0.07) * altura)
+
+
 ## Muda várias poses de uma vez, por exemplo {"no_chao": 1.0, "guarda": 0.0}.
 func posar_para(poses: Dictionary, duracao := 0.4) -> void:
 	var animacao := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
@@ -296,6 +323,11 @@ func _posar(delta: float) -> void:
 	if modelo != null:
 		_assentar(delta)
 	_mover_no_golpe(delta)
+	if maxf(de_quatro, de_brucos) > 0.0:
+		_apoiar_no_chao()
+	elif _apoiado:
+		_apoiado = false
+		_quadril.position.z = 0.0
 
 
 ## Só no corpo modelado: posição de luta, tronco que gira com o golpe e os pés no chão.
@@ -389,8 +421,51 @@ func _mover_no_golpe(delta: float) -> void:
 		_mover_braco(0, _lugar(pose, "escudo"), Vector3(-0.6, -0.7, 0.45), peso)
 	var lamina := _lugar_cru(pose, "lamina")
 	var apontar := Basis(Vector3.UP, deg_to_rad(-lamina.x)) * Basis(Vector3.RIGHT, deg_to_rad(lamina.y)) * Basis(Vector3.BACK, deg_to_rad(lamina.z))
+	if mira != null:
+		var daqui := global_transform.affine_inverse() * (mira as Vector3) - _quadril.transform * (_bracos[1].transform * (_cotovelos[1].transform * _espada.position))
+		var acerto := smoothstep(1.3, 1.95, momento) * (1.0 - smoothstep(2.3, 2.8, momento))
+		apontar = apontar.slerp(Basis.looking_at(daqui, Vector3.UP), acerto)
 	var mao := _quadril.basis * _bracos[1].basis * _cotovelos[1].basis
 	_espada.quaternion = _espada.quaternion.slerp((mao.inverse() * apontar).get_rotation_quaternion(), peso)
+	if duas_maos:
+		# A mão esquerda segura o bastão logo à frente da direita.
+		var no_cabo := _bracos[1].transform * (_cotovelos[1].transform * (_espada.transform * Vector3(0, 0, -0.12 * altura)))
+		_mover_braco(0, no_cabo, Vector3(-0.6, -0.7, 0.45), peso)
+
+
+## De quatro e de bruços: o tronco deita, e as mãos ficam presas a pontos do chão enquanto o corpo balança.
+func _apoiar_no_chao() -> void:
+	_apoiado = true
+	var a := altura
+	var quatro := de_quatro * (1.0 - de_brucos)
+	var peso := maxf(de_quatro, de_brucos)
+	var folego := sin(_tempo * 3.4)
+	var curva := lerpf(-deg_to_rad(82.0 + 23.0 * cotovelos_cedem), -PI / 2.0 + 0.17 * arrastado, de_brucos) + 0.012 * folego * quatro
+	var tomba := _tranco.y * lerpf(0.5, 0.25, de_brucos)
+	var tronco := Basis(Vector3.UP, 0.0) * Basis(Vector3.RIGHT, curva + _tranco.x * 0.35) * Basis(Vector3.UP, tomba)
+	_quadril.quaternion = _quadril.quaternion.slerp(tronco.get_rotation_quaternion(), peso)
+	_quadril.position.y = lerpf(_quadril.position.y, lerpf(0.275, 0.077 + 0.002 * folego, de_brucos) * a, peso)
+	_quadril.position.z = -0.14 * a * de_brucos
+	for lado in 2:
+		var sinal := -1.0 if lado == 0 else 1.0
+		# De quatro, as coxas continuam em pé. De bruços, uma perna fica esticada e a outra, dobrada ao lado.
+		var em_pe := _quadril.quaternion.inverse() * Quaternion(Vector3.BACK, 0.05 * sinal)
+		var dobrada := Basis(Vector3.BACK, 0.5) * Basis(Vector3.UP, -1.5) if lado == 1 else Basis(Vector3.BACK, -0.14) * Basis(Vector3.UP, 0.4)
+		_coxas[lado].quaternion = _coxas[lado].quaternion.slerp(em_pe.slerp(dobrada.get_rotation_quaternion(), de_brucos), peso)
+		_joelhos[lado].rotation.x = lerpf(_joelhos[lado].rotation.x, lerpf(-PI / 2.0, -1.25 if lado == 1 else -0.06, de_brucos), peso)
+	var para_ele := _quadril.transform.affine_inverse()
+	for lado in 2:
+		var sinal := -1.0 if lado == 0 else 1.0
+		var no_punho := Vector3(0.14 * sinal, 0.05, -0.35)
+		var no_antebraco := Vector3(0.1 * sinal, 0.03, -0.49)
+		var caido := Vector3(0.27, 0.025, -0.5) if lado == 1 else Vector3(-0.17, 0.025, -0.68)
+		var puxado := Vector3(0.12 * sinal, 0.24, -0.8)
+		var onde := no_punho.lerp(no_antebraco, cotovelos_cedem).lerp(caido.lerp(puxado, arrastado), de_brucos) * a
+		var cotovelo := Vector3(0.5 * sinal, -0.2 - 0.8 * cotovelos_cedem, 0.8).lerp(Vector3(sinal, 0.1, 0.2), de_brucos)
+		_mover_braco(lado, para_ele * onde, para_ele.basis * cotovelo, peso * (1.0 - (_alcance if lado == 1 else apontando) * (1.0 - de_brucos)))
+	var caida := Vector3(lerpf(-0.55, 0.75, cabeca_erguida * 0.5 + 0.5) - clampf(_tranco_velocidade.x * 0.04, -0.4, 0.4), _cabeca.rotation.y, _tranco.y)
+	var no_chao_de_lado := Vector3(0.1 - 0.75 * arrastado, -1.25 * (1.0 - arrastado), 0.0)
+	_cabeca.rotation = _cabeca.rotation.lerp(caida.lerp(no_chao_de_lado, de_brucos), peso)
 
 
 func _mover_quadril(pose: PackedFloat32Array, peso: float) -> void:
@@ -477,7 +552,7 @@ func _acompanhar_modelo(delta: float) -> void:
 	_corpo_modelado.falando = falando or rindo
 	_corpo_modelado.humor = humor
 	_corpo_modelado.mostrar("Manto", _manto.visible)
-	_corpo_modelado.acompanhar(delta, maxf(sentado, maxf(deitado, no_chao)))
+	_corpo_modelado.acompanhar(delta, maxf(maxf(sentado, de_brucos), maxf(deitado, no_chao)))
 	if _manto.visible:
 		# O que está preso no manto balança com ele.
 		_manto.transform = _quadril.transform.affine_inverse() * _corpo_modelado.ponto_do_manto().translated_local(Vector3(0, 0.01, 0.015) * altura)
