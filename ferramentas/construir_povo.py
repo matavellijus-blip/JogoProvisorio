@@ -45,6 +45,9 @@ VARIANTES = {
     "menina": {"crianca": True, "sexo": "female", "etnia": {"caucasian": 1.0}, "velho": 0.0, "musculo": 0.5, "peso": 0.42, "camadas": 7, "cabelo": 0.009, "calvo": 0.0,
         "formas": {"head/head-round": 0.4}},
 }
+# Os dois imperadores: os mesmos corpos, com a túnica até o tornozelo.
+VARIANTES["diocleciano"] = {**VARIANTES["homem_b"], "longa": True}
+VARIANTES["maximiano"] = {**VARIANTES["homem_c"], "longa": True}
 
 
 # ---------------------------------------------------------------- roupa
@@ -299,10 +302,10 @@ def pessoa(humana, nome):
         por_expressoes(barba, deltas)
         tris += a.malha("Barba", barba)
     pano = tunica(corpo)
-    de_baixo = saia_longa(corpo) if mulher else saia(corpo, 0.25)
+    de_baixo = saia_longa(corpo) if mulher or ficha.get("longa") else saia(corpo, 0.25)
     cordao, _ = faixa(corpo, ALTURA_DO_CINTO, 0.005, 0.0125)
     roupa = [("tunica_civil", pano), ("tunica_civil", gola(corpo, pano)), ("tunica_civil", de_baixo), ("corda", cordao)]
-    tris += a.malha("Corpo", [(da_pele, maos), (da_pele, canelas(corpo, 0.13 if mulher else 0.33))] + roupa + [("sapato", sapatos(corpo))])
+    tris += a.malha("Corpo", [(da_pele, maos), (da_pele, canelas(corpo, 0.13 if mulher or ficha.get("longa") else 0.33))] + roupa + [("sapato", sapatos(corpo))])
     if not crianca:
         tris += a.malha("Avental", [("avental", avental(corpo, de_baixo))])
     if mulher:

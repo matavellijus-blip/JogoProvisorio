@@ -83,6 +83,7 @@ func _montar_cena() -> void:
 	boneco.inclinacao = -5.0
 	boneco.segurando = 1.0
 	_claridade = Claridade.new()
+	_claridade.no_rosto = false
 	_claridade.forca = 0.45
 	santo.add_child(_claridade)
 	_botao = BotaoDeComandar.new()

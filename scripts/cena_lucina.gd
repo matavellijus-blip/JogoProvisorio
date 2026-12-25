@@ -215,7 +215,7 @@ func _o_sonho() -> void:
 	await _falar(lucina, "por_que_eu", 0.7)
 	await _ver("Ele", 1.9)
 	ele.mudar_humor(0.0, 0.3)
-	ele.sorriso = 0.6
+	ele.sorriso = 0.35
 	await _falar(ele, "porque_voce_vai", 1.2)
 	await _falar(ele, "catacumbas", 1.6)
 	_parar_ambiente("fase_canal")

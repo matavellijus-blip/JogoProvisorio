@@ -5,9 +5,15 @@ extends Node3D
 
 const COR := Color(1.0, 0.95, 0.82)
 
+## De perto, uma luz mansa do lado da câmera, para o rosto não escurecer contra o clarão ou o céu.
+const DE_PERTO := 7.0
+const ALTURA_DO_ROSTO := 1.62
+
 @export var forca := 0.25
+@export var no_rosto := true
 
 var _luz := OmniLight3D.new()
+var _rosto := OmniLight3D.new()
 var _halo := MeshInstance3D.new()
 var _tinta := StandardMaterial3D.new()
 var _pulso := 0.0
@@ -20,6 +26,11 @@ func _ready() -> void:
 	# Acima da cabeça: de dentro do corpo, ela acenderia só o queixo.
 	_luz.position.y = 2.35
 	add_child(_luz)
+	_rosto.light_color = COR
+	_rosto.omni_range = 2.6
+	_rosto.light_specular = 0.2
+	_rosto.visible = false
+	add_child(_rosto)
 	var degrade := Gradient.new()
 	degrade.colors = PackedColorArray([Color(COR, 1.0), Color(COR, 0.42), Color(COR, 0.0)])
 	degrade.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
@@ -65,5 +76,17 @@ func _process(delta: float) -> void:
 	# A luz tem teto e o clarão não: quem está na frente dele vira sombra, em vez de ficar branco.
 	_luz.light_energy = minf(agora * 2.6, 1.8)
 	_luz.omni_range = 4.0 + 2.5 * agora
+	_iluminar_o_rosto(agora)
 	_tinta.albedo_color = Color(COR, clampf(agora * 0.55, 0.0, 1.0))
 	_halo.scale = Vector3.ONE * (0.9 + 0.5 * agora)
+
+
+func _iluminar_o_rosto(agora: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if not no_rosto or camera == null:
+		return
+	var rosto := global_position + Vector3(0, ALTURA_DO_ROSTO, 0)
+	var ate_ela := camera.global_position - rosto
+	_rosto.visible = ate_ela.length() < DE_PERTO
+	_rosto.light_energy = 1.0 * smoothstep(DE_PERTO, DE_PERTO * 0.6, ate_ela.length()) * smoothstep(0.0, 0.4, agora)
+	_rosto.global_position = rosto + Vector3(ate_ela.x, 0, ate_ela.z).normalized() * 1.4 + Vector3(0, 0.35, 0)

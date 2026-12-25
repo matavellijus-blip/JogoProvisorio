@@ -78,9 +78,35 @@ func _paredes() -> void:
 	parede_da_frente(COMECO, FIM, 0, 1.3, DA_FRENTE - 0.05, PORFIRO)
 	var j := COMECO + 2.0
 	while j < FIM - 1.0:
-		parede_da_frente(j - 0.35, j + 0.35, 1.3, 6.3, DA_FRENTE - 0.05, MARMORE_AMARELO)
+		parede_da_frente(j - 0.35, j + 0.35, 1.3, 5.0, DA_FRENTE - 0.05, MARMORE_AMARELO)
+		if j + 5.0 < FIM - 1.0:
+			parede_da_frente(j + 1.1, j + 3.9, 2.0, 3.6, DA_FRENTE - 0.04, MARMORE_VERDE)
+			parede_da_frente(j + 1.35, j + 3.65, 2.25, 3.1, DA_FRENTE - 0.05, MARMORE)
+			parede_da_frente(j + 1.6, j + 3.4, 2.5, 2.6, DA_FRENTE - 0.06, PORFIRO)
 		j += 5.0
+	parede_da_frente(COMECO, FIM, 6.3, 0.7, DA_FRENTE - 0.06, PORFIRO)
+	for y: float in [1.3, 6.2, 7.0]:
+		parede_da_frente(COMECO, FIM, y, 0.1, DA_FRENTE - 0.07, MARMORE_AMARELO)
+	_revestir_a_ponta(COMECO, 1.0, [[-6.2, -2.6], [2.4, 5.9]])
+	_revestir_a_ponta(FIM, -1.0, [[-6.2, -4.4], [1.6, 5.9]])
 	bloco(Rect2(FIM - 0.1, -4.0, 0.1, 5.2), 0.6, 7.4, PORFIRO, false)
+
+
+## Rodapé, quadros, faixa e filetes nas paredes da porta e do trono, como nas outras. "lado" aponta para dentro.
+func _revestir_a_ponta(x: float, lado: float, quadros: Array) -> void:
+	var placa := func(z0: float, z1: float, de_y: float, ate_y: float, grossura: float, cor: Color) -> void:
+		bloco(Rect2(x if lado > 0.0 else x - grossura, z0, grossura, z1 - z0), de_y, ate_y, cor, false)
+	placa.call(FUNDO, DA_FRENTE, 6.3, 7.0, 0.05, PORFIRO)
+	for y: float in [6.2, 7.0]:
+		placa.call(FUNDO, DA_FRENTE, y, y + 0.1, 0.09, OURO)
+	for quadro: Array in quadros:
+		var de: float = quadro[0]
+		var ate: float = quadro[1]
+		placa.call(de - 0.5, ate + 0.5, 0.0, 1.3, 0.05, PORFIRO)
+		placa.call(de - 0.5, ate + 0.5, 1.3, 1.4, 0.09, OURO)
+		placa.call(de, ate, 2.0, 5.6, 0.04, MARMORE_VERDE)
+		placa.call(de + 0.25, ate - 0.25, 2.25, 5.35, 0.06, MARMORE)
+		placa.call(de + 0.5, ate - 0.5, 2.5, 5.1, 0.08, MARMORE_AMARELO)
 
 
 func _estrado() -> void:

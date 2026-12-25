@@ -49,6 +49,7 @@ func _montar_cena() -> void:
 	_estilo.velocidade = PASSO
 	var imperador := _pessoa("Diocleciano", Vector3(SalaDoTrono.X_DO_TRONO - 0.05, SalaDoTrono.ALTO_DO_ESTRADO, 0), PI / 2)
 	imperador.sentado = 1.0
+	imperador.nos_bracos = 1.0
 	imperador.olhar(santo.boneco)
 	_pessoa("Fabiano", Vector3(SalaDoTrono.X_DIANTE + 3.1, 0, -1.3), PI / 2)
 	for i in SalaDoTrono.GUARDAS.size():

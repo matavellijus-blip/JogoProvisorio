@@ -91,6 +91,10 @@ var amarrado := 0.0
 var desfalecido := 0.0
 ## A mão esquerda aberta, apontada para a frente: o gesto de mandar parar.
 var apontando := 0.0
+## Sentado em um trono: 1 = as mãos nos braços dele. "braco_da_cadeira" é a ponta do braço direito, em metros, a partir
+## dos pés: para o lado, para cima e para trás.
+var nos_bracos := 0.0
+var braco_da_cadeira := Vector3(0.52, 0.76, -0.3)
 ## Golpe ou reação de corpo inteiro (ver MovimentosDeLuta). Vazio: valem as poses simples acima.
 var movimento := ""
 ## Em que ponto do movimento ele está: 0 a 1 prepara, 1 a 2 corta, 2 a 3 volta.
@@ -318,6 +322,8 @@ func _posar(delta: float) -> void:
 	if escudo:
 		_posar_escudo()
 	_posar_maos()
+	if nos_bracos > 0.0:
+		_apoiar_nos_bracos()
 	for lado in 2:
 		_cantos[lado].rotation.z = (-0.75 if lado == 0 else 0.75) * sorriso
 	if modelo == null:
@@ -334,6 +340,14 @@ func _posar(delta: float) -> void:
 	elif _apoiado:
 		_apoiado = false
 		_quadril.position.z = 0.0
+
+
+func _apoiar_nos_bracos() -> void:
+	for lado in 2:
+		var sinal := -1.0 if lado == 0 else 1.0
+		var ponto := _quadril.transform.affine_inverse() * (braco_da_cadeira * Vector3(sinal, 1, 1))
+		# A mão direita larga o braço do trono quando ele a estende.
+		_mover_braco(lado, ponto, Vector3(sinal, -0.5, 0.8), nos_bracos * (1.0 - _estender if lado == 1 else 1.0))
 
 
 ## Só no corpo modelado: posição de luta, tronco que gira com o golpe e os pés no chão.

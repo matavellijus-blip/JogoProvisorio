@@ -490,7 +490,7 @@ def trono():
         tubo([babado(i / (n * 3), 1.0) for i in range(n * 3 + 1)], 0.014, o, 6)
     _pano_caido(1.84, 1.84, -1.42, 1.34, 0.02, 4.05, "purpura", 13, 0.06)
     _pano_caido(-0.5, 1.7, -1.42, -1.42, 0.02, 4.02, "purpura", 11, 0.055, (0.36, 1.0))
-    tubo([(1.12 + 0.42 * math.cos(a), 1.47, -1.42 + 0.13 * math.sin(a)) for a in [math.tau * i / 24 for i in range(25)]], 0.025, o, 8)
+    tubo([(1.52 + 0.2 * math.cos(a), 1.47, -1.42 + 0.1 * math.sin(a)) for a in [math.tau * i / 24 for i in range(25)]], 0.025, o, 8)
     return g
 
 
