@@ -14,18 +14,24 @@ const CORPO: Array[Array] = [
 	[0.1, -0.055, 0.047, 0.047, CINZA], [0.12, -0.082, 0.033, 0.035, PESCOCO], [0.142, -0.093, 0.022, 0.024, PESCOCO]]
 const PERTO := 2.6
 const FUGA := 2.6
+const POUSO := 1.7
 
 static var _malhas: Dictionary[String, ArrayMesh] = {}
 
 ## Este não foge de quem chega: só voa quando a cena manda.
 var manso := false
 var voando := false
+## Volta a pousar no mesmo lugar, tempos depois, quando não há ninguém por perto.
+var volta := false
 
 var _cabeca := Node3D.new()
 var _asas: Array[Node3D] = []
 var _fechadas: MeshInstance3D
 var _tempo := randf() * 20.0
 var _voo := 0.0
+var _pouso := 0.0
+var _casa := Vector3.ZERO
+var _frente := 0.0
 var _rumo := Vector3.ZERO
 var _ciscando := 0.0
 var _giro := 0.0
@@ -51,11 +57,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
+	if _pouso > 0.0:
+		_pousar(delta)
+		return
 	if voando:
 		_voar(delta)
 		return
-	var quem := get_tree().get_first_node_in_group("jogador") as Node3D
-	if not manso and quem != null and quem.global_position.distance_to(global_position) < PERTO:
+	var quem := _quem_assusta(1.0)
+	if not manso and quem != null:
 		levantar_voo(signf(global_position.x - quem.global_position.x))
 		return
 	# A cabeça de um pombo anda aos arrancos: para, olha, para.
@@ -72,8 +81,14 @@ func levantar_voo(lado := 1.0) -> void:
 	if voando:
 		return
 	voando = true
+	_voo = 0.0
+	_casa = position
+	_frente = rotation.y
 	_rumo = Vector3((1.0 if lado == 0.0 else lado) * randf_range(1.6, 2.6), randf_range(2.0, 2.8), randf_range(0.3, 0.7))
-	Impacto.som("pombo_voo", -9.0)
+	var ouvinte := get_tree().get_first_node_in_group("jogador") as Node3D
+	var longe := 0.0 if ouvinte == null else ouvinte.global_position.distance_to(global_position)
+	if longe < 12.0:
+		Impacto.som("pombo_voo", (-15.0 if volta else -9.0) - longe)
 	_fechadas.visible = false
 	for asa in _asas:
 		asa.visible = true
@@ -83,16 +98,61 @@ func levantar_voo(lado := 1.0) -> void:
 
 func _voar(delta: float) -> void:
 	_voo += delta
+	if not visible:
+		if _voo > FUGA + 9.0 and _quem_assusta(2.6) == null:
+			_descer()
+		return
 	var embalo := smoothstep(0.0, 0.5, _voo)
 	position += _rumo * (0.35 + 0.9 * embalo) * delta
 	rotation.y = lerp_angle(rotation.y, atan2(-_rumo.x, -_rumo.z), minf(7.0 * delta, 1.0))
 	rotation.x = lerpf(rotation.x, 0.45, minf(8.0 * delta, 1.0))
-	var batida := sin(_voo * 52.0)
+	_bater_as_asas(_voo)
+	if _voo > FUGA:
+		if volta:
+			visible = false
+		else:
+			queue_free()
+
+
+func _descer() -> void:
+	visible = true
+	_pouso = POUSO
+	rotation = Vector3(0.25, atan2(_rumo.x, _rumo.z), 0)
+	position = _casa + _rumo * 1.4
+
+
+## Plana de volta pelo caminho por onde fugiu, abre as asas para frear e as fecha no chão.
+func _pousar(delta: float) -> void:
+	_pouso = maxf(_pouso - delta, 0.0)
+	var falta := _pouso / POUSO
+	position = _casa + _rumo * 1.4 * falta * falta
+	_bater_as_asas(_pouso if falta < 0.45 else 0.0)
+	if _pouso > 0.0:
+		return
+	position = _casa
+	rotation = Vector3(0, _frente, 0)
+	voando = false
+	_fechadas.visible = true
+	for asa in _asas:
+		asa.visible = false
+
+
+## Quem está perto demais: Sebastião de longe, o povo só quando quase pisa.
+func _quem_assusta(folga: float) -> Node3D:
+	var santo := get_tree().get_first_node_in_group("jogador") as Node3D
+	if santo != null and santo.global_position.distance_to(global_position) < PERTO * folga:
+		return santo
+	for alguem: Node3D in get_tree().get_nodes_in_group("povo"):
+		if alguem.visible and alguem.global_position.distance_squared_to(global_position) < folga * folga:
+			return alguem
+	return null
+
+
+func _bater_as_asas(quando: float) -> void:
+	var batida := sin(quando * 52.0)
 	for i in 2:
 		var lado := -1.0 if i == 0 else 1.0
-		_asas[i].rotation = Vector3(0.12 * cos(_voo * 52.0), 0, lado * (0.25 + 0.95 * batida))
-	if _voo > FUGA:
-		queue_free()
+		_asas[i].rotation = Vector3(0.12 * cos(quando * 52.0), 0, lado * (0.25 + 0.95 * batida))
 
 
 func _por(pai: Node3D, nome: String) -> MeshInstance3D:

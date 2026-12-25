@@ -109,6 +109,20 @@ func _preparar_o_ar() -> void:
 	po.position = Vector3(28, 2.4, -0.5)
 	add_child(po)
 	santo.boneco.pisou.connect(func() -> void: Impacto.poeira(santo.boneco.global_position, 0.1))
+	_soltar_os_pombos()
+
+
+## Dois bandos que ciscam na rua, do lado da câmera. Fogem de quem passa e voltam.
+func _soltar_os_pombos() -> void:
+	var sorte := RandomNumberGenerator.new()
+	sorte.seed = 11
+	for bando: Vector3 in [Vector3(20.6, 0.02, 1.5), Vector3(46.5, 0.02, 1.6)]:
+		for i in 6:
+			var pombo := Pombo.new()
+			pombo.position = bando + Vector3(sorte.randf_range(-0.9, 0.9), 0, sorte.randf_range(-0.35, 0.35))
+			pombo.rotation.y = sorte.randf() * TAU
+			pombo.volta = true
+			add_child(pombo)
 
 
 func _por_os_sacos() -> void:

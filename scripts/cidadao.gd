@@ -42,6 +42,11 @@ var _passo := 1.2
 var _virar_no_fim: Variant = null
 
 
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("povo")
+
+
 func _init() -> void:
 	tunica = false
 	pernas_nuas = true
