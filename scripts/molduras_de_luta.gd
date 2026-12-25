@@ -73,6 +73,9 @@ func _draw() -> void:
 		return
 	var treme := Vector2(sin(_tempo * 90.0), cos(_tempo * 70.0)) * 3.0 * _golpe
 	_barra(Vector2(32, 26) + treme, Vector2(388, 20), _vida, _rastro, VIDA.lerp(Color(1, 0.75, 0.65), 0.6 * _golpe))
+	# Amarrado ao poste, por exemplo, ele não tem fôlego a gastar, e a cena esconde essa barra.
+	if not (get_parent().get_node("Folego") as Control).visible:
+		return
 	var folego := santo.folego / santo.estilo.folego
 	var cor := EXAUSTO.lerp(Color(1, 0.8, 0.4), 0.5 + 0.5 * sin(_tempo * 14.0)) if santo.exausto else FOLEGO
 	_barra(Vector2(32, 53), Vector2(308, 11), folego, folego, cor)
