@@ -147,11 +147,29 @@ func _jardim() -> void:
 
 func _longe() -> void:
 	# A cidade do outro lado, atrás da câmera de lado: aparece quando se olha dos degraus para fora.
-	bloco(Rect2(COMECO - 30, 3, 190, 79), -6.5, -6, CALCARIO.darkened(0.2), false)
+	bloco(Rect2(COMECO - 180, 3, 340, 170), -6.5, -6, CALCARIO.darkened(0.2), false)
 	# A frente destes olha para cá, então eles ficam de costas para a câmera de lado.
 	for i in 16:
 		var x := COMECO - 6.0 + 10.2 * i
 		peca("quarteirao_" + "abc"[(i * 2) % 3], Transform3D(Basis(Vector3.UP, PI).scaled(Vector3(1, 1.0 + 0.12 * ((i * 5) % 4), 1)), Vector3(x + 9.6, -6, 30 + 4 * (i % 3))), AO_LONGE, false)
+	# Mais fileiras, cada vez mais longe e com ruas entre elas, até o aqueduto. É o que se vê atrás de Sebastião quando
+	# ele fala aos imperadores.
+	var sorte := RandomNumberGenerator.new()
+	sorte.seed = 303
+	for fila in 4:
+		for i in 17 if fila > 0 else 9:
+			var x := COMECO - 12.0 - 10.6 * i + 9.0 * fila
+			var z := 30.0 + 19.0 * fila + sorte.randf_range(-2.5, 2.5)
+			if sorte.randf() < 0.14:
+				# Um terreiro com pinheiros no lugar de um prédio.
+				for j in 2:
+					coisa("cenario/quartel/pinheiro", Vector3(x + 3.0 + 4.0 * j, -6, z + 2.0 * j), sorte.randf() * TAU, sorte.randf_range(1.0, 1.35))
+				continue
+			var de_lado := sorte.randf() < 0.25
+			var giro := Basis(Vector3.UP, PI if not de_lado else PI / 2)
+			peca("quarteirao_" + "abc"[sorte.randi() % 3], Transform3D(giro.scaled_local(Vector3(1, sorte.randf_range(0.8, 1.35), 1)), Vector3(x + (9.6 if not de_lado else 0.0), -6, z)), AO_LONGE, false)
+	for i in 40:
+		peca("arco_do_aqueduto", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 1.25), Vector3(COMECO - 150.0 + 11.25 * i, -6, 118)), {}, false)
 	for i in 9:
 		var x := COMECO + 9.0 * i
 		peca("quarteirao_" + "bca"[i % 3], Transform3D(Basis.from_scale(Vector3(1, 1.0 + 0.1 * (i % 2), 1)), Vector3(x, altura_em(x) - 1.6, -21 - 2 * (i % 2))), AO_LONGE, false)
