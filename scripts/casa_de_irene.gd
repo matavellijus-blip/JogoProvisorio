@@ -17,7 +17,8 @@ const FUNDO := -2.7
 const TETO := 3.0
 const Y_DO_ALTO := 4.0
 ## Casa simples, mas bem cuidada: chão de terra batida e paredes sem buraco.
-const PISO := Color(0.47, 0.34, 0.25)
+## Cacos de telha moídos na cal, alisados com o uso.
+const PISO := Color(0.44, 0.33, 0.27)
 const CAIADA := Color(0.72, 0.64, 0.53)
 const BARRA_DELA := Color(0.46, 0.22, 0.17)
 
@@ -27,7 +28,7 @@ const BARRA_DELA := Color(0.46, 0.22, 0.17)
 
 
 func _ready() -> void:
-	_da_casa = {PISO: "chao_batido", CAIADA: "reboco_de_dentro", BARRA_DELA: "reboco_de_dentro"}
+	_da_casa = {PISO: "chao_de_caco", CAIADA: "reboco_de_dentro", BARRA_DELA: "reboco_de_dentro"}
 	comecar()
 	_quarto()
 	_moveis()
