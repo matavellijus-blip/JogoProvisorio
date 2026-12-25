@@ -311,6 +311,8 @@ func _pendurar_o_corpo() -> void:
 	_corpo.desfalecido = 1.0
 	_corpo.membro("coxa_e").rotation.z = 0.3
 	_corpo.membro("braco_d").rotation.z = 0.35
+	_corpo.sujar(1.0)
+	_corpo.ensanguentar(0.85)
 	if Ajustes.sem_sangue:
 		return
 	for i in 13:
