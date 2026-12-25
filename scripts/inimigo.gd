@@ -612,6 +612,7 @@ func _soltar_golpe(alvo: Santo) -> void:
 		virote.direcao = direcao
 		virote.dano = ataque.dano
 		virote.lanca = ataque.lanca
+		virote.modelado = boneco != null and boneco.modelo != null
 		get_parent().add_child(virote)
 		virote.global_position = global_position + Vector3(direcao * 0.9, 1.1, 0)
 

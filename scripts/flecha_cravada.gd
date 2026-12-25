@@ -12,6 +12,11 @@ const FERIDAS: Array[Array] = [
 	["", Vector3(0.0, 0.05, -0.07)], ["coxa_e", Vector3(0.03, -0.04, -0.04)]]
 
 
+## Onde a haste acaba, no modelo.
+const PONTA := -0.665
+
+static var _de_guerra: ArrayMesh
+
 var _voo: Tween
 
 
@@ -22,10 +27,37 @@ static func ferida(quem: Combatente, numero: int) -> Vector3:
 
 
 func _init() -> void:
-	var flecha := (load("res://arte/modelos/armas/flecha.gltf") as PackedScene).instantiate() as Node3D
+	var flecha := haste()
 	flecha.position.z = 0.35
-	CorpoModelado.vestir(flecha)
 	add_child(flecha)
+
+
+## A flecha modelada. A de treino tem uma bola de pano amarrada na ponta; a de guerra, um ferro.
+static func haste(de_treino := false) -> Node3D:
+	var flecha := (load("res://arte/modelos/armas/flecha.gltf") as PackedScene).instantiate() as Node3D
+	CorpoModelado.vestir(flecha)
+	if de_treino:
+		return flecha
+	for no: MeshInstance3D in flecha.find_children("*", "MeshInstance3D", true, false):
+		if _de_guerra == null:
+			_de_guerra = no.mesh.duplicate() as ArrayMesh
+			for i in range(_de_guerra.get_surface_count() - 1, -1, -1):
+				if _de_guerra.surface_get_material(i).resource_name in ["pano", "corda"]:
+					_de_guerra.surface_remove(i)
+		no.mesh = _de_guerra
+	var ferro := CylinderMesh.new()
+	ferro.top_radius = 0.0
+	ferro.bottom_radius = 0.011
+	ferro.height = 0.075
+	ferro.radial_segments = 4
+	ferro.rings = 1
+	ferro.material = Mercado.material("ferro")
+	var ponta := MeshInstance3D.new()
+	ponta.mesh = ferro
+	ponta.rotation.x = -PI / 2.0
+	ponta.position.z = PONTA
+	flecha.add_child(ponta)
+	return flecha
 
 
 func voar(ate: Vector3, duracao: float) -> void:

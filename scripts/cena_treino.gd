@@ -556,6 +556,7 @@ func _atirar() -> void:
 	_flecha.dano = 9
 	_flecha.velocidade = VELOCIDADE_DA_FLECHA
 	_flecha.ponta_de_pano = true
+	_flecha.modelado = true
 	_flecha.chegou_ao_santo.connect(_ao_chegar_flecha)
 	add_child(_flecha)
 	_flecha.global_position = Vector3(X_DO_ARQUEIRO - 0.8, 1.15, 0)

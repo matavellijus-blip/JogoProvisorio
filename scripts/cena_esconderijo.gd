@@ -29,7 +29,7 @@ var _dos_trechos: Array[Array] = [[], [], []]
 var _da_primeira: Array[Inimigo] = []
 var _da_segunda: Array[Inimigo] = []
 var _tocha: Lampada
-var _pombos: Array[Node3D] = []
+var _pombos: Array[Pombo] = []
 
 @onready var _caminho: CaminhoDoPalacio = $Caminho
 @onready var _sotao: Sotao = $Sotao
@@ -150,12 +150,12 @@ func _criar_pontos() -> void:
 
 
 func _criar_pombos() -> void:
-	for i in 5:
-		var pombo := Node3D.new()
-		Adereco._bloco(pombo, Vector3(0.09, 0.08, 0.17), Vector3(0, 0.07, 0), Color(0.62, 0.64, 0.7))
-		Adereco._bloco(pombo, Vector3(0.055, 0.06, 0.055), Vector3(0, 0.14, -0.08), Color(0.42, 0.48, 0.52))
-		pombo.position = Vector3(171.0 + 1.6 * i, 11.4 if i % 2 == 0 else 9.0, -1.75)
-		pombo.rotation.y = 1.3 * i
+	# O primeiro fica em cima da porta do sótão até Valente precisar dele. Os outros ciscam no patamar.
+	for onde: Vector3 in [Vector3(178.0, 11.55, -2.0), Vector3(178.7, 11.55, -2.0), Vector3(169.6, 9.0, -1.4), Vector3(170.1, 9.0, -1.0), Vector3(173.2, 9.0, -1.5), Vector3(175.6, 9.0, -1.2), Vector3(176.0, 9.0, -1.55)]:
+		var pombo := Pombo.new()
+		pombo.position = onde
+		pombo.rotation.y = 1.3 * _pombos.size()
+		pombo.manso = onde.y > 11.0
 		add_child(pombo)
 		_pombos.append(pombo)
 
@@ -555,6 +555,9 @@ func _so_um_homem() -> void:
 	# Um tempo longo.
 	await _esperar(2.6)
 	ele.olhar(Vector3(166, 9.6, 0))
+	if is_instance_valid(_pombos[0]):
+		_pombos[0].levantar_voo(-1.0)
+		await _esperar(0.5)
 	await _falar(ele, "so_pombo", 0.7)
 	marcou.emit("so_pombo")
 	await ele.soltar(0.4)

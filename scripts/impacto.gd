@@ -4,7 +4,7 @@ extends Node
 signal tremor_pedido(forca: float)
 signal aproximacao_pedida(duracao: float)
 
-const NOMES_SONS: Array[String] = ["golpe", "acerto", "bloqueio", "parry", "execucao", "passo", "escudo", "madeira", "queda",
+const NOMES_SONS: Array[String] = ["pombo_voo", "golpe", "acerto", "bloqueio", "parry", "execucao", "passo", "escudo", "madeira", "queda",
 	"quartel_escudos", "quartel_embola"]
 const SANGUE := Color(0.5, 0.02, 0.02)
 const LASCA := Color(0.72, 0.55, 0.36)
