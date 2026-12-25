@@ -21,6 +21,8 @@ instance uniform float poeira : hint_range(0.0, 1.0), instance_index(4) = 0.4;
 instance uniform float assento : instance_index(6) = 0.0;
 /// Tiras de linho limpo enroladas no peito e num dos braços, por cima da túnica.
 instance uniform float enfaixado : hint_range(0.0, 1.0), instance_index(7) = 0.0;
+/// Sangue que encharca o tronco, a partir das costas e dos ombros.
+instance uniform float ensanguentado : hint_range(0.0, 1.0), instance_index(8) = 0.0;
 
 varying vec3 feitio;
 
@@ -88,7 +90,20 @@ void fragment() {
 	AO = mix(0.35, 1.0, feitio.r);
 	AO_LIGHT_AFFECT = 0.45;
 	float suja = poeira * (smoothstep(0.35, 1.0, feitio.b) * 0.7 + smoothstep(0.35, 0.95, media) * 0.16);
+	// Quem rolou no chão tem terra na roupa inteira, e não só na barra.
+	suja += smoothstep(0.75, 1.0, poeira) * smoothstep(0.38, 0.66, 0.55 * media + 0.45 * grande) * 0.55;
 	cor = mix(cor, vec3(0.45, 0.35, 0.25) * (0.7 + 0.5 * t), clamp(suja, 0.0, 0.75));
+	float molhado = 0.0;
+	if (ensanguentado > 0.0) {
+		float onde = smoothstep(0.5, 0.7, UV2.y) * (feitio.g > 0.5 ? 0.62 : 1.0);
+		float encharca = 0.5 * grande + 0.32 * media + 0.18 * texture(ruido, UV * 9.0).r;
+		float limite = 1.0 - ensanguentado * onde * 0.72;
+		molhado = smoothstep(limite, limite + 0.05, encharca + 0.12);
+		// A orla é mais clara, onde o pano só puxou a umidade.
+		float orla = smoothstep(limite - 0.05, limite + 0.01, encharca + 0.12);
+		cor = mix(cor, cor * vec3(0.72, 0.36, 0.3), orla);
+		cor = mix(cor, vec3(0.2, 0.012, 0.014) * (0.55 + 0.7 * t), molhado * 0.93);
+	}
 	ALBEDO = cor;
 	float h = texture(ruido, UV * vec2(2.4, 1.1)).r;
 	float hx = texture(ruido, UV * vec2(2.4, 1.1) + vec2(0.006, 0.0)).r;
@@ -97,7 +112,7 @@ void fragment() {
 	n.xy += vec2(h - hx, h - hy) * 0.4;
 	NORMAL_MAP = n * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = forca;
-	ROUGHNESS = 0.92;
-	SPECULAR = 0.22;
+	ROUGHNESS = mix(0.92, 0.5, molhado);
+	SPECULAR = mix(0.22, 0.4, molhado);
 	BACKLIGHT = cor * 0.12;
 }

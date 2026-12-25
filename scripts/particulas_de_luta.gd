@@ -42,8 +42,8 @@ static func estilhacos(cor: Color, quantidade: int, lado: float, riscos: bool) -
 static func gotas(cor: Color, quantidade: int, lado: float) -> CPUParticles3D:
 	var p := estilhacos(cor, quantidade, lado, false)
 	var malha := SphereMesh.new()
-	malha.radius = 0.012
-	malha.height = 0.034
+	malha.radius = 0.006
+	malha.height = 0.026
 	malha.radial_segments = 8
 	malha.rings = 4
 	var material := StandardMaterial3D.new()

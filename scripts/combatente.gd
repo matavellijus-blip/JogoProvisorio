@@ -154,6 +154,12 @@ func sujar(quanto: float) -> void:
 		_corpo_modelado.usar_na_roupa("Corpo", {"poeira": quanto})
 
 
+## Sangue que encharca a túnica, no tronco: 0 = nenhum, 1 = quase inteira. Só no corpo modelado.
+func ensanguentar(quanto: float) -> void:
+	if _corpo_modelado != null and not Ajustes.sem_sangue:
+		_corpo_modelado.usar_na_roupa("Corpo", {"ensanguentado": quanto})
+
+
 ## O cinto com a fivela, que era a marca do soldado.
 func mostrar_cinto(sim: bool) -> void:
 	_cinto.visible = sim

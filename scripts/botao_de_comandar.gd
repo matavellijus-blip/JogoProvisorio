@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var meio := Vector2(size.x / 2.0, size.y - 262.0)
+	var meio := Vector2(size.x - 190.0, size.y - 190.0)
 	var brilho := 0.75 + 0.25 * sin(_tempo * 2.4)
 	for i in 5:
 		draw_circle(meio, LADO * (0.62 + 0.13 * i), Color(COR, 0.07 * brilho))

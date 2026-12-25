@@ -55,10 +55,10 @@ func _tomadas() -> Dictionary:
 		"Bastao": [Vector3(x - 0.3, y + 1.2, 1.9), Vector3(x + 1.0, y + 0.5, -1.2), 46.0],
 		"Oficial": [Vector3(x - 1.1, y + 1.7, 2.6), Vector3(x + 1.5, y + 1.2, -2.0), 48.0],
 		"Ordem": [Vector3(X_DE_VALENTE + 4.3, y + 1.65, -0.7), Vector3(X_DE_VALENTE + 3.8, y + 1.45, -3.0), 44.0],
-		"DePe": [Vector3(x - 1.9, y + 1.5, 3.3), Vector3(x + 0.1, y + 1.1, 0), 46.0],
-		"DeJoelhos": [Vector3(x + 1.5, y + 1.15, 2.9), Vector3(x + 0.05, y + 0.72, 0), 44.0],
-		"DeQuatro": [Vector3(x + 2.2, y + 0.62, 2.0), Vector3(x + 0.3, y + 0.5, -0.05), 42.0],
-		"NoChao": [Vector3(x + 1.3, y + 0.55, 2.5), Vector3(x + 0.3, y + 0.3, 0), 42.0],
+		"DePe": [Vector3(x - 0.9, y + 1.25, 3.4), Vector3(x + 0.0, y + 1.0, 0), 44.0],
+		"DeJoelhos": [Vector3(x + 1.7, y + 0.95, 2.4), Vector3(x + 0.05, y + 0.72, 0), 42.0],
+		"DeQuatro": [Vector3(x + 2.0, y + 0.42, 1.75), Vector3(x + 0.35, y + 0.45, -0.05), 40.0],
+		"NoChao": [Vector3(x + 1.5, y + 0.42, 2.0), Vector3(x + 0.35, y + 0.3, 0), 42.0],
 		"Sair": [Vector3(x + 5.2, y + 0.75, 2.75), Vector3(x + 4.4, y + 0.6, 0.2), 42.0],
 		"Olhar": [Vector3(x + 1.7, y + 1.5, 2.4), Vector3(x, y + 1.1, 0), 42.0],
 		"Depois": [Vector3(x + 0.6, y + 1.5, 5.2), Vector3(x + 0.1, y + 0.5, -0.4), 46.0],
@@ -336,6 +336,8 @@ func _golpes() -> void:
 	_batendo = true
 	_camera.sacode = 1.0
 	santo.boneco.mudar_humor(0.35, 2.0)
+	_luz_agora = 0.6
+	santo.boneco.olhar(Vector3(X_DO_FIM + 3.0, Palatino.Y_DO_ALTO + 1.2, 1.6))
 	_fechar_a_roda()
 	if Ajustes.martirio_escuro:
 		_escuro = true
@@ -359,7 +361,7 @@ func _fechar_a_roda() -> void:
 	for i in QUEM_BATE:
 		var quem: Cidadao = perto[i]
 		# Ninguém fica entre ele e a câmera.
-		var volta := lerpf(-0.2, PI + 0.2, float(i) / (QUEM_BATE - 1))
+		var volta := lerpf(0.3, PI + 0.04, float(i) / (QUEM_BATE - 1))
 		var onde := Vector3(MEIO + cos(volta) * RODA.x, Palatino.Y_DO_ALTO, -sin(volta) * RODA.y)
 		_mandar(quem, [onde], 1.3, Vector3(MEIO, Palatino.Y_DO_ALTO, 0))
 		quem.olhar(santo.boneco)
@@ -547,12 +549,13 @@ func _apanhar(quem: Cidadao, onde: Vector2, forca: float, movimento: String) -> 
 	boneco.levar_pancada(forca * (-1.3 if postura != Postura.DE_JOELHOS or lado < 0.0 else 1.0))
 	if not _escuro:
 		Impacto.tremer(0.3 * forca)
-	Impacto.espirrar(boneco.ponto_das_costas(onde.x, onde.y), Impacto.SANGUE, roundi(9 * forca), -lado)
+	Impacto.espirrar(boneco.ponto_das_costas(onde.x, onde.y), Impacto.SANGUE, roundi(18 * forca), -lado)
 	Impacto.poeira(boneco.ponto_das_costas(onde.x, onde.y), 0.18)
-	_luz_agora += 0.05
-	_claridade.pulsar(0.25 + 0.02 * golpes, 0.5)
+	_luz_agora = minf(_luz_agora + 0.006, 0.8)
+	_claridade.pulsar(0.2, 0.5)
 	if golpes > 1:
 		_ferir_as_costas(onde)
+	boneco.ensanguentar(minf(0.12 + 0.024 * golpes, 0.85))
 	if golpes % 3 == 0:
 		_ferir(golpes)
 	match postura:
@@ -697,6 +700,7 @@ func _depois() -> void:
 	santo.tirar_controle()
 	_reagir({"ajoelhado": 1.0, "de_quatro": 1.0, "de_brucos": 1.0, "cotovelos_cedem": 1.0, "inclinacao": 0.0, "segurando": 0.0, "apontando": 0.0}, 0.01)
 	boneco.sujar(1.0)
+	boneco.ensanguentar(0.85)
 	if _roda.is_empty():
 		_fechar_a_roda()
 	if is_instance_valid(_claridade):
