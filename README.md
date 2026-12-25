@@ -77,6 +77,11 @@ Abra o projeto no Godot e aperte F5 para a arena dos estilos. Para a fase de mov
 - Violência reduzida, ainda sem menu: o arquivo `ajustes.cfg`, na pasta de dados do jogo (no Godot: Projeto > Abrir Pasta de Dados do Usuário), aceita `[violencia]` com `sem_sangue=true` e `martirio_escuro=true`, e `[comandos]` com `segurar_para_resistir=true`. Tudo começa desligado. Ver `scripts/ajustes.gd`.
 - Testes: `testes/robo_NOME.tscn` joga cada cena, e `testes/robo_da_fase.tscn` confere que as doze cenas se encadeiam, do treino ao resgate do corpo.
 
+## Vozes
+- Cada fala procura sozinha o seu áudio em `audio/vozes/<cena>/<fala>.ogg`. A lista do que gravar e o passo a passo estão em `audio/vozes/LEIA-ME.md`.
+- Som: o canal `Vozes` leva as falas, e o canal `Jogo`, todo o resto, que abaixa enquanto alguém fala. Ver `scripts/vozes.gd`.
+- Teste: `godot --headless res://testes/robo_vozes.tscn` (sem `--fixed-fps`).
+
 ## Cinemáticas
 - `cenas/casa.tscn`: cenas 1 e 2 do roteiro, com a casa e o quintal já com texturas (personagens e ônibus ainda em blocos), da cozinha até o último banco do ônibus. Abra a cena no Godot e aperte F6. No fim, ela passa sozinha para a viagem.
 - `cenas/viagem.tscn`: cena 3 do roteiro, a viagem de ônibus e a chegada à catedral, até Raphael descer por último. Também pode ser aberta sozinha com F6.

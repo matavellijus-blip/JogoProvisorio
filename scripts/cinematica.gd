@@ -80,7 +80,7 @@ func _escurecer(duracao: float) -> void:
 
 
 func _esperar(segundos: float) -> void:
-	await get_tree().create_timer(segundos, false).timeout
+	await get_tree().create_timer(maxf(segundos, 0.0), false).timeout
 
 
 func _som(nome: String, volume: float) -> void:

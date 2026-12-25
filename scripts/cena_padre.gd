@@ -388,7 +388,7 @@ func _duracao_da_conversa() -> float:
 func _ajustar_passo() -> void:
 	while raphael.no_controle:
 		var falta := LUGAR_DA_BENCAO.x - 1.6 - raphael.global_position.x
-		raphael.passo = clampf(falta / maxf(_fim_da_conversa - _tempo, 0.1), 0.95, 1.9)
+		raphael.passo = clampf(falta / maxf(_fim_da_conversa - _tempo, 0.1), 0.7, 1.9)
 		await get_tree().process_frame
 
 
@@ -423,10 +423,10 @@ func _bencao() -> void:
 	await _esperar(2.2)
 	corpo.olhar(_testa() + ceu.rumo_do_sol() * 6.0)
 	_comecar_fala(padre, "bencao", false)
-	await _esperar(ATE_A_PALAVRA)
+	await _esperar(legenda.momento(FalasPadre.FALAS["bencao"], ATE_A_PALAVRA))
 	_luz_na_testa()
 	_mostrar_titulo()
-	await _esperar(legenda.duracao(FalasPadre.FALAS["bencao"]) - ATE_A_PALAVRA + 0.6)
+	await _esperar(legenda.duracao(FalasPadre.FALAS["bencao"]) - legenda.momento(FalasPadre.FALAS["bencao"], ATE_A_PALAVRA) + 0.6)
 	_terminar_fala()
 	padre.soltar(1.0)
 	await _esperar(0.9)
@@ -491,19 +491,19 @@ func _acolhida() -> void:
 	_camera.mover($Tomadas/AltarMaisPerto, 14.0)
 	await _falar(padre, "bem_vindos", 0.3)
 	_comecar_fala(padre, "exposicao", false)
-	await _esperar(3.6)
+	await _esperar(legenda.momento(FalasPadre.FALAS["exposicao"], 3.6))
 	_camera.mover($Tomadas/Obras, 3.8)
-	await _esperar(legenda.duracao(FalasPadre.FALAS["exposicao"]) - 3.6)
+	await _esperar(legenda.duracao(FalasPadre.FALAS["exposicao"]) - legenda.momento(FalasPadre.FALAS["exposicao"], 3.6))
 	_terminar_fala()
 	await _falar(padre, "santos", 0.8)
 	_camera.mover($Tomadas/OlhosDeRaphael, 4.2)
 	await _falar(padre, "nasceram_santos", 0.5)
 	_comecar_fala(padre, "praca", false)
-	await _esperar(2.3)
+	await _esperar(legenda.momento(FalasPadre.FALAS["praca"], 2.3))
 	marcou.emit("levanta_os_olhos")
 	corpo.olhar(padre)
 	corpo.mudar_humor(0.0, 0.8)
-	await _esperar(legenda.duracao(FalasPadre.FALAS["praca"]) - 2.3)
+	await _esperar(legenda.duracao(FalasPadre.FALAS["praca"]) - legenda.momento(FalasPadre.FALAS["praca"], 2.3))
 	_terminar_fala()
 	await _esperar(1.1)
 	_camera.mover($Tomadas/AltarMaisPerto, 4.5)

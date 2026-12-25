@@ -274,7 +274,8 @@ func _posar_cabeca(delta: float) -> void:
 	_cabeca.rotation.y = lerpf(_cabeca.rotation.y, giro, suavidade)
 	_cabeca.rotation.x = lerpf(_cabeca.rotation.x, inclinacao, suavidade)
 	_cabeca.rotation.z = -0.5 * _encostar
-	_boca.scale.y = 1.0 + (absf(sin(_tempo * 11.0)) * 3.0 if falando else 0.0)
+	var boca := Vozes.boca() if Vozes.soando() else absf(sin(_tempo * 11.0))
+	_boca.scale.y = 1.0 + (boca * 3.0 if falando else 0.0)
 	for lado in 2:
 		_sobrancelhas[lado].rotation.z = (1.0 if lado == 0 else -1.0) * 0.4 * humor
 

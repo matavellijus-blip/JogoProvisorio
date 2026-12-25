@@ -27,6 +27,7 @@ var _tempo := 0.0
 var _peso_do_balanco := 1.0
 var _foco := CameraAttributesPractical.new()
 ## Distância em que o desfoque começa, tamanho da passagem e força.
+var _rumo_do_destino := 0.0
 var _foco_inicial := Vector3.ZERO
 var _tem_foco := false
 
@@ -55,7 +56,8 @@ func mover(nova: Camera3D, duracao: float, orbitar := false, sentido := 0, ancor
 	_giro_do_alvo = _giro_no_mundo(nova).y
 	_curva = _com_sentido(angle_difference(_giro.y, _giro_do_alvo), sentido)
 	var destino := _lugar(nova) - _lugar(_ancora)
-	_volta = _com_sentido(angle_difference(_angulo(_desvio), _angulo(destino)), sentido)
+	_rumo_do_destino = _angulo(destino)
+	_volta = _com_sentido(angle_difference(_angulo(_desvio), _rumo_do_destino), sentido)
 	# Espera pelo tempo, porque um movimento novo pode interromper este.
 	await get_tree().create_timer(duracao, false).timeout
 
@@ -84,7 +86,8 @@ func _atualizar() -> void:
 		var destino := _posicao - centro
 		if _orbitar:
 			var raio := lerpf(Vector2(_desvio.x, _desvio.z).length(), Vector2(destino.x, destino.z).length(), suave)
-			var angulo := _angulo(_desvio) + _volta * suave
+			# A âncora pode andar no meio do caminho, e o destino gira em torno dela: sem isto, a câmera pula no fim.
+			var angulo := _angulo(_desvio) + (_volta + angle_difference(_rumo_do_destino, _angulo(destino))) * suave
 			_posicao = centro + Vector3(sin(angulo) * raio, lerpf(_desvio.y, destino.y, suave), cos(angulo) * raio)
 		else:
 			_posicao = centro + _desvio.lerp(destino, suave)

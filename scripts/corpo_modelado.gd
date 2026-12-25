@@ -214,6 +214,8 @@ func _animar_rosto(delta: float) -> void:
 		# Sílabas de tamanhos diferentes, com pausas curtas.
 		var silaba := absf(sin(_tempo * 9.0 + 1.3 * sin(_tempo * 2.7)))
 		abrir = clampf(silaba * (0.55 + 0.45 * sin(_tempo * 3.9)) + 0.12, 0.0, 1.0)
+		if Vozes.soando():
+			abrir = Vozes.boca()
 	_boca = lerpf(_boca, abrir, minf(22.0 * delta, 1.0))
 	var fechado := 0.0
 	if _tempo > _piscar_em:
