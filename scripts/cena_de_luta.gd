@@ -80,6 +80,9 @@ func _preparar() -> void:
 	_interacoes.pausado = true
 	_travar([])
 	_barras.visible = false
+	var molduras := MoldurasDeLuta.new()
+	molduras.santo = santo
+	_barras.add_child(molduras)
 	_icones = IconesDeLuta.new()
 	_barras.add_child(_icones)
 	var tomadas := _tomadas()

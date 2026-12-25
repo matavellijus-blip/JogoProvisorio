@@ -14,6 +14,7 @@ descanso = 1.7
 dispara_virote = true
 lanca = true
 de = 3.2
+movimento = "arremesso"
 
 [sub_resource type="Resource" id="golpe2"]
 script = ExtResource("2")
@@ -24,6 +25,7 @@ avanco = 5.0
 dano = 20
 descanso = 1.0
 ate = 3.2
+movimento = "estocada"
 
 [resource]
 script = ExtResource("1")

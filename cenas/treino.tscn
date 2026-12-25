@@ -218,6 +218,7 @@ script = ExtResource("lateral")
 alvo = NodePath("../Sebastiao")
 deslocamento = Vector3(0, 1.45, 8.8)
 fov_perto = 27.0
+enquadrar_a_luta = true
 tremor_suave = true
 
 [node name="Camera" type="Camera3D" parent="."]

@@ -23,6 +23,7 @@ avanco = 4.0
 dano = 12
 descanso = 1.1
 ate = 2.6
+movimento = "pontape"
 
 [resource]
 script = ExtResource("1")

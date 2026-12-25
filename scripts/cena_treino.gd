@@ -139,6 +139,9 @@ func _preparar() -> void:
 	santo.recebeu.connect(_ao_receber)
 	santo.morreu.connect(_ao_ser_derrotado)
 	santo.agarrou.connect(_ao_agarrar)
+	var molduras := MoldurasDeLuta.new()
+	molduras.santo = santo
+	_barras.add_child(molduras)
 	recruta.leu_o_corte.connect(func() -> void: _lido_ate = _tempo + 2.2)
 	sentinela.percebeu.connect(_ao_ser_percebido)
 	_voluntario.atingido.connect(_ao_atingir_valente)

@@ -12,6 +12,7 @@ avanco = 6.5
 dano = 24
 descanso = 0.95
 frequencia = 0.7
+movimento = "machadada"
 
 [sub_resource type="Resource" id="golpe2"]
 script = ExtResource("2")
@@ -23,6 +24,7 @@ dano = 40
 pesado = true
 descanso = 1.3
 frequencia = 0.3
+movimento = "carregado"
 
 [resource]
 script = ExtResource("1")
