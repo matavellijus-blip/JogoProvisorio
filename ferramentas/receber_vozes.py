@@ -3,6 +3,8 @@
 Uso: python ferramentas/receber_vozes.py PASTA_COM_OS_AUDIOS
 
 Cada arquivo precisa ter no nome o código da lista (audio/vozes/lista.json), como "SEB-01.mp3" ou "seb_01 final.wav".
+Um arquivo com várias falas seguidas da mesma voz leva o primeiro e o último código: "SEB-01 a SEB-10.mp3". O programa
+o divide nas pausas, comparando a duração de cada pedaço com o tamanho do texto. Convém ouvir as falas divididas.
 O programa corta o silêncio das pontas, deixa todas as vozes no mesmo volume e grava em audio/vozes/<cena>/<fala>.ogg.
 Com duas gravações do mesmo código, vale a mais nova. No fim, diz o que ainda falta. Precisa de numpy e do ffmpeg.
 """
@@ -53,16 +55,58 @@ def preparar(som, volume):
     return som.astype(np.float32)
 
 
+def dividir(som, letras):
+    """Corta uma gravação com várias falas. Escolhe as pausas mais longas que dão a cada texto uma duração plausível."""
+    quadro = TAXA // 100
+    forca = np.sqrt(np.mean(som[: len(som) // quadro * quadro].reshape(-1, quadro) ** 2, axis=1))
+    voz = np.flatnonzero(forca > forca.max() * 10 ** (SILENCIO / 20))
+    if not len(voz):
+        raise ValueError("áudio vazio")
+    saltos = np.flatnonzero(np.diff(voz) > 15)
+    if len(saltos) < len(letras) - 1:
+        raise ValueError("só %d pausas para %d falas" % (len(saltos), len(letras)))
+    # Cada trecho começa em inicios[i] e termina em fins[i]; uma fala junta um ou mais trechos vizinhos.
+    inicios = np.concatenate([[voz[0]], voz[saltos + 1]])
+    fins = np.concatenate([voz[saltos], [voz[-1]]]) + 1
+    pausas = np.concatenate([(inicios[1:] - fins[:-1]) / 100, [0.0]])
+    esperado = np.array(letras, float) + 5
+    esperado *= sum(fins - inicios) / 100 / esperado.sum()
+    n, m = len(letras), len(inicios)
+    custo = np.full((n + 1, m + 1), np.inf)
+    veio = np.zeros((n + 1, m + 1), int)
+    custo[0, 0] = 0.0
+    for fala in range(1, n + 1):
+        for fim in range(fala, m + 1):
+            comecos = np.arange(fala - 1, fim)
+            duracao = (fins[fim - 1] - inicios[comecos]) / 100
+            contas = custo[fala - 1, comecos] + 4 * np.log(duracao / esperado[fala - 1]) ** 2 - 2 * min(pausas[fim - 1], 1.5)
+            melhor = int(np.argmin(contas))
+            custo[fala, fim], veio[fala, fim] = contas[melhor], comecos[melhor]
+    cortes, fim = [], m
+    for fala in range(n, 0, -1):
+        comeco = veio[fala, fim]
+        cortes.append((inicios[comeco], fins[fim - 1]))
+        fim = comeco
+    folga = 7
+    return [som[max(a - folga, 0) * quadro : (b + folga) * quadro].copy() for a, b in reversed(cortes)]
+
+
 def gravar(som, destino):
     destino.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(TAXA), "-ac", "1", "-i", "-",
                     "-c:a", "libvorbis", "-q:a", "5", "-map_metadata", "-1", str(destino)], input=som.tobytes(), check=True)
 
 
-def receber(fala, arquivo):
+def abrir(arquivo, falas):
+    """O som de cada fala do arquivo."""
+    som = ler(arquivo)
+    return [som] if len(falas) == 1 else dividir(som, [len(fala["dizer"]) for fala in falas])
+
+
+def receber(fala, arquivo, som):
     """Devolve o que foi feito e o que conferir."""
     try:
-        som = preparar(ler(arquivo), fala.get("volume", 0))
+        som = preparar(som, fala.get("volume", 0))
         gravar(som, RAIZ / (fala["chave"] + ".ogg"))
     except (ValueError, subprocess.CalledProcessError) as erro:
         return "", "%s: %s" % (arquivo.name, erro)
@@ -80,15 +124,26 @@ def main(pasta):
     escolhidos = {}
     problemas = []
     arquivos = [a for a in Path(pasta).rglob("*") if a.suffix.lower() in TIPOS]
+    codigos = list(falas)
     for arquivo in sorted(arquivos, key=lambda a: a.stat().st_mtime):
-        achado = re.search(r"(?<![A-Za-z])([A-Za-z]{3})[-_ ]?(\d{2})(?!\d)", arquivo.stem)
-        codigo = "%s-%s" % (achado[1].upper(), achado[2]) if achado else ""
-        if codigo not in falas:
+        achados = ["%s-%s" % (voz.upper(), numero) for voz, numero in
+                   re.findall(r"(?<![A-Za-z])([A-Za-z]{3})[-_ ]?(\d{2})(?!\d)", arquivo.stem)]
+        achados = [codigo for codigo in achados if codigo in falas]
+        if not achados:
             problemas.append("%s: o nome não tem um código da lista" % arquivo.name)
-        else:
-            escolhidos[codigo] = arquivo
+            continue
+        voz = achados[0][:3]
+        bloco = [c for c in codigos if c[:3] == voz and achados[0] <= c <= achados[-1]]
+        if achados[-1][:3] != voz or not bloco:
+            problemas.append("%s: os dois códigos precisam ser da mesma voz, em ordem" % arquivo.name)
+            continue
+        try:
+            for codigo, som in zip(bloco, abrir(arquivo, [falas[c] for c in bloco])):
+                escolhidos[codigo] = (arquivo, som)
+        except (ValueError, subprocess.CalledProcessError) as erro:
+            problemas.append("%s: %s" % (arquivo.name, erro))
     with ThreadPoolExecutor() as grupo:
-        for linha, problema in grupo.map(lambda par: receber(falas[par[0]], par[1]), sorted(escolhidos.items())):
+        for linha, problema in grupo.map(lambda par: receber(falas[par[0]], *par[1]), sorted(escolhidos.items())):
             if linha:
                 print(linha)
             if problema:
