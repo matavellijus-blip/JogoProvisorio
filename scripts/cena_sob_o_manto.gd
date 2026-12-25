@@ -634,10 +634,10 @@ func _suplica() -> void:
 	tranquilino.estender_braco(1.0, 0.4)
 	await _esperar(0.4)
 	_comecar_fala(tranquilino, "me_explica", false)
-	await _esperar(2.6)
+	await _esperar(legenda.momento(_texto_da_fala("me_explica"), 2.6))
 	tranquilino.estender_braco(0.0, 0.8)
 	tranquilino.mudar_humor(1.0, 1.0)
-	await _esperar(legenda.duracao(_texto_da_fala("me_explica")) - 2.6)
+	await _esperar(legenda.duracao(_texto_da_fala("me_explica")) - legenda.momento(_texto_da_fala("me_explica"), 2.6))
 	_terminar_fala()
 	await _esperar(0.9)
 

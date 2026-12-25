@@ -5,6 +5,8 @@ extends CanvasLayer
 
 const LETRAS_POR_SEGUNDO := 16.0
 const FOLGA := 1.4
+## Com voz, basta um respiro entre uma página e outra.
+const FOLGA_COM_VOZ := 0.9
 const SUMIR := 0.45
 ## Tempo sem conversa até a narração interrompida voltar.
 const DEPOIS_DA_CONVERSA := 1.1
@@ -30,10 +32,13 @@ var _caixa := Control.new()
 var _fundo := TextureRect.new()
 var _texto := Label.new()
 var _continuar := Label.new()
+var _voz: AudioStreamPlayer
 
 
 func _ready() -> void:
 	layer = 30
+	_voz = Vozes.novo_tocador()
+	add_child(_voz)
 	_caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caixa.modulate.a = 0.0
@@ -82,6 +87,7 @@ func contar(paginas: Array[Dictionary], no_escuro := false) -> void:
 
 func calar() -> void:
 	_paginas.clear()
+	_voz.stop()
 
 
 func contando() -> bool:
@@ -93,12 +99,17 @@ func atualizar_idioma() -> void:
 		_escrever()
 
 
-## O tempo usa sempre o inglês, como nas falas, para o ritmo não mudar com o idioma.
+## O tempo da voz ou, sem ela, o de leitura, sempre pelo inglês, para o ritmo não mudar com o idioma.
 static func duracao(pagina: Dictionary) -> float:
+	var voz: float = Vozes.duracao(pagina)
+	if voz > 0.0:
+		return voz + FOLGA_COM_VOZ
 	return String(pagina["en"]).length() / LETRAS_POR_SEGUNDO + FOLGA
 
 
 func _abrir_pagina() -> void:
+	_voz.stop()
+	_voz.stream = Vozes.som(Vozes.chave(_paginas[0])) if contando() else null
 	if contando():
 		_tempo = duracao(_paginas[0])
 		_escrever()
@@ -123,8 +134,12 @@ func _process(delta: float) -> void:
 	_calado = DEPOIS_DA_CONVERSA if not _no_escuro and (ocupado or em_luta or painel.aberto()) else maxf(_calado - delta, 0.0)
 	var aparece := contando() and _calado <= 0.0 and _tempo > SUMIR
 	_caixa.modulate.a = move_toward(_caixa.modulate.a, 1.0 if aparece else 0.0, delta / SUMIR)
+	# Interrompida por uma conversa, a voz espera e continua de onde parou.
+	_voz.stream_paused = _calado > 0.0
 	if not contando() or _calado > 0.0:
 		return
+	if _voz.stream != null and not _voz.playing and _tempo > duracao(_paginas[0]) - 0.1:
+		_voz.play()
 	_tempo -= delta
 	if _tempo <= 0.0:
 		_paginas.pop_front()
@@ -135,3 +150,4 @@ func _unhandled_input(evento: InputEvent) -> void:
 	if contando() and _no_escuro and evento.is_action_pressed("interagir") and not evento.is_echo():
 		get_viewport().set_input_as_handled()
 		_tempo = minf(_tempo, SUMIR)
+		_voz.stop()

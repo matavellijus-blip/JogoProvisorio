@@ -60,6 +60,7 @@ func _narrar(id: String, no_escuro := false) -> void:
 func _exit_tree() -> void:
 	Impacto.tempo_normal()
 	AudioServer.set_bus_mute(0, false)
+	Vozes.silenciar_o_jogo(false)
 
 
 ## O texto de uma fala, com "quem", "en" e "pt". Cada cena aponta para o arquivo dela.
@@ -122,6 +123,7 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 	balao.no_depth_test = true
 	balao.position = onde
 	dono.add_child(balao)
+	Vozes.dizer_de(dono, onde, texto, _nome_da_cena())
 	await _esperar(duracao)
 	if is_instance_valid(balao):
 		balao.queue_free()
@@ -133,7 +135,7 @@ func _balao(dono: Node3D, onde: Vector3, texto: Dictionary, duracao: float) -> v
 func _ouvir_o_anjo(so_daqui := {}) -> void:
 	await get_tree().create_timer(0.5, true, false, true).timeout
 	Impacto.tempo_normal()
-	AudioServer.set_bus_mute(0, true)
+	Vozes.silenciar_o_jogo(true)
 	get_tree().paused = true
 	var sorteio := randi() % DO_ANJO.size()
 	if sorteio == _ultima_do_anjo:
@@ -145,7 +147,7 @@ func _ouvir_o_anjo(so_daqui := {}) -> void:
 	await get_tree().create_timer(legenda.duracao(fala), true).timeout
 	legenda.esconder()
 	get_tree().paused = false
-	AudioServer.set_bus_mute(0, false)
+	Vozes.silenciar_o_jogo(false)
 
 
 ## Paredes invisíveis à esquerda e à direita, até a cena liberar a passagem.
